@@ -1,0 +1,25 @@
+{
+  "pair": "Redis key-value workload versus ShelfDB",
+  "timestamp": "2026-11-28_20-10-29 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "9a31e61ae62f4b54a14acbe7b264be7c3eda91f5",
+  "dataset": "in-memory generated keys, 10000 SET and GET operations",
+  "container": "redis:7-alpine, cpus=1, memory=2g, pids-limit=128",
+  "observed_windows": [
+    {
+      "stage": "Redis benchmark",
+      "start": "2026-11-28 20:12:55 +05:30",
+      "end": "2026-11-28 20:13:04 +05:30"
+    }
+  ],
+  "fallback_observed": false,
+  "shelfdb_result": "unsupported",
+  "shelfdb_cause": "no approved document names a ShelfDB point-lookup binary for the Redis workload",
+  "measurements": [
+    { "operation": "SET", "throughput_rps": 6849.31, "runs": 3 },
+    { "operation": "batch_wall_ms", "value_ms": 3000, "runs": 3 }
+  ],
+  "gate": "unsupported for ShelfDB, no fallback observed",
+  "recorded_at": "2026-11-28_20-14-00 +05:30"
+}
