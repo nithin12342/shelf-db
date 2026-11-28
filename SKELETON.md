@@ -582,3 +582,13 @@ per_database_benchmark_plans:
   host: "AMD Ryzen 3 7000 series laptop with Radeon integrated graphics"
   resource_limits: "one container, one central processing unit, 2 GB memory, one benchmark thread"
   rule: "Use original benchmark cases and exact query text; record names only when no query text exists"
+  instruction_record: BENCHMARK_DEBUGGING_CYCLE_INSTRUCTION_2026-11-28_15-41-28.md
+  fallback_rule: "Stop the pair, find the root cause, fix it, and re-run only after the gate passes"
+
+production_hardening_plan:
+  document: PRODUCTION_HARDENING_PLAN_2026-11-28_15-41-28.md
+  status: planned
+  nodes: {total: 9, planned: 9}
+  excluded: "Benchmark execution stays with the benchmark plans"
+  first_nodes: [H-01, H-02, H-03, H-04]
+  gate: "Compiler evidence and production-path evidence for every node"
