@@ -1,0 +1,39 @@
+{
+  "pair": "MariaDB versus ShelfDB, TPC-H-like subset",
+  "timestamp": "2026-11-28_19-52-05 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "9b9ff85495043772a1d6958fb8496aea5bb4e258",
+  "dataset": "data/synthetic_sf001, 100 customers, 400 orders, 800 lineitem rows",
+  "container": "mariadb:11, cpus=1, memory=2g, pids-limit=128",
+  "observed_windows": [
+    {
+      "stage": "MariaDB load and queries",
+      "start": "2026-11-28 19:55:16 +05:30",
+      "end": "2026-11-28 19:56:35 +05:30"
+    },
+    {
+      "stage": "ShelfDB queries",
+      "start": "2026-11-28 19:57:38 +05:30",
+      "end": "2026-11-28 19:58:42 +05:30"
+    }
+  ],
+  "fallback_observed": false,
+  "backends": [
+    "storage=zig-native",
+    "wal=c11-native",
+    "kernel=cpp23"
+  ],
+  "fallback_cause": "none, all ShelfDB native paths reported",
+  "measurements": [
+    { "id": "Q01", "mariadb_us_per_query": 50000, "shelf_us": 93, "speedup": 537.63, "checksum_match": true },
+    { "id": "Q05", "mariadb_us_per_query": 50000, "shelf_us": 2193, "speedup": 22.8, "checksum_match": true },
+    { "id": "Q06", "mariadb_us_per_query": 50000, "shelf_us": 2610, "speedup": 19.16, "checksum_match": true },
+    { "id": "Q09", "mariadb_us_per_query": 50000, "shelf_us": 5356, "speedup": 9.34, "checksum_match": true },
+    { "id": "Q10", "mariadb_us_per_query": 50000, "shelf_us": 2750, "speedup": 18.18, "checksum_match": true },
+    { "id": "Q14", "mariadb_us_per_query": 50000, "shelf_us": 1671.5, "speedup": 29.91, "checksum_match": true }
+  ],
+  "timing_note": "MariaDB time is a batch of 20 process launches divided to time per query. It includes process startup. ShelfDB time is the reported query elapsed_us inside one process.",
+  "gate": "PASS, row checksums match and no fallback occurred",
+  "recorded_at": "2026-11-28_19-59-00 +05:30"
+}
