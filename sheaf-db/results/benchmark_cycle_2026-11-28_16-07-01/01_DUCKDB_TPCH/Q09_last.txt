@@ -1,0 +1,3 @@
+l_return,sum(l_price)
+A,358675.0
+R,4239.0
