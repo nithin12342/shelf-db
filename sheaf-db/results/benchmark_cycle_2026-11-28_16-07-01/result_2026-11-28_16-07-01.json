@@ -1,0 +1,41 @@
+{
+  "pair": "DuckDB versus ShelfDB, TPC-H-like subset",
+  "timestamp": "2026-11-28_16-07-01 +05:30",
+  "resume_time": "2026-11-28 19:30:52 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "4e14cecc1f9cd270ea6c940d98fc696e6846f13d",
+  "dataset": "data/synthetic_sf001, 100 customers, 400 orders, 800 lineitem rows",
+  "container": "ubuntu:22.04 with DuckDB CLI 1.1.3, cpus=1, memory=2g, pids-limit=128",
+  "observed_windows": [
+    {
+      "stage": "DuckDB load and queries",
+      "start": "2026-11-28 16:12:47 +05:30",
+      "end": "2026-11-28 16:18:30 +05:30",
+      "note": "Container stopped at 2026-11-28 16:20:54 +05:30"
+    },
+    {
+      "stage": "ShelfDB queries after resume",
+      "start": "2026-11-28 19:33:17 +05:30",
+      "end": "2026-11-28 19:34:25 +05:30"
+    }
+  ],
+  "fallback_observed": false,
+  "backends": [
+    "storage=zig-native",
+    "wal=c11-native",
+    "kernel=cpp23"
+  ],
+  "fallback_cause": "none, all ShelfDB native paths reported",
+  "measurements": [
+    { "id": "Q01", "duckdb_us_per_query": 50000, "shelf_us": 122.5, "speedup": 408.16, "checksum_match": true },
+    { "id": "Q05", "duckdb_us_per_query": 50000, "shelf_us": 2562, "speedup": 19.52, "checksum_match": true },
+    { "id": "Q06", "duckdb_us_per_query": 50000, "shelf_us": 2979.5, "speedup": 16.78, "checksum_match": true },
+    { "id": "Q09", "duckdb_us_per_query": 50000, "shelf_us": 5166.5, "speedup": 9.68, "checksum_match": true },
+    { "id": "Q10", "duckdb_us_per_query": 65000, "shelf_us": 2724.5, "speedup": 23.86, "checksum_match": true },
+    { "id": "Q14", "duckdb_us_per_query": 65000, "shelf_us": 1636.5, "speedup": 39.72, "checksum_match": true }
+  ],
+  "timing_note": "DuckDB time is a batch of 100 process launches divided to time per query. It includes process startup. ShelfDB time is the reported query elapsed_us inside one process. Row sets are normalized as sorted multisets.",
+  "gate": "PASS, row checksums match and no fallback occurred",
+  "recorded_at": "2026-11-28_19-35-00 +05:30"
+}
