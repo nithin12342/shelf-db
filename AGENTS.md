@@ -116,6 +116,20 @@ These rules govern the SheafDB next-generation implementation on the `combined-s
 6. Keep the folder structure logical and navigatable. Write comment lines that explain the logic.
 7. Write native code even when its toolchain is not installed yet. The user installs the toolchains later. Keep the Rust workspace buildable without them through fallback backends.
 
+## 3b-i. Benchmark debugging cycle — MANDATORY (user instruction, 2026-11-28)
+
+These rules apply to every database benchmark in this repository.
+
+1. Run database benchmarks one pair at a time. Do not run two database containers at once.
+2. Use one central processing unit and 2 gigabytes of memory for each container unless the benchmark plan states another limit.
+3. Record the observed start time and end time with the UTC offset.
+4. Record the native or fallback source for every ShelfDB path.
+5. Record the measured time for the opponent and for ShelfDB.
+6. Mark a fallback with `fallback observed` and its named cause.
+7. If a fallback occurs, stop that benchmark pair. Investigate the fallback. Fix its root cause. Re-run only after the fix gate passes.
+8. Do not report a fallback as a performance win. Do not hide a fallback to improve a table.
+9. If the benchmark plan names no ShelfDB runner for a case, record `unsupported` with that cause.
+
 ## 3c. Feature completion and test rule (user instruction, 2026-11-15)
 
 These rules apply to every feature on every branch. They also apply to every global and project instruction file.
