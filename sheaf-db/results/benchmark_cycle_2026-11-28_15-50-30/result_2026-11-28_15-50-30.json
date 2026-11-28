@@ -1,0 +1,44 @@
+{
+  "pair": "SQLite versus ShelfDB, TPC-H-like subset",
+  "timestamp": "2026-11-28_15-50-30 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "cb94292bf91cfbd51feb6442937fb17a99b696e1",
+  "dataset": "data/synthetic_sf001, 100 customers, 400 orders, 800 lineitem rows",
+  "container": "alpine:3.20 with sqlite 3.45.3-r3, cpus=1, memory=2g, pids-limit=128",
+  "observed_windows": [
+    {
+      "stage": "SQLite load and counts",
+      "start": "2026-11-28 15:52:07 +05:30",
+      "end": "2026-11-28 15:53:00 +05:30"
+    },
+    {
+      "stage": "ShelfDB queries",
+      "start": "2026-11-28 15:54:57 +05:30",
+      "end": "2026-11-28 15:56:09 +05:30"
+    },
+    {
+      "stage": "SQLite queries, batched",
+      "start": "2026-11-28 15:57:36 +05:30",
+      "end": "2026-11-28 16:01:48 +05:30"
+    }
+  ],
+  "fallback_observed": false,
+  "backends": [
+    "storage=zig-native",
+    "wal=c11-native",
+    "kernel=cpp23"
+  ],
+  "fallback_cause": "none, all ShelfDB native paths reported",
+  "measurements": [
+    { "id": "Q01", "sqlite_us_per_query": 20000, "shelf_us": 98.5, "speedup": 203.05, "checksum_match": true },
+    { "id": "Q05", "sqlite_us_per_query": 20000, "shelf_us": 2607, "speedup": 7.67, "checksum_match": true },
+    { "id": "Q06", "sqlite_us_per_query": 20000, "shelf_us": 2731, "speedup": 7.32, "checksum_match": true },
+    { "id": "Q09", "sqlite_us_per_query": 25000, "shelf_us": 5218.5, "speedup": 4.79, "checksum_match": true },
+    { "id": "Q10", "sqlite_us_per_query": 20000, "shelf_us": 2642.5, "speedup": 7.57, "checksum_match": true },
+    { "id": "Q14", "sqlite_us_per_query": 20000, "shelf_us": 1590, "speedup": 12.58, "checksum_match": true }
+  ],
+  "timing_note": "SQLite time is process-per-query wall time. It includes process startup. ShelfDB time is the reported query elapsed_us inside one process.",
+  "gate": "PASS, row checksums match and no fallback occurred",
+  "recorded_at": "2026-11-28_16-02-00 +05:30"
+}
