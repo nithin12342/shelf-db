@@ -1,0 +1,46 @@
+{
+  "pair": "PostgreSQL versus ShelfDB, TPC-H-like subset",
+  "timestamp": "2026-11-28_19-41-00 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "25ef11e12c12bf32e1bc65e7c97ed22db8a24fc9",
+  "dataset": "data/synthetic_sf001, 100 customers, 400 orders, 800 lineitem rows",
+  "container": "postgres:14, cpus=1, memory=2g, pids-limit=128",
+  "schema_note": "PostgreSQL schema uses DOUBLE PRECISION. The shared schema uses DOUBLE for SQLite and DuckDB.",
+  "observed_windows": [
+    {
+      "stage": "PostgreSQL first load attempt",
+      "start": "2026-11-28 19:42:25 +05:30",
+      "end": "2026-11-28 19:43:39 +05:30",
+      "result": "failed, DOUBLE is not a PostgreSQL type"
+    },
+    {
+      "stage": "PostgreSQL load and queries",
+      "start": "2026-11-28 19:46:30 +05:30",
+      "end": "2026-11-28 19:47:38 +05:30"
+    },
+    {
+      "stage": "ShelfDB queries",
+      "start": "2026-11-28 19:48:14 +05:30",
+      "end": "2026-11-28 19:49:24 +05:30"
+    }
+  ],
+  "fallback_observed": false,
+  "backends": [
+    "storage=zig-native",
+    "wal=c11-native",
+    "kernel=cpp23"
+  ],
+  "fallback_cause": "none, all ShelfDB native paths reported",
+  "measurements": [
+    { "id": "Q01", "postgres_us_per_query": 50000, "shelf_us": 562, "speedup": 88.97, "checksum_match": true },
+    { "id": "Q05", "postgres_us_per_query": 50000, "shelf_us": 3392.5, "speedup": 14.74, "checksum_match": true },
+    { "id": "Q06", "postgres_us_per_query": 50000, "shelf_us": 2782, "speedup": 17.97, "checksum_match": true },
+    { "id": "Q09", "postgres_us_per_query": 50000, "shelf_us": 5464.5, "speedup": 9.15, "checksum_match": true },
+    { "id": "Q10", "postgres_us_per_query": 50000, "shelf_us": 2854.5, "speedup": 17.52, "checksum_match": true },
+    { "id": "Q14", "postgres_us_per_query": 50000, "shelf_us": 1768, "speedup": 28.28, "checksum_match": true }
+  ],
+  "timing_note": "PostgreSQL time is a batch of 20 process launches divided to time per query. It includes process startup. ShelfDB time is the reported query elapsed_us inside one process.",
+  "gate": "PASS, row checksums match and no fallback occurred",
+  "recorded_at": "2026-11-28_19-50-00 +05:30"
+}
