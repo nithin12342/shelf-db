@@ -1,0 +1,11 @@
+{
+  "generator": "tsbs_generate_data --use-case=cpu-only --seed=123 --scale=100 --format=influx",
+  "start": "2016-01-01T00:00:00Z",
+  "end": "2016-01-01T02:46:40Z",
+  "log_interval": "10s",
+  "hosts": 100,
+  "row_count": 100000,
+  "metric_count": 1000000,
+  "data_sha256": "5E7FD6F2B49B9A45A5430C74D4728823CCF33C2BCBEB73DD92E9AF018F18CC2B",
+  "loaded_row_count": 100000
+}
