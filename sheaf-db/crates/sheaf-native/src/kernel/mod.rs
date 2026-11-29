@@ -88,6 +88,11 @@ pub trait KernelBackend: Send + Sync {
     /// Human-readable adapter name, used in logs and parity reports.
     fn name(&self) -> &'static str;
 
+    /// Canonical source of this adapter. Reported in query diagnostics.
+    fn source(&self) -> &'static str {
+        crate::source_label(self.name())
+    }
+
     /// Pass 1: edge_out = delta s.
     fn coboundary(
         &self, cx: &ComplexSpec<'_>, s: &[f32], edge_out: &mut [f32],
