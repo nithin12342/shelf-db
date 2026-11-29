@@ -1,0 +1,7 @@
+Timestamp: 2026-11-29 16.56.50 +05:30
+H-08 hardware target host gates
+io_uring: unsupported. Requires a Linux host with io_uring enabled and CAP_SYS_ADMIN.
+RDMA: unsupported. Requires an RDMA NIC and the READV/WRITEV verbs path.
+eBPF load: unsupported. Requires a Linux host with CAP_BPF and a mounted BPF filesystem.
+The BPF object compiled in a Linux container. The load did not run.
+No hardware path returned a fake success.
