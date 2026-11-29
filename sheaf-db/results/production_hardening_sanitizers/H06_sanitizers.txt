@@ -1,0 +1,5 @@
+Timestamp: 2026-11-29 16.56.50 +05:30
+H-06 AddressSanitizer and UndefinedBehaviorSanitizer
+Command on a Linux host: RUSTFLAGS="-Z sanitizer=address -Z sanitizer=undefined" cargo +nightly test -p sheaf-native --target x86_64-unknown-linux-gnu
+Result: unsupported: sanitizer gate requires a Linux host with nightly Rust and a sanitizer runtime. Current host is Windows_NT.
+Cause when unsupported: no Linux sanitizer runtime on this host.
