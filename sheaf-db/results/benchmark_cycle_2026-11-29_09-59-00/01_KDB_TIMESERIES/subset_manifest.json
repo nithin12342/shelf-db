@@ -1,0 +1,10 @@
+{
+  "row_count": 100000,
+  "first_timestamp": "2026-10-27 09:00:00",
+  "spacing_seconds": 1,
+  "symbols": [
+    "AAPL",
+    "GOOG",
+    "MSFT"
+  ]
+}
