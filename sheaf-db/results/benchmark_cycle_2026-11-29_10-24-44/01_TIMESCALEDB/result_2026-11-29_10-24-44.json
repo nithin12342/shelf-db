@@ -1,0 +1,38 @@
+{
+  "pair": "TimescaleDB TSBS devops versus ShelfDB",
+  "timestamp": "2026-11-29_10-24-44 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "45c601f2c0f6382f4c199972437a5e851e88fba0",
+  "dataset": "TSBS cpu-only, 100 hosts, 100000 rows, 1000000 metrics",
+  "image_digest": "sha256:5d7a2f9d9d593315368338aa6054fda37d7707b4a12a912e30dcb7523385e2b4",
+  "container_limits": "cpus=1, memory=2g, pids-limit=128, workers=1",
+  "observed_windows": [
+    {
+      "stage": "Container start",
+      "start": "2026-11-29 10:24:44 +05:30",
+      "end": "2026-11-29 10:25:00 +05:30"
+    },
+    {
+      "stage": "TSBS load",
+      "start": "2026-11-29 10:29:33 +05:30",
+      "end": "2026-11-29 10:29:37 +05:30"
+    },
+    {
+      "stage": "Query runs, warm-up and three passes",
+      "start": "2026-11-29 10:30:21 +05:30",
+      "end": "2026-11-29 10:30:25 +05:30"
+    }
+  ],
+  "status": "partial",
+  "opponent_timings_ms_median": {
+    "single-groupby-1-1-1": 11.25,
+    "lastpoint": 2.97,
+    "high-cpu-1": "unsupported: TSBS generator requires a 12h window, larger than the 02:46:41 low-power interval"
+  },
+  "shelfb_status": "unsupported",
+  "shelfb_cause": "The plan gives a TQL harmonic-solve shape and states that it is not semantically equal to a TSBS query. The shape fails in ShelfDB with 'unknown hypercell type Tick'. No semantic equivalent exists, so no checksum parity can be claimed.",
+  "fallback_observed": false,
+  "gate": "PARTIAL, opponent timings measured, ShelfDB unsupported with named cause",
+  "recorded_at": "2026-11-29_10-35-00 +05:30"
+}
