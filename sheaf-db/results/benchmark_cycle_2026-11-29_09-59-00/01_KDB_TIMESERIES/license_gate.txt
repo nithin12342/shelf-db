@@ -1,0 +1,3 @@
+Licensed: True
+Q version: 5f
+Install step: pip install pykx
