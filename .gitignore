@@ -61,3 +61,6 @@ fiber-bundle-build-avoidance-plan.json
 html-conversation-to-timestamped-markdown.json
 
 von-neumann-architecture-physical-limits.json
+
+# Locally rebuilt benchmark tooling and generated TSBS data (not source)
+tools_work/
