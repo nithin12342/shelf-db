@@ -1,0 +1,33 @@
+{
+  "pair": "Kdb+ four-table fraud join versus ShelfDB",
+  "timestamp": "2026-11-29_10-10-00 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "a465b6d8b03bba1d53d8d258cf65924d690e230c",
+  "dataset": "Controlled five-row fraud dataset, four tables",
+  "license_gate": "Licensed True, q 5f",
+  "observed_windows": [
+    {
+      "stage": "Kdb+ join and ShelfDB load and join",
+      "start": "2026-11-29 10:05:23 +05:30",
+      "end": "2026-11-29 10:05:32 +05:30"
+    }
+  ],
+  "limits": "One logical processor affinity. Kdb+ has no container image.",
+  "fallback_observed": false,
+  "backends": [
+    "storage=zig-native",
+    "wal=c11-native",
+    "kernel=cpp23"
+  ],
+  "kdb_client_us": 71.4,
+  "kdb_internal_us": 13.0,
+  "shelfb_elapsed_us": 279.7,
+  "row_count": 2,
+  "checksum_match": true,
+  "checksum": "see 01_KDB_JOIN/kdb_checksum.txt",
+  "tql_note": "The plan gives no exact TQL text for this join. No TQL was invented.",
+  "measurement_note": "Kdb+ client time includes the Python bridge. Kdb+ internal time is the q do-loop timer. ShelfDB time is in-process elapsed_us. These scopes differ.",
+  "gate": "PASS, two of two row checksums match, license gate passed, native backends",
+  "recorded_at": "2026-11-29_10-12-00 +05:30"
+}
