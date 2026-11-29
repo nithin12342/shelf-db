@@ -1,0 +1,8 @@
+License gate: Licensed True, q 5f
+Row count: 100000
+Warm-up: one untimed pass per query
+Measured passes: 3 per query, one thread
+window: client 5430.2 us, internal 5560.0 us
+slice: client 185.7 us, internal 0.0 us
+point: client 45.6 us, internal 0.0 us
+scan: client 43.0 us, internal 10.0 us
