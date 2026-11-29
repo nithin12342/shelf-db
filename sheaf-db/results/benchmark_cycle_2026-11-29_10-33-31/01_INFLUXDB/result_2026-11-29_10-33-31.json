@@ -1,0 +1,29 @@
+{
+  "pair": "InfluxDB 2 versus ShelfDB",
+  "timestamp": "2026-11-29_10-33-31 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "38d305c483c5e8a90c2905b0d1b5c9d225cf442c",
+  "dataset": "TSBS cpu-only, 100 hosts, 100000 rows, generated in influx line protocol",
+  "image": "influxdb:2",
+  "image_digest": "sha256:94e98bf5a07587c91bac4f6059aa2ddc172cd246bbd296852a30654192a38a03",
+  "container_limits": "cpus=1, memory=2g, pids-limit=128, workers=1",
+  "observed_windows": [
+    {
+      "stage": "Container start and setup retry",
+      "start": "2026-11-29 10:33:31 +05:30",
+      "end": "2026-11-29 10:34:20 +05:30"
+    },
+    {
+      "stage": "TSBS load attempt",
+      "start": "2026-11-29 10:34:50 +05:30",
+      "end": "2026-11-29 10:34:50 +05:30"
+    }
+  ],
+  "status": "unsupported",
+  "cause": "The approved image is influxdb:2. The TSBS tsbs_load_influx tool uses the InfluxDB 1.x SHOW DATABASES endpoint. InfluxDB 2 returns an empty result. The loader panics with index out of range [0] with length 0 in listDatabases. No row was loaded and no query was timed.",
+  "fallback_observed": false,
+  "shelfb_path": "not run because the opponent load gate failed",
+  "gate": "UNSUPPORTED with named cause, no fake result",
+  "recorded_at": "2026-11-29_10-35-16 +05:30"
+}
