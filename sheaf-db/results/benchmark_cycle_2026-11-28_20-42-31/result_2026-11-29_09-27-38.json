@@ -1,0 +1,44 @@
+{
+  "pair": "Neo4j graph workload versus ShelfDB",
+  "timestamp": "2026-11-28_20-42-31 +05:30",
+  "resume_time": "2026-11-29_09-27-38 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "edda5ead6985f861460dd89893f60560252f1291",
+  "dataset": "100 customers, 400 orders, 800 lineitem rows",
+  "container": "neo4j:5-community, cpus=1, memory=2g, pids-limit=128, heap 512 MB, pagecache 256 MB",
+  "observed_windows": [
+    {
+      "stage": "Graph load",
+      "start": "2026-11-28 20:53:14 +05:30",
+      "end": "2026-11-28 20:53:32 +05:30"
+    },
+    {
+      "stage": "Cypher batch queries",
+      "start": "2026-11-28 20:54:19 +05:30",
+      "end": "2026-11-28 22:11:02 +05:30"
+    },
+    {
+      "stage": "ShelfDB comparison on resume",
+      "start": "2026-11-29 09:28:00 +05:30",
+      "end": "2026-11-29 09:29:00 +05:30"
+    }
+  ],
+  "status": "partial",
+  "cause": "The Neo4j container was stopped at 22:10:58 +05:30. Q10 has six of ten batches and no final output. Q01, Q05, and Q14 completed all ten batches.",
+  "fallback_observed": false,
+  "backends": [
+    "storage=zig-native",
+    "wal=c11-native",
+    "kernel=cpp23"
+  ],
+  "parity": [
+    { "id": "Q01", "checksum_match": true },
+    { "id": "Q05", "checksum_match": true },
+    { "id": "Q14", "checksum_match": true },
+    { "id": "Q10", "checksum_match": false, "cause": "partial output and no final row set" }
+  ],
+  "timing_note": "Neo4j time is a batch of 20 cypher-shell launches divided to time per query. It includes process startup. ShelfDB time is not compared here because the run is partial.",
+  "gate": "PARTIAL, three checksums match and Q10 stays unsupported",
+  "recorded_at": "2026-11-29_09-30-00 +05:30"
+}
