@@ -196,7 +196,7 @@ fn h1_reference(
 #[cfg(not(sheaf_native_kernel))]
 fn coboundary(complex: &ComplexSpec<'_>, x: &[f32], edge: &mut [f32]) {
     let d = complex.stalk_dim as usize;
-    for (index, (&src, &dst)) in complex.edge_src.iter().zip(&complex.edge_dst).enumerate() {
+    for (index, (&src, &dst)) in complex.edge_src.iter().zip(complex.edge_dst.iter()).enumerate() {
         for k in 0..d {
             let left = x[src as usize * d + k];
             let right = x[dst as usize * d + k];
@@ -211,7 +211,7 @@ fn coboundary(complex: &ComplexSpec<'_>, x: &[f32], edge: &mut [f32]) {
 fn adjoint(complex: &ComplexSpec<'_>, edge: &[f32], out: &mut [f32]) {
     out.fill(0.0);
     let d = complex.stalk_dim as usize;
-    for (index, (&src, &dst)) in complex.edge_src.iter().zip(&complex.edge_dst).enumerate() {
+    for (index, (&src, &dst)) in complex.edge_src.iter().zip(complex.edge_dst.iter()).enumerate() {
         for k in 0..d {
             let value = edge[index * d + k];
             let left = complex.r_src.map_or(value, |r| value * r[index * d + k]);
