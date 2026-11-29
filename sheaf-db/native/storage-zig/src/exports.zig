@@ -12,6 +12,12 @@ const arena = @import("bump_arena.zig");
 const block = @import("bcsf_block.zig");
 const page_scan = @import("page_scan.zig");
 
+// ---- abi version ----------------------------------------------------------
+
+export fn sheaf_storage_abi_version() u32 {
+    return 1;
+}
+
 // ---- spine ---------------------------------------------------------------
 
 export fn sheaf_spine_pack(
