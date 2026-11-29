@@ -49,6 +49,12 @@ extern "C" {
 #define SHEAF_BLAKE3_DIGEST_BYTES 32u
 #define SHEAF_BLAKE3_RECORD_HEADER_BYTES 60u
 
+/* ABI version of this native tier. Must equal SHEAF_ABI_VERSION in Rust. */
+#define SHEAF_ABI_VERSION 1u
+
+/* Return the ABI version of this WAL library. */
+uint32_t sheaf_wal_abi_version(void);
+
 typedef struct SheafWal SheafWal;
 
 /* Recovery report filled by sheaf_wal_recover (also run inside open). */
