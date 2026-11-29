@@ -27,6 +27,55 @@ fn header_local(packed: &[u8; BCSF_HEADER_BYTES]) -> ffi::SheafBcsfBlockHeader {
     unsafe { std::ptr::read_unaligned(packed.as_ptr() as *const ffi::SheafBcsfBlockHeader) }
 }
 
+// Encode the spine field by field. No type punning and no transmute_copy.
+// to_ne_bytes matches the layout that the Zig tier writes on this host.
+fn encode_spine(spine: &ffi::SheafSpineSoA) -> [u8; SPINE_BYTES] {
+    let mut bytes = [0u8; SPINE_BYTES];
+    let mut at = 0;
+    for value in spine.cell_ids.iter() {
+        bytes[at..at + 4].copy_from_slice(&value.to_ne_bytes());
+        at += 4;
+    }
+    for hash in spine.stalk_hashes.iter() {
+        bytes[at..at + HASH_BYTES].copy_from_slice(hash);
+        at += HASH_BYTES;
+    }
+    for value in spine.byte_offsets.iter() {
+        bytes[at..at + 8].copy_from_slice(&value.to_ne_bytes());
+        at += 8;
+    }
+    for value in spine.flags_modes.iter() {
+        bytes[at..at + 4].copy_from_slice(&value.to_ne_bytes());
+        at += 4;
+    }
+    debug_assert_eq!(at, SPINE_BYTES);
+    bytes
+}
+
+// Encode the BCSF header field by field. The C layout has no padding.
+fn encode_header(header: &ffi::SheafBcsfBlockHeader) -> [u8; BCSF_HEADER_BYTES] {
+    let mut bytes = [0u8; BCSF_HEADER_BYTES];
+    let mut at = 0;
+    for value in [header.magic, header.cell_count] {
+        bytes[at..at + 4].copy_from_slice(&value.to_ne_bytes());
+        at += 4;
+    }
+    for value in header.coord_min.iter().chain(header.coord_max.iter()) {
+        bytes[at..at + 4].copy_from_slice(&value.to_ne_bytes());
+        at += 4;
+    }
+    for value in [header.payload_offset, header.payload_bytes] {
+        bytes[at..at + 8].copy_from_slice(&value.to_ne_bytes());
+        at += 8;
+    }
+    for value in [header.dims, header.reserved] {
+        bytes[at..at + 4].copy_from_slice(&value.to_ne_bytes());
+        at += 4;
+    }
+    debug_assert_eq!(at, BCSF_HEADER_BYTES);
+    bytes
+}
+
 impl StorageBackend for NativeStorage {
     fn name(&self) -> &'static str {
         "zig-native"
@@ -59,9 +108,8 @@ impl StorageBackend for NativeStorage {
         if rc != 0 {
             return Err(StorageError::InvalidArgument);
         }
-        // SAFETY: the struct is exactly SPINE_BYTES; transmute_copy reads
-        // its bytes without an alignment requirement.
-        Ok(unsafe { std::mem::transmute_copy::<ffi::SheafSpineSoA, [u8; SPINE_BYTES]>(&out) })
+        // Explicit field encoding. No type punning across the ABI.
+        Ok(encode_spine(&out))
     }
 
     fn spine_count(&self, packed: &[u8; SPINE_BYTES]) -> usize {
@@ -127,10 +175,8 @@ impl StorageBackend for NativeStorage {
         if rc != 0 {
             return Err(StorageError::InvalidArgument);
         }
-        // SAFETY: the header is exactly BCSF_HEADER_BYTES.
-        Ok(unsafe {
-            std::mem::transmute_copy::<ffi::SheafBcsfBlockHeader, [u8; BCSF_HEADER_BYTES]>(&out)
-        })
+        // Explicit field encoding. No type punning across the ABI.
+        Ok(encode_header(&out))
     }
 
     fn bcsf_block_matches(
