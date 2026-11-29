@@ -28,6 +28,21 @@ pub mod backends;
 pub mod hypercell;
 pub mod committed_records;
 
+/// Expected ABI version for every native tier. Must match SHEAF_ABI_VERSION
+/// in native/include/sheaf_kernel.h, sheaf_storage.h, and sheaf_wal.h.
+pub const ABI_VERSION: u32 = 1;
+
+/// Canonical source label for a backend name. Every port uses this so the
+/// query output reports one of four stable values.
+pub fn source_label(name: &'static str) -> &'static str {
+    match name {
+        "cpp23-native" => "cpp23",
+        "zig-native" => "zig",
+        "c11-native" => "c11",
+        _ => "rust-fallback",
+    }
+}
+
 #[cfg(sheaf_native_kernel)]
 pub mod abi;
 
