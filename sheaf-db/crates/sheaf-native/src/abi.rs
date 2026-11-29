@@ -5,6 +5,10 @@
 //! to the C header. Field order and types are part of the ABI contract.
 
 use std::ffi::c_void;
+use std::mem::{align_of, size_of};
+
+/// Expected ABI version for the C++23 tier. Single source is the crate root.
+pub use crate::ABI_VERSION as SHEAF_ABI_VERSION;
 
 /// Capability bits, identical to the SHEAF_CPU_* macros in the header.
 pub const SHEAF_CPU_AVX512F: u32 = 0x1;
@@ -29,6 +33,15 @@ pub struct SheafComplexDesc {
     pub r_src: *const f32,
     pub r_dst: *const f32,
 }
+
+// Layout gate. Three u32 fields then four pointers, native alignment.
+const _: () = assert!(
+    size_of::<SheafComplexDesc>()
+        == 3 * 4
+            + (align_of::<usize>() - (12 % align_of::<usize>())) % align_of::<usize>()
+            + 4 * size_of::<usize>()
+);
+const _: () = assert!(align_of::<SheafComplexDesc>() == align_of::<usize>());
 
 extern "C" {
     pub fn sheaf_kernel_cpu_features() -> u32;
@@ -149,3 +162,6 @@ extern "C" {
 pub struct OpaqueHandle {
     _private: *mut c_void,
 }
+
+const _: () = assert!(size_of::<OpaqueHandle>() == size_of::<usize>());
+const _: () = assert!(align_of::<OpaqueHandle>() == align_of::<usize>());
