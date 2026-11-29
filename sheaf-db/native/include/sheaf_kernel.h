@@ -41,6 +41,9 @@ extern "C" {
  * pointers are null the restriction maps are identities and the operator
  * reduces to the oriented graph incidence difference s_dst - s_src.
  */
+/* ABI version of this native tier. Must equal SHEAF_ABI_VERSION in Rust. */
+#define SHEAF_ABI_VERSION 1u
+
 typedef struct SheafComplexDesc {
     uint32_t num_vertices;      /* number of 0-cells                          */
     uint32_t num_edges;         /* number of oriented 1-cells                 */
