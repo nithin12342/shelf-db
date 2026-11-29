@@ -56,6 +56,27 @@ impl Database {
         ]
     }
 
+    /// Canonical backend sources for diagnostics and benchmark evidence.
+    pub fn sources(&self) -> Vec<String> {
+        vec![
+            format!("storage={}", sheaf_native::source_label(self.backend.name())),
+            format!(
+                "wal={}",
+                self.journal
+                    .as_ref()
+                    .map_or("rust-fallback", |j| sheaf_native::source_label(j.name()))
+            ),
+            format!(
+                "kernel={}",
+                sheaf_native::source_label(if sheaf_native::native_kernel_linked() {
+                    "cpp23-native"
+                } else {
+                    "rust-fallback"
+                })
+            ),
+        ]
+    }
+
     pub fn epoch(&self) -> u64 {
         self.journal
             .as_ref()
