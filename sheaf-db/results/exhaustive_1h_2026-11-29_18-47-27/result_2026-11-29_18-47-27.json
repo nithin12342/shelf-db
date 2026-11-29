@@ -1,0 +1,31 @@
+{
+  "pair": "One-hour exhaustive subset: TimescaleDB and QuestDB",
+  "timestamp": "2026-11-29_18-47-27 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "8fff9cafacc3d7f0fbbba6e6f9733dd17e58a26d",
+  "time_budget": "one hour, from 18:47 to 19:47 on 2026-11-29",
+  "selection_rule": "Only databases whose full plan set fits the one-hour budget were selected. TimescaleDB and QuestDB each hold two TSBS pairs.",
+  "hardware": "AMD Ryzen 3 7320U, 4 cores, 8 threads, 5.7 GB RAM. One container at a time with one CPU, 2 GB memory, and 128 process identifiers.",
+  "dataset": "TSBS cpu-only, seed 123, 100 hosts, 100000 readings, 2016-01-01T00:00:00Z to 2016-01-01T02:46:40Z",
+  "loaded_counts": {
+    "timescaledb": { "tags": 100, "cpu": 100000 },
+    "questdb": { "metrics": 1000000, "rows": 100000 }
+  },
+  "observed_windows": [
+    { "stage": "TimescaleDB container, schema, load, queries", "start": "2026-11-29 18:47:57 +05:30", "end": "2026-11-29 19:12:38 +05:30" },
+    { "stage": "QuestDB container, load, queries", "start": "2026-11-29 19:13:05 +05:30", "end": "2026-11-29 19:14:03 +05:30" }
+  ],
+  "timescaledb_query_ms_median": {
+    "single-groupby-1-1-1": 4.46,
+    "lastpoint": 2.82
+  },
+  "questdb_query_ms_median": {
+    "single-groupby-1-1-1": 19.92,
+    "lastpoint": 33.94
+  },
+  "shelfb_status": "unsupported for both TSBS databases in this cycle. The approved TQL shape fails with unknown hypercell type Tick. No semantic equivalent exists.",
+  "fallback_observed": false,
+  "gate": "PASS for the two selected databases. Both loaded the full TSBS subset and ran both query pairs.",
+  "recorded_at": "2026-11-29_19-15-00 +05:30"
+}
