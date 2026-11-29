@@ -72,6 +72,11 @@ impl From<std::io::Error> for WalError {
 pub trait WalBackend {
     fn name(&self) -> &'static str;
 
+    /// Canonical source of this adapter. Reported in query diagnostics.
+    fn source(&self) -> &'static str {
+        crate::source_label(self.name())
+    }
+
     /// Append one framed record. Durable only after the next commit.
     fn append(&mut self, epoch: u64, payload: &[u8]) -> Result<(), WalError>;
 
