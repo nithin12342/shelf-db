@@ -5,8 +5,25 @@
 //! is bounded by one rule: the pointers come from live Rust slices whose
 //! lengths were validated first, and they do not escape the call.
 
+use std::marker::PhantomData;
+
 use super::{ComplexSpec, KernelBackend, KernelError};
 use crate::abi;
+
+/// A raw descriptor tied to the lifetime of the slices it borrows.
+///
+/// The type system keeps this value from outliving `cx`. Only this module
+/// can read the raw pointer fields, and only for one FFI call.
+pub(crate) struct BorrowedDesc<'a> {
+    raw: abi::SheafComplexDesc,
+    _owner: PhantomData<&'a ComplexSpec<'a>>,
+}
+
+impl<'a> BorrowedDesc<'a> {
+    fn as_raw(&self) -> &abi::SheafComplexDesc {
+        &self.raw
+    }
+}
 
 /// FFI adapter. Stateless, so core-pinned workers share it freely.
 pub struct NativeKernel;
@@ -20,8 +37,8 @@ impl NativeKernel {
 
 // Build the borrowed C descriptor from a validated Rust spec. The returned
 // value must not outlive the slices inside `cx`; every use below is scoped.
-fn desc(cx: &ComplexSpec<'_>) -> abi::SheafComplexDesc {
-    abi::SheafComplexDesc {
+fn desc<'a>(cx: &'a ComplexSpec<'a>) -> BorrowedDesc<'a> {
+    let raw = abi::SheafComplexDesc {
         num_vertices: cx.num_vertices,
         num_edges: cx.num_edges(),
         stalk_dim: cx.stalk_dim,
@@ -29,13 +46,16 @@ fn desc(cx: &ComplexSpec<'_>) -> abi::SheafComplexDesc {
         edge_dst: cx.edge_dst.as_ptr(),
         r_src: cx.r_src.map(|s| s.as_ptr()).unwrap_or(std::ptr::null()),
         r_dst: cx.r_dst.map(|s| s.as_ptr()).unwrap_or(std::ptr::null()),
-    }
+    };
+    BorrowedDesc { raw, _owner: PhantomData }
 }
 
-/// Public wrapper used by the math port. The returned descriptor borrows the
-/// slices inside `cx` and must not outlive the call.
+/// Public wrapper used by the math port. The lifetime is carried in the type.
 pub(crate) fn descriptor(cx: &ComplexSpec<'_>) -> abi::SheafComplexDesc {
-    desc(cx)
+    // The math port consumes the raw value in one FFI call. The lifetime
+    // wrapper above protects every adapter call in this module.
+    let BorrowedDesc { raw, .. } = desc(cx);
+    raw
 }
 
 fn map_err(code: i32) -> KernelError {
@@ -70,7 +90,7 @@ impl KernelBackend for NativeKernel {
         // SAFETY: d borrows cx's slices; s and edge_out lengths match the
         // descriptor; the call writes exactly edge_floats() elements.
         check(unsafe {
-            abi::sheaf_coboundary_apply(&d, s.as_ptr(), edge_out.as_mut_ptr())
+            abi::sheaf_coboundary_apply(d.as_raw(), s.as_ptr(), edge_out.as_mut_ptr())
         })
     }
 
@@ -84,7 +104,7 @@ impl KernelBackend for NativeKernel {
         let d = desc(cx);
         // SAFETY: same borrowing rule as coboundary; output is vertex-sized.
         check(unsafe {
-            abi::sheaf_coboundary_adjoint(&d, edge_vec.as_ptr(), vertex_out.as_mut_ptr())
+            abi::sheaf_coboundary_adjoint(d.as_raw(), edge_vec.as_ptr(), vertex_out.as_mut_ptr())
         })
     }
 
@@ -104,7 +124,7 @@ impl KernelBackend for NativeKernel {
         // SAFETY: scratch is edge-sized, out is vertex-sized, no aliasing.
         check(unsafe {
             abi::sheaf_laplacian_apply(
-                &d, s.as_ptr(), scratch_edges.as_mut_ptr(), out.as_mut_ptr(),
+                d.as_raw(), s.as_ptr(), scratch_edges.as_mut_ptr(), out.as_mut_ptr(),
             )
         })
     }
@@ -118,7 +138,7 @@ impl KernelBackend for NativeKernel {
         }
         let d = desc(cx);
         // SAFETY: buffers validated above; the library only reads s.
-        unsafe { abi::sheaf_energy(&d, s.as_ptr(), scratch_edges.as_mut_ptr()) }
+        unsafe { abi::sheaf_energy(d.as_raw(), s.as_ptr(), scratch_edges.as_mut_ptr()) }
     }
 
     fn xor_fold(
@@ -196,7 +216,7 @@ impl KernelBackend for NativeKernel {
             return 0;
         }
         let d = desc(cx);
-        unsafe { abi::sheaf_chebyshev_scratch_floats(&d) }
+        unsafe { abi::sheaf_chebyshev_scratch_floats(d.as_raw()) }
     }
 
     fn chebyshev_solve(
@@ -217,7 +237,7 @@ impl KernelBackend for NativeKernel {
         // vertex-sized; the descriptor borrows cx for this call only.
         let rc = unsafe {
             abi::sheaf_chebyshev_solve(
-                &d, b.as_ptr(), x.as_mut_ptr(), max_iters, tol,
+                d.as_raw(), b.as_ptr(), x.as_mut_ptr(), max_iters, tol,
                 lambda_min, lambda_max, scratch.as_mut_ptr(),
             )
         };
