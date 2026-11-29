@@ -23,6 +23,8 @@
  */
 #include "wal_internal.h"
 
+uint32_t sheaf_wal_abi_version(void) { return SHEAF_ABI_VERSION; }
+
 /* ---- helpers ----------------------------------------------------------- */
 
 /* Read and decode both slots. Returns the winning slot index (0 or 1)
