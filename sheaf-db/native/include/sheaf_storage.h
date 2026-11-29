@@ -25,6 +25,12 @@ extern "C" {
 #define SHEAF_COORD_DIMS  4u    /* bounding-box dimensions in a block header*/
 #define SHEAF_BCSF_MAGIC  0x46534342u /* "BCSF" little-endian               */
 
+/* ABI version of this native tier. Must equal SHEAF_ABI_VERSION in Rust. */
+#define SHEAF_ABI_VERSION 1u
+
+/* Return the ABI version of this storage library. */
+uint32_t sheaf_storage_abi_version(void);
+
 /*
  * Struct-of-arrays spine, exactly 512 bytes = eight 64-byte cache lines.
  * Field order is part of the ABI. Each field starts on a cache-line
