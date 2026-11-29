@@ -66,6 +66,11 @@ pub enum StorageError {
 pub trait StorageBackend {
     fn name(&self) -> &'static str;
 
+    /// Canonical source of this adapter. Reported in query diagnostics.
+    fn source(&self) -> &'static str {
+        crate::source_label(self.name())
+    }
+
     /// Pack up to 16 entries into one 512-byte spine block.
     fn spine_pack(&self, entries: &[SpineEntry]) -> Result<[u8; SPINE_BYTES], StorageError>;
 
