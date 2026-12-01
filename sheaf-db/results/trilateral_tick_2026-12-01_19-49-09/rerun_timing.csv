@@ -1,0 +1,11 @@
+variant,query,language,start_utc,stop_utc,elapsed_us,output_rows,ok,backend
+rust-shelf-db,window,TQL,2026-12-01T20.08.11+05:30,2026-12-01T20.08.12+05:30,3814,100,True,Rust fallback
+rust-shelf-db,slice,TQL,2026-12-01T20.08.12+05:30,2026-12-01T20.08.12+05:30,3982,101,True,Rust fallback
+rust-shelf-db,point,TQL,2026-12-01T20.08.12+05:30,2026-12-01T20.08.12+05:30,3015,1,True,Rust fallback
+rust-shelf-db,scan,TQL,2026-12-01T20.08.12+05:30,2026-12-01T20.08.12+05:30,4034,256,True,Rust fallback
+rust-shelf-db,single-groupby-1-1-1,TQL,2026-12-01T20.08.12+05:30,2026-12-01T20.08.12+05:30,3864,7,True,Rust fallback
+rust-shelf-db,lastpoint,TQL,2026-12-01T20.08.12+05:30,2026-12-01T20.08.12+05:30,3023,16,True,Rust fallback
+compatibility-shelf-db,window,SQL,2026-12-01T20.08.12+05:30,2026-12-01T20.08.15+05:30,47165,1,True,native-sql
+compatibility-shelf-db,slice,SQL,2026-12-01T20.08.15+05:30,2026-12-01T20.08.18+05:30,76751,1,True,native-sql
+compatibility-shelf-db,point,SQL,2026-12-01T20.08.18+05:30,2026-12-01T20.08.20+05:30,519,1,True,native-sql
+compatibility-shelf-db,scan,SQL,2026-12-01T20.08.20+05:30,2026-12-01T20.08.23+05:30,408501,1,True,native-sql
