@@ -592,3 +592,21 @@ production_hardening_plan:
   excluded: "Benchmark execution stays with the benchmark plans"
   first_nodes: [H-01, H-02, H-03, H-04]
   gate: "Compiler evidence and production-path evidence for every node"
+
+conveyor_fabric_plan:
+  document: EXOKERNEL_CONVEYOR_FABRIC_PLAN_2026-12-01_21-05-48.md
+  ledger: EXOKERNEL_CONVEYOR_FABRIC_NODES_2026-12-01_21-05-48.yaml
+  status: planned
+  timestamp_local: "2026-12-01_21-05-48 +05:30"
+  remote: "origin https://github.com/nithin12342/shelf-db.git"
+  branch: combined-stack-feature-improvement
+  base_commit: 6ea90aff935e27a96cd2d465e8ffc7a64694c89c
+  nodes: {total: 31, local_testable: 26, hardware_gated: 5, done: 0}
+  closes: [F-29, F-30, F-31, F-32, F-33, F-34]
+  contexts: [FabricCapability, FabricMemory, ShardCover, ConveyorTransport, GluingAgreement, AcceleratorPipeline]
+  data_flow_order: [FabricCapability, FabricMemory, ShardCover, ConveyorTransport, GluingAgreement, AcceleratorPipeline]
+  phases: [P0 Truth, P1 Memory, P2 Conveyor, P3 Sharding, P4 Wire, P5 Agreement, P6 Integration, P7 Accelerator]
+  first_node: CF-01
+  excluded: ["Raft voting", "neural-network work", "software TLS claimed as offload", "fabricated hardware numbers"]
+  platform_gate: "RDMA, DPU crypto, 1 GB huge pages, and GPU tiers report unsupported with a named cause on this host"
+  rule: "No node is done without compiler evidence and production-path evidence"
