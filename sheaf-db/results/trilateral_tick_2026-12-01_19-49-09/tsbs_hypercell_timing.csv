@@ -1,0 +1,5 @@
+variant,query,mode,start_utc,stop_utc,elapsed_us,output_rows,ok,backend
+rust-shelf-db,single-groupby-1-1-1,MATCH_HYPERCELL,2026-12-01T19.55.44+05:30,2026-12-01T19.55.44+05:30,3468,7,True,Rust fallback
+rust-shelf-db,lastpoint,MATCH_HYPERCELL,2026-12-01T19.55.44+05:30,2026-12-01T19.55.44+05:30,2869,16,True,Rust fallback
+compatibility-shelf-db,single-groupby-1-1-1,MATCH_HYPERCELL,2026-12-01T19.55.44+05:30,2026-12-01T19.55.44+05:30,3488,7,True,native C++
+compatibility-shelf-db,lastpoint,MATCH_HYPERCELL,2026-12-01T19.55.44+05:30,2026-12-01T19.55.44+05:30,3001,16,True,native C++
