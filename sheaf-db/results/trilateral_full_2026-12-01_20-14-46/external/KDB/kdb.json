@@ -1,0 +1,18 @@
+{
+  "command": "sheaf-kdb",
+  "engine": "kdb+ 5f (KDB-X) through q.dll, one worker thread",
+  "csv": "results\\trilateral_full_2026-12-01_20-14-46\\data\\quotes.csv",
+  "rows": 100000,
+  "init_us": 123626,
+  "load_us": 214291,
+  "identity": "100000,1.5e+07,12450000",
+  "timing_basis": "in-process .z.P around one value evaluation, nanosecond long cast",
+  "results": [
+    {"query": "window", "rows": 1667, "reps": 5, "median_ns": 1603300, "median_us": 1603.3, "min_us": 1572.3, "max_us": 1897, "columns": "bucket,price,size", "first": "0,150,7270", "last": "1666,150,5180"},
+    {"query": "slice", "rows": 1, "reps": 5, "median_ns": 307800, "median_us": 307.8, "min_us": 249, "max_us": 680.1, "columns": "price,size", "first": "150,448200", "last": "150,448200"},
+    {"query": "point", "rows": 1, "reps": 5, "median_ns": 8200, "median_us": 8.2, "min_us": 8, "max_us": 10.5, "columns": "price,size", "first": "150,135", "last": "150,135"},
+    {"query": "scan", "rows": 1, "reps": 5, "median_ns": 22800, "median_us": 22.8, "min_us": 22, "max_us": 27.8, "columns": "price", "first": "150", "last": "150"},
+    {"query": "single-groupby-1-1-1", "rows": 60, "reps": 5, "median_ns": 416500, "median_us": 416.5, "min_us": 407.9, "max_us": 454.7, "columns": "bucket,price", "first": "0,150", "last": "59,150"},
+    {"query": "lastpoint", "rows": 1, "reps": 5, "median_ns": 58700, "median_us": 58.7, "min_us": 56.3, "max_us": 65.8, "columns": "i,price,size", "first": "99999,150,149", "last": "99999,150,149"}
+  ]
+}
