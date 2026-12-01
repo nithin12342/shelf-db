@@ -38,6 +38,10 @@ impl Parser {
         self.toks.get(self.pos)
     }
 
+    pub(super) fn peek_next(&self) -> Option<&Tok> {
+        self.toks.get(self.pos + 1).map(|s| &s.tok)
+    }
+
     pub(super) fn span_here(&self) -> Span {
         self.peek().map(|s| s.span.clone()).unwrap_or(Span { line: 0, col: 0 })
     }
@@ -277,6 +281,21 @@ impl Parser {
         } else {
             None
         };
+        // GROUP BY is optional. An aggregate query without GROUP BY emits one
+        // global row. A grouped query emits one row per distinct key.
+        let mut group_by: Vec<Vec<String>> = Vec::new();
+        if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "GROUP")) {
+            self.bump();
+            self.eat_kw("BY")?;
+            loop {
+                group_by.push(self.parse_path()?);
+                if matches!(self.peek().map(|s| &s.tok), Some(Tok::Comma)) {
+                    self.bump();
+                } else {
+                    break;
+                }
+            }
+        }
         let restrict = if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "RESTRICT")) {
             self.bump();
             self.eat_kw("TO")?;
@@ -351,6 +370,15 @@ impl Parser {
                             self.bump();
                             emit.push(EmitItem::CohomologyState);
                         }
+                        Tok::Ident(v) if AggFn::from_name(v).is_some()
+                            && matches!(self.peek_next(), Some(Tok::LParen)) => {
+                            let func = AggFn::from_name(v).expect("aggregate name checked");
+                            self.bump();
+                            self.eat(&Tok::LParen, "'('")?;
+                            let path = self.parse_path()?;
+                            self.eat(&Tok::RParen, "')'")?;
+                            emit.push(EmitItem::Aggregate(func, path));
+                        }
                         _ => emit.push(EmitItem::Field(self.parse_path()?)),
                     },
                     None => return self.err("emit item"),
@@ -370,6 +398,7 @@ impl Parser {
             overs,
             where_clause,
             restrict,
+            group_by,
             solve: SolveParams { regularization, max_iterations: max_iterations.max(0) as usize, energy_threshold },
             emit,
         }))
