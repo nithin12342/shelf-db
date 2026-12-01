@@ -1,0 +1,7 @@
+query,batch_ms,batch
+single-groupby-1-1-1,966,50
+single-groupby-1-1-1,1082,50
+single-groupby-1-1-1,980,50
+lastpoint,63345,50
+lastpoint,55008,50
+lastpoint,50536,50
