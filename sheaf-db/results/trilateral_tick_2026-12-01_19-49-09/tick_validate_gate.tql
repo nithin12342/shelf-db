@@ -1,0 +1,9 @@
+DEFINE CELL TYPE Symbol (dim: 0, discrete: { sym_id: u64 }, continuous: Float32[4]);
+DEFINE HYPERCELL TYPE Tick (dim: 2, discrete: { time: u64, price: f64, size: u64 }, continuous: Float32[4]);
+DEFINE MORPHISM SymToTick: Symbol -> Tick USING PROJECTION { sym_id -> time } AND MATRIX [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]];
+INSERT CELL Symbol(1) DISCRETE { sym_id: 1 } CONTINUOUS [1.0, 0.0, 0.0, 0.0];
+INSERT HYPERCELL Tick(10) OVER BOUNDARY [Symbol(1)] DISCRETE { time: 20261027094215, price: 150.25, size: 100 } CONTINUOUS [1.0, 0.0, 0.0, 0.0];
+MATCH HYPERCELL t: Tick OVER (s: Symbol)
+WHERE t.time == 20261027094215
+SOLVE HARMONIC (REGULARIZATION: 0.01, MAX_ITERATIONS: 25, ENERGY_THRESHOLD: 0.005)
+EMIT SECTION { t.price, t.size, SECTION_ENERGY };
