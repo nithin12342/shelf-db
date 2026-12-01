@@ -1,0 +1,265 @@
+{
+  "backend": "rust-fallback",
+  "command": "tick_bench",
+  "database": "data\\shelf_kdb_tick",
+  "mode": "compat",
+  "open_us": 2245804,
+  "results": [
+    {
+      "checksum": "5b1d7a4c53dd7bd6",
+      "columns": [
+        "bucket",
+        "AVG(quotes.price)",
+        "SUM(quotes.size)"
+      ],
+      "first_rows": [
+        [
+          "0",
+          "150",
+          "7270"
+        ],
+        [
+          "1",
+          "150",
+          "7370"
+        ],
+        [
+          "2",
+          "150",
+          "7470"
+        ]
+      ],
+      "median_us": 504320,
+      "min_us": 458317,
+      "ok": true,
+      "output_rows": 1667,
+      "pages_skipped": 0,
+      "pages_total": 6250,
+      "plan": [
+        "Scan quotes AS quotes",
+        "Aggregate with 1 group expressions",
+        "Project bucket, AVG(quotes.price), SUM(quotes.size)",
+        "Offset 0, limit none",
+        "Bounds: 100000 candidates/rows, 67108864 bytes"
+      ],
+      "query": "window",
+      "rendered_tql": "MATCH ROWS (\"quotes\": \"quotes\") GROUP BY (\"i\" / 60) EMIT ROWS { (\"i\" / 60) AS \"bucket\", AVG(\"price\"), SUM(\"size\") };",
+      "reps": 5,
+      "samples_us": [
+        467182,
+        458317,
+        504320,
+        615492,
+        560684
+      ],
+      "scanned_rows": 100000,
+      "sql": "SELECT i / 60 AS bucket, AVG(price), SUM(size) FROM quotes GROUP BY i / 60"
+    },
+    {
+      "checksum": "34e2f552eed47cc9",
+      "columns": [
+        "AVG(quotes.price)",
+        "SUM(quotes.size)"
+      ],
+      "first_rows": [
+        [
+          "150",
+          "448200"
+        ]
+      ],
+      "median_us": 32629,
+      "min_us": 29841,
+      "ok": true,
+      "output_rows": 1,
+      "pages_skipped": 6024,
+      "pages_total": 6250,
+      "plan": [
+        "Scan quotes AS quotes",
+        "  Pushdown (quotes.i >= 900)",
+        "  Pushdown (quotes.i < 4500)",
+        "Filter ((quotes.i >= 900) AND (quotes.i < 4500))",
+        "Aggregate with 0 group expressions",
+        "Project AVG(quotes.price), SUM(quotes.size)",
+        "Offset 0, limit none",
+        "Bounds: 100000 candidates/rows, 67108864 bytes"
+      ],
+      "query": "slice",
+      "rendered_tql": "MATCH ROWS (\"quotes\": \"quotes\") WHERE ((\"i\" >= 900) AND (\"i\" < 4500)) EMIT ROWS { AVG(\"price\"), SUM(\"size\") };",
+      "reps": 5,
+      "samples_us": [
+        29841,
+        32629,
+        35997,
+        35652,
+        32326
+      ],
+      "scanned_rows": 3616,
+      "sql": "SELECT AVG(price), SUM(size) FROM quotes WHERE i >= 900 AND i < 4500"
+    },
+    {
+      "checksum": "94f67c9532309138",
+      "columns": [
+        "price",
+        "size"
+      ],
+      "first_rows": [
+        [
+          "150",
+          "135"
+        ]
+      ],
+      "median_us": 1039,
+      "min_us": 874,
+      "ok": true,
+      "output_rows": 1,
+      "pages_skipped": 6249,
+      "pages_total": 6250,
+      "plan": [
+        "Scan quotes AS quotes",
+        "  Pushdown (quotes.i = 2535)",
+        "Filter (quotes.i = 2535)",
+        "Project price, size",
+        "Offset 0, limit none",
+        "Bounds: 100000 candidates/rows, 67108864 bytes"
+      ],
+      "query": "point",
+      "rendered_tql": "MATCH ROWS (\"quotes\": \"quotes\") WHERE (\"i\" = 2535) EMIT ROWS { \"price\", \"size\" };",
+      "reps": 5,
+      "samples_us": [
+        1039,
+        1179,
+        1105,
+        874,
+        953
+      ],
+      "scanned_rows": 16,
+      "sql": "SELECT price, size FROM quotes WHERE i = 2535"
+    },
+    {
+      "checksum": "ce58885e9204b290",
+      "columns": [
+        "AVG(quotes.price)"
+      ],
+      "first_rows": [
+        [
+          "150"
+        ]
+      ],
+      "median_us": 244078,
+      "min_us": 236067,
+      "ok": true,
+      "output_rows": 1,
+      "pages_skipped": 0,
+      "pages_total": 6250,
+      "plan": [
+        "Scan quotes AS quotes",
+        "Aggregate with 0 group expressions",
+        "Project AVG(quotes.price)",
+        "Offset 0, limit none",
+        "Bounds: 100000 candidates/rows, 67108864 bytes"
+      ],
+      "query": "scan",
+      "rendered_tql": "MATCH ROWS (\"quotes\": \"quotes\") EMIT ROWS { AVG(\"price\") };",
+      "reps": 5,
+      "samples_us": [
+        292935,
+        256445,
+        236067,
+        236969,
+        244078
+      ],
+      "scanned_rows": 100000,
+      "sql": "SELECT AVG(price) FROM quotes"
+    },
+    {
+      "checksum": "8de080c543b49519",
+      "columns": [
+        "bucket",
+        "AVG(quotes.price)"
+      ],
+      "first_rows": [
+        [
+          "0",
+          "150"
+        ],
+        [
+          "1",
+          "150"
+        ],
+        [
+          "2",
+          "150"
+        ]
+      ],
+      "median_us": 27732,
+      "min_us": 24533,
+      "ok": true,
+      "output_rows": 60,
+      "pages_skipped": 6025,
+      "pages_total": 6250,
+      "plan": [
+        "Scan quotes AS quotes",
+        "  Pushdown (quotes.i >= 0)",
+        "  Pushdown (quotes.i < 3600)",
+        "Filter ((quotes.i >= 0) AND (quotes.i < 3600))",
+        "Aggregate with 1 group expressions",
+        "Project bucket, AVG(quotes.price)",
+        "Offset 0, limit none",
+        "Bounds: 100000 candidates/rows, 67108864 bytes"
+      ],
+      "query": "single-groupby-1-1-1",
+      "rendered_tql": "MATCH ROWS (\"quotes\": \"quotes\") WHERE ((\"i\" >= 0) AND (\"i\" < 3600)) GROUP BY (\"i\" / 60) EMIT ROWS { (\"i\" / 60) AS \"bucket\", AVG(\"price\") };",
+      "reps": 5,
+      "samples_us": [
+        29587,
+        27732,
+        27315,
+        32802,
+        24533
+      ],
+      "scanned_rows": 3600,
+      "sql": "SELECT i / 60 AS bucket, AVG(price) FROM quotes WHERE i >= 0 AND i < 3600 GROUP BY i / 60"
+    },
+    {
+      "checksum": "9365b7cadac1e14f",
+      "columns": [
+        "i",
+        "price",
+        "size"
+      ],
+      "first_rows": [
+        [
+          "99999",
+          "150",
+          "149"
+        ]
+      ],
+      "median_us": 502344,
+      "min_us": 460618,
+      "ok": true,
+      "output_rows": 1,
+      "pages_skipped": 0,
+      "pages_total": 6250,
+      "plan": [
+        "Scan quotes AS quotes",
+        "Project i, price, size",
+        "Order quotes.i DESC NULLS FIRST",
+        "Offset 0, limit 1",
+        "Bounds: 100000 candidates/rows, 67108864 bytes"
+      ],
+      "query": "lastpoint",
+      "rendered_tql": "MATCH ROWS (\"quotes\": \"quotes\") EMIT ROWS { \"i\", \"price\", \"size\" } ORDER BY \"i\" DESC LIMIT 1;",
+      "reps": 5,
+      "samples_us": [
+        523106,
+        510800,
+        478059,
+        502344,
+        460618
+      ],
+      "scanned_rows": 100000,
+      "sql": "SELECT i, price, size FROM quotes ORDER BY i DESC LIMIT 1"
+    }
+  ],
+  "source_label": "rust-fallback"
+}
