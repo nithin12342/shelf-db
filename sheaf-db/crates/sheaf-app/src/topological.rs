@@ -12,13 +12,38 @@ const MAX_CELLS: usize = 512;
 const MAX_DIM: usize = 1024;
 const MAX_WORK: usize = 20_000_000;
 
+/// Resource bounds for one TQL program. The untrusted entry point
+/// (`execute`) keeps the historical small limits. A trusted bulk loader
+/// (`execute_bulk`) declares larger limits and reports them in its output.
+#[derive(Clone, Copy, Debug)]
+pub struct Limits {
+    pub max_source: usize,
+    pub max_tokens: usize,
+    pub max_statements: usize,
+    pub max_cells: usize,
+    pub max_work: usize,
+}
+
+impl Limits {
+    pub const fn standard() -> Self {
+        Self { max_source: 65_536, max_tokens: 16_384, max_statements: 2_048, max_cells: MAX_CELLS, max_work: MAX_WORK }
+    }
+
+    /// Bounds for a program built by this crate from a persisted table. The
+    /// caller states the row count, so the source size is bounded by rows and
+    /// not by the request limit for untrusted text.
+    pub const fn bulk() -> Self {
+        Self { max_source: 64 * 1024 * 1024, max_tokens: 8_000_000, max_statements: 400_000, max_cells: 250_000, max_work: 500_000_000 }
+    }
+}
+
 // The legacy tree discards discrete type names and narrows some numeric tokens.
 // Retain those names and reject lossy numeric coercions before invoking its parser.
-fn frontend(source: &str) -> Result<(ast::Program, FieldTypes)> {
-    if source.len() > 65_536 { return Err("TQL source exceeds 65536 bytes".into()); }
+fn frontend(source: &str, limits: &Limits) -> Result<(ast::Program, FieldTypes)> {
+    if source.len() > limits.max_source { return Err(format!("TQL source exceeds {} bytes", limits.max_source)); }
     if !source.is_ascii() { return Err("the existing TQL lexer requires ASCII source".into()); }
     let tokens = lex(source).map_err(|e| format!("{}:{}: {}", e.line, e.col, e.msg))?;
-    if tokens.len() > 16_384 { return Err("TQL token limit exceeded".into()); }
+    if tokens.len() > limits.max_tokens { return Err("TQL token limit exceeded".into()); }
     let mut fields = FieldTypes::new();
     for stmt in tokens.split(|s| matches!(s.tok, Tok::Semi)) {
         let mut depth = 0usize;
@@ -81,7 +106,7 @@ fn frontend(source: &str) -> Result<(ast::Program, FieldTypes)> {
         }
     }
     let program = Parser::new(tokens).parse_program().map_err(|e| e.to_string())?;
-    if program.stmts.len() > 2048 { return Err("TQL statement limit exceeded".into()); }
+    if program.stmts.len() > limits.max_statements { return Err("TQL statement limit exceeded".into()); }
     Ok((program, fields))
 }
 
@@ -134,7 +159,7 @@ impl<'a> Local<'a> {
         self.morphs.get(&(from, to)).copied().ok_or_else(|| format!("missing morphism {from} -> {to}"))
     }
 
-    fn load(program: &'a ast::Program, fields: &FieldTypes) -> Result<Self> {
+    fn load(program: &'a ast::Program, fields: &FieldTypes, max_cells: usize) -> Result<Self> {
         let mut local = Self { types: HashMap::new(), morphs: HashMap::new(), cells: HashMap::new(), order: Vec::new() };
         for stmt in &program.stmts {
             match stmt {
@@ -162,9 +187,9 @@ impl<'a> Local<'a> {
                     }
                 }
                 ast::Stmt::InsertCell(c) => local.insert(Cell { typ: &c.type_name, id: c.id,
-                    discrete: &c.discrete, stalk: &c.stalk, boundary: &[] }, fields, false)?,
+                    discrete: &c.discrete, stalk: &c.stalk, boundary: &[] }, fields, false, max_cells)?,
                 ast::Stmt::InsertHyper(c) => local.insert(Cell { typ: &c.type_name, id: c.id,
-                    discrete: &c.discrete, stalk: &c.stalk, boundary: &c.boundary }, fields, true)?,
+                    discrete: &c.discrete, stalk: &c.stalk, boundary: &c.boundary }, fields, true, max_cells)?,
                 ast::Stmt::Query(_) => {}
             }
         }
@@ -181,7 +206,7 @@ impl<'a> Local<'a> {
         Ok(local)
     }
 
-    fn insert(&mut self, c: Cell<'a>, fields: &FieldTypes, hyper: bool) -> Result<()> {
+    fn insert(&mut self, c: Cell<'a>, fields: &FieldTypes, hyper: bool, max_cells: usize) -> Result<()> {
         let d = self.definition(c.typ)?;
         if (d.dim > 0) != hyper || c.stalk.len() != d.cont_dim || c.stalk.iter().any(|v| !v.is_finite()) {
             return Err(format!("invalid dimension or stalk for {}({})", c.typ, c.id));
@@ -195,7 +220,7 @@ impl<'a> Local<'a> {
             }
         }
         if seen.len() != declared.len() { return Err(format!("missing discrete fields on {}", c.typ)); }
-        if self.cells.len() >= MAX_CELLS { return Err("cell limit of 512 exceeded".into()); }
+        if self.cells.len() >= max_cells { return Err(format!("cell limit of {max_cells} exceeded")); }
         if self.cells.contains_key(&c.id) { return Err(format!("duplicate cell identifier {}", c.id)); }
         self.order.push(c.id);
         self.cells.insert(c.id, c);
@@ -234,6 +259,41 @@ fn column(path: &[String]) -> Result<Expr> {
     Ok(Expr::Column { relation: Some(path[0].clone()), name: path[1].clone() })
 }
 
+/// The emitted column layout depends on the declared types, not on a cell
+/// instance. Build it once per program instead of once per matched cell.
+fn layout(local: &Local<'_>, query: &ast::Query) -> Result<Vec<String>> {
+    let mut columns = Vec::new();
+    let mut push = |var: &str, typ: &str| -> Result<()> {
+        for name in &local.definition(typ)?.discrete_fields {
+            columns.push(format!("{var}.{name}"));
+        }
+        Ok(())
+    };
+    push(&query.hyper_var, &query.hyper_type)?;
+    for (var, typ) in &query.overs { push(var, typ)?; }
+    Ok(columns)
+}
+
+/// Build one row in the declared discrete-field order. The program text may
+/// list fields in any order, so read by name and not by position.
+fn values(local: &Local<'_>, query: &ast::Query, h: &Cell<'_>) -> Result<Row> {
+    let mut row = Row::new();
+    let mut push = |typ: &str, cell: &Cell<'_>| -> Result<()> {
+        for name in &local.definition(typ)?.discrete_fields {
+            let (_, value) = cell.discrete.iter().find(|(field, _)| field == name)
+                .ok_or_else(|| format!("missing discrete field {name}"))?;
+            row.push(literal(value));
+        }
+        Ok(())
+    };
+    push(h.typ, h)?;
+    for (_, face) in query.overs.iter().zip(h.boundary) {
+        let cell = local.cells.get(&face.id).ok_or("missing boundary cell")?;
+        push(&face.type_name, cell)?;
+    }
+    Ok(row)
+}
+
 fn expression(e: &ast::Expr) -> Result<Expr> {
     let binary = |left, op, right| Expr::Binary { left: Box::new(left), op, right: Box::new(right) };
     Ok(match e {
@@ -256,15 +316,134 @@ fn keep(q: &ast::Query, var: &str) -> bool {
 /// Execute one complete program with exactly one final MATCH statement.
 /// Stalk projections appear in per-cell plan diagnostics, separate from EMIT columns.
 pub fn execute(source: &str) -> Result<QueryOutput> {
+    execute_with(source, Limits::standard())
+}
+
+/// Execute a program that this crate built from a persisted table. The bulk
+/// limits are declared here and reported in the plan. Untrusted text still
+/// uses `execute` and its smaller limits.
+pub fn execute_bulk(source: &str) -> Result<QueryOutput> {
+    execute_with(source, Limits::bulk())
+}
+
+fn numeric(value: &Value, what: &str) -> Result<f64> {
+    match value {
+        Value::Int(v) => Ok(*v as f64),
+        Value::Float(v) if v.is_finite() => Ok(*v),
+        _ => Err(format!("{what} requires a finite numeric value")),
+    }
+}
+
+/// One accumulator per aggregate emit item. SUM keeps an integer result while
+/// every input is an integer, so an integer column does not become a float.
+enum Acc {
+    Avg { sum: f64, count: u64 },
+    Sum { int: i64, float: f64, is_float: bool },
+    Min(Option<Value>),
+    Max(Option<Value>),
+    Count(u64),
+    Last(Value),
+}
+
+impl Acc {
+    fn new(function: ast::AggFn) -> Self {
+        match function {
+            ast::AggFn::Avg => Self::Avg { sum: 0.0, count: 0 },
+            ast::AggFn::Sum => Self::Sum { int: 0, float: 0.0, is_float: false },
+            ast::AggFn::Min => Self::Min(None),
+            ast::AggFn::Max => Self::Max(None),
+            ast::AggFn::Count => Self::Count(0),
+            ast::AggFn::Last => Self::Last(Value::Null),
+        }
+    }
+
+    fn add(&mut self, value: Value) -> Result<()> {
+        match self {
+            Self::Avg { sum, count } => {
+                *sum += numeric(&value, "AVG")?;
+                *count = count.checked_add(1).ok_or("AVG count overflow")?;
+            }
+            Self::Sum { int, float, is_float } => match (&value, *is_float) {
+                (Value::Int(v), false) => {
+                    *int = int.checked_add(*v).ok_or("SUM integer overflow")?;
+                }
+                _ => {
+                    if !*is_float {
+                        *float = *int as f64;
+                        *is_float = true;
+                    }
+                    *float += numeric(&value, "SUM")?;
+                }
+            },
+            Self::Min(best) => {
+                let replace = match best {
+                    None => true,
+                    Some(old) => crate::eval::value::compare(&value, old)? == std::cmp::Ordering::Less,
+                };
+                if replace { *best = Some(value); }
+            }
+            Self::Max(best) => {
+                let replace = match best {
+                    None => true,
+                    Some(old) => crate::eval::value::compare(&value, old)? == std::cmp::Ordering::Greater,
+                };
+                if replace { *best = Some(value); }
+            }
+            Self::Count(count) => {
+                if !matches!(value, Value::Null) {
+                    *count = count.checked_add(1).ok_or("COUNT overflow")?;
+                }
+            }
+            Self::Last(slot) => *slot = value,
+        }
+        Ok(())
+    }
+
+    fn finish(self) -> Value {
+        match self {
+            Self::Avg { sum, count } => {
+                if count == 0 { Value::Null } else { Value::Float(sum / count as f64) }
+            }
+            Self::Sum { int, float, is_float } => {
+                if is_float { Value::Float(float) } else { Value::Int(int) }
+            }
+            Self::Min(value) | Self::Max(value) => value.unwrap_or(Value::Null),
+            Self::Count(count) => Value::Int(count as i64),
+            Self::Last(value) => value,
+        }
+    }
+
+    fn function(&self) -> ast::AggFn {
+        match self {
+            Self::Avg { .. } => ast::AggFn::Avg,
+            Self::Sum { .. } => ast::AggFn::Sum,
+            Self::Min(_) => ast::AggFn::Min,
+            Self::Max(_) => ast::AggFn::Max,
+            Self::Count(_) => ast::AggFn::Count,
+            Self::Last(_) => ast::AggFn::Last,
+        }
+    }
+}
+
+pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
     let start = Instant::now();
-    let (program, fields) = frontend(source)?;
+    let parsed = Instant::now();
+    let (program, fields) = frontend(source, &limits)?;
+    let parse_us = parsed.elapsed().as_micros();
     let query = match program.stmts.last() {
         Some(ast::Stmt::Query(q)) if program.stmts.iter().filter(|s| matches!(s, ast::Stmt::Query(_))).count() == 1 => q,
         _ => return Err("a program requires exactly one final MATCH query".into()),
     };
     // The legacy validator imposes equal source and target stalk sizes. Our
     // typed rectangular shape gate replaces only that obsolete restriction.
-    let local = Local::load(&program, &fields)?;
+    let loaded = Instant::now();
+    let local = Local::load(&program, &fields, limits.max_cells)?;
+    let load_us = loaded.elapsed().as_micros();
+    let mut out = QueryOutput { tql: Some(source.to_owned()), ..QueryOutput::default() };
+    out.plan.push(format!(
+        "timing: parse_us={parse_us}, load_us={load_us}, source_bytes={}, cells={}",
+        source.len(), local.cells.len()
+    ));
     for error in validate_program(&program) {
         if !error.msg.ends_with("(one d per query)") {
             return Err(format!("{}:{}: {}", error.line, error.col, error.msg));
@@ -284,7 +463,6 @@ pub fn execute(source: &str) -> Result<QueryOutput> {
     }
     let filter = query.where_clause.as_ref().map(expression).transpose()?;
     let mut emitted = Vec::new();
-    let mut out = QueryOutput { tql: Some(source.to_owned()), ..QueryOutput::default() };
     for item in &query.emit {
         let name = match item {
             ast::EmitItem::Field(path) => {
@@ -292,30 +470,34 @@ pub fn execute(source: &str) -> Result<QueryOutput> {
                 if !keep(query, &path[0]) { continue; }
                 path.join(".")
             }
+            ast::EmitItem::Aggregate(function, path) => {
+                column(path)?;
+                if !keep(query, &path[0]) { continue; }
+                format!("{}({})", function.name(), path.join("."))
+            }
             ast::EmitItem::SectionEnergy => "SECTION_ENERGY".into(),
             ast::EmitItem::CohomologyState => "COHOMOLOGY_STATE".into(),
         };
         out.columns.push(name);
         emitted.push(item);
     }
+    let aggregating = !query.group_by.is_empty()
+        || emitted.iter().any(|item| matches!(item, ast::EmitItem::Aggregate(..)));
+    if aggregating {
+        return aggregate(&local, query, &emitted, filter.as_ref(), out, start);
+    }
     let backend = if sheaf_native::native_kernel_linked() { "native C++" } else { "Rust fallback" };
     out.plan.push(format!("{backend}: typed local scan, ordered boundary match, WHERE, compact CSR, shifted conjugate gradient, EMIT"));
     out.plan.push("Parity signs alternate +,- in boundary order. Stalk projections are solved coordinates. Discrete projection maps are shape-checked only. State labels classify energy, not a cohomology proof.".into());
     let mut work = 0usize;
     let mut output_bytes = 0usize;
+    let columns = layout(&local, query)?;
     for id in &local.order {
         let h = local.cells.get(id).ok_or("missing local cell")?;
         if h.typ != query.hyper_type { continue; }
         out.stats.scanned_rows += 1;
         if h.boundary.len() != query.overs.len() || h.boundary.iter().zip(&query.overs).any(|(f, (_, t))| &f.type_name != t) { continue; }
-        let (mut columns, mut row) = (Vec::new(), Row::new());
-        for (var, c) in std::iter::once((&query.hyper_var, h)).chain(query.overs.iter().zip(h.boundary)
-            .filter_map(|((v, _), f)| local.cells.get(&f.id).map(|c| (v, c)))) {
-            for (name, value) in c.discrete {
-                columns.push(format!("{var}.{name}"));
-                row.push(literal(value));
-            }
-        }
+        let row = values(&local, query, h)?;
         if let Some(e) = &filter {
             if !matches!(crate::eval::eval(e, &columns, &row)?, Value::Bool(true)) { continue; }
         }
@@ -324,7 +506,7 @@ pub fn execute(source: &str) -> Result<QueryOutput> {
         let cost = matrix.cols.checked_add(matrix.columns.len()).and_then(|n| n.checked_add(matrix.row_offsets.len()))
             .and_then(|n| n.checked_mul(query.solve.max_iterations)).ok_or("solve work overflow")?;
         work = work.checked_add(cost).ok_or("solve work overflow")?;
-        if work > MAX_WORK { return Err("program solve work limit exceeded".into()); }
+        if work > limits.max_work { return Err("program solve work limit exceeded".into()); }
         let result = hypercell::solve(&matrix, &initial, lambda, query.solve.max_iterations, 0.000001)?;
         let state = if !result.converged { "NOT_CONVERGED" } else if (result.energy as f64) < query.solve.energy_threshold {
             "HARMONIC_BOUNDED"
@@ -335,6 +517,7 @@ pub fn execute(source: &str) -> Result<QueryOutput> {
                 ast::EmitItem::Field(path) => crate::eval::eval(&column(path)?, &columns, &row)?,
                 ast::EmitItem::SectionEnergy => Value::Float(result.energy as f64),
                 ast::EmitItem::CohomologyState => Value::Text(state.into()),
+                ast::EmitItem::Aggregate(..) => unreachable!("aggregate emit selects the fold path"),
             });
         }
         let mut projections = Vec::new();
@@ -347,6 +530,96 @@ pub fn execute(source: &str) -> Result<QueryOutput> {
         output_bytes += diagnostic.len() + values.iter().map(Value::bytes).sum::<usize>();
         if output_bytes > 8 * 1024 * 1024 { return Err("topological output limit exceeded".into()); }
         out.plan.push(diagnostic);
+        out.rows.push(values);
+    }
+    out.stats = ExecutionStats { output_rows: out.rows.len(), elapsed_us: start.elapsed().as_micros(), ..out.stats };
+    Ok(out)
+}
+
+/// Fold matched sections into groups. The harmonic solve is not executed
+/// because no emitted column reads its energy or solved stalk.
+fn aggregate(
+    local: &Local<'_>,
+    query: &ast::Query,
+    emitted: &[&ast::EmitItem],
+    filter: Option<&crate::model::Expr>,
+    mut out: QueryOutput,
+    start: Instant,
+) -> Result<QueryOutput> {
+    let specs: Vec<ast::AggFn> = emitted.iter().filter_map(|item| match item {
+        ast::EmitItem::Aggregate(function, _) => Some(*function),
+        _ => None,
+    }).collect();
+    let mut groups: Vec<(Vec<Value>, Vec<Acc>)> = Vec::new();
+    let mut lookup: HashMap<u64, Vec<usize>> = HashMap::new();
+    let mut output_bytes = 0usize;
+    let columns = layout(local, query)?;
+    for id in &local.order {
+        let h = local.cells.get(id).ok_or("missing local cell")?;
+        if h.typ != query.hyper_type { continue; }
+        out.stats.scanned_rows += 1;
+        if h.boundary.len() != query.overs.len() || h.boundary.iter().zip(&query.overs).any(|(f, (_, t))| &f.type_name != t) { continue; }
+        let row = values(local, query, h)?;
+        if let Some(e) = filter {
+            if !matches!(crate::eval::eval(e, &columns, &row)?, Value::Bool(true)) { continue; }
+        }
+        out.stats.candidate_rows += 1;
+        let mut key = Vec::new();
+        for path in &query.group_by {
+            key.push(crate::eval::eval(&column(path)?, &columns, &row)?);
+        }
+        let hash = crate::eval::value::hash(&key)?;
+        let mut found = None;
+        if let Some(bucket) = lookup.get(&hash) {
+            for &index in bucket {
+                if crate::eval::value::same(&groups[index].0, &key)? { found = Some(index); break; }
+            }
+        }
+        let index = match found {
+            Some(index) => index,
+            None => {
+                let index = groups.len();
+                groups.push((key, specs.iter().map(|f| Acc::new(*f)).collect()));
+                lookup.entry(hash).or_default().push(index);
+                index
+            }
+        };
+        let mut next = 0usize;
+        for item in emitted {
+            if let ast::EmitItem::Aggregate(_, path) = item {
+                let value = crate::eval::eval(&column(path)?, &columns, &row)?;
+                groups[index].1[next].add(value)?;
+                next += 1;
+            }
+        }
+    }
+    out.plan.push(format!(
+        "Rust aggregate fold: typed local scan, ordered boundary match, WHERE, GROUP BY ({} keys), EMIT. The harmonic solve is not executed because the aggregate projection does not use its output.",
+        query.group_by.len()
+    ));
+    out.plan.push(format!("cells={}, group_rows={}, aggregate_items={}", local.cells.len(), groups.len(), specs.len()));
+    for (key, states) in groups {
+        let mut values = Row::new();
+        let mut states = states.into_iter();
+        for item in emitted {
+            match item {
+                ast::EmitItem::Field(path) => {
+                    let position = query.group_by.iter().position(|g| g == path)
+                        .ok_or("grouped emit field is not a group key")?;
+                    values.push(key[position].clone());
+                }
+                ast::EmitItem::Aggregate(function, _) => {
+                    let state = states.next().ok_or("missing aggregate state")?;
+                    if state.function() != *function { return Err("aggregate state order mismatch".into()); }
+                    values.push(state.finish());
+                }
+                ast::EmitItem::SectionEnergy | ast::EmitItem::CohomologyState => {
+                    return Err("aggregate mode cannot emit solve output".into());
+                }
+            }
+        }
+        output_bytes += values.iter().map(Value::bytes).sum::<usize>();
+        if output_bytes > 8 * 1024 * 1024 { return Err("topological output limit exceeded".into()); }
         out.rows.push(values);
     }
     out.stats = ExecutionStats { output_rows: out.rows.len(), elapsed_us: start.elapsed().as_micros(), ..out.stats };
