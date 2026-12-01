@@ -1,0 +1,92 @@
+[
+    {
+        "query":  "window",
+        "sql":  "SELECT i/60 AS bucket, avg(price), sum(size) FROM quotes GROUP BY bucket ORDER BY bucket",
+        "execute_ms":  [
+                           9.046223,
+                           13.360626,
+                           14.450277,
+                           22.642509,
+                           94.000456
+                       ],
+        "median_ms":  14.450277,
+        "min_ms":  9.046223,
+        "output_rows":  1667,
+        "columns":  "bucket|avg(price)|sum(size)"
+    },
+    {
+        "query":  "slice",
+        "sql":  "SELECT avg(price), sum(size) FROM quotes WHERE i \u003e= 900 AND i \u003c 4500",
+        "execute_ms":  [
+                           2.727491,
+                           2.810512,
+                           3.043475,
+                           3.249267,
+                           4.142977
+                       ],
+        "median_ms":  3.043475,
+        "min_ms":  2.727491,
+        "output_rows":  1,
+        "columns":  "avg(price)|sum(size)"
+    },
+    {
+        "query":  "point",
+        "sql":  "SELECT price, size FROM quotes WHERE i = 2535",
+        "execute_ms":  [
+                           1.332335,
+                           1.550268,
+                           1.640294,
+                           1.665272,
+                           1.854962
+                       ],
+        "median_ms":  1.640294,
+        "min_ms":  1.332335,
+        "output_rows":  1,
+        "columns":  "price|size"
+    },
+    {
+        "query":  "scan",
+        "sql":  "SELECT avg(price) FROM quotes",
+        "execute_ms":  [
+                           1.479761,
+                           1.634463,
+                           1.80771,
+                           2.048749,
+                           2.558612
+                       ],
+        "median_ms":  1.80771,
+        "min_ms":  1.479761,
+        "output_rows":  1,
+        "columns":  "avg(price)"
+    },
+    {
+        "query":  "single-groupby-1-1-1",
+        "sql":  "SELECT i/60 AS bucket, avg(price) FROM quotes WHERE i \u003e= 0 AND i \u003c 3600 GROUP BY bucket ORDER BY bucket",
+        "execute_ms":  [
+                           3.353911,
+                           3.414669,
+                           4.183326,
+                           4.353077,
+                           79.358349
+                       ],
+        "median_ms":  4.183326,
+        "min_ms":  3.353911,
+        "output_rows":  60,
+        "columns":  "bucket|avg(price)"
+    },
+    {
+        "query":  "lastpoint",
+        "sql":  "SELECT i, price, size FROM quotes ORDER BY i DESC LIMIT 1",
+        "execute_ms":  [
+                           2.529384,
+                           3.063685,
+                           3.153009,
+                           80.087133,
+                           83.089577
+                       ],
+        "median_ms":  3.153009,
+        "min_ms":  2.529384,
+        "output_rows":  1,
+        "columns":  "i|price|size"
+    }
+]
