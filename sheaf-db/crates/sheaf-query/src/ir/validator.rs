@@ -45,6 +45,29 @@ fn expr_fields(e: &Expr, bound: &HashMap<String, Vec<String>>, errs: &mut Vec<Va
     }
 }
 
+fn check_field_path(
+    path: &[String],
+    bound: &HashMap<String, Vec<String>>,
+    errs: &mut Vec<ValidationError>,
+    what: &str,
+) {
+    if path.len() != 2 {
+        errs.push(ValidationError { line: 1, col: 1, msg: format!("{what} path {:?} needs var.field form", path) });
+        return;
+    }
+    match bound.get(&path[0]) {
+        Some(fields) if fields.contains(&path[1]) => {}
+        Some(_) => errs.push(ValidationError {
+            line: 1, col: 1,
+            msg: format!("unknown {what} field '{}' on '{}'", path[1], path[0]),
+        }),
+        None => errs.push(ValidationError {
+            line: 1, col: 1,
+            msg: format!("unbound variable '{}'", path[0]),
+        }),
+    }
+}
+
 /// Validate a whole program. Returns all errors (empty = valid).
 pub fn validate_program(p: &Program) -> Vec<ValidationError> {
     let mut errs: Vec<ValidationError> = Vec::new();
@@ -217,6 +240,11 @@ pub fn validate_program(p: &Program) -> Vec<ValidationError> {
                 if let Some(e) = &q.where_clause {
                     expr_fields(e, &bound, &mut errs);
                 }
+                for path in &q.group_by {
+                    check_field_path(path, &bound, &mut errs, "group");
+                }
+                let aggregating = !q.group_by.is_empty()
+                    || q.emit.iter().any(|item| matches!(item, super::super::syntax::ast::EmitItem::Aggregate(..)));
                 if let Some(vars) = &q.restrict {
                     for v in vars {
                         if !bound.contains_key(v) {
@@ -242,28 +270,26 @@ pub fn validate_program(p: &Program) -> Vec<ValidationError> {
                     errs.push(ValidationError { line: 1, col: 1, msg: "EMIT list must not be empty".to_string() });
                 }
                 for item in &q.emit {
-                    if let super::super::syntax::ast::EmitItem::Field(path) = item {
-                        if path.len() < 2 {
-                            errs.push(ValidationError { line: 1, col: 1, msg: "emit path needs var.field form".to_string() });
-                            continue;
+                    match item {
+                        super::super::syntax::ast::EmitItem::Field(path) => {
+                            check_field_path(path, &bound, &mut errs, "emit");
+                            if aggregating && !q.group_by.iter().any(|g| g == path) {
+                                errs.push(ValidationError {
+                                    line: 1, col: 1,
+                                    msg: format!("emit field {:?} must be a group key in an aggregate query", path),
+                                });
+                            }
                         }
-                        match bound.get(&path[0]) {
-                            Some(fields) if fields.contains(&path[1]) => {}
-                            Some(_) => errs.push(ValidationError {
-                                line: 1,
-                                col: 1,
-                                msg: format!("unknown emit field '{}' on '{}'", path[1], path[0]),
-                            }),
-                            None => {
-                                // Hypercell-own fields resolve against its type.
-                                let hf = cell_fields.get(&q.hyper_type).cloned().unwrap_or_default();
-                                if path[0] != q.hyper_var || !hf.contains(&path[1]) {
-                                    errs.push(ValidationError {
-                                        line: 1,
-                                        col: 1,
-                                        msg: format!("unbound emit path '{:?}'", path),
-                                    });
-                                }
+                        super::super::syntax::ast::EmitItem::Aggregate(_, path) => {
+                            check_field_path(path, &bound, &mut errs, "aggregate");
+                        }
+                        super::super::syntax::ast::EmitItem::SectionEnergy
+                        | super::super::syntax::ast::EmitItem::CohomologyState => {
+                            if aggregating {
+                                errs.push(ValidationError {
+                                    line: 1, col: 1,
+                                    msg: "SECTION_ENERGY and COHOMOLOGY_STATE require the harmonic solve and cannot be aggregated".to_string(),
+                                });
                             }
                         }
                     }
