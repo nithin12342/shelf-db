@@ -75,9 +75,47 @@ pub struct SolveParams {
     pub energy_threshold: f64,
 }
 
+/// Aggregate functions over matched hypercell sections.
+/// LAST returns the value of the final matched section in scan order.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AggFn {
+    Avg,
+    Sum,
+    Min,
+    Max,
+    Count,
+    Last,
+}
+
+impl AggFn {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Avg => "AVG",
+            Self::Sum => "SUM",
+            Self::Min => "MIN",
+            Self::Max => "MAX",
+            Self::Count => "COUNT",
+            Self::Last => "LAST",
+        }
+    }
+
+    pub fn from_name(name: &str) -> Option<Self> {
+        match name {
+            "AVG" => Some(Self::Avg),
+            "SUM" => Some(Self::Sum),
+            "MIN" => Some(Self::Min),
+            "MAX" => Some(Self::Max),
+            "COUNT" => Some(Self::Count),
+            "LAST" => Some(Self::Last),
+            _ => None,
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum EmitItem {
     Field(Vec<String>),
+    Aggregate(AggFn, Vec<String>),
     SectionEnergy,
     CohomologyState,
 }
@@ -89,6 +127,9 @@ pub struct Query {
     pub overs: Vec<(String, String)>,
     pub where_clause: Option<Expr>,
     pub restrict: Option<Vec<String>>,
+    /// Group keys in declaration order. An empty list with no aggregate emit
+    /// item keeps the per-section output of the harmonic path.
+    pub group_by: Vec<Vec<String>>,
     pub solve: SolveParams,
     pub emit: Vec<EmitItem>,
 }
