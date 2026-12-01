@@ -1,0 +1,1 @@
+DEFINE HYPERCELL TYPE Tick (dim: 2, discrete: { time: u64, price: f64, size: u64 }, continuous: Float32[4]);
