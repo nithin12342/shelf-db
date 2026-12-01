@@ -1,0 +1,21 @@
+{
+  "command": "tick_bench",
+  "csv_bytes": 1388890,
+  "csv_fnv1a": "5c530bf1f9fb55a9",
+  "database": "data\\shelf_kdb_tick",
+  "first": [
+    0,
+    150.0,
+    100
+  ],
+  "last": [
+    99999,
+    150.0,
+    149
+  ],
+  "mode": "export",
+  "open_us": 2599152,
+  "price_sum": 15000000.0,
+  "rows": 100000,
+  "size_sum": 12450000
+}
