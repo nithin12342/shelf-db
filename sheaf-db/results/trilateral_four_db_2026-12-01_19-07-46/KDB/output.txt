@@ -1,0 +1,7 @@
+Ready to go beyond the Community Edition? Email preview@kx.com
+
+licensed True q 5f
+window 7437.8 us
+slice 51.9 us
+point 34.8 us
+scan 42.1 us
