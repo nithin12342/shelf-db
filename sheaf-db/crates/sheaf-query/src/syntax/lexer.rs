@@ -52,7 +52,7 @@ pub struct LexError {
 const KEYWORDS: &[&str] = &[
     "DEFINE", "CELL", "TYPE", "HYPERCELL", "MORPHISM", "USING", "PROJECTION", "AND", "MATRIX",
     "INSERT", "DISCRETE", "CONTINUOUS", "OVER", "BOUNDARY", "MATCH", "WHERE", "OR", "NOT",
-    "RESTRICT", "TO", "SOLVE", "HARMONIC", "EMIT", "SECTION",
+    "RESTRICT", "TO", "SOLVE", "HARMONIC", "EMIT", "SECTION", "GROUP", "BY",
 ];
 
 pub fn lex(src: &str) -> Result<Vec<Spanned>, LexError> {
