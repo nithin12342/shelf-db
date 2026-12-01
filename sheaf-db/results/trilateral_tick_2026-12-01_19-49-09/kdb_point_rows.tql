@@ -1,0 +1,1 @@
+MATCH ROWS ("q": "quotes") WHERE "q"."i" = 4215 EMIT ROWS { "q"."price", "q"."size" };
