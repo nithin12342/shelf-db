@@ -1,29 +1,15 @@
+// sheaf-app library surface - Topological Query Language only.
+//
+// The database speaks one query language, the Topological Query Language
+// (TQL). The hypercell executor lives in `topological`. There is no SQL
+// frontend, no PostgreSQL wire server, and no relational row store.
+
 pub mod model;
-pub mod page_decode;
-pub mod page_encode;
-pub mod page_format;
-pub mod page_scan;
-pub mod page_stats;
-pub mod sql;
-pub mod sql_expr;
-pub mod tql;
-pub mod eval;
-pub mod relational_plan;
-pub mod aggregate;
-pub mod executor;
-#[cfg(feature = "flight")]
-pub mod flight;
-pub mod storage;
-pub mod persistence;
-pub mod database;
-pub mod ddl_morphism;
 pub mod service;
 pub mod topological;
+pub mod tql_eval;
 
-pub use database::Database;
+#[cfg(feature = "flight")]
+pub mod flight;
+
 pub use model::{QueryOutput, Result};
-pub use page_decode::decode_page;
-pub use page_encode::encode_page;
-pub use page_format::{
-    crc32c, DecodedPage, MigratedFromV1, PageError, PageType, PageVersion,
-};
