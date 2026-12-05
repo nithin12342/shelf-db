@@ -378,14 +378,14 @@ impl Acc {
             Self::Min(best) => {
                 let replace = match best {
                     None => true,
-                    Some(old) => crate::eval::value::compare(&value, old)? == std::cmp::Ordering::Less,
+                    Some(old) => crate::tql_eval::value::compare(&value, old)? == std::cmp::Ordering::Less,
                 };
                 if replace { *best = Some(value); }
             }
             Self::Max(best) => {
                 let replace = match best {
                     None => true,
-                    Some(old) => crate::eval::value::compare(&value, old)? == std::cmp::Ordering::Greater,
+                    Some(old) => crate::tql_eval::value::compare(&value, old)? == std::cmp::Ordering::Greater,
                 };
                 if replace { *best = Some(value); }
             }
@@ -499,7 +499,7 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
         if h.boundary.len() != query.overs.len() || h.boundary.iter().zip(&query.overs).any(|(f, (_, t))| &f.type_name != t) { continue; }
         let row = values(&local, query, h)?;
         if let Some(e) = &filter {
-            if !matches!(crate::eval::eval(e, &columns, &row)?, Value::Bool(true)) { continue; }
+            if !matches!(crate::tql_eval::eval(e, &columns, &row)?, Value::Bool(true)) { continue; }
         }
         out.stats.candidate_rows += 1;
         let (matrix, initial, starts) = local.compact(h)?;
@@ -514,7 +514,7 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
         let mut values = Row::new();
         for item in &emitted {
             values.push(match item {
-                ast::EmitItem::Field(path) => crate::eval::eval(&column(path)?, &columns, &row)?,
+                ast::EmitItem::Field(path) => crate::tql_eval::eval(&column(path)?, &columns, &row)?,
                 ast::EmitItem::SectionEnergy => Value::Float(result.energy as f64),
                 ast::EmitItem::CohomologyState => Value::Text(state.into()),
                 ast::EmitItem::Aggregate(..) => unreachable!("aggregate emit selects the fold path"),
@@ -561,18 +561,18 @@ fn aggregate(
         if h.boundary.len() != query.overs.len() || h.boundary.iter().zip(&query.overs).any(|(f, (_, t))| &f.type_name != t) { continue; }
         let row = values(local, query, h)?;
         if let Some(e) = filter {
-            if !matches!(crate::eval::eval(e, &columns, &row)?, Value::Bool(true)) { continue; }
+            if !matches!(crate::tql_eval::eval(e, &columns, &row)?, Value::Bool(true)) { continue; }
         }
         out.stats.candidate_rows += 1;
         let mut key = Vec::new();
         for path in &query.group_by {
-            key.push(crate::eval::eval(&column(path)?, &columns, &row)?);
+            key.push(crate::tql_eval::eval(&column(path)?, &columns, &row)?);
         }
-        let hash = crate::eval::value::hash(&key)?;
+        let hash = crate::tql_eval::value::hash(&key)?;
         let mut found = None;
         if let Some(bucket) = lookup.get(&hash) {
             for &index in bucket {
-                if crate::eval::value::same(&groups[index].0, &key)? { found = Some(index); break; }
+                if crate::tql_eval::value::same(&groups[index].0, &key)? { found = Some(index); break; }
             }
         }
         let index = match found {
@@ -587,7 +587,7 @@ fn aggregate(
         let mut next = 0usize;
         for item in emitted {
             if let ast::EmitItem::Aggregate(_, path) = item {
-                let value = crate::eval::eval(&column(path)?, &columns, &row)?;
+                let value = crate::tql_eval::eval(&column(path)?, &columns, &row)?;
                 groups[index].1[next].add(value)?;
                 next += 1;
             }
