@@ -1,6 +1,6 @@
 //! Local framed ingress. One thread owns the application and serves clients serially.
 use crate::model::MAX_REQUEST_BYTES;
-use crate::service::{Application, Request};
+use crate::service::Application;
 use sheaf_runtime::ingress::{write_frame, RequestHandler};
 use std::io::{self, Read};
 use std::net::{SocketAddr, TcpListener, TcpStream};
@@ -11,13 +11,11 @@ pub struct ServerOptions {
     /// Count accepted connections, including rejected connections, then stop.
     pub connections: Option<usize>,
     pub timeout: Duration,
-    /// False forces baseline execution. True respects each framed request.
-    pub optimize: bool,
 }
 
 impl Default for ServerOptions {
     fn default() -> Self {
-        Self { connections: None, timeout: Duration::from_secs(30), optimize: true }
+        Self { connections: None, timeout: Duration::from_secs(30) }
     }
 }
 
@@ -95,14 +93,7 @@ fn read_request(stream: &mut TcpStream) -> io::Result<Option<Vec<u8>>> {
 
 pub fn serve(listener: TcpListener, application: &Application, options: ServerOptions) -> io::Result<()> {
     run(listener, options, |stream| {
-        while let Some(mut request) = read_request(stream)? {
-            if !options.optimize {
-                if let Ok(mut decoded) = serde_json::from_slice::<Request>(&request) {
-                    decoded.optimize = false;
-                    request = serde_json::to_vec(&decoded)
-                        .map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error))?;
-                }
-            }
+        while let Some(request) = read_request(stream)? {
             let response = application.handle(&request);
             // Runtime framing is four little-endian bytes followed by the payload.
             u32::try_from(response.len()).map_err(|_| {
