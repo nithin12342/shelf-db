@@ -1,0 +1,192 @@
+{
+  "document": "TRILATERAL_RESULT",
+  "timestamp": "2026-12-01 22:09:00 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "eee8d1c87ed08dde8226ebf0ed33e0b42fb65e59",
+  "dataset": {
+    "table": "quotes",
+    "rows": 100000,
+    "columns": ["i", "price", "size"],
+    "rules": "i is 0 to 99999, price is 150.0, size is 100 + (i mod 50)",
+    "csv": "data/quotes.csv",
+    "csv_bytes": 1388890,
+    "csv_sha256": "163d136ae8468988dd060bca9bea02122a47176a662562dff3183e75bed68959",
+    "sum_price": 15000000.0,
+    "sum_size": 12450000,
+    "identity_checked_on": ["kdb+", "TimescaleDB", "QuestDB", "MongoDB", "Rust ShelfDB", "Compatibility ShelfDB"]
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 3 7320U, 4 cores and 8 threads",
+    "memory": "5.7 GB",
+    "free_disk": "76.4 GB",
+    "container_limit": "1 CPU, 2 GB memory, 128 pids",
+    "in_process_limit": "no container, one worker thread"
+  },
+  "engines": [
+    {
+      "name": "Rust ShelfDB",
+      "path": "hypercell",
+      "backend": "cpp23",
+      "fallback": false,
+      "scope": "in-process, parse and load listed per query",
+      "passes": 1,
+      "start": "2026-12-01 21:56:06 +05:30",
+      "stop": "2026-12-01 21:56:18 +05:30",
+      "wall_s": 11.691,
+      "queries": [
+        {"query": "window", "rows": 1667, "parse_ms": 638.946, "load_ms": 179.780, "execute_ms": 671.727, "total_ms": 1490.453},
+        {"query": "slice", "rows": 1, "parse_ms": 642.973, "load_ms": 187.693, "execute_ms": 437.688, "total_ms": 1268.354},
+        {"query": "point", "rows": 1, "parse_ms": 606.239, "load_ms": 182.541, "execute_ms": 298.606, "total_ms": 1087.386},
+        {"query": "scan", "rows": 1, "parse_ms": 630.039, "load_ms": 197.013, "execute_ms": 244.485, "total_ms": 1071.537},
+        {"query": "single-groupby-1-1-1", "rows": 60, "parse_ms": 674.031, "load_ms": 175.813, "execute_ms": 364.746, "total_ms": 1214.590},
+        {"query": "lastpoint", "rows": 1, "parse_ms": 611.197, "load_ms": 188.479, "execute_ms": 539.648, "total_ms": 1339.324}
+      ]
+    },
+    {
+      "name": "Rust ShelfDB",
+      "path": "hypercell",
+      "backend": "rust-fallback",
+      "fallback": true,
+      "scope": "in-process, parse and load listed per query",
+      "passes": 1,
+      "start": "2026-12-01 21:59:17 +05:30",
+      "stop": "2026-12-01 21:59:28 +05:30",
+      "wall_s": 11.210,
+      "queries": [
+        {"query": "window", "rows": 1667, "parse_ms": 594.670, "load_ms": 167.597, "execute_ms": 534.844, "total_ms": 1297.111},
+        {"query": "slice", "rows": 1, "parse_ms": 659.867, "load_ms": 211.766, "execute_ms": 399.912, "total_ms": 1271.545},
+        {"query": "point", "rows": 1, "parse_ms": 860.235, "load_ms": 254.231, "execute_ms": 239.776, "total_ms": 1354.242},
+        {"query": "scan", "rows": 1, "parse_ms": 741.790, "load_ms": 230.984, "execute_ms": 319.722, "total_ms": 1292.496},
+        {"query": "single-groupby-1-1-1", "rows": 60, "parse_ms": 792.986, "load_ms": 195.911, "execute_ms": 433.289, "total_ms": 1422.186},
+        {"query": "lastpoint", "rows": 1, "parse_ms": 688.147, "load_ms": 193.280, "execute_ms": 549.653, "total_ms": 1431.080}
+      ]
+    },
+    {
+      "name": "Compatibility ShelfDB",
+      "path": "sql",
+      "backend": "zig",
+      "fallback": false,
+      "scope": "in-process, query execution only",
+      "passes": 5,
+      "start": "2026-12-01 21:56:18 +05:30",
+      "stop": "2026-12-01 21:56:27 +05:30",
+      "wall_s": 9.011,
+      "queries": [
+        {"query": "window", "rows": 1667, "median_ms": 580.497, "min_ms": 462.908, "max_ms": 652.133},
+        {"query": "slice", "rows": 1, "median_ms": 26.105, "min_ms": 25.379, "max_ms": 32.365},
+        {"query": "point", "rows": 1, "median_ms": 0.878, "min_ms": 0.647, "max_ms": 0.901},
+        {"query": "scan", "rows": 1, "median_ms": 209.501, "min_ms": 183.526, "max_ms": 219.862},
+        {"query": "single-groupby-1-1-1", "rows": 60, "median_ms": 22.347, "min_ms": 20.686, "max_ms": 23.069},
+        {"query": "lastpoint", "rows": 1, "median_ms": 479.509, "min_ms": 458.499, "max_ms": 493.768}
+      ]
+    },
+    {
+      "name": "Compatibility ShelfDB",
+      "path": "sql",
+      "backend": "rust-fallback",
+      "fallback": true,
+      "scope": "in-process, query execution only",
+      "passes": 5,
+      "start": "2026-12-01 21:59:28 +05:30",
+      "stop": "2026-12-01 21:59:37 +05:30",
+      "wall_s": 8.989,
+      "queries": [
+        {"query": "window", "rows": 1667, "median_ms": 504.320, "min_ms": 458.317, "max_ms": 615.492},
+        {"query": "slice", "rows": 1, "median_ms": 32.629, "min_ms": 29.841, "max_ms": 35.997},
+        {"query": "point", "rows": 1, "median_ms": 1.039, "min_ms": 0.874, "max_ms": 1.179},
+        {"query": "scan", "rows": 1, "median_ms": 244.078, "min_ms": 236.067, "max_ms": 292.935},
+        {"query": "single-groupby-1-1-1", "rows": 60, "median_ms": 27.732, "min_ms": 24.533, "max_ms": 32.802},
+        {"query": "lastpoint", "rows": 1, "median_ms": 502.344, "min_ms": 460.618, "max_ms": 523.106}
+      ]
+    },
+    {
+      "name": "kdb+",
+      "version": "kdb+ 5f (KDB-X) through q.dll, one worker thread",
+      "path": "native",
+      "fallback": false,
+      "scope": "in-process, one value evaluation under .z.P",
+      "passes": 5,
+      "init_ms": 123.626,
+      "load_ms": 214.291,
+      "start": "2026-12-01 22:05:37 +05:30",
+      "stop": "2026-12-01 22:05:37 +05:30",
+      "wall_s": 0.462,
+      "queries": [
+        {"query": "window", "rows": 1667, "median_ms": 1.6033, "min_ms": 1.5723, "max_ms": 1.8970},
+        {"query": "slice", "rows": 1, "median_ms": 0.3078, "min_ms": 0.2490, "max_ms": 0.6801},
+        {"query": "point", "rows": 1, "median_ms": 0.0082, "min_ms": 0.0080, "max_ms": 0.0105},
+        {"query": "scan", "rows": 1, "median_ms": 0.0228, "min_ms": 0.0220, "max_ms": 0.0278},
+        {"query": "single-groupby-1-1-1", "rows": 60, "median_ms": 0.4165, "min_ms": 0.4079, "max_ms": 0.4547},
+        {"query": "lastpoint", "rows": 1, "median_ms": 0.0587, "min_ms": 0.0563, "max_ms": 0.0658}
+      ]
+    },
+    {
+      "name": "TimescaleDB",
+      "version": "timescale/timescaledb:latest-pg16",
+      "path": "native",
+      "fallback": false,
+      "scope": "server execution time from EXPLAIN ANALYZE, TIMING OFF",
+      "passes": 5,
+      "load_ms": 739.546,
+      "start": "2026-12-01 21:50:14 +05:30",
+      "stop": "2026-12-01 21:50:49 +05:30",
+      "wall_s": 35.0,
+      "queries": [
+        {"query": "window", "rows": 1667, "median_ms": 40.644, "min_ms": 39.418, "max_ms": 52.961},
+        {"query": "slice", "rows": 1, "median_ms": 11.077, "min_ms": 9.435, "max_ms": 18.462},
+        {"query": "point", "rows": 1, "median_ms": 9.766, "min_ms": 6.524, "max_ms": 13.733},
+        {"query": "scan", "rows": 1, "median_ms": 10.144, "min_ms": 9.279, "max_ms": 16.228},
+        {"query": "single-groupby-1-1-1", "rows": 60, "median_ms": 11.973, "min_ms": 9.401, "max_ms": 16.103},
+        {"query": "lastpoint", "rows": 1, "median_ms": 14.039, "min_ms": 11.238, "max_ms": 15.300}
+      ]
+    },
+    {
+      "name": "QuestDB",
+      "version": "questdb/questdb:latest",
+      "path": "native",
+      "fallback": false,
+      "scope": "server execution time from timings.execute in nanoseconds",
+      "passes": 5,
+      "load_ms": 1830.242,
+      "start": "2026-12-01 21:45:28 +05:30",
+      "stop": "2026-12-01 21:45:47 +05:30",
+      "wall_s": 19.0,
+      "queries": [
+        {"query": "window", "rows": 1667, "median_ms": 14.450277, "min_ms": 9.046223, "max_ms": 94.000456},
+        {"query": "slice", "rows": 1, "median_ms": 3.043475, "min_ms": 2.727491, "max_ms": 4.142977},
+        {"query": "point", "rows": 1, "median_ms": 1.640294, "min_ms": 1.332335, "max_ms": 1.854962},
+        {"query": "scan", "rows": 1, "median_ms": 1.807710, "min_ms": 1.479761, "max_ms": 2.558612},
+        {"query": "single-groupby-1-1-1", "rows": 60, "median_ms": 4.183326, "min_ms": 3.353911, "max_ms": 79.358349},
+        {"query": "lastpoint", "rows": 1, "median_ms": 3.153009, "min_ms": 2.529384, "max_ms": 83.089577}
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "version": "mongo:7",
+      "path": "native",
+      "fallback": false,
+      "scope": "server executionTimeMillis from aggregation explain executionStats",
+      "passes": 5,
+      "load_ms": 9060.196,
+      "start": "2026-12-01 21:49:16 +05:30",
+      "stop": "2026-12-01 21:49:46 +05:30",
+      "wall_s": 30.0,
+      "queries": [
+        {"query": "window", "rows": 1667, "median_ms": 196, "min_ms": 186, "max_ms": 224, "docs_examined": 100000},
+        {"query": "slice", "rows": 1, "median_ms": 86, "min_ms": 78, "max_ms": 104, "docs_examined": 100000},
+        {"query": "point", "rows": 1, "median_ms": 72, "min_ms": 59, "max_ms": 74, "docs_examined": 100000},
+        {"query": "scan", "rows": 1, "median_ms": 146, "min_ms": 141, "max_ms": 184, "docs_examined": 100000},
+        {"query": "single-groupby-1-1-1", "rows": 60, "median_ms": 90, "min_ms": 83, "max_ms": 95, "docs_examined": 100000},
+        {"query": "lastpoint", "rows": 1, "median_ms": 87, "min_ms": 77, "max_ms": 95, "docs_examined": 100000}
+      ]
+    }
+  ],
+  "verification": {
+    "tool": "sheaf-verify",
+    "method": "recompute the six results from data/quotes.csv, then check each ShelfDB checksum and every external result value",
+    "checks": 48,
+    "failures": 0,
+    "file": "verification.json"
+  }
+}
