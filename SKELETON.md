@@ -610,3 +610,46 @@ conveyor_fabric_plan:
   excluded: ["Raft voting", "neural-network work", "software TLS claimed as offload", "fabricated hardware numbers"]
   platform_gate: "RDMA, DPU crypto, 1 GB huge pages, and GPU tiers report unsupported with a named cause on this host"
   rule: "No node is done without compiler evidence and production-path evidence"
+
+query_language_scope:
+  timestamp_local: "2026-12-05_12-23-57 +05:30"
+  remote: "origin https://github.com/nithin12342/shelf-db.git"
+  branch: combined-stack-feature-improvement
+  base_commit: affcfaaa6526cec441ec5f1b885c41d913da626e
+  status: implemented
+  rule: "The Topological Query Language (TQL) hypercell executor is the only query language."
+  statements:
+    - "The Structured Query Language (SQL) grammar, SQL write path, relational executor, page scan, page statistics, page codec, and PostgreSQL wire server are removed."
+    - "The row-form TQL path is removed with the relational executor. MATCH ROWS is not accepted."
+    - "Arrow Flight remains and serves text rows from a TQL result."
+    - "The framed ingress accepts the tql language only. Another language returns an explicit error."
+  kept:
+    executor: crates/sheaf-app/src/topological.rs
+    expression_evaluator: crates/sheaf-app/src/tql_eval.rs
+    cli_commands: [tql, tql-file, serve]
+    flight: crates/sheaf-app/src/flight
+  removed_modules:
+    [sql.rs, sql_expr.rs, sql_guard.rs, sql_write.rs, tql.rs, database.rs, ddl_morphism.rs,
+     executor.rs, relational_plan.rs, aggregate.rs, eval.rs, execution_limits.rs,
+     execution_output.rs, execution_rows.rs, execution_validate.rs, execution_value.rs,
+     page_scan.rs, page_stats.rs, page_decode.rs, page_encode.rs, page_format.rs,
+     storage.rs, persistence.rs, pgwire.rs, pg_sql.rs, pg_codec.rs]
+  removed_tests: [application.rs, execution.rs, frontend.rs, morphism_ddl.rs, page_pushdown.rs, page.rs]
+  removed_binaries: [gen_synthetic]
+  replaced:
+    - "crates/sheaf-app/src/tql_eval.rs replaces the shared eval.rs and execution_value.rs for TQL scalar evaluation."
+    - "crates/sheaf-trilateral now runs the TQL hypercell query set through the tick_bench binary. It holds no SQL text."
+  verification:
+    unit_tests:
+      command: "cargo test --workspace"
+      result: pass
+    feature_tests:
+      command: "cargo test -p sheaf-app --features flight --test flight"
+      result: "1 passed"
+    lint:
+      command: "cargo clippy -p sheaf-app -p sheaf-trilateral -p sheaf-engine --all-targets -- -D warnings"
+      result: "exit 0"
+    production_path:
+      command: "sheaf-app tql-file <program>"
+      result: "columns h.time and p.sym_id, rows [[7, 7]], ok true"
+      rejected: "sheaf-app sql \"SELECT 1\" returns unknown command or argument: sql"
