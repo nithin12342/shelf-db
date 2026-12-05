@@ -370,6 +370,10 @@ fn main() {
                 "COHOMOLOGY_STATE".to_string(),
                 CohomologyState::certify(res.energy, query.solve.energy_threshold).as_str().to_string(),
             )),
+            EmitItem::Aggregate(kind, path) => payload.push((
+                format!("UNSUPPORTED.{kind:?}.{}", path.join(".")),
+                "aggregate emit is not supported by this benchmark binary".to_string(),
+            )),
         }
     }
     for (var, _) in &query.overs {
