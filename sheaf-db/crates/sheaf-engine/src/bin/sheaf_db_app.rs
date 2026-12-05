@@ -303,6 +303,14 @@ fn main() {
                 EmitItem::CohomologyState => {
                     payload.push(("COHOMOLOGY_STATE".to_string(), CohomologyState::certify(res.energy, query_ast.solve.energy_threshold).as_str().to_string()));
                 }
+                EmitItem::Aggregate(kind, path) => {
+                    // This direct-AST benchmark binary does not fold aggregates.
+                    // Report the gap explicitly instead of a value.
+                    payload.push((
+                        format!("UNSUPPORTED.{kind:?}.{}", path.join(".")),
+                        "aggregate emit is not supported by this benchmark binary".to_string(),
+                    ));
+                }
             }
         }
         for (idx, (var, _)) in query_ast.overs.iter().enumerate() {
