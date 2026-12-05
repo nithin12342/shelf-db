@@ -1,18 +1,18 @@
-// tick_bench.rs - trusted bulk Tick hypercell benchmark.
+// tick_bench.rs - trusted bulk Tick hypercell benchmark over a CSV file.
 //
-// Timestamp: 2026-12-01_20-14-46 +05:30
+// Timestamp: 2026-12-05_12-23-57 +05:30
 // Remote: origin https://github.com/nithin12342/shelf-db.git
 // Branch: combined-stack-feature-improvement
-// Base commit: 6ea90aff935e27a96cd2d465e8ffc7a64694c89c
+// Base commit: affcfaaa6526cec441ec5f1b885c41d913da626e
 //
-// This binary reads persisted quote rows through the production Table Query
-// Language (TQL) row path, builds one self-contained hypercell program, and
-// executes it through `topological::execute_bulk`. The bulk limits are
-// declared by that function and reported in its plan.
+// The input is a three-column CSV file: i, price, size. This binary builds
+// one self-contained Topological Query Language (TQL) hypercell program from
+// the rows and runs it through `topological::execute_bulk`. The bulk limits
+// are declared by that function and reported in its plan. There is no SQL
+// path and no relational table read.
 
 use sheaf_app::model::{QueryOutput, Value};
 use sheaf_app::topological::execute_bulk;
-use sheaf_app::Database;
 use std::fmt::Write as _;
 use std::fs;
 use std::time::Instant;
@@ -39,166 +39,38 @@ struct Row {
 }
 
 struct Arguments {
-    database: String,
+    csv: String,
     rows: usize,
     query: String,
     out: String,
     dump: Option<String>,
-    mode: String,
-    reps: usize,
 }
 
 fn parse() -> Result<Arguments, String> {
-    let mut database = None;
+    let mut csv = None;
     let mut rows = 100_000usize;
     let mut query = "all".to_string();
     let mut out = None;
     let mut dump = None;
-    let mut mode = "hypercell".to_string();
-    let mut reps = 5usize;
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         let mut value = || args.next().ok_or_else(|| format!("{arg} requires a value"));
         match arg.as_str() {
-            "--db" => database = Some(value()?),
+            "--csv" => csv = Some(value()?),
             "--rows" => rows = value()?.parse().map_err(|_| "--rows requires an integer")?,
             "--query" => query = value()?,
             "--out" => out = Some(value()?),
             "--dump" => dump = Some(value()?),
-            "--mode" => mode = value()?,
-            "--reps" => reps = value()?.parse().map_err(|_| "--reps requires an integer")?,
             _ => return Err(format!("unknown argument: {arg}")),
         }
     }
-    if mode != "hypercell" && mode != "compat" && mode != "export" { return Err("--mode must be hypercell, compat, or export".into()); }
-    if reps == 0 { return Err("--reps must be greater than zero".into()); }
     Ok(Arguments {
-        database: database.ok_or("--db is required")?,
+        csv: csv.ok_or("--csv is required")?,
         rows,
         query,
         out: out.ok_or("--out is required")?,
         dump,
-        mode,
-        reps,
     })
-}
-
-/// The Structured Query Language (SQL) form of each query on the persistent
-/// `quotes` table. These are the queries the compatibility layer translates.
-fn sql_queries() -> Vec<(&'static str, &'static str)> {
-    vec![
-        ("window", "SELECT i / 60 AS bucket, AVG(price), SUM(size) FROM quotes GROUP BY i / 60"),
-        ("slice", "SELECT AVG(price), SUM(size) FROM quotes WHERE i >= 900 AND i < 4500"),
-        ("point", "SELECT price, size FROM quotes WHERE i = 2535"),
-        ("scan", "SELECT AVG(price) FROM quotes"),
-        ("single-groupby-1-1-1", "SELECT i / 60 AS bucket, AVG(price) FROM quotes WHERE i >= 0 AND i < 3600 GROUP BY i / 60"),
-        ("lastpoint", "SELECT i, price, size FROM quotes ORDER BY i DESC LIMIT 1"),
-    ]
-}
-
-fn run_compat(arguments: &Arguments) -> Result<(), String> {
-    let started = Instant::now();
-    let mut database = Database::open(std::path::Path::new(&arguments.database))
-        .map_err(|error| format!("cannot open database: {error}"))?;
-    let open_us = started.elapsed().as_micros();
-    let all = sql_queries();
-    let selected: Vec<&(&str, &str)> = if arguments.query == "all" { all.iter().collect() }
-        else { all.iter().filter(|(name, _)| *name == arguments.query).collect() };
-    if selected.is_empty() { return Err(format!("unknown query '{}'", arguments.query)); }
-    let mut results = Vec::new();
-    for (name, text) in selected {
-        let mut samples = Vec::new();
-        let mut last: Option<QueryOutput> = None;
-        let mut error = None;
-        for _ in 0..arguments.reps {
-            match database.run_sql(text, true) {
-                Ok(mut outputs) if outputs.len() == 1 => {
-                    let output = outputs.pop().expect("length checked");
-                    samples.push(output.stats.elapsed_us);
-                    last = Some(output);
-                }
-                Ok(_) => { error = Some("SQL batch must return exactly one result".to_string()); break; }
-                Err(message) => { error = Some(message); break; }
-            }
-        }
-        let mut record = serde_json::json!({ "query": name, "sql": text, "reps": samples.len() });
-        match (error, last) {
-            (None, Some(output)) => {
-                let mut sorted = samples.clone();
-                sorted.sort_unstable();
-                let median = sorted[sorted.len() / 2];
-                record["ok"] = serde_json::json!(true);
-                record["samples_us"] = serde_json::json!(samples);
-                record["median_us"] = serde_json::json!(median);
-                record["min_us"] = serde_json::json!(sorted.first().copied().unwrap_or(0));
-                record["output_rows"] = serde_json::json!(output.rows.len());
-                record["scanned_rows"] = serde_json::json!(output.stats.scanned_rows);
-                record["pages_total"] = serde_json::json!(output.stats.pages_total);
-                record["pages_skipped"] = serde_json::json!(output.stats.pages_skipped);
-                record["columns"] = serde_json::json!(output.columns);
-                record["checksum"] = serde_json::json!(checksum(&output));
-                record["rendered_tql"] = serde_json::json!(output.tql);
-                record["plan"] = serde_json::json!(output.plan);
-                record["first_rows"] = serde_json::json!(output.rows.iter().take(3)
-                    .map(|row| row.iter().map(Value::text).collect::<Vec<_>>()).collect::<Vec<_>>());
-            }
-            (Some(message), _) => {
-                record["ok"] = serde_json::json!(false);
-                record["error"] = serde_json::json!(message);
-            }
-            (None, None) => {
-                record["ok"] = serde_json::json!(false);
-                record["error"] = serde_json::json!("no result");
-            }
-        }
-        results.push(record);
-    }
-    let document = serde_json::json!({
-        "command": "tick_bench",
-        "mode": "compat",
-        "database": arguments.database,
-        "open_us": open_us,
-        "backend": if sheaf_native::native_storage_linked() { "zig" } else { "rust-fallback" },
-        "source_label": sheaf_native::source_label(if sheaf_native::native_storage_linked() { "zig-native" } else { "rust" }),
-        "results": results,
-    });
-    write_document(&arguments.out, &document)
-}
-
-/// Write the persisted rows as comma separated values so that every engine
-/// loads byte-identical input. The checksum covers the written text.
-fn run_export(arguments: &Arguments) -> Result<(), String> {
-    let started = Instant::now();
-    let mut database = Database::open(std::path::Path::new(arguments.database.as_str()))
-        .map_err(|error| format!("cannot open database: {error}"))?;
-    let open_us = started.elapsed().as_micros();
-    let rows = load_rows(&mut database, arguments.rows)?;
-    let mut text = String::with_capacity(rows.len() * 32);
-    for row in &rows {
-        text.push_str(&format!("{},{},{}\n", row.i, row.price, row.size));
-    }
-    if let Some(parent) = std::path::Path::new(arguments.out.as_str()).parent() {
-        let _ = fs::create_dir_all(parent);
-    }
-    fs::write(arguments.out.as_str(), &text).map_err(|error| format!("cannot write rows: {error}"))?;
-    let total_size: u64 = rows.iter().map(|row| row.size).sum();
-    let document = serde_json::json!({
-        "command": "tick_bench",
-        "mode": "export",
-        "database": arguments.database,
-        "rows": rows.len(),
-        "open_us": open_us,
-        "first": rows.first().map(|row| (row.i, row.price, row.size)),
-        "last": rows.last().map(|row| (row.i, row.price, row.size)),
-        "price_sum": rows.iter().map(|row| row.price).sum::<f64>(),
-        "size_sum": total_size,
-        "csv_fnv1a": format!("{:016x}", fnv(text.as_bytes())),
-        "csv_bytes": text.len(),
-    });
-    write_document(&arguments.out.replace(".csv", ".json"), &document)?;
-    println!("tick_bench export wrote {} ({} rows, csv_fnv1a={})",
-        arguments.out, rows.len(), document["csv_fnv1a"]);
-    Ok(())
 }
 
 fn write_document(path: &str, document: &serde_json::Value) -> Result<(), String> {
@@ -211,20 +83,24 @@ fn write_document(path: &str, document: &serde_json::Value) -> Result<(), String
     Ok(())
 }
 
-fn load_rows(database: &mut Database, limit: usize) -> Result<Vec<Row>, String> {
-    let text = format!(
-        "MATCH ROWS (\"q\": \"quotes\") EMIT ROWS {{ \"q\".\"i\", \"q\".\"price\", \"q\".\"size\" }} LIMIT {limit};"
-    );
-    let outputs = database.run_tql(&text, true)?;
-    let output = outputs.into_iter().next().ok_or("row query returned no result")?;
-    let mut rows = Vec::with_capacity(output.rows.len());
-    for row in output.rows {
-        let [i, price, size] = row.as_slice() else { return Err("quote row width must be three".into()) };
-        let i = match i { Value::Int(v) if *v >= 0 => *v as u64, _ => return Err("i must be a nonnegative integer".into()) };
-        let price = match price { Value::Float(v) => *v, Value::Int(v) => *v as f64, _ => return Err("price must be numeric".into()) };
-        let size = match size { Value::Int(v) if *v >= 0 => *v as u64, _ => return Err("size must be a nonnegative integer".into()) };
+/// Read the first `limit` rows of `i,price,size` CSV text.
+fn load_rows(path: &str, limit: usize) -> Result<Vec<Row>, String> {
+    let text = fs::read_to_string(path).map_err(|error| format!("cannot read {path}: {error}"))?;
+    let mut rows = Vec::new();
+    for (number, line) in text.lines().enumerate() {
+        if rows.len() >= limit { break; }
+        let line = line.trim_end_matches('\r');
+        if line.is_empty() { continue; }
+        let fields: Vec<&str> = line.split(',').collect();
+        let [i, price, size] = fields.as_slice() else {
+            return Err(format!("row {} must hold three fields", number + 1));
+        };
+        let i: u64 = i.trim().parse().map_err(|_| format!("row {} has a bad i", number + 1))?;
+        let price: f64 = price.trim().parse().map_err(|_| format!("row {} has a bad price", number + 1))?;
+        let size: u64 = size.trim().parse().map_err(|_| format!("row {} has a bad size", number + 1))?;
         rows.push(Row { i, price, size });
     }
+    if rows.is_empty() { return Err("the CSV file holds no rows".into()); }
     Ok(rows)
 }
 
@@ -279,29 +155,9 @@ fn checksum(output: &QueryOutput) -> String {
     format!("{:016x}", fnv(text.as_bytes()))
 }
 
-fn main() {
-    let arguments = match parse() {
-        Ok(arguments) => arguments,
-        Err(error) => { eprintln!("tick_bench: {error}"); std::process::exit(2); }
-    };
-    let outcome = match arguments.mode.as_str() {
-        "compat" => run_compat(&arguments),
-        "export" => run_export(&arguments),
-        _ => run_hypercell(&arguments),
-    };
-    if let Err(error) = outcome {
-        eprintln!("tick_bench: {error}");
-        std::process::exit(2);
-    }
-}
-
-fn run_hypercell(arguments: &Arguments) -> Result<(), String> {
-    let started = Instant::now();
-    let mut database = Database::open(std::path::Path::new(arguments.database.as_str()))
-        .map_err(|error| format!("cannot open database: {error}"))?;
-    let open_us = started.elapsed().as_micros();
+fn run(arguments: &Arguments) -> Result<(), String> {
     let read = Instant::now();
-    let rows = load_rows(&mut database, arguments.rows)?;
+    let rows = load_rows(&arguments.csv, arguments.rows)?;
     let load_us = read.elapsed().as_micros();
     let all = queries();
     let selected: Vec<&Query> = if arguments.query == "all" { all.iter().collect() }
@@ -332,6 +188,7 @@ fn run_hypercell(arguments: &Arguments) -> Result<(), String> {
                 record["output_rows"] = serde_json::json!(output.rows.len());
                 record["columns"] = serde_json::json!(output.columns);
                 record["checksum"] = serde_json::json!(checksum(&output));
+                record["tql"] = serde_json::json!(output.tql);
                 record["plan"] = serde_json::json!(output.plan);
                 record["first_rows"] = serde_json::json!(output.rows.iter().take(3)
                     .map(|row| row.iter().map(Value::text).collect::<Vec<_>>()).collect::<Vec<_>>());
@@ -355,9 +212,8 @@ fn run_hypercell(arguments: &Arguments) -> Result<(), String> {
     let document = serde_json::json!({
         "command": "tick_bench",
         "mode": "hypercell",
-        "database": arguments.database,
+        "csv": arguments.csv,
         "rows": rows.len(),
-        "open_us": open_us,
         "load_us": load_us,
         "backend": if sheaf_native::native_kernel_linked() { "cpp23" } else { "rust-fallback" },
         "source_label": sheaf_native::source_label(if sheaf_native::native_kernel_linked() { "cpp23-native" } else { "rust" }),
@@ -366,4 +222,35 @@ fn run_hypercell(arguments: &Arguments) -> Result<(), String> {
     write_document(&arguments.out, &document)?;
     println!("tick_bench hypercell wrote {} ({} rows)", arguments.out, rows.len());
     Ok(())
+}
+
+fn main() {
+    let arguments = match parse() {
+        Ok(arguments) => arguments,
+        Err(error) => { eprintln!("tick_bench: {error}"); std::process::exit(2); }
+    };
+    if let Err(error) = run(&arguments) {
+        eprintln!("tick_bench: {error}");
+        std::process::exit(2);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn csv_rows_parse_and_the_program_holds_every_row() {
+        let path = std::env::temp_dir().join("tick_bench_rows_test.csv");
+        fs::write(&path, "0,150.0,100\n1,150.0,101\n2,150.0,102\n").expect("write");
+        let rows = load_rows(path.to_str().unwrap(), 2).expect("two rows");
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[1].i, 1);
+        assert_eq!(rows[1].size, 101);
+        let query = &queries()[3];
+        let text = program(&rows, query);
+        assert_eq!(text.matches("INSERT HYPERCELL Tick(").count(), 2);
+        assert!(text.contains("AVG(t.price)"));
+        let _ = fs::remove_file(path);
+    }
 }
