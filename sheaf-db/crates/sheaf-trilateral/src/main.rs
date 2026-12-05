@@ -1,179 +1,291 @@
-//! sheaf-trilateral - Rust-only trilateral benchmark orchestrator.
-//! Timestamp: 2026-11-29_17-12-16 +05:30.
-//! Remote: origin https://github.com/nithin12342/shelf-db.git
-//! Branch: combined-stack-feature-improvement.
-//! This crate replaces all Python orchestration. No Python runs here.
+// Timestamp: 2026-12-05_12-23-57 +05:30
+// Remote: origin https://github.com/nithin12342/shelf-db.git
+// Branch: combined-stack-feature-improvement
+// Base commit: affcfaaa6526cec441ec5f1b885c41d913da626e
+//
+// sheaf-trilateral - Rust-only orchestrator for the Topological Query
+// Language (TQL) hypercell benchmark. It runs the `tick_bench` binary for
+// every named query and every named binary, then writes one evidence
+// document. The database speaks TQL only. There is no Structured Query
+// Language (SQL) path and no Python orchestration.
 
-mod checksum;
-mod external;
 mod queries;
 
 use serde_json::{json, Value};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::time::Instant;
 
-const TIMESTAMP: &str = "2026-11-29_17-12-16 +05:30";
-const REMOTE: &str = "origin https://github.com/nithin12342/shelf-db.git";
-const BRANCH: &str = "combined-stack-feature-improvement";
-const TOP_COMMIT: &str = "c24b9595c01d845b4c77b8646f714b18b5fd76b5";
-const DB: &str = "data/shelf_synthetic";
-
-struct RunResult {
-    ok: bool,
-    error: Option<String>,
+struct Args {
+    csv: PathBuf,
     rows: usize,
-    canonical: String,
-    hash: String,
-    rendered_tql: Option<String>,
-    elapsed_us: u64,
-    wall_us: f64,
-    backends: Value,
-    stats: Value,
+    out: PathBuf,
+    binaries: Vec<(String, PathBuf)>,
+    timestamp: String,
 }
 
-/// Run one ShelfDB command and capture every metric it reports.
-fn run(binary: &Path, language: &str, text: &str) -> RunResult {
-    let started = Instant::now();
-    let output = Command::new(binary)
-        .args(["--db", DB, language, text])
-        .output()
-        .expect("spawn ShelfDB");
-    let wall_us = started.elapsed().as_secs_f64() * 1e6;
-    if !output.status.success() {
-        return RunResult {
-            ok: false,
-            error: Some(String::from_utf8_lossy(&output.stderr).trim().to_string()),
-            rows: 0,
-            canonical: String::new(),
-            hash: String::new(),
-            rendered_tql: None,
-            elapsed_us: 0,
-            wall_us,
-            backends: Value::Null,
-            stats: Value::Null,
-        };
+fn parse(args: impl IntoIterator<Item = String>) -> Result<Args, String> {
+    let mut csv = None;
+    let mut rows = 100_000usize;
+    let mut out = None;
+    let mut binaries = Vec::new();
+    let mut timestamp = None;
+    let mut args = args.into_iter();
+    while let Some(flag) = args.next() {
+        let mut value = || args.next().ok_or_else(|| format!("{flag} requires a value"));
+        match flag.as_str() {
+            "--csv" => csv = Some(PathBuf::from(value()?)),
+            "--rows" => {
+                rows = value()?
+                    .parse()
+                    .map_err(|_| "--rows requires a positive integer".to_string())?
+            }
+            "--out" => out = Some(PathBuf::from(value()?)),
+            "--binary" => {
+                let pair = value()?;
+                let (label, path) = pair
+                    .split_once('=')
+                    .ok_or("--binary requires LABEL=PATH")?;
+                if label.is_empty() || path.is_empty() {
+                    return Err("--binary requires LABEL=PATH".into());
+                }
+                binaries.push((label.to_string(), PathBuf::from(path)));
+            }
+            "--timestamp" => timestamp = Some(value()?.to_string()),
+            other => return Err(format!("unknown argument: {other}")),
+        }
     }
-    let stdout = String::from_utf8_lossy(&output.stdout);
-    let doc: Value = serde_json::from_str(&stdout).expect("parse ShelfDB JSON");
-    if doc["ok"].as_bool() != Some(true) {
-        return RunResult {
-            ok: false,
-            error: doc["error"].as_str().map(|s| s.to_string()),
-            rows: 0,
-            canonical: String::new(),
-            hash: String::new(),
-            rendered_tql: None,
-            elapsed_us: 0,
-            wall_us,
-            backends: doc["backends"].clone(),
-            stats: Value::Null,
-        };
+    if rows == 0 {
+        return Err("--rows must be greater than zero".into());
     }
-    let result = &doc["results"][0];
-    let (canonical, hash) = checksum::of_rows(&result["rows"]);
-    RunResult {
-        ok: true,
-        error: None,
-        rows: result["rows"].as_array().map_or(0, |a| a.len()),
-        canonical,
-        hash,
-        rendered_tql: result["tql"].as_str().map(|s| s.to_string()),
-        elapsed_us: result["stats"]["elapsed_us"].as_u64().unwrap_or(0),
-        wall_us,
-        backends: doc["backends"].clone(),
-        stats: result["stats"].clone(),
+    if binaries.is_empty() {
+        return Err("at least one --binary LABEL=PATH is required".into());
     }
-}
-
-/// Build one result record for a query, variant, and mode.
-fn record(query: &str, variant: &str, mode: &str, result: &RunResult) -> Value {
-    json!({
-        "query": query,
-        "side": variant,
-        "mode": mode,
-        "status": if result.ok { "pass" } else { "unsupported" },
-        "error": result.error,
-        "rows": result.rows,
-        "checksum_blake3": result.hash,
-        "canonical": result.canonical,
-        "rendered_tql": result.rendered_tql,
-        "elapsed_us": result.elapsed_us,
-        "wall_us": result.wall_us,
-        "backends": result.backends,
-        "stats": result.stats,
+    Ok(Args {
+        csv: csv.ok_or("--csv is required")?,
+        rows,
+        out: out.ok_or("--out is required")?,
+        binaries,
+        timestamp: timestamp.unwrap_or_else(local_timestamp),
     })
 }
 
+fn local_timestamp() -> String {
+    chrono::Local::now().format("%Y-%m-%d_%H-%M-%S %:z").to_string()
+}
+
+/// Read one provenance value from git. A missing value is reported, not guessed.
+fn git(args: &[&str]) -> String {
+    Command::new("git")
+        .args(args)
+        .output()
+        .ok()
+        .filter(|output| output.status.success())
+        .map(|output| String::from_utf8_lossy(&output.stdout).trim().to_string())
+        .filter(|text| !text.is_empty())
+        .unwrap_or_else(|| "unknown".into())
+}
+
+fn command(binary: &Path, args: &Args, query: &str, result: &Path) -> Command {
+    let mut command = Command::new(binary);
+    command
+        .arg("--csv")
+        .arg(&args.csv)
+        .arg("--rows")
+        .arg(args.rows.to_string())
+        .arg("--query")
+        .arg(query)
+        .arg("--out")
+        .arg(result);
+    command
+}
+
+/// Build one evidence record from one `tick_bench` document.
+fn record_from(label: &str, query: &str, document: &Value) -> Value {
+    let result = &document["results"][0];
+    let ok = result["ok"].as_bool().unwrap_or(false);
+    json!({
+        "query": query,
+        "side": label,
+        "mode": "TQL hypercell",
+        "status": if ok { "pass" } else { "unsupported" },
+        "error": if ok { Value::Null } else { result["error"].clone() },
+        "rows": result["output_rows"].as_u64().unwrap_or(0),
+        "checksum": result["checksum"],
+        "program_fnv1a": result["program_fnv1a"],
+        "elapsed_us": result["elapsed_us"].as_u64().unwrap_or(0),
+        "backend": document["backend"],
+        "source_label": document["source_label"],
+        "tql": result["tql"],
+        "plan": result["plan"].clone(),
+    })
+}
+
+fn run_one(binary: &Path, args: &Args, query: &str, result_path: &Path) -> Value {
+    let output = match command(binary, args, query, result_path).output() {
+        Ok(output) => output,
+        Err(error) => {
+            return json!({
+                "query": query,
+                "side": binary.display().to_string(),
+                "mode": "TQL hypercell",
+                "status": "unsupported",
+                "error": format!("cannot run {}: {error}", binary.display()),
+            })
+        }
+    };
+    if !output.status.success() {
+        return json!({
+            "query": query,
+            "side": binary.display().to_string(),
+            "mode": "TQL hypercell",
+            "status": "unsupported",
+            "error": String::from_utf8_lossy(&output.stderr).trim(),
+        });
+    }
+    let text = match fs::read_to_string(result_path) {
+        Ok(text) => text,
+        Err(error) => {
+            return json!({
+                "query": query,
+                "side": binary.display().to_string(),
+                "mode": "TQL hypercell",
+                "status": "unsupported",
+                "error": format!("cannot read {}: {error}", result_path.display()),
+            })
+        }
+    };
+    match serde_json::from_str::<Value>(&text) {
+        Ok(document) => {
+            let label = binary.display().to_string();
+            record_from(&label, query, &document)
+        }
+        Err(error) => json!({
+            "query": query,
+            "side": binary.display().to_string(),
+            "mode": "TQL hypercell",
+            "status": "unsupported",
+            "error": format!("cannot parse {}: {error}", result_path.display()),
+        }),
+    }
+}
+
 fn main() {
-    let cwd = std::env::current_dir().expect("current directory");
-    let out_dir: PathBuf = cwd.join("results").join("trilateral_2026-11-29_17-12-16");
-    fs::create_dir_all(&out_dir).expect("create output directory");
-    let binaries = [
-        ("pure_rust", out_dir.join("bin/shelfb_pure_rust.exe")),
-        ("multistack", out_dir.join("bin/shelfb_multistack.exe")),
-    ];
+    let args = match parse(std::env::args().skip(1)) {
+        Ok(args) => args,
+        Err(error) => {
+            eprintln!("sheaf-trilateral: {error}");
+            std::process::exit(2);
+        }
+    };
+    if let Err(error) = fs::create_dir_all(&args.out) {
+        eprintln!("sheaf-trilateral: cannot create {}: {error}", args.out.display());
+        std::process::exit(2);
+    }
+    let names = queries::all();
+    let mut results = Vec::new();
+    for (label, binary) in &args.binaries {
+        if !binary.exists() {
+            eprintln!("sheaf-trilateral: missing binary {}", binary.display());
+            std::process::exit(2);
+        }
+        for query in names {
+            let result_path = args.out.join(format!("{label}_{query}.json"));
+            let record = run_one(binary, &args, query, &result_path);
+            results.push(record);
+        }
+    }
+    let document = json!({
+        "pair": "TQL hypercell comparison",
+        "timestamp": args.timestamp,
+        "remote": format!("origin {}", git(&["config", "--get", "remote.origin.url"])),
+        "branch": git(&["rev-parse", "--abbrev-ref", "HEAD"]),
+        "top_commit": git(&["rev-parse", "HEAD"]),
+        "orchestrator": "Rust only, no SQL, no Python",
+        "csv": args.csv.display().to_string(),
+        "rows": args.rows,
+        "queries": names,
+        "results": results,
+    });
+    let stamp = args
+        .timestamp
+        .replace([':', ' ', '+'], "-");
+    let path = args.out.join(format!("TRILATERAL_TQL_{stamp}.json"));
+    let text = serde_json::to_string_pretty(&document).expect("serialize evidence");
+    if let Err(error) = fs::write(&path, text) {
+        eprintln!("sheaf-trilateral: cannot write {}: {error}", path.display());
+        std::process::exit(2);
+    }
+    println!("result={}", path.display());
+}
 
-    let mut records: Vec<Value> = Vec::new();
-    let mut completed = 0usize;
-    let mut failed = 0usize;
+#[cfg(test)]
+mod tests {
+    use super::{parse, record_from};
+    use serde_json::json;
 
-    for (variant, binary) in &binaries {
-        assert!(binary.exists(), "missing binary {}", binary.display());
-        for query in queries::all() {
-            let sql_run = run(binary, "sql", query.sql);
-            if sql_run.ok {
-                completed += 1;
-            } else {
-                failed += 1;
-            }
-            records.push(record(query.id, variant, "SQL compatibility layer", &sql_run));
+    #[test]
+    fn parse_reads_the_required_flags_and_every_binary() {
+        let args = parse(
+            [
+                "--csv", "quotes.csv", "--rows", "10", "--out", "results",
+                "--binary", "native=a.exe", "--binary", "fallback=b.exe",
+                "--timestamp", "2026-12-05_12-23-57 +05:30",
+            ]
+            .iter()
+            .map(|item| item.to_string()),
+        )
+        .expect("valid arguments");
+        assert_eq!(args.csv, std::path::Path::new("quotes.csv"));
+        assert_eq!(args.rows, 10);
+        assert_eq!(args.binaries.len(), 2);
+        assert_eq!(args.binaries[0].0, "native");
+        assert_eq!(args.binaries[1].1, std::path::Path::new("b.exe"));
+    }
 
-            if let Some(tql) = &sql_run.rendered_tql {
-                let dql_run = run(binary, "tql", tql);
-                if dql_run.ok {
-                    completed += 1;
-                } else {
-                    failed += 1;
-                }
-                let mut rec = record(query.id, variant, "native DQL", &dql_run);
-                let parity = dql_run.ok && dql_run.hash == sql_run.hash;
-                rec["parity"] = json!(parity);
-                rec["sql_checksum_blake3"] = json!(sql_run.hash);
-                records.push(rec);
-            }
+    #[test]
+    fn parse_rejects_missing_and_malformed_flags() {
+        for words in [
+            vec![],
+            vec!["--csv", "q.csv"],
+            vec!["--csv", "q.csv", "--out", "r"],
+            vec!["--csv", "q.csv", "--out", "r", "--binary", "nopath"],
+            vec!["--csv", "q.csv", "--out", "r", "--binary", "=a.exe"],
+            vec!["--csv", "q.csv", "--out", "r", "--binary", "n=a.exe", "--rows", "0"],
+            vec!["--csv", "q.csv", "--out", "r", "--binary", "n=a.exe", "--rows", "many"],
+            vec!["--csv", "q.csv", "--out", "r", "--binary", "n=a.exe", "--mystery"],
+        ] {
+            let words: Vec<String> = words.iter().map(|item| item.to_string()).collect();
+            assert!(parse(words.clone()).is_err(), "accepted {words:?}");
         }
     }
 
-    let external = external::collect(&cwd.join("results"));
-    for row in &external {
-        records.push(external::to_json(row));
-    }
+    #[test]
+    fn record_keeps_the_measured_fields_and_reports_a_failure() {
+        let pass = json!({
+            "backend": "cpp23",
+            "source_label": "cpp23-native",
+            "results": [{
+                "query": "window",
+                "ok": true,
+                "output_rows": 1667,
+                "checksum": "5b1d7a4c53dd7bd6",
+                "program_fnv1a": "abc",
+                "elapsed_us": 671727,
+                "tql": "MATCH HYPERCELL t: Tick;",
+                "plan": ["Rust aggregate fold"],
+            }],
+        });
+        let record = record_from("native", "window", &pass);
+        assert_eq!(record["status"], "pass");
+        assert_eq!(record["rows"], 1667);
+        assert_eq!(record["elapsed_us"], 671727);
+        assert_eq!(record["backend"], "cpp23");
+        assert_eq!(record["tql"], "MATCH HYPERCELL t: Tick;");
 
-    let doc = json!({
-        "pair": "Trilateral comparison, current benchmark corpus",
-        "timestamp": TIMESTAMP,
-        "remote": REMOTE,
-        "branch": BRANCH,
-        "top_commit": TOP_COMMIT,
-        "orchestrator": "Rust only, no Python",
-        "entities": [
-            "pure Rust ShelfDB, force-fallback build",
-            "multi-stack ShelfDB, native Zig, C11, C++23 build",
-            "external databases from the current benchmark cycle"
-        ],
-        "counts": {
-            "shelfb_completed": completed,
-            "shelfb_failed": failed,
-            "external_rows": external.len(),
-            "total_records": records.len()
-        },
-        "measurement_note": "ShelfDB elapsed_us is in-process. wall_us is process wall time. External elapsed_us includes process startup. The setups are not identical.",
-        "results": records,
-    });
-    let path = out_dir.join("result_rust_2026-11-29_17-12-16.json");
-    fs::write(&path, serde_json::to_string_pretty(&doc).unwrap()).expect("write result");
-    println!("completed={completed} failed={failed} external={} records={}", external.len(), records.len());
-    println!("result={}", path.display());
+        let fail = json!({ "results": [{ "ok": false, "error": "cell limit" }] });
+        let record = record_from("native", "scan", &fail);
+        assert_eq!(record["status"], "unsupported");
+        assert_eq!(record["error"], "cell limit");
+    }
 }
