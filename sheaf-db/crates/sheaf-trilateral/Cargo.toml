@@ -2,8 +2,8 @@
 name = "sheaf-trilateral"
 version = "0.1.0"
 edition = "2021"
-description = "Rust-only orchestrator for the trilateral ShelfDB benchmark"
+description = "Rust-only orchestrator for the TQL hypercell benchmark"
 
 [dependencies]
 serde_json = "1"
-blake3 = "1"
+chrono = "0.4"
