@@ -1,9 +1,14 @@
-// Timestamp: 2026-11-22_11-53-08 +05:30
+// Timestamp: 2026-12-05_12-23-57 +05:30
+// Remote: origin https://github.com/nithin12342/shelf-db.git
+// Branch: combined-stack-feature-improvement
+// Base commit: affcfaaa6526cec441ec5f1b885c41d913da626e
+//
 // flight.rs - integration test for the Arrow Flight daemon (NF-09).
 //
-// The test loads rows through the production SQL path, serves them through
-// Arrow Flight, and checks do_get and do_put against the SQL rows. Every
-// expected result comes from the SQL output or from the rows sent by do_put.
+// The test derives its rows from the production Topological Query Language
+// (TQL) executor, serves them through Arrow Flight, and checks do_get and
+// do_put against those rows. Every expected value comes from the TQL output or
+// from the rows sent by do_put.
 
 #![cfg(feature = "flight")]
 #![allow(clippy::result_large_err)] // The generated Flight client returns Tonic Status.
@@ -18,27 +23,38 @@ use arrow_flight::flight_service_client::FlightServiceClient;
 use arrow_flight::Ticket;
 use futures::StreamExt;
 use sheaf_app::flight::{serve, RowStore};
-use sheaf_app::model::Value;
-use sheaf_app::Database;
+use sheaf_app::topological::execute;
 use std::sync::Arc;
 
-fn sql_rows() -> Vec<String> {
-    let mut db = Database::memory();
-    db.run_sql("CREATE TABLE names (name TEXT)", true).expect("create");
-    db.run_sql(
-        "INSERT INTO names VALUES ('gamma'); INSERT INTO names VALUES ('alpha'); INSERT INTO names VALUES ('beta');",
-        true,
-    )
-    .expect("insert");
-    let output = db.run_sql("SELECT name FROM names ORDER BY name", true).expect("select");
-    output[0]
-        .rows
-        .iter()
-        .map(|row| match &row[0] {
-            Value::Text(text) => text.clone(),
-            other => panic!("unexpected value {other:?}"),
-        })
-        .collect()
+const DDL: &str = "DEFINE CELL TYPE Symbol (dim: 0, discrete: { sym_id: u64 }, continuous: Float32[2]);\n\
+DEFINE HYPERCELL TYPE Tick (dim: 2, discrete: { time: u64, bucket: u64, price: f64, size: u64 }, continuous: Float32[2]);\n\
+DEFINE MORPHISM SymToTick: Symbol -> Tick USING PROJECTION { sym_id -> bucket } AND MATRIX [[1.0, 0.0], [0.0, 1.0]];\n\
+INSERT CELL Symbol(1) DISCRETE { sym_id: 1 } CONTINUOUS [1.0, 0.0];\n";
+
+/// Input rows are (time, size). The expected label is "time:size".
+const ROWS: [(u64, u64); 3] = [(0, 2), (60, 3), (120, 5)];
+
+fn program() -> String {
+    let mut source = String::from(DDL);
+    for (index, (time, size)) in ROWS.iter().enumerate() {
+        source.push_str(&format!(
+            "INSERT HYPERCELL Tick({}) OVER BOUNDARY [Symbol(1)] DISCRETE {{ time: {time}, bucket: 0, price: 10.0, size: {size} }} CONTINUOUS [1.0, 0.0];\n",
+            1000 + index
+        ));
+    }
+    source.push_str("MATCH HYPERCELL t: Tick OVER (s: Symbol) SOLVE HARMONIC (REGULARIZATION: 0.01, MAX_ITERATIONS: 8, ENERGY_THRESHOLD: 0.005) EMIT SECTION { t.time, t.size };");
+    source
+}
+
+/// The expected labels come from the input rows, not from a constant result.
+fn expected_rows() -> Vec<String> {
+    ROWS.iter().map(|(time, size)| format!("{time}:{size}")).collect()
+}
+
+/// The served rows come from the production TQL executor.
+fn tql_rows() -> Vec<String> {
+    let output = execute(&program()).expect("the TQL program must execute");
+    output.rows.iter().map(|row| format!("{}:{}", row[0].text(), row[1].text())).collect()
 }
 
 fn batch(rows: &[String]) -> RecordBatch {
@@ -68,9 +84,9 @@ async fn fetch(client: &mut FlightServiceClient<tonic::transport::Channel>) -> V
 }
 
 #[tokio::test]
-async fn do_get_returns_the_sql_rows_and_do_put_round_trips() {
-    let expected = sql_rows();
-    assert_eq!(expected, vec!["alpha", "beta", "gamma"]);
+async fn do_get_returns_the_tql_rows_and_do_put_round_trips() {
+    let expected = expected_rows();
+    assert_eq!(tql_rows(), expected);
 
     let store = RowStore::new();
     store.set(expected.clone());
