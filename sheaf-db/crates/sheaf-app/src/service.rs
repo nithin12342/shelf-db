@@ -1,19 +1,21 @@
+// Timestamp: 2026-12-05_12-23-57 +05:30
+// Remote: origin https://github.com/nithin12342/shelf-db.git
+// Branch: combined-stack-feature-improvement
+// Base commit: affcfaaa6526cec441ec5f1b885c41d913da626e
+//
+// service.rs - the framed request handler. One language is accepted, the
+// Topological Query Language (TQL). A request that names any other language
+// is rejected with an explicit error.
+
 use crate::model::MAX_REQUEST_BYTES;
-use crate::{Database, QueryOutput, Result};
+use crate::{topological, QueryOutput, Result};
 use serde::{Deserialize, Serialize};
 use sheaf_runtime::ingress::RequestHandler;
-use std::cell::RefCell;
-
-fn enabled() -> bool {
-    true
-}
 
 #[derive(Serialize, Deserialize)]
 pub struct Request {
     pub language: String,
     pub query: String,
-    #[serde(default = "enabled")]
-    pub optimize: bool,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -23,30 +25,27 @@ pub struct Response {
     pub error: Option<String>,
 }
 
-pub struct Application {
-    database: RefCell<Database>,
-}
+pub struct Application;
 
 impl Application {
-    pub fn new(database: Database) -> Self {
-        Self {
-            database: RefCell::new(database),
-        }
+    pub fn new() -> Self {
+        Self
     }
 
     pub fn execute(&self, request: &Request) -> Result<Vec<QueryOutput>> {
         if request.query.len() > MAX_REQUEST_BYTES {
             return Err("query exceeds request limit".into());
         }
-        let mut database = self
-            .database
-            .try_borrow_mut()
-            .map_err(|_| "database request already active")?;
         match request.language.as_str() {
-            "sql" => database.run_sql(&request.query, request.optimize),
-            "tql" => database.run_tql(&request.query, request.optimize),
-            _ => Err("language must be sql or tql".into()),
+            "tql" => Ok(vec![topological::execute(&request.query)?]),
+            other => Err(format!("language must be tql, not '{other}'")),
         }
+    }
+}
+
+impl Default for Application {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -60,23 +59,14 @@ impl RequestHandler for Application {
                 .and_then(|request| self.execute(&request))
         };
         let response = match answer {
-            Ok(results) => Response {
-                ok: true,
-                results,
-                error: None,
-            },
-            Err(error) => Response {
-                ok: false,
-                results: Vec::new(),
-                error: Some(error),
-            },
+            Ok(results) => Response { ok: true, results, error: None },
+            Err(error) => Response { ok: false, results: Vec::new(), error: Some(error) },
         };
         let encoded = serde_json::to_vec(&response).unwrap_or_else(|_| {
             b"{\"ok\":false,\"results\":[],\"error\":\"result encoding failed\"}".to_vec()
         });
         if encoded.len() > 4 * 1024 * 1024 {
-            b"{\"ok\":false,\"results\":[],\"error\":\"response exceeds 4 MiB. Use LIMIT\"}"
-                .to_vec()
+            b"{\"ok\":false,\"results\":[],\"error\":\"response exceeds 4 MiB\"}".to_vec()
         } else {
             encoded
         }
