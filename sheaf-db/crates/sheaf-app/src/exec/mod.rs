@@ -7,4 +7,8 @@
 // executor. Each operator reads the finished QueryOutput. No operator changes
 // the typed local scan or the BCSF 16-byte slab.
 
+pub mod acc;
+pub mod expr_map;
+pub mod fold;
 pub mod order_by;
+pub mod string_pred;
