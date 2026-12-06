@@ -17,6 +17,10 @@ the layer that blocks it. The code plan is in
 A gap means no combination of existing productions computes the result. A
 rewrite that the active parser rejects does not count as a substitute.
 
+Correction. `SHELFDB_ARCHITECTURE_CORRECTIONS_2026-12-06_17-53-56.md` corrects
+seven claims. The rows G12, G16, G19, G22, G50, and G57 in Table 2 carry the
+corrected cause text. No count in Table 3 changes.
+
 ---
 
 ## 1. Gap classes
@@ -57,17 +61,17 @@ column is a property of that transformation.
 | G09 | Field-to-field compare (`a == b`) | SQL, MQL | AST comparison right side is a literal | Yes | Grammar |
 | G10 | Arithmetic in `WHERE` or `EMIT` | SQL, Kdb+ | AST has no arithmetic node | Yes | Grammar |
 | G11 | On-the-fly time bucket (`xbar`, `DATE_BIN`) | Kdb+, InfluxDB | Needs arithmetic `t / step` | Yes | Grammar |
-| G12 | `IS NULL` and `IS NOT NULL` | SQL, MQL `$exists` | TQL model cannot hold a null | Yes | Grammar |
+| G12 | `IS NULL` and `IS NOT NULL` | SQL, MQL `$exists` | `ast::Lit` has no null and `values()` requires every declared field. `Value::Null` and `IsNull` already exist in the evaluator. | Yes | Grammar |
 | G13 | Subquery, semi-join, anti-join | SQL | Program allows one `MATCH` | Yes | Executor |
 | G14 | Cross-type `UNION`, `INTERSECT`, `EXCEPT` | SQL | Program allows one `MATCH` | Yes | Executor |
 | G15 | Multi-table `FROM`, cross join, `CROSS JOIN LATERAL` | SQL | One hypercell binds one type and its faces | Yes | Structure |
-| G16 | Recursive CTE, `CONNECT BY`, transitive closure | SQLite, MariaDB, PostgreSQL | Boundary faces must be dim 0 | Partial | Structure |
+| G16 | Recursive CTE, `CONNECT BY`, transitive closure | SQLite, MariaDB, PostgreSQL | The TQL executor `Local::load` requires `dim == 0` for every boundary face. The poset and incidence layer supports graded composites and virtual codim-1 faces. | Partial | Structure |
 | G17 | Variable-length path (`*1..N`) | Cypher, GQL | No path expansion over incidence | Partial | Structure |
 | G18 | Shortest path | Cypher, GQL | No path search | Partial | Structure |
-| G19 | Lowest common ancestor | Tree SQL | No ancestor path intersection | Partial | Structure |
+| G19 | Lowest common ancestor | Tree SQL | No ancestor path intersection in TQL. `sheaf-vcs/src/lca.rs` is logical collision avoidance and is not an ancestor operator. | Partial | Structure |
 | G20 | Depth, leaf, branching evaluation | Tree SQL, `ltree` | No recursive depth walk | Partial | Structure |
 | G21 | Hierarchical rollup | Tree SQL, `CUBE` | No recursive rollup | Partial | Structure |
-| G22 | Acyclicity and invariant validation | Tree SQL | No cycle predicate over incidence | Partial | Executor |
+| G22 | Acyclicity and invariant validation | Tree SQL | No cycle predicate is wired to the query surface. `components::betti_zero` gives H0 components and `h1.rs` reports a cycle obstruction. | Partial | Executor |
 | G23 | PageRank and betweenness | Neo4j GDS | No iterative centrality operator | Partial | Executor |
 | G24 | Community detection (Louvain, label propagation) | Neo4j GDS | No clustering operator | Partial | Executor |
 | G25 | Window function (`ROW_NUMBER`, `RANK`, `LAG`, `LEAD`) | SQL, PostgreSQL | No window operator | Yes | Executor |
@@ -95,14 +99,14 @@ column is a property of that transformation.
 | G47 | `MERGE`, upsert, `ON CONFLICT` | SQL, Cypher | No update or conflict branch | Yes | Grammar |
 | G48 | Hash, list, stream, collection mutation | Redis, Valkey, ScyllaDB | No collection type and no mutation | No | Storage |
 | G49 | Label morph (`SET`, `REMOVE` labels) | Neo4j | No label set and no update | Yes | Grammar |
-| G50 | Declarative range, hash, or time partition | PostgreSQL, ScyllaDB, QuestDB | BCSF domains are physical cache splits | Yes | Grammar |
+| G50 | Declarative range, hash, or time partition | PostgreSQL, ScyllaDB, QuestDB | No declarative partition clause in TQL. Physical partition exists in `SegmentSet`, `FiberDomain`, and the `PartitionIndex` B+ tree. | Yes | Grammar |
 | G51 | TTL and retention policy | Redis, ScyllaDB, InfluxDB | No expiry field and no sweeper | No | Storage |
 | G52 | System versioning and time travel (`AS OF`) | MariaDB | No row history and no version predicate | No | Storage |
 | G53 | Continuous aggregate and materialized view | TimescaleDB | No background rollup job | Yes | Executor |
 | G54 | Sorted-set write (`ZADD`, `ZUNIONSTORE`, `ZREMRANGEBYSCORE`) | Redis, Valkey | No sorted structure and no mutation | No | Storage |
 | G55 | Set algebra store (`SINTERSTORE`, `SUNIONSTORE`, `SDIFFSTORE`) | Redis, Valkey | Read set algebra exists, write-back does not | Yes | Grammar |
 | G56 | Distributed mutex (`SET NX EX`) | Valkey | No lock primitive | No | Out of scope |
-| G57 | Cluster routing, hash slot, token ring pagination | Redis, Valkey, ScyllaDB | Single-node engine, no ring | Partial | Out of scope |
+| G57 | Cluster routing, hash slot, token ring pagination | Redis, Valkey, ScyllaDB | The TQL query surface has no cross-shard router. The combined branch has a partition index, a shard cover, gluing consensus, and replication frames. | Partial | Out of scope |
 | G58 | Out-of-order ingestion to chronological order | QuestDB | Append works, chronological order does not | Yes | Executor |
 
 The table has 58 rows. Row G03 is a composite of G01 and G02. Row G11 is a
