@@ -35,23 +35,17 @@ impl Parser {
             self.bump();
             let e = self.parse_or()?;
             self.eat(&Tok::RParen, "')'")?;
-            return Ok(e);
+            // A parenthesized scalar expression can carry a comparison or an
+            // IS NULL test after the closing parenthesis, for example
+            // `(a + b) > c` (G09, G10, G12).
+            return match e {
+                Expr::Rich(inner) => {
+                    Ok(Expr::Rich(Box::new(self.parse_predicate_tail(*inner)?)))
+                }
+                other => Ok(other),
+            };
         }
-        let path = self.parse_path()?;
-        let op = match self.peek() {
-            Some(s) => match &s.tok {
-                Tok::Eq => CmpOp::Eq,
-                Tok::Ne => CmpOp::Ne,
-                Tok::Gt => CmpOp::Gt,
-                Tok::Lt => CmpOp::Lt,
-                Tok::Ge => CmpOp::Ge,
-                Tok::Le => CmpOp::Le,
-                _ => return self.err("comparison operator (==, !=, >, <, >=, <=)"),
-            },
-            None => return self.err("comparison operator (==, !=, >, <, >=, <=)"),
-        };
-        self.bump();
-        let lit = self.eat_lit()?;
-        Ok(Expr::Cmp { path, op, lit })
+        let predicate = self.parse_predicate()?;
+        Ok(Expr::Rich(Box::new(predicate)))
     }
 }
