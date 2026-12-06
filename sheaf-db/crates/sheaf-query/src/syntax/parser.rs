@@ -391,6 +391,61 @@ impl Parser {
             }
         }
         self.eat(&Tok::RBrace, "'}'")?;
+        // ORDER BY and LIMIT follow the emit block (G01, G02, G03, G58).
+        // The parser keeps them as query fields. The executor applies them to
+        // the finished row set, so the scan order does not change.
+        let mut order_by: Vec<(Vec<String>, bool)> = Vec::new();
+        if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "ORDER")) {
+            self.bump();
+            self.eat_kw("BY")?;
+            loop {
+                let path = self.parse_path()?;
+                let ascending = match self.peek().map(|s| &s.tok) {
+                    Some(s) if is_kw(s, "DESC") => {
+                        self.bump();
+                        false
+                    }
+                    Some(s) if is_kw(s, "ASC") => {
+                        self.bump();
+                        true
+                    }
+                    _ => true,
+                };
+                order_by.push((path, ascending));
+                if matches!(self.peek().map(|s| &s.tok), Some(Tok::Comma)) {
+                    self.bump();
+                } else {
+                    break;
+                }
+            }
+        }
+        let limit = if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "LIMIT")) {
+            self.bump();
+            let count = match self.peek().map(|s| &s.tok) {
+                Some(Tok::Int(v)) if *v >= 0 => {
+                    let n = *v as usize;
+                    self.bump();
+                    n
+                }
+                _ => return self.err("a nonnegative LIMIT count"),
+            };
+            let offset = if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "OFFSET")) {
+                self.bump();
+                match self.peek().map(|s| &s.tok) {
+                    Some(Tok::Int(v)) if *v >= 0 => {
+                        let n = *v as usize;
+                        self.bump();
+                        n
+                    }
+                    _ => return self.err("a nonnegative OFFSET count"),
+                }
+            } else {
+                0
+            };
+            Some((offset, count))
+        } else {
+            None
+        };
         self.eat(&Tok::Semi, "';'")?;
         Ok(Stmt::Query(Query {
             hyper_var,
@@ -401,6 +456,8 @@ impl Parser {
             group_by,
             solve: SolveParams { regularization, max_iterations: max_iterations.max(0) as usize, energy_threshold },
             emit,
+            order_by,
+            limit,
         }))
     }
 
