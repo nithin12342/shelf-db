@@ -301,8 +301,10 @@ fn main() {
             continue;
         }
         if let Some(e) = &query.where_clause {
-            if !eval_expr(&env, e) {
-                continue;
+            match eval_expr(&env, e) {
+                Ok(true) => {}
+                Ok(false) => continue,
+                Err(err) => panic!("unsupported: {err}"),
             }
         }
         matched.push((cell, env, face_ids));
@@ -369,6 +371,10 @@ fn main() {
             EmitItem::CohomologyState => payload.push((
                 "COHOMOLOGY_STATE".to_string(),
                 CohomologyState::certify(res.energy, query.solve.energy_threshold).as_str().to_string(),
+            )),
+            EmitItem::Expr(_) => payload.push((
+                "UNSUPPORTED.EXPR".to_string(),
+                "scalar expression emit is not supported by this benchmark binary".to_string(),
             )),
             EmitItem::Aggregate(kind, path) => payload.push((
                 format!("UNSUPPORTED.{kind:?}.{}", path.join(".")),
