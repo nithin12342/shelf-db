@@ -658,3 +658,43 @@ query_language_scope:
       command: "sheaf-app tql-file <program>"
       result: "columns h.time and p.sym_id, rows [[7, 7]], ok true"
       rejected: "sheaf-app sql \"SELECT 1\" returns unknown command or argument: sql"
+
+query_surface_extension:
+  timestamp_local: "2026-12-06_18-35-37 +05:30"
+  remote: "origin https://github.com/nithin12342/shelf-db.git"
+  branch: combined-stack-feature-improvement
+  base_commit: fcd58fa0e74ed7dcb33ab1d4a089732cffc16a39
+  status: implemented
+  closes: [G04, G06, G09, G10, G12]
+  partial: [G08, G11, G34, G44]
+  still_open: [G05, G42]
+  statements:
+    - "The grammar accepts a scalar expression tree: path, literal, NULL, comparison, arithmetic, IS [NOT] NULL, [NOT] LIKE, and [NOT] ILIKE."
+    - "The left side of a comparison can be a field path, so a field-to-field compare is legal."
+    - "EMIT SECTION accepts an expression item. The column name is exprN when the item is not a bare path."
+    - "HAVING follows the EMIT block and filters a finished group row."
+    - "COUNT(DISTINCT x), MEDIAN(x), STDDEV(x), and QUANTILE(x, q) are aggregate states."
+    - "QUANTILE uses linear interpolation, the PostgreSQL percentile_cont definition."
+    - "STDDEV is the sample standard deviation with divisor n minus 1."
+  files:
+    grammar: [syntax/ast.rs, syntax/lexer.rs, syntax/parser.rs, syntax/expr_parser.rs, syntax/expr_arith.rs, syntax/emit_parser.rs]
+    validation: [ir/validator.rs, ir/optimizer.rs]
+    executor: [exec/expr_map.rs, exec/acc.rs, exec/fold.rs, exec/string_pred.rs, tql_eval.rs, topological.rs]
+  limits:
+    - "A scalar aggregate expression needs GROUP BY, because the fold starts on a group key or a bare aggregate item."
+    - "G08 regex is absent. LIKE with percent and underscore is present."
+    - "G11 has arithmetic but no named DATE_BIN or xbar function."
+    - "G34 has MEDIAN, STDDEV, and QUANTILE but no $bucketAuto."
+    - "G44 has expression projection but no SELECT star or EXCLUDE."
+    - "G05 needs the window operator. G42 needs a similarity function."
+  verification:
+    equivalence:
+      engine: "SQLite 3.44.4 shell at C:/Program Files (x86)/Android/android-sdk/platform-tools/sqlite3.exe"
+      dataset: "results/trilateral_same_env_2026-11-29_18-07-30/data_clean: 100 customer, 400 orders, 800 lineitem rows"
+      command: "cargo test -p sheaf-app --test t_sqlite_equivalence"
+      result: "9 passed, 0 failed"
+      compared: "49 rows and 110 fields"
+    mechanism_tests:
+      scalar_expr: {command: "cargo test -p sheaf-app --test t_scalar_expr", result: "8 passed"}
+      having_agg: {command: "cargo test -p sheaf-app --test t_having_agg", result: "8 passed"}
+    workspace: {command: "cargo test --workspace", result: "pass, 0 failed"}
