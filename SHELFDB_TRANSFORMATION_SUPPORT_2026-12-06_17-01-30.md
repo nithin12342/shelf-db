@@ -88,10 +88,10 @@ Every rewrite parses on the active engine and has a test.
 | R6 | `SELECT DISTINCT` | `GROUP BY` all emitted fields | SQL, Redis `SADD` set | `tql_gap_execution` TH-08 |
 | R7 | `HAVING key == v` | `WHERE key == v` | SQL | `tql_viewpoint_rewrites` having_key |
 | R8 | `UNION ALL` same type | `WHERE (p1) OR (p2)` | SQL, Redis `SUNIONSTORE` read | `tql_viewpoint_rewrites` union_all |
-| R9 | `INTERSECT` same type | `WHERE (p1) AND (p2)` | SQL, Redis `SINTERSTORE` read | `tql_viewpoint_rewrites` derivation |
-| R10 | `EXCEPT` same type | `WHERE (p1) AND NOT (p2)` | SQL, Redis `SDIFFSTORE` read | `tql_viewpoint_rewrites` derivation |
-| R11 | Score band (`ZRANGEBYSCORE`) | `WHERE score >= lo AND score <= hi` | Redis, Valkey | `tql_gap_execution` KDB-02 shape |
-| R12 | Lexicographic band (`ZRANGEBYLEX`) | `WHERE key >= "[appl" AND key < "[appm"` | Valkey | `tql_viewpoint_rewrites` prefix_like shape |
+| R9 | `INTERSECT` same type | `WHERE p1 AND p2` | SQL, Redis `SINTERSTORE` read | `tql_transformation_rewrites` intersect |
+| R10 | `EXCEPT` same type | `WHERE p1 AND NOT p2` | SQL, Redis `SDIFFSTORE` read | `tql_transformation_rewrites` except |
+| R11 | Score band (`ZRANGEBYSCORE`) | `WHERE score >= lo AND score < hi_plus_1` | Redis, Valkey | `tql_transformation_rewrites` score band |
+| R12 | Lexicographic band (`ZRANGEBYLEX`) | `WHERE key >= "p" AND key < "q"` | Valkey | `tql_transformation_rewrites` lexicographic band |
 | R13 | Latest state (`LATEST ON`, `ZREVRANGE ... 0 0`) | `GROUP BY k EMIT { k, LAST(t) }` | QuestDB, Redis | `tql_gap_execution` TSBS-01 |
 | R14 | Star join (fact plus dimensions) | `OVER (d1:D1, ..., dn:Dn)` | SQL, Neo4j | `tql_gap_execution` TH-10 |
 
@@ -153,6 +153,7 @@ cannot express them with a table scan.
 - Tests:
   - `cargo test -p sheaf-app --test tql_gap_execution` gives `9 passed`.
   - `cargo test -p sheaf-app --test tql_viewpoint_rewrites` gives `5 passed`.
+  - `cargo test -p sheaf-app --test tql_transformation_rewrites` gives `4 passed`.
 - Grammar anchors: `Lexer::KEYWORDS` has no `ORDER`, `LIMIT`, `DISTINCT`, `LIKE`, `IN`, `HAVING`. `parse_unary` reads one path, one operator, one literal.
 
 ---
