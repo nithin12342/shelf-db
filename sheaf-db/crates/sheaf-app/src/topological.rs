@@ -1,5 +1,6 @@
 //! Execute complete Topological Query Language (TQL) programs in local typed maps.
 //! Boundaries retain the legacy two-level scope and insertion-order parity signs.
+use crate::exec::order_by;
 use crate::model::{BinaryOp, ExecutionStats, Expr, QueryOutput, Result, Row, Value};
 use sheaf_native::hypercell::{self, CsrCoboundary};
 use sheaf_query::ir::validator::validate_program;
@@ -484,7 +485,9 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
     let aggregating = !query.group_by.is_empty()
         || emitted.iter().any(|item| matches!(item, ast::EmitItem::Aggregate(..)));
     if aggregating {
-        return aggregate(&local, query, &emitted, filter.as_ref(), out, start);
+        let mut folded = aggregate(&local, query, &emitted, filter.as_ref(), out, start)?;
+        order_by::apply(&mut folded, &query.order_by, query.limit)?;
+        return Ok(folded);
     }
     let backend = if sheaf_native::native_kernel_linked() { "native C++" } else { "Rust fallback" };
     out.plan.push(format!("{backend}: typed local scan, ordered boundary match, WHERE, compact CSR, shifted conjugate gradient, EMIT"));
@@ -533,6 +536,7 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
         out.rows.push(values);
     }
     out.stats = ExecutionStats { output_rows: out.rows.len(), elapsed_us: start.elapsed().as_micros(), ..out.stats };
+    order_by::apply(&mut out, &query.order_by, query.limit)?;
     Ok(out)
 }
 
