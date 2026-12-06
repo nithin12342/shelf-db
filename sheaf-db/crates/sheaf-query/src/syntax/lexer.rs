@@ -26,6 +26,10 @@ pub enum Tok {
     Semi,
     Dot,
     Arrow, // ->
+    Plus,
+    Minus,
+    Star,
+    Slash,
     Eq,
     Ne,
     Gt,
@@ -54,6 +58,7 @@ const KEYWORDS: &[&str] = &[
     "INSERT", "DISCRETE", "CONTINUOUS", "OVER", "BOUNDARY", "MATCH", "WHERE", "OR", "NOT",
     "RESTRICT", "TO", "SOLVE", "HARMONIC", "EMIT", "SECTION", "GROUP", "BY",
     "ORDER", "LIMIT", "OFFSET", "ASC", "DESC",
+    "NULL", "IS", "LIKE", "ILIKE", "HAVING", "DISTINCT",
 ];
 
 pub fn lex(src: &str) -> Result<Vec<Spanned>, LexError> {
@@ -150,6 +155,21 @@ pub fn lex(src: &str) -> Result<Vec<Spanned>, LexError> {
                 i += 2;
                 col += 2;
             }
+            '+' => {
+                out.push(Spanned { tok: Tok::Plus, span: here(line, col) });
+                i += 1;
+                col += 1;
+            }
+            '*' => {
+                out.push(Spanned { tok: Tok::Star, span: here(line, col) });
+                i += 1;
+                col += 1;
+            }
+            '/' => {
+                out.push(Spanned { tok: Tok::Slash, span: here(line, col) });
+                i += 1;
+                col += 1;
+            }
             '>' => {
                 out.push(Spanned { tok: Tok::Gt, span: here(line, col) });
                 i += 1;
@@ -214,6 +234,13 @@ pub fn lex(src: &str) -> Result<Vec<Spanned>, LexError> {
                 col += j - i;
                 i = j;
                 out.push(Spanned { tok, span: here(line, start_col) });
+            }
+            // A minus sign before a digit is part of the numeric literal above.
+            // A minus sign anywhere else is the subtraction operator.
+            '-' => {
+                out.push(Spanned { tok: Tok::Minus, span: here(line, col) });
+                i += 1;
+                col += 1;
             }
             ch if ch.is_ascii_alphabetic() || ch == '_' => {
                 let start_col = col;
