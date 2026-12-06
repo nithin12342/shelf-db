@@ -623,9 +623,11 @@ query_language_scope:
     - "The row-form TQL path is removed with the relational executor. MATCH ROWS is not accepted."
     - "Arrow Flight remains and serves text rows from a TQL result."
     - "The framed ingress accepts the tql language only. Another language returns an explicit error."
+    - "ORDER BY and LIMIT run in `crates/sheaf-app/src/exec/order_by.rs` after the scan and after the aggregate fold. The sort is stable and the slice is exact."
   kept:
     executor: crates/sheaf-app/src/topological.rs
     expression_evaluator: crates/sheaf-app/src/tql_eval.rs
+    post_scan_operators: crates/sheaf-app/src/exec
     cli_commands: [tql, tql-file, serve]
     flight: crates/sheaf-app/src/flight
   removed_modules:
@@ -646,6 +648,9 @@ query_language_scope:
     feature_tests:
       command: "cargo test -p sheaf-app --features flight --test flight"
       result: "1 passed"
+    order_by_tests:
+      command: "cargo test -p sheaf-app --test t_order_by"
+      result: "3 passed"
     lint:
       command: "cargo clippy -p sheaf-app -p sheaf-trilateral -p sheaf-engine --all-targets -- -D warnings"
       result: "exit 0"
