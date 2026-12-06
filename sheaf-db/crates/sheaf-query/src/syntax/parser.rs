@@ -173,9 +173,13 @@ impl Parser {
                     self.bump();
                     Ok(Lit::Bool(v))
                 }
-                _ => self.err("literal (int, float, string, or bool)"),
+                Tok::Kw(k) if k == "NULL" => {
+                    self.bump();
+                    Ok(Lit::Null)
+                }
+                _ => self.err("literal (int, float, string, bool, or NULL)"),
             },
-            None => self.err("literal (int, float, string, or bool)"),
+            None => self.err("literal (int, float, string, bool, or NULL)"),
         }
     }
 
@@ -356,41 +360,15 @@ impl Parser {
         };
         self.eat_kw("EMIT")?;
         self.eat_kw("SECTION")?;
-        self.eat(&Tok::LBrace, "'{'")?;
-        let mut emit = Vec::new();
-        if !matches!(self.peek().map(|s| &s.tok), Some(Tok::RBrace)) {
-            loop {
-                match self.peek() {
-                    Some(s) => match &s.tok {
-                        Tok::Ident(v) if v == "SECTION_ENERGY" => {
-                            self.bump();
-                            emit.push(EmitItem::SectionEnergy);
-                        }
-                        Tok::Ident(v) if v == "COHOMOLOGY_STATE" => {
-                            self.bump();
-                            emit.push(EmitItem::CohomologyState);
-                        }
-                        Tok::Ident(v) if AggFn::from_name(v).is_some()
-                            && matches!(self.peek_next(), Some(Tok::LParen)) => {
-                            let func = AggFn::from_name(v).expect("aggregate name checked");
-                            self.bump();
-                            self.eat(&Tok::LParen, "'('")?;
-                            let path = self.parse_path()?;
-                            self.eat(&Tok::RParen, "')'")?;
-                            emit.push(EmitItem::Aggregate(func, path));
-                        }
-                        _ => emit.push(EmitItem::Field(self.parse_path()?)),
-                    },
-                    None => return self.err("emit item"),
-                }
-                if matches!(self.peek().map(|s| &s.tok), Some(Tok::Comma)) {
-                    self.bump();
-                } else {
-                    break;
-                }
-            }
-        }
-        self.eat(&Tok::RBrace, "'}'")?;
+        let emit = self.parse_emit_list()?;
+        // HAVING filters a finished group row (G04). It follows the emit block
+        // and is applied before ORDER BY and LIMIT.
+        let having = if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "HAVING")) {
+            self.bump();
+            Some(self.parse_or()?)
+        } else {
+            None
+        };
         // ORDER BY and LIMIT follow the emit block (G01, G02, G03, G58).
         // The parser keeps them as query fields. The executor applies them to
         // the finished row set, so the scan order does not change.
@@ -456,6 +434,7 @@ impl Parser {
             group_by,
             solve: SolveParams { regularization, max_iterations: max_iterations.max(0) as usize, energy_threshold },
             emit,
+            having,
             order_by,
             limit,
         }))
