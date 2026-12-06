@@ -155,7 +155,7 @@ pub fn resolve(relation: Option<&str>, name: &str, columns: &[String]) -> Result
     for (index, column) in columns.iter().enumerate() {
         let matches = match relation {
             Some(relation) => column == &format!("{relation}.{name}"),
-            None => column.rsplit('.').next() == Some(name),
+            None => column == name || column.rsplit('.').next() == Some(name),
         };
         if matches {
             if found.is_some() {
@@ -190,6 +190,7 @@ pub fn validate(expr: &Expr, columns: &[String]) -> Result<()> {
             Expr::Not(inner) | Expr::IsNull { expr: inner, .. } => {
                 visit(inner, columns, depth + 1)?
             }
+            Expr::Like { expr: inner, .. } => visit(inner, columns, depth + 1)?,
         }
         Ok(())
     }
@@ -234,6 +235,18 @@ fn eval_checked(expr: &Expr, columns: &[String], row: &Row) -> Result<Value> {
         Expr::IsNull { expr: inner, negated } => {
             let is_null = matches!(eval_checked(inner, columns, row)?, Value::Null);
             Ok(Value::Bool(is_null != *negated))
+        }
+        Expr::Like { expr: inner, pattern, negated, case_insensitive } => {
+            let value = eval_checked(inner, columns, row)?;
+            if matches!(value, Value::Null) {
+                return Ok(Value::Null);
+            }
+            let text = match value {
+                Value::Text(v) => v,
+                other => other.text(),
+            };
+            let matched = crate::exec::string_pred::like(&text, pattern, *case_insensitive);
+            Ok(Value::Bool(matched != *negated))
         }
         Expr::Binary { left, op, right } => {
             let left = eval_checked(left, columns, row)?;
