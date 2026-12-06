@@ -5,7 +5,7 @@
 use std::collections::HashMap;
 
 use super::tir::TirOp;
-use crate::syntax::ast::{CmpOp, Expr};
+use crate::syntax::ast::{CmpOp, Expr, RichExpr};
 use sheaf_core::poset::ordering::can_be_face;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -86,6 +86,30 @@ pub fn estimate_selectivity(expr: &Expr, stats: &HypercellStats) -> f64 {
                 CmpOp::Gt | CmpOp::Lt | CmpOp::Ge | CmpOp::Le => 0.3333,
             }
         }
+        Expr::Rich(inner) => rich_selectivity(inner, stats),
+    }
+}
+
+/// Estimate the selectivity of a scalar expression predicate. A comparison
+/// against a literal path uses the distinct-value count. Every other shape
+/// keeps the flat one-third estimate from the cost model.
+fn rich_selectivity(expr: &RichExpr, stats: &HypercellStats) -> f64 {
+    match expr {
+        RichExpr::Cmp { left, op, right: _ } => match (&**left, op) {
+            (RichExpr::Path(path), op) => {
+                let field = path.last().map(|s| s.as_str()).unwrap_or("");
+                let ndv = stats.distinct_values.get(field).copied().unwrap_or(10);
+                match op {
+                    CmpOp::Eq => 1.0 / (ndv as f64).max(1.0),
+                    CmpOp::Ne => 1.0 - (1.0 / (ndv as f64).max(1.0)),
+                    CmpOp::Gt | CmpOp::Lt | CmpOp::Ge | CmpOp::Le => 0.3333,
+                }
+            }
+            _ => 0.3333,
+        },
+        RichExpr::IsNull { .. } => 0.1,
+        RichExpr::Like { .. } => 0.1,
+        RichExpr::Path(_) | RichExpr::Literal(_) | RichExpr::Arith { .. } | RichExpr::Agg(..) => 0.3333,
     }
 }
 
