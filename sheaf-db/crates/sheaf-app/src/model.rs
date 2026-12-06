@@ -75,6 +75,14 @@ pub enum Expr {
         expr: Box<Expr>,
         negated: bool,
     },
+    /// A bounded substring test. `%` matches any run and `_` matches one
+    /// character. `case_insensitive` selects ILIKE (G08).
+    Like {
+        expr: Box<Expr>,
+        pattern: String,
+        negated: bool,
+        case_insensitive: bool,
+    },
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
