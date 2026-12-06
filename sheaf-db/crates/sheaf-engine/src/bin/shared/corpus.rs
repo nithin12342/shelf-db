@@ -139,6 +139,8 @@ pub fn malformed_corpus() -> Vec<BadCase> {
 pub fn lit_to_string(l: &Lit) -> String {
     match l {
         Lit::Int(v) => v.to_string(),
+        // A NULL has no text value. The TQL engine handles NULL semantics.
+        Lit::Null => "NULL".to_string(),
         Lit::Float(v) => {
             let mut s = format!("{:.6}", v);
             while s.contains('.') && s.ends_with('0') {
@@ -192,19 +194,27 @@ fn lit_cmp(path_val: &Lit, op: &CmpOp, lit: &Lit) -> bool {
     }
 }
 
-pub fn eval_expr(env: &HashMap<String, HashMap<String, Lit>>, e: &Expr) -> bool {
+pub fn eval_expr(
+    env: &HashMap<String, HashMap<String, Lit>>,
+    e: &Expr,
+) -> Result<bool, String> {
     match e {
-        Expr::And(a, b) => eval_expr(env, a) && eval_expr(env, b),
-        Expr::Or(a, b) => eval_expr(env, a) || eval_expr(env, b),
-        Expr::Not(x) => !eval_expr(env, x),
+        Expr::And(a, b) => Ok(eval_expr(env, a)? && eval_expr(env, b)?),
+        Expr::Or(a, b) => Ok(eval_expr(env, a)? || eval_expr(env, b)?),
+        Expr::Not(x) => Ok(!eval_expr(env, x)?),
+        // This corpus evaluator reads one path against one literal. A scalar
+        // expression tree is out of its scope, so report that fact.
+        Expr::Rich(_) => Err(
+            "unsupported: the direct-AST corpus evaluator cannot evaluate a scalar expression; use the TQL engine".to_string(),
+        ),
         Expr::Cmp { path, op, lit } => {
             if path.len() < 2 {
-                return false;
+                return Ok(false);
             }
-            match env.get(&path[0]).and_then(|m| m.get(&path[1])) {
+            Ok(match env.get(&path[0]).and_then(|m| m.get(&path[1])) {
                 Some(v) => lit_cmp(v, op, lit),
                 None => false,
-            }
+            })
         }
     }
 }
