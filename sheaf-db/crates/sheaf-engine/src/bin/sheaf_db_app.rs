@@ -55,6 +55,8 @@ fn lit_to_string(l: &Lit) -> String {
         Lit::Float(v) => format!("{:.6}", v),
         Lit::Str(v) => v.clone(),
         Lit::Bool(v) => v.to_string(),
+        // A NULL has no text value. The TQL engine handles NULL semantics.
+        Lit::Null => "NULL".to_string(),
     }
 }
 
@@ -70,16 +72,21 @@ fn cmp_numeric(op: &sheaf_query::syntax::ast::CmpOp, a: f64, b: f64) -> bool {
     }
 }
 
-fn eval_expr(env: &HashMap<String, HashMap<String, Lit>>, e: &Expr) -> bool {
+fn eval_expr(env: &HashMap<String, HashMap<String, Lit>>, e: &Expr) -> Result<bool, String> {
     match e {
-        Expr::And(a, b) => eval_expr(env, a) && eval_expr(env, b),
-        Expr::Or(a, b) => eval_expr(env, a) || eval_expr(env, b),
-        Expr::Not(x) => !eval_expr(env, x),
+        Expr::And(a, b) => Ok(eval_expr(env, a)? && eval_expr(env, b)?),
+        Expr::Or(a, b) => Ok(eval_expr(env, a)? || eval_expr(env, b)?),
+        Expr::Not(x) => Ok(!eval_expr(env, x)?),
+        // The direct-AST benchmark binary reads one path against one literal.
+        // A scalar expression tree is out of its scope, so report that fact.
+        Expr::Rich(_) => Err(
+            "unsupported: the direct-AST benchmark binary cannot evaluate a scalar expression; use the TQL engine".to_string(),
+        ),
         Expr::Cmp { path, op, lit } => {
             if path.len() < 2 {
-                return false;
+                return Ok(false);
             }
-            match env.get(&path[0]).and_then(|m| m.get(&path[1])) {
+            Ok(match env.get(&path[0]).and_then(|m| m.get(&path[1])) {
                 Some(v) => {
                     use sheaf_query::syntax::ast::CmpOp::*;
                     match op {
@@ -101,7 +108,7 @@ fn eval_expr(env: &HashMap<String, HashMap<String, Lit>>, e: &Expr) -> bool {
                     }
                 }
                 None => false,
-            }
+            })
         }
     }
 }
@@ -248,8 +255,13 @@ fn main() {
             }
             env.insert(query_ast.hyper_var.clone(), sec.discrete.iter().cloned().collect());
             if let Some(e) = &query_ast.where_clause {
-                if !eval_expr(&env, e) {
-                    continue;
+                match eval_expr(&env, e) {
+                    Ok(true) => {}
+                    Ok(false) => continue,
+                    Err(err) => {
+                        eprintln!("unsupported: {err}");
+                        std::process::exit(2);
+                    }
                 }
             }
             matched.push((sec.cell, env, sec.face_ids.clone()));
@@ -302,6 +314,14 @@ fn main() {
                 }
                 EmitItem::CohomologyState => {
                     payload.push(("COHOMOLOGY_STATE".to_string(), CohomologyState::certify(res.energy, query_ast.solve.energy_threshold).as_str().to_string()));
+                }
+                EmitItem::Expr(_) => {
+                    // This direct-AST benchmark binary reads field paths only.
+                    // Report the gap explicitly instead of a value.
+                    payload.push((
+                        "UNSUPPORTED.EXPR".to_string(),
+                        "scalar expression emit is not supported by this benchmark binary".to_string(),
+                    ));
                 }
                 EmitItem::Aggregate(kind, path) => {
                     // This direct-AST benchmark binary does not fold aggregates.
