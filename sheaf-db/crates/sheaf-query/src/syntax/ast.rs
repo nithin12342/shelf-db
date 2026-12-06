@@ -132,6 +132,11 @@ pub struct Query {
     pub group_by: Vec<Vec<String>>,
     pub solve: SolveParams,
     pub emit: Vec<EmitItem>,
+    /// Sort keys in declaration order. Each key is a dotted output path and an
+    /// ascending flag. An empty list keeps insertion order (G01, G03, G58).
+    pub order_by: Vec<(Vec<String>, bool)>,
+    /// Row window after the sort: (offset, count). None returns every row (G02).
+    pub limit: Option<(usize, usize)>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
