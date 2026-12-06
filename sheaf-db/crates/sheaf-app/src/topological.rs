@@ -1,7 +1,8 @@
 //! Execute complete Topological Query Language (TQL) programs in local typed maps.
 //! Boundaries retain the legacy two-level scope and insertion-order parity signs.
+use crate::exec::expr_map;
 use crate::exec::order_by;
-use crate::model::{BinaryOp, ExecutionStats, Expr, QueryOutput, Result, Row, Value};
+use crate::model::{ExecutionStats, Expr, QueryOutput, Result, Row, Value};
 use sheaf_native::hypercell::{self, CsrCoboundary};
 use sheaf_query::ir::validator::validate_program;
 use sheaf_query::syntax::{ast as ast, lexer::{lex, Spanned, Tok}, parser::Parser};
@@ -111,15 +112,10 @@ fn frontend(source: &str, limits: &Limits) -> Result<(ast::Program, FieldTypes)>
     Ok((program, fields))
 }
 
-fn literal(l: &ast::Lit) -> Value {
-    match l {
-        ast::Lit::Int(v) => Value::Int(*v), ast::Lit::Float(v) => Value::Float(*v),
-        ast::Lit::Str(v) => Value::Text(v.clone()), ast::Lit::Bool(v) => Value::Bool(*v),
-    }
-}
-
 fn typed_literal(l: &ast::Lit, ty: &str) -> bool {
     match (ty, l) {
+        // A NULL is valid for every declared field type (G12, M02).
+        (_, ast::Lit::Null) => true,
         ("string", ast::Lit::Str(_)) | ("bool", ast::Lit::Bool(_)) => true,
         ("f32" | "Float32", ast::Lit::Float(v)) => v.is_finite() && (*v as f32).is_finite(),
         ("f64" | "Float64", ast::Lit::Float(v)) => v.is_finite(),
@@ -136,19 +132,21 @@ fn typed_literal(l: &ast::Lit, ty: &str) -> bool {
     }
 }
 
-struct Cell<'a> {
-    typ: &'a str,
-    id: u64,
-    discrete: &'a [(String, ast::Lit)],
-    stalk: &'a [f32],
-    boundary: &'a [ast::CellRef],
+/// One stored cell read by the executor. The fields are crate-visible because
+/// the aggregate fold in `exec/fold.rs` reads the same cell.
+pub(crate) struct Cell<'a> {
+    pub(crate) typ: &'a str,
+    pub(crate) id: u64,
+    pub(crate) discrete: &'a [(String, ast::Lit)],
+    pub(crate) stalk: &'a [f32],
+    pub(crate) boundary: &'a [ast::CellRef],
 }
 
-struct Local<'a> {
-    types: HashMap<&'a str, &'a ast::CellDef>,
+pub(crate) struct Local<'a> {
+    pub(crate) types: HashMap<&'a str, &'a ast::CellDef>,
     morphs: HashMap<(&'a str, &'a str), &'a ast::MorphDef>,
-    cells: HashMap<u64, Cell<'a>>,
-    order: Vec<u64>,
+    pub(crate) cells: HashMap<u64, Cell<'a>>,
+    pub(crate) order: Vec<u64>,
 }
 
 impl<'a> Local<'a> {
@@ -220,7 +218,8 @@ impl<'a> Local<'a> {
                 return Err(format!("invalid discrete field {}.{name}", c.typ));
             }
         }
-        if seen.len() != declared.len() { return Err(format!("missing discrete fields on {}", c.typ)); }
+        // An absent field is a NULL value. The field type map already rejects
+        // a name that the DEFINE did not declare (G12, M02).
         if self.cells.len() >= max_cells { return Err(format!("cell limit of {max_cells} exceeded")); }
         if self.cells.contains_key(&c.id) { return Err(format!("duplicate cell identifier {}", c.id)); }
         self.order.push(c.id);
@@ -255,14 +254,14 @@ impl<'a> Local<'a> {
     }
 }
 
-fn column(path: &[String]) -> Result<Expr> {
+pub(crate) fn column(path: &[String]) -> Result<Expr> {
     if path.len() != 2 { return Err("field paths must have exactly two parts".into()); }
     Ok(Expr::Column { relation: Some(path[0].clone()), name: path[1].clone() })
 }
 
 /// The emitted column layout depends on the declared types, not on a cell
 /// instance. Build it once per program instead of once per matched cell.
-fn layout(local: &Local<'_>, query: &ast::Query) -> Result<Vec<String>> {
+pub(crate) fn layout(local: &Local<'_>, query: &ast::Query) -> Result<Vec<String>> {
     let mut columns = Vec::new();
     let mut push = |var: &str, typ: &str| -> Result<()> {
         for name in &local.definition(typ)?.discrete_fields {
@@ -277,13 +276,19 @@ fn layout(local: &Local<'_>, query: &ast::Query) -> Result<Vec<String>> {
 
 /// Build one row in the declared discrete-field order. The program text may
 /// list fields in any order, so read by name and not by position.
-fn values(local: &Local<'_>, query: &ast::Query, h: &Cell<'_>) -> Result<Row> {
+pub(crate) fn values(local: &Local<'_>, query: &ast::Query, h: &Cell<'_>) -> Result<Row> {
     let mut row = Row::new();
     let mut push = |typ: &str, cell: &Cell<'_>| -> Result<()> {
         for name in &local.definition(typ)?.discrete_fields {
-            let (_, value) = cell.discrete.iter().find(|(field, _)| field == name)
-                .ok_or_else(|| format!("missing discrete field {name}"))?;
-            row.push(literal(value));
+            // A field that the INSERT omits, or that the program writes as
+            // NULL, reads as Value::Null (G12, M02).
+            let value = cell
+                .discrete
+                .iter()
+                .find(|(field, _)| field == name)
+                .map(|(_, value)| expr_map::literal(value))
+                .unwrap_or(Value::Null);
+            row.push(value);
         }
         Ok(())
     };
@@ -296,18 +301,7 @@ fn values(local: &Local<'_>, query: &ast::Query, h: &Cell<'_>) -> Result<Row> {
 }
 
 fn expression(e: &ast::Expr) -> Result<Expr> {
-    let binary = |left, op, right| Expr::Binary { left: Box::new(left), op, right: Box::new(right) };
-    Ok(match e {
-        ast::Expr::And(a, b) => binary(expression(a)?, BinaryOp::And, expression(b)?),
-        ast::Expr::Or(a, b) => binary(expression(a)?, BinaryOp::Or, expression(b)?),
-        ast::Expr::Not(e) => Expr::Not(Box::new(expression(e)?)),
-        ast::Expr::Cmp { path, op, lit } => {
-            let op = match op { ast::CmpOp::Eq => BinaryOp::Eq, ast::CmpOp::Ne => BinaryOp::Ne,
-                ast::CmpOp::Gt => BinaryOp::Gt, ast::CmpOp::Lt => BinaryOp::Lt,
-                ast::CmpOp::Ge => BinaryOp::Ge, ast::CmpOp::Le => BinaryOp::Le };
-            binary(column(path)?, op, Expr::Literal(literal(lit)))
-        }
-    })
+    expr_map::predicate(e)
 }
 
 fn keep(q: &ast::Query, var: &str) -> bool {
@@ -325,105 +319,6 @@ pub fn execute(source: &str) -> Result<QueryOutput> {
 /// uses `execute` and its smaller limits.
 pub fn execute_bulk(source: &str) -> Result<QueryOutput> {
     execute_with(source, Limits::bulk())
-}
-
-fn numeric(value: &Value, what: &str) -> Result<f64> {
-    match value {
-        Value::Int(v) => Ok(*v as f64),
-        Value::Float(v) if v.is_finite() => Ok(*v),
-        _ => Err(format!("{what} requires a finite numeric value")),
-    }
-}
-
-/// One accumulator per aggregate emit item. SUM keeps an integer result while
-/// every input is an integer, so an integer column does not become a float.
-enum Acc {
-    Avg { sum: f64, count: u64 },
-    Sum { int: i64, float: f64, is_float: bool },
-    Min(Option<Value>),
-    Max(Option<Value>),
-    Count(u64),
-    Last(Value),
-}
-
-impl Acc {
-    fn new(function: ast::AggFn) -> Self {
-        match function {
-            ast::AggFn::Avg => Self::Avg { sum: 0.0, count: 0 },
-            ast::AggFn::Sum => Self::Sum { int: 0, float: 0.0, is_float: false },
-            ast::AggFn::Min => Self::Min(None),
-            ast::AggFn::Max => Self::Max(None),
-            ast::AggFn::Count => Self::Count(0),
-            ast::AggFn::Last => Self::Last(Value::Null),
-        }
-    }
-
-    fn add(&mut self, value: Value) -> Result<()> {
-        match self {
-            Self::Avg { sum, count } => {
-                *sum += numeric(&value, "AVG")?;
-                *count = count.checked_add(1).ok_or("AVG count overflow")?;
-            }
-            Self::Sum { int, float, is_float } => match (&value, *is_float) {
-                (Value::Int(v), false) => {
-                    *int = int.checked_add(*v).ok_or("SUM integer overflow")?;
-                }
-                _ => {
-                    if !*is_float {
-                        *float = *int as f64;
-                        *is_float = true;
-                    }
-                    *float += numeric(&value, "SUM")?;
-                }
-            },
-            Self::Min(best) => {
-                let replace = match best {
-                    None => true,
-                    Some(old) => crate::tql_eval::value::compare(&value, old)? == std::cmp::Ordering::Less,
-                };
-                if replace { *best = Some(value); }
-            }
-            Self::Max(best) => {
-                let replace = match best {
-                    None => true,
-                    Some(old) => crate::tql_eval::value::compare(&value, old)? == std::cmp::Ordering::Greater,
-                };
-                if replace { *best = Some(value); }
-            }
-            Self::Count(count) => {
-                if !matches!(value, Value::Null) {
-                    *count = count.checked_add(1).ok_or("COUNT overflow")?;
-                }
-            }
-            Self::Last(slot) => *slot = value,
-        }
-        Ok(())
-    }
-
-    fn finish(self) -> Value {
-        match self {
-            Self::Avg { sum, count } => {
-                if count == 0 { Value::Null } else { Value::Float(sum / count as f64) }
-            }
-            Self::Sum { int, float, is_float } => {
-                if is_float { Value::Float(float) } else { Value::Int(int) }
-            }
-            Self::Min(value) | Self::Max(value) => value.unwrap_or(Value::Null),
-            Self::Count(count) => Value::Int(count as i64),
-            Self::Last(value) => value,
-        }
-    }
-
-    fn function(&self) -> ast::AggFn {
-        match self {
-            Self::Avg { .. } => ast::AggFn::Avg,
-            Self::Sum { .. } => ast::AggFn::Sum,
-            Self::Min(_) => ast::AggFn::Min,
-            Self::Max(_) => ast::AggFn::Max,
-            Self::Count(_) => ast::AggFn::Count,
-            Self::Last(_) => ast::AggFn::Last,
-        }
-    }
 }
 
 pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
@@ -463,7 +358,11 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
         return Err("SOLVE requires finite nonnegative parameters".into());
     }
     let filter = query.where_clause.as_ref().map(expression).transpose()?;
+    // HAVING is lowered with the same walker. It reads the finished group row
+    // that the fold builds (G04).
+    let having = query.having.as_ref().map(expression).transpose()?;
     let mut emitted = Vec::new();
+    let mut expr_index = 0usize;
     for item in &query.emit {
         let name = match item {
             ast::EmitItem::Field(path) => {
@@ -474,7 +373,14 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
             ast::EmitItem::Aggregate(function, path) => {
                 column(path)?;
                 if !keep(query, &path[0]) { continue; }
-                format!("{}({})", function.name(), path.join("."))
+                function.column_name(path)
+            }
+            ast::EmitItem::Expr(expr) => {
+                // Validate the expression against the declared row layout.
+                let _ = expr_map::predicate(expr)?;
+                let name = format!("expr{expr_index}");
+                expr_index += 1;
+                name
             }
             ast::EmitItem::SectionEnergy => "SECTION_ENERGY".into(),
             ast::EmitItem::CohomologyState => "COHOMOLOGY_STATE".into(),
@@ -484,8 +390,19 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
     }
     let aggregating = !query.group_by.is_empty()
         || emitted.iter().any(|item| matches!(item, ast::EmitItem::Aggregate(..)));
+    if !aggregating && query.having.is_some() {
+        return Err("HAVING requires GROUP BY or an aggregate".into());
+    }
     if aggregating {
-        let mut folded = aggregate(&local, query, &emitted, filter.as_ref(), out, start)?;
+        let mut folded = crate::exec::fold::aggregate(
+            &local,
+            query,
+            &emitted,
+            filter.as_ref(),
+            having.as_ref(),
+            out,
+            start,
+        )?;
         order_by::apply(&mut folded, &query.order_by, query.limit)?;
         return Ok(folded);
     }
@@ -518,6 +435,9 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
         for item in &emitted {
             values.push(match item {
                 ast::EmitItem::Field(path) => crate::tql_eval::eval(&column(path)?, &columns, &row)?,
+                ast::EmitItem::Expr(expr) => {
+                    crate::tql_eval::eval(&expr_map::predicate(expr)?, &columns, &row)?
+                }
                 ast::EmitItem::SectionEnergy => Value::Float(result.energy as f64),
                 ast::EmitItem::CohomologyState => Value::Text(state.into()),
                 ast::EmitItem::Aggregate(..) => unreachable!("aggregate emit selects the fold path"),
@@ -537,95 +457,5 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
     }
     out.stats = ExecutionStats { output_rows: out.rows.len(), elapsed_us: start.elapsed().as_micros(), ..out.stats };
     order_by::apply(&mut out, &query.order_by, query.limit)?;
-    Ok(out)
-}
-
-/// Fold matched sections into groups. The harmonic solve is not executed
-/// because no emitted column reads its energy or solved stalk.
-fn aggregate(
-    local: &Local<'_>,
-    query: &ast::Query,
-    emitted: &[&ast::EmitItem],
-    filter: Option<&crate::model::Expr>,
-    mut out: QueryOutput,
-    start: Instant,
-) -> Result<QueryOutput> {
-    let specs: Vec<ast::AggFn> = emitted.iter().filter_map(|item| match item {
-        ast::EmitItem::Aggregate(function, _) => Some(*function),
-        _ => None,
-    }).collect();
-    let mut groups: Vec<(Vec<Value>, Vec<Acc>)> = Vec::new();
-    let mut lookup: HashMap<u64, Vec<usize>> = HashMap::new();
-    let mut output_bytes = 0usize;
-    let columns = layout(local, query)?;
-    for id in &local.order {
-        let h = local.cells.get(id).ok_or("missing local cell")?;
-        if h.typ != query.hyper_type { continue; }
-        out.stats.scanned_rows += 1;
-        if h.boundary.len() != query.overs.len() || h.boundary.iter().zip(&query.overs).any(|(f, (_, t))| &f.type_name != t) { continue; }
-        let row = values(local, query, h)?;
-        if let Some(e) = filter {
-            if !matches!(crate::tql_eval::eval(e, &columns, &row)?, Value::Bool(true)) { continue; }
-        }
-        out.stats.candidate_rows += 1;
-        let mut key = Vec::new();
-        for path in &query.group_by {
-            key.push(crate::tql_eval::eval(&column(path)?, &columns, &row)?);
-        }
-        let hash = crate::tql_eval::value::hash(&key)?;
-        let mut found = None;
-        if let Some(bucket) = lookup.get(&hash) {
-            for &index in bucket {
-                if crate::tql_eval::value::same(&groups[index].0, &key)? { found = Some(index); break; }
-            }
-        }
-        let index = match found {
-            Some(index) => index,
-            None => {
-                let index = groups.len();
-                groups.push((key, specs.iter().map(|f| Acc::new(*f)).collect()));
-                lookup.entry(hash).or_default().push(index);
-                index
-            }
-        };
-        let mut next = 0usize;
-        for item in emitted {
-            if let ast::EmitItem::Aggregate(_, path) = item {
-                let value = crate::tql_eval::eval(&column(path)?, &columns, &row)?;
-                groups[index].1[next].add(value)?;
-                next += 1;
-            }
-        }
-    }
-    out.plan.push(format!(
-        "Rust aggregate fold: typed local scan, ordered boundary match, WHERE, GROUP BY ({} keys), EMIT. The harmonic solve is not executed because the aggregate projection does not use its output.",
-        query.group_by.len()
-    ));
-    out.plan.push(format!("cells={}, group_rows={}, aggregate_items={}", local.cells.len(), groups.len(), specs.len()));
-    for (key, states) in groups {
-        let mut values = Row::new();
-        let mut states = states.into_iter();
-        for item in emitted {
-            match item {
-                ast::EmitItem::Field(path) => {
-                    let position = query.group_by.iter().position(|g| g == path)
-                        .ok_or("grouped emit field is not a group key")?;
-                    values.push(key[position].clone());
-                }
-                ast::EmitItem::Aggregate(function, _) => {
-                    let state = states.next().ok_or("missing aggregate state")?;
-                    if state.function() != *function { return Err("aggregate state order mismatch".into()); }
-                    values.push(state.finish());
-                }
-                ast::EmitItem::SectionEnergy | ast::EmitItem::CohomologyState => {
-                    return Err("aggregate mode cannot emit solve output".into());
-                }
-            }
-        }
-        output_bytes += values.iter().map(Value::bytes).sum::<usize>();
-        if output_bytes > 8 * 1024 * 1024 { return Err("topological output limit exceeded".into()); }
-        out.rows.push(values);
-    }
-    out.stats = ExecutionStats { output_rows: out.rows.len(), elapsed_us: start.elapsed().as_micros(), ..out.stats };
     Ok(out)
 }
