@@ -12,6 +12,10 @@ The answer is short. The 58 gaps collapse to 25 mechanisms. The plan adds one
 new module and one new test file for each mechanism. Each phase ends at a
 passing test gate. No phase changes the BCSF discrete slab from 16 bytes.
 
+Correction. `SHELFDB_ARCHITECTURE_CORRECTIONS_2026-12-06_17-53-56.md` corrects
+seven claims. The mechanisms M09, M21, and M25 below carry the corrected
+scope text. The phase order does not change.
+
 ---
 
 ## 1. Guardrails
@@ -210,7 +214,9 @@ reports `unsupported` and does not fake a hash ring.
 - Goal: walk incidence beyond one hop.
 - Structure: relax `Local::load` to allow a hypercell to reference another
   hypercell. The BCSF boundary already stores cell ids, so the format does not
-  change.
+  change. The graded poset (`poset/cell.rs`, `poset/ordering.rs`) and the
+  virtual codim-1 faces (`poset/incidence.rs`) already support the math. The
+  change is in the executor gate only.
 - AST: add `Stmt::Path { from, edge, to, min, max }` and a recursive `MATCH`
   form.
 - Parser: `MATCH PATH p = (a)-[e*1..N]->(b)`.
@@ -347,6 +353,9 @@ reports `unsupported` and does not fake a hash ring.
   column and a range, hash, or time rule.
 - Storage: `storage/partition_spec.rs` maps a partition value to a segment.
   This is a logical partition over the physical segments in `catalog.rs`.
+  The physical layers already exist: `SegmentSet` in
+  `bcsf/segment/sharding.rs`, `FiberDomain` in `bcsf/fiber_domain.rs`, and the
+  `PartitionIndex` B+ tree in `sheaf-runtime/src/nerve_partition_map.rs`.
 - Executor: a `WHERE` on the partition column reads only the named segments.
 - Test gate: 4 segments by day. Assert a one-day filter reads 1 segment and
   returns the stated rows. Assert a full scan reads 4 segments.
@@ -431,7 +440,9 @@ reports `unsupported` and does not fake a hash ring.
 - Gap rows: G56, G57.
 - Goal: state the limit and refuse the operation.
 - Behavior: a `SET NX EX`, a hash-slot tag, and a token-ring page return
-  `unsupported` with the cause `single-node engine, no distribution layer`.
+  `unsupported` with the cause `the TQL query surface has no cross-shard router`.
+  The combined branch has a partition index, a shard cover, gluing consensus,
+  and replication frames. They are not wired to `topological::execute_with`.
 - Test gate: `t_distribution.rs` asserts the error text and asserts that
   `affected == 0` and `rows` is empty.
 - Exit: the refusal is explicit. No fake lock and no fake ring.
