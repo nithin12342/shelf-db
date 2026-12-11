@@ -34,8 +34,8 @@ Table 2 answers this question: which document names the TPC-C case. Rows are doc
 |---|---|---|
 | `attached_bundle_review_2026-11-28_14-19-54/docs/benchbase-main__benchbase-main_README.md` | Benchmark list | TPC-C |
 | `attached_bundle_review_2026-11-28_14-19-54/docs/benchbase-main__benchbase-main_README.md` | Quickstart | `tpcc` execution with `sample_tpcc_config.xml` |
-| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Problem 1 | Durable single-row write, not TPC-C |
-| `BENCHMARK_SOURCES.md` | Row 1 | TPC-C link for MariaDB |
+| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Problem 1 | Durable single-row write, not TPC-C |
+| `docs/reports/BENCHMARK_SOURCES.md` | Row 1 | TPC-C link for MariaDB |
 
 The specific case is the `tpcc` benchmark named by BenchBase. The approved documents give no TPC-C result number for MariaDB and no TPC-C result number for ShelfDB. The durable single-row write in the five problem workloads is a different case. Do not use it as a TPC-C result.
 
