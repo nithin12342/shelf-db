@@ -19,9 +19,9 @@ Table 1 answers this question: which source defines the benchmark and the data. 
 | Source name | Link | Use |
 |---|---|---|
 | YCSB tool | `https://github.com/brianfrankcooper/YCSB` | Original benchmark source for the ScyllaDB row |
-| Benchmark sources | Local file `BENCHMARK_SOURCES.md` | Links YCSB to `results/scylladb.json` |
-| Dataset list | Local file `DATASETS.md` | Names the local YCSB source directory |
-| Widening report | Local file `BENCHMARK_WIDENING_REPORT.md` | Names the six workloads and the metric shape |
+| Benchmark sources | Local file `docs/reports/BENCHMARK_SOURCES.md` | Links YCSB to `results/scylladb.json` |
+| Dataset list | Local file `docs/design/DATASETS.md` | Names the local YCSB source directory |
+| Widening report | Local file `docs/reports/BENCHMARK_WIDENING_REPORT.md` | Names the six workloads and the metric shape |
 
 ## 3. Data set and subset
 
@@ -42,10 +42,10 @@ Table 3 answers this question: where the exact cases live. Rows are documents. C
 
 | Document path | Section | Specific cases |
 |---|---|---|
-| `BENCHMARK_WIDENING_REPORT.md` | Section 2, YCSB row, and section 3, phase 1b | Workloads A, B, C, D, E, and F |
-| `DATASETS.md` | Row 3 | YCSB suite source and local directory |
+| `docs/reports/BENCHMARK_WIDENING_REPORT.md` | Section 2, YCSB row, and section 3, phase 1b | Workloads A, B, C, D, E, and F |
+| `docs/design/DATASETS.md` | Row 3 | YCSB suite source and local directory |
 | `recursive test/DATASETS_2026-11-22_15-04-04.md` | Section 2 | YCSB source as a benchmark tool |
-| `BENCHMARK_SOURCES.md` | Row 7 | Wide-column ScyllaDB mapped to YCSB |
+| `docs/reports/BENCHMARK_SOURCES.md` | Row 7 | Wide-column ScyllaDB mapped to YCSB |
 
 The documents give workload names only. They do not give the property text for workloads A to F. Do not copy property text from the tool source into a result claim.
 
@@ -64,7 +64,7 @@ Table 4 answers this question: which image the run uses. Rows are image facts. C
 | Database image name | `scylladb/scylla:latest` |
 | Pull command | `docker pull scylladb/scylla:latest` |
 | Tool source step | Extract `nosql_ycsb/ycsb-0.17.0.tar.gz` from the attached bundle |
-| Historical image versions | 3.0.8 in `RUNTIME_COMPARISON.md`, 6.2 in other result documents |
+| Historical image versions | 3.0.8 in `docs/reports/RUNTIME_COMPARISON.md`, 6.2 in other result documents |
 | Native Windows build | None recorded. Use Docker. |
 
 Start Docker Desktop and make sure that `docker info` reports a Linux server. Pull one image. Extract only the named YCSB archive. Do not pull another image while the container runs.
@@ -110,9 +110,9 @@ Table 6 answers this question: which files hold the recorded evidence. Rows are 
 
 | File path | Claim |
 |---|---|
-| `BENCHMARK_SOURCES.md` | YCSB link and `results/scylladb.json` mapping |
-| `DATASETS.md` | Local YCSB source directory and size |
-| `BENCHMARK_WIDENING_REPORT.md` | Workload names A to F and the metric shape |
+| `docs/reports/BENCHMARK_SOURCES.md` | YCSB link and `results/scylladb.json` mapping |
+| `docs/design/DATASETS.md` | Local YCSB source directory and size |
+| `docs/reports/BENCHMARK_WIDENING_REPORT.md` | Workload names A to F and the metric shape |
 | `sheaf-db/tests/e2e/realtime_bench/results/scylladb.json` | Recorded ScyllaDB KV and slice metrics |
 | `attached_bundle_review_2026-11-28_14-19-54/docs/` | Local extracted tool README files, not tracked |
 
