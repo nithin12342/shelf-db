@@ -20,7 +20,7 @@ Table 1 answers this question: which source defines the benchmark and the data. 
 |---|---|---|
 | memtier tool | `https://github.com/redis/memtier_benchmark` | KV tool link for the Redis side of case 4 |
 | YCSB tool | `https://github.com/brianfrankcooper/YCSB` | KV tool link for the ScyllaDB side |
-| Application comparison | Local file `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Exact TQL text, native text, and optimizer result |
+| Application comparison | Local file `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Exact TQL text, native text, and optimizer result |
 | Consolidated text | Local file `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` | Exact case 4 text |
 
 ## 3. Data set and subset
@@ -42,10 +42,10 @@ Table 3 answers this question: where the exact case lives. Rows are documents. C
 
 | Document path | Section | Specific case |
 |---|---|---|
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 4, case 4 | Payment over Account, equality on account identifier |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 9, Table 9 | Case 4 optimizer cost estimate |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 4, case 4 | Payment over Account, equality on account identifier |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 9, Table 9 | Case 4 optimizer cost estimate |
 | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` | Lines 26 to 30 | Exact TQL and native text |
-| `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md` | Table 2 | Point key lookup optimizer row with a 9.17 gain |
+| `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md` | Table 2 | Point key lookup optimizer row with a 9.17 gain |
 
 ## 5. Exact query text
 
@@ -78,7 +78,7 @@ Table 4 answers this question: which image the run uses. Rows are image facts. C
 |---|---|
 | Image name | `scylladb/scylla:latest` |
 | Pull command | `docker pull scylladb/scylla:latest` |
-| Historical image versions | 3.0.8 in `TQL_APPLICATION_COMPARISON_2026-10-26.md`, 6.2 in other result documents |
+| Historical image versions | 3.0.8 in `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, 6.2 in other result documents |
 | Historical start form | `scylladb/scylla --smp 2 --memory 4G` with a data volume |
 | Native Windows build | None recorded. Use Docker. |
 
