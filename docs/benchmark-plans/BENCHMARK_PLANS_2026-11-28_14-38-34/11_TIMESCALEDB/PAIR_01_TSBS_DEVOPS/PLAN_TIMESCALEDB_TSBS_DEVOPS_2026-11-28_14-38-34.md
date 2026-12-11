@@ -35,7 +35,7 @@ Table 2 answers this question: which data subset this pair uses. Rows are proper
 
 | Property | Value | Source of value |
 |---|---|---|
-| Data family | TSBS time-series readings | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4 |
+| Data family | TSBS time-series readings | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4 |
 | Use case | `cpu-only`, the devops form | TSBS main README, "Current use cases" |
 | Data format | `timescaledb` pseudo-comma-separated values | TimescaleDB supplement, "Data format" |
 | Pseudo-random seed | 123 | TSBS main README, generation example |
@@ -43,7 +43,7 @@ Table 2 answers this question: which data subset this pair uses. Rows are proper
 | End time | `2016-01-01T02:46:40Z` | Low-power subset in this plan |
 | Log interval | `10s` | TSBS main README, generation example |
 | Scale | 100 hosts | Low-power subset in this plan |
-| Target row count | 100,000 rows | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4 |
+| Target row count | 100,000 rows | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4 |
 | Generated file | `/tmp/timescaledb-data.gz` | TSBS main README, generation example |
 
 The formula for the subset is 100 hosts multiplied by 1,000 readings per host. The interval of 10 seconds gives 10,000 seconds. The end time follows the start time by 10,000 seconds.
@@ -104,7 +104,7 @@ Table 6 answers this question: which limits govern this pair. Rows are limits. C
 
 | Limit | Value | Source |
 |---|---|---|
-| Concurrent containers | 1 | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Concurrent containers | 1 | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 | Container central processing units | 1 | Same plan, section 2 |
 | Container memory | 2 GB | Same plan, section 2 |
 | Benchmark threads | 1 | Same plan, section 2 |
