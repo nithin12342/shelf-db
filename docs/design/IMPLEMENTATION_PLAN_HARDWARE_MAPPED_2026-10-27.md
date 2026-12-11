@@ -2,7 +2,7 @@
 
 **Plan date:** 2026-10-27.
 **Source of truth:** SKELETON.md.
-**Baseline document:** MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md.
+**Baseline document:** docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md.
 **Writing standard:** ASD-STE100 Simplified Technical English.
 **Engineering method:** intention-engineering skill, phases 1 to 6, with gates.
 
@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-This plan implements the hardware-mapped optimization blueprint from MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md. It pushes five workloads toward their silicon limits without violating topological invariance. Every change lists its files, its appends, its tests, and its gate.
+This plan implements the hardware-mapped optimization blueprint from docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md. It pushes five workloads toward their silicon limits without violating topological invariance. Every change lists its files, its appends, its tests, and its gate.
 
 ---
 
@@ -53,7 +53,7 @@ The table records the five workloads with their current measured values. Rows ar
 
 Notes on Table 1:
 
-1. The ShelfDB slice value of 104.40 us differs from the earlier 48.00 us. The 104.40 us value comes from the manual CLI run in MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md.
+1. The ShelfDB slice value of 104.40 us differs from the earlier 48.00 us. The 104.40 us value comes from the manual CLI run in docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md.
 2. The scan value of 2.40 ms comes from the same document.
 3. The join total of 68.60 ms includes 59.10 ms of setup overhead.
 
