@@ -29,9 +29,9 @@ Rows are documents. Columns are the role and the citation.
 
 | Document | Role | Citation |
 |---|---|---|
-| `SheafDB_Next_Gen_Technical_Specification.md` | Tier to language map | Lines 63 to 89 |
+| `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` | Tier to language map | Lines 63 to 89 |
 | Same file | Pillar requirements | Lines 182, 206, 226, 260, 283, 318, 371, 420 |
-| `PLAN_2026-11-15_12-09-48.md` | Phase plan with language and file | Lines 125 to 222 |
+| `docs/design/PLAN_2026-11-15_12-09-48.md` | Phase plan with language and file | Lines 125 to 222 |
 | `AGENTS.md` | Active project rule | Section 3b |
 | `SKELETON.md` | Source of truth for code state | Blocks `missing_feature_plan` and `feature_inventory` |
 | `chronology.json` | Document index | Field `reading_scope` |
