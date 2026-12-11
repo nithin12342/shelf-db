@@ -13,7 +13,7 @@ Sheaf Format (BCSF) storage.
 The answer is short. ShelfDB does 31 of the 89 transformations in this review.
 Seventeen are native productions. Fourteen are a rewrite over existing
 productions. The other 58 are in
-`SHELFDB_TRANSFORMATION_GAPS_2026-12-06_17-01-30.md`.
+`docs/reports/SHELFDB_TRANSFORMATION_GAPS_2026-12-06_17-01-30.md`.
 
 A transformation counts as supported only when the active parser accepts the
 text and the executor returns the stated result. A rewrite that the parser
@@ -169,6 +169,6 @@ cannot express them with a table scan.
 ## 8. References
 
 - `database_operations_master_reference.md` (source, `C:/Users/thela/Downloads`).
-- `TQL_VIEWPOINT_VS_GENUINE_LACK_2026-12-06_16-02-51.md` (prior classification).
-- `SHELFDB_TRANSFORMATION_GAPS_2026-12-06_17-01-30.md` (the 58 gaps).
-- `SHELFDB_TRANSFORMATION_GAP_IMPLEMENTATION_PLAN_2026-12-06_17-01-30.md` (the code plan).
+- `docs/design/TQL_VIEWPOINT_VS_GENUINE_LACK_2026-12-06_16-02-51.md` (prior classification).
+- `docs/reports/SHELFDB_TRANSFORMATION_GAPS_2026-12-06_17-01-30.md` (the 58 gaps).
+- `docs/design/SHELFDB_TRANSFORMATION_GAP_IMPLEMENTATION_PLAN_2026-12-06_17-01-30.md` (the code plan).
