@@ -26,10 +26,10 @@ Table 1 answers this question: which link and sources define this pair. Rows are
 
 | Item | Value | Source |
 |---|---|---|
-| Original data link | `https://www.kaggle.com/c/ieee-fraud-detection/data` | `DATASETS.md`, row 1 |
-| Original runner command | `py run_cli_manual_suite.py` | `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 1 |
+| Original data link | `https://www.kaggle.com/c/ieee-fraud-detection/data` | `docs/design/DATASETS.md`, row 1 |
+| Original runner command | `py scripts/benchmark/run_cli_manual_suite.py` | `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 1 |
 | Raw evidence | `results/MANUAL_CLI_EXECUTION_20261027.json` | Same section |
-| Suite medians | `results/HIGH_VARIANCE_50_RESULTS.json` | `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, Table 6B |
+| Suite medians | `results/HIGH_VARIANCE_50_RESULTS.json` | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, Table 6B |
 | Case names | `recursive test/CASE_NAMES_2026-11-22_15-04-04.md` | `recursive test/README_2026-11-22_15-04-04.md` |
 | Query sources | `recursive test/QUERIES_2026-11-22_15-04-04.md` | Same README |
 | Kdb+ runner | Absent in the repository | No approved document names one |
@@ -42,21 +42,21 @@ Table 2 answers this question: which data and subset this pair uses. Rows are fa
 
 | Fact | Value | Source |
 |---|---|---|
-| Data set name | IEEE-CIS fraud detection | `DATASETS.md`, row 1 |
+| Data set name | IEEE-CIS fraud detection | `docs/design/DATASETS.md`, row 1 |
 | Archive size (GB) | 0.124 | Same row |
-| Extracted size (GB) | 1.355 | `DATASETS.md`, row 1b |
+| Extracted size (GB) | 1.355 | `docs/design/DATASETS.md`, row 1b |
 | Extracted rows (count) | 590,540 | Same row |
 | Fraud rows (count) | 20,663 | Same row |
-| Archive path | `D:\d2\data\ieee-fraud-detection.zip` | `DATASETS.md`, row 1 |
-| Extracted path | `D:\bench\datasets\ieee-fraud\` | `DATASETS.md`, row 1b |
-| Log-in gate | Kaggle account required for the archive | `DATASETS.md`, row 1 |
-| Low-power subset | First 100,000 rows of the IEEE-CIS CSV files | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4, item 6 |
+| Archive path | `D:\d2\data\ieee-fraud-detection.zip` | `docs/design/DATASETS.md`, row 1 |
+| Extracted path | `D:\bench\datasets\ieee-fraud\` | `docs/design/DATASETS.md`, row 1b |
+| Log-in gate | Kaggle account required for the archive | `docs/design/DATASETS.md`, row 1 |
+| Low-power subset | First 100,000 rows of the IEEE-CIS CSV files | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4, item 6 |
 
 Use the 100,000-row subset. Do not load all 590,540 rows on the low-power laptop.
 
 ## 5. Test-case document and specific test cases
 
-The exact test-case document path is `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`. Section 3 lists all 50 cases. The consolidated name list is in `recursive test/CASE_NAMES_2026-11-22_15-04-04.md`.
+The exact test-case document path is `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`. Section 3 lists all 50 cases. The consolidated name list is in `recursive test/CASE_NAMES_2026-11-22_15-04-04.md`.
 
 Table 3 answers this question: which documents name the cases. Rows are documents. Columns are the path, the specific cases, and the text type.
 
@@ -64,9 +64,9 @@ Table 3 answers this question: which documents name the cases. Rows are document
 |---|---|---|
 | `recursive test/CASE_NAMES_2026-11-22_15-04-04.md` | Test case TC-01 to test case TC-50 | Names only |
 | `recursive test/QUERIES_2026-11-22_15-04-04.md` | 50 high-variance cases | Names only |
-| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Section 3, all 50 cases | Names, matched rows, timings |
-| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Section 4.2, all 50 cases | Names, matched rows, timings |
-| `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Table 6B, suite medians | Timings only, no Kdb+ row |
+| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Section 3, all 50 cases | Names, matched rows, timings |
+| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Section 4.2, all 50 cases | Names, matched rows, timings |
+| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Table 6B, suite medians | Timings only, no Kdb+ row |
 
 Table 4 answers this question: which 50 cases the pair runs. Rows are cases. Columns are the test case identifier and the case name. The names come from the consolidated list.
 
@@ -131,7 +131,7 @@ Table 5 answers this question: which language text the approved sources give for
 |---|---|---|
 | TQL | No exact text for the 50 cases | `recursive test/CASE_NAMES_2026-11-22_15-04-04.md`, names only |
 | q | No exact text for the 50 cases | `recursive test/QUERIES_2026-11-22_15-04-04.md`, names only |
-| SQL | No exact text for the 50 cases | `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 3 |
+| SQL | No exact text for the 50 cases | `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 3 |
 
 Do not invent TQL, q, or SQL text for test case TC-01 to test case TC-50. A name is not a query.
 
@@ -143,9 +143,9 @@ Table 6 answers this question: which gate and install step this pair uses. Rows 
 
 | Item | Value | Source |
 |---|---|---|
-| Container image | None. Kdb+ runs as an embedded engine in the Python process. | `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 3 |
-| License gate | KDB-X Community Edition token. Write `unsupported` when the token is absent. | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 6 |
-| Install step | `pip install pykx`. This command is derived from the recorded PyKX 4.2.0 install. | `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, engineering record |
+| Container image | None. Kdb+ runs as an embedded engine in the Python process. | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 3 |
+| License gate | KDB-X Community Edition token. Write `unsupported` when the token is absent. | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 6 |
+| Install step | `pip install pykx`. This command is derived from the recorded PyKX 4.2.0 install. | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, engineering record |
 | License placement | `pykx/lib/kc.lic` and `~/.kx/kc.lic` | Same document, section 3 |
 | Gate output | `Licensed: True`, q version 5f | Same document, section 3 |
 | Image pull | Not applicable. No image exists in the approved sources. | Same document |
@@ -158,7 +158,7 @@ Table 7 answers this question: which limits govern this pair. Rows are limits. C
 
 | Limit | Value | Source |
 |---|---|---|
-| Concurrent database containers (count) | 1 | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Concurrent database containers (count) | 1 | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 | Container central processing units (count) | 1 | Same section |
 | Container memory (GB) | 2 | Same section |
 | Benchmark threads (count) | 1 | Same section |
@@ -171,10 +171,10 @@ Kdb+ uses one Python process. An isolation container keeps these limits. Run one
 
 ## 9. Original benchmark command
 
-The runner command is verbatim from `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 1.
+The runner command is verbatim from `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 1.
 
 ```bash
-py run_cli_manual_suite.py
+py scripts/benchmark/run_cli_manual_suite.py
 ```
 
 The runner writes `results/MANUAL_CLI_EXECUTION_20261027.json`. It records one row per case. The Kdb+ side has no committed runner. Write `unsupported` with the cause `NO_KDB_50_CASE_RUNNER`. Do not substitute a Kdb+ result from the time-series script or the five-row join script.
@@ -184,7 +184,7 @@ The runner writes `results/MANUAL_CLI_EXECUTION_20261027.json`. It records one r
 Run ShelfDB as a local process. Use one build job. Run one case at a time with the case name beside the timing.
 
 ```bash
-py run_cli_manual_suite.py
+py scripts/benchmark/run_cli_manual_suite.py
 ```
 
 ```bash
@@ -218,7 +218,7 @@ A pair is complete only when all of the following hold:
 2. One engine ran at a time. One container, one central processing unit, 2 GB memory, and one thread applied.
 3. The subset held 100,000 rows and matched `subset_manifest.json`.
 4. The evidence names all 50 cases. It does not attach a case name to another case timing.
-5. Each case matched the row count in `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 3.
+5. Each case matched the row count in `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 3.
 6. Three measured passes ran with one thread after one untimed warm-up.
 7. No step ran longer than 30 minutes.
 8. No TQL, q, or SQL text was invented. The runner gap is named when no runner exists.
