@@ -9,7 +9,7 @@ Top commit at writing: `7dc8688d9b05f26e8e1603b39e9f6890b425ac71`.
 
 This report gives three tables. Table 1 holds pure Rust ShelfDB performance. Table 2 holds current multi-stack ShelfDB performance. Table 3 holds native database performance in both eras.
 
-I selected the last benchmark run that existed in the folder before I started work. The chronology index `FEATURE_DOCUMENT_CHRONOLOGY/chronology.json` lists benchmark runs newest first. The newest pre-existing benchmark run is `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md`. Its run window is 2026-10-28 19:16:51 to 19:19:52 IST. The next older benchmark run is `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` at 17:54:46 to 17:55:13 IST. My latest run started on 2026-11-29 at 09:27 IST.
+I selected the last benchmark run that existed in the folder before I started work. The chronology index `FEATURE_DOCUMENT_CHRONOLOGY/chronology.json` lists benchmark runs newest first. The newest pre-existing benchmark run is `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md`. Its run window is 2026-10-28 19:16:51 to 19:19:52 IST. The next older benchmark run is `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` at 17:54:46 to 17:55:13 IST. My latest run started on 2026-11-29 at 09:27 IST.
 
 The two eras do not share one workload. The pre-existing run measures sustained streaming reads and writes. My latest run measures SQL point lookups, counts, joins, and time-series queries. A direct speed comparison across eras is not valid. Each table states its workload.
 
@@ -26,7 +26,7 @@ Table 1 answers this question: what did pure Rust ShelfDB measure in the last pr
 | Incremental build time | 0.69 | ms | 2026-10-28 streaming |
 | Build events | 120 | count | 2026-10-28 streaming |
 
-Source: `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md`, section 2.
+Source: `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md`, section 2.
 
 ## 3. Table 2: now, multi-stack ShelfDB performance
 
