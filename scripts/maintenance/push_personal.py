@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-push_personal.py - Secure push tool to personal GitHub repository.
+scripts/maintenance/push_personal.py - Secure push tool to personal GitHub repository.
 
 Bypasses Windows Credential Manager without exposing personal tokens
 in `.git/config` permanently. Supports loading credentials from a local
