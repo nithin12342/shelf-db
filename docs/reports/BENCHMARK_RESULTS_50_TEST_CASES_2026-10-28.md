@@ -1,4 +1,4 @@
-# BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md: Execution With Pre-Folded Topological Fiber Bundle
+# docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md: Execution With Pre-Folded Topological Fiber Bundle
 
 ## 1. Execution Telemetry and Timestamps
 
@@ -8,7 +8,7 @@
 - **Total Elapsed Duration:** 26.72 seconds
 - **Host Hardware:** Intel Core i7-1165G7 @ 2.80GHz, 15.8 GB RAM, PCIe 4.0 NVMe Solid State Drive
 - **Operating System:** Windows 11 Version 10.0.26100
-- **Runner Command:** `py run_cli_manual_suite.py`
+- **Runner Command:** `py scripts/benchmark/run_cli_manual_suite.py`
 - **Output Record File:** `results/MANUAL_CLI_EXECUTION_20261027.json`
 - **Active Subsystem:** Pre-folded topological fiber bundle structure in [`sheaf_db_app.rs`](file:///d:/d2/sheaf-db/crates/sheaf-engine/src/bin/sheaf_db_app.rs) and [`fiber_join_bench.rs`](file:///d:/d2/sheaf-db/crates/sheaf-engine/src/bin/fiber_join_bench.rs)
 
