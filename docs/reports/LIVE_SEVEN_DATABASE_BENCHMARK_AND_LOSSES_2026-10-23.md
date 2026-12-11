@@ -1,4 +1,4 @@
-# LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md - live benchmark measurements and detailed loss analysis
+# docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md - live benchmark measurements and detailed loss analysis
 
 **Document date:** 2026-10-23.
 **Execution timestamp:** 2026-10-23 17:35:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 12:05:00 UTC.
