@@ -9,8 +9,8 @@
 ## 1. Method
 
 1. The document list comes from `FEATURE_DOCUMENT_CHRONOLOGY/chronology.json`. The file lists 33 database-relevant documents.
-2. The requirement text comes from `SheafDB_Next_Gen_Technical_Specification.md` (11 pillars), `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` (schema and query patterns), and `Sheaf_VCS_Architecture.md` (version control).
-3. The open work comes from `MISSING_FEATURE_IMPLEMENTATION_PLAN_2026-11-15.md` (17 nodes).
+2. The requirement text comes from `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` (11 pillars), `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` (schema and query patterns), and `Sheaf_VCS_Architecture.md` (version control).
+3. The open work comes from `docs/design/MISSING_FEATURE_IMPLEMENTATION_PLAN_2026-11-15.md` (17 nodes).
 4. Each feature was checked against the current source tree. A feature is **implemented** only when production code exists and a test calls that code with real input and passes.
 5. The protected archive `ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/` was not read, searched, or indexed.
 
