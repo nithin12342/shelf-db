@@ -26,7 +26,7 @@ Table 1 answers this question: what identifies this pair? Rows are attributes. C
 | Pair | DuckDB versus ShelfDB | This plan |
 | Benchmark family | Time-series benchmark suite (TSBS) | Master index, Table 3 |
 | Original link | `https://github.com/timescale/tsbs` | Master index, Table 3 |
-| Comparison document | `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Section 5 |
+| Comparison document | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Section 5 |
 | Row count | 100,000 tick rows | Section 5 of that document |
 
 ## 4. Dataset and subset
@@ -36,9 +36,9 @@ Table 2 answers this question: which data does this pair use? Rows are data attr
 | Attribute | Value | Preparation step |
 |---|---|---|
 | Data set | 100,000 generated tick rows | Generate the rows in the DuckDB session. |
-| Columns | `sym VARCHAR`, `ts TIMESTAMP`, `price DOUBLE`, `size INT` | Read `bench_timeseries_duckdb.py`, lines 5 to 12. |
-| Generation text | `TIMESTAMP '2026-10-27 09:00:00' + (i * INTERVAL 1 SECOND)` | Read `bench_timeseries_duckdb.py`, lines 14 to 22. |
-| Low-power rule | 100,000 rows, not 10 million rows | Read `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4.8. |
+| Columns | `sym VARCHAR`, `ts TIMESTAMP`, `price DOUBLE`, `size INT` | Read `scripts/benchmark/bench_timeseries_duckdb.py`, lines 5 to 12. |
+| Generation text | `TIMESTAMP '2026-10-27 09:00:00' + (i * INTERVAL 1 SECOND)` | Read `scripts/benchmark/bench_timeseries_duckdb.py`, lines 14 to 22. |
+| Low-power rule | 100,000 rows, not 10 million rows | Read `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4.8. |
 | TSBS tool | Go programs for data and query generation | Read extracted TSBS README, lines 103 to 113. |
 
 ## 5. Test-case document and specific cases
@@ -47,7 +47,7 @@ Table 3 answers this question: which recorded cases does this pair cover? Rows a
 
 | Case | Document section | DuckDB result (us) |
 |---|---|---|
-| One-minute window aggregation | `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 4.1 and section 5 | 32,375.2 |
+| One-minute window aggregation | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 4.1 and section 5 | 32,375.2 |
 | One-hour range slice | Same document, section 4.2 and section 5 | 2,591.0 |
 | Exact timestamp point lookup | Same document, section 4.3 and section 5 | 1,585.9 |
 | Full column average | Same document, section 5 | 1,532.2 |
@@ -57,7 +57,7 @@ The fraud join row is a separate relational case. Keep it in a separate table fr
 
 ## 6. Exact query text
 
-The SQL text is exact. It comes from `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, sections 4.1 to 4.3, and from `bench_kdb_timeseries.py`, lines 89, 96, 103, and 110.
+The SQL text is exact. It comes from `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, sections 4.1 to 4.3, and from `scripts/benchmark/bench_kdb_timeseries.py`, lines 89, 96, 103, and 110.
 
 ```sql
 SELECT time_bucket(INTERVAL '1 minute', ts) AS b, AVG(price), SUM(size)
@@ -110,8 +110,8 @@ Table 6 answers this question: which commands produce the two sides of the pair?
 
 | Side | Command | Expected output |
 |---|---|---|
-| Original DuckDB harness | `py bench_timeseries_duckdb.py` | Median slice and point lookup times |
-| Original combined harness | `py bench_kdb_timeseries.py` | `results/KDB_TIMESERIES_RESULTS.json`, needs a Kdb token |
+| Original DuckDB harness | `py scripts/benchmark/bench_timeseries_duckdb.py` | Median slice and point lookup times |
+| Original combined harness | `py scripts/benchmark/bench_kdb_timeseries.py` | `results/KDB_TIMESERIES_RESULTS.json`, needs a Kdb token |
 | Matching ShelfDB binary | `cargo run --release -p sheaf-engine --bin range_slice_bench` | Range slice time over 10,000 rows |
 
 The `range_slice_bench` binary measures a 10,000-row range slice. It does not run the same 100,000-row tick query. Report that difference with the ratio. Run one warm-up pass. Do not time it. Run three measured passes with one thread. Capture time, row count, and result checksum for each pass.
@@ -123,8 +123,8 @@ Table 7 answers this question: which files hold the evidence? Rows are files. Co
 | File | Claim | Action |
 |---|---|---|
 | `results/KDB_TIMESERIES_RESULTS.json` | Recorded DuckDB and Kdb times | Read the `duckdb_us` entry. |
-| `bench_timeseries_duckdb.py` | DuckDB query text and generation text | Read lines 5 to 49. |
-| `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 5 | Recorded comparison table | Read the DuckDB row. |
+| `scripts/benchmark/bench_timeseries_duckdb.py` | DuckDB query text and generation text | Read lines 5 to 49. |
+| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 5 | Recorded comparison table | Read the DuckDB row. |
 | `results/local_docker_benchmark_<timestamp>/02_DUCKDB/KDB_TIMESERIES/environment.json` | Image digest and row count | Write it during the run. |
 | Same folder, `pulls.txt` and `container_inspect.txt` | Pull and limit record | Write it during the run. |
 | Same folder, `manifest.json`, `load.txt`, `result.csv`, `checksums.txt` | Rows, load, times, checksums | Write it during the run. |
