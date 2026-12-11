@@ -20,11 +20,11 @@ Each row is one cause. The columns name the artifact, its size, and the reason G
 
 | Artifact | Size (bytes) | Cause |
 |---|---:|---|
-| `architecture_storage_structure.html` | 64,656 | Committed at the root of `main` on 2026-10-26. GitHub lists and serves it as source. |
+| `docs/html/architecture_storage_structure.html` | 64,656 | Committed at the root of `main` on 2026-10-26. GitHub lists and serves it as source. |
 | Gemini conversation HTML export | 5,716,893 | Saved chat export committed at the root. Its size dominated the root listing. |
-| `Implement_combined_stack_feature_2026-11-15_19-20.md` | 3,115,435 | Agent transcript with 74 `<file_content>` blocks. Three blocks held HTML source. GitHub renders them as code. |
+| `docs/archive/Implement_combined_stack_feature_2026-11-15_19-20.md` | 3,115,435 | Agent transcript with 74 `<file_content>` blocks. Three blocks held HTML source. GitHub renders them as code. |
 
-The two HTML blobs are identical on `main` and `combined-stack-feature-improvement`. `git rev-parse main:architecture_storage_structure.html` and `git rev-parse combined-stack-feature-improvement:architecture_storage_structure.html` both return `34bc5647d96d1916aae5e0a6d4b73ff4a91f868b`. The combined branch did not add the files. It inherited them from `main`.
+The two HTML blobs are identical on `main` and `combined-stack-feature-improvement`. `git rev-parse main:docs/html/architecture_storage_structure.html` and `git rev-parse combined-stack-feature-improvement:docs/html/architecture_storage_structure.html` both return `34bc5647d96d1916aae5e0a6d4b73ff4a91f868b`. The combined branch did not add the files. It inherited them from `main`.
 
 There is no GitHub Pages workflow in the repository. GitHub therefore does not render the HTML as a page. It displays the text of the file.
 
@@ -34,7 +34,7 @@ Each row is one artifact and its real role.
 
 | Artifact | Actual role | Runtime role |
 |---|---|---|
-| `architecture_storage_structure.html` | Static storage architecture visualizer with inline CSS, SVG, and JavaScript | None |
+| `docs/html/architecture_storage_structure.html` | Static storage architecture visualizer with inline CSS, SVG, and JavaScript | None |
 | Gemini HTML export | Saved discussion about seven database paradigms | None |
 | Three embedded HTML blocks | Copied source excerpts inside a transcript | None |
 
