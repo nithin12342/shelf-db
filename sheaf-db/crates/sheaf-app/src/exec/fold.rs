@@ -98,6 +98,16 @@ pub(crate) fn aggregate(
         groups.len(),
         specs.len()
     ));
+    // Report the reported fallback counter of the COUNT DISTINCT adapter.
+    // The flag is computed before groups are consumed by the emit loop.
+    if specs.iter().any(|(function, _)| *function == ast::AggFn::CountDistinct) {
+        let fallback = groups
+            .iter()
+            .any(|(_, states)| states.iter().any(|state| state.used_fallback()));
+        out.plan.push(format!(
+            "COUNT DISTINCT: dense bit-plane index, fallback observed={fallback}"
+        ));
+    }
     for (key, states) in groups {
         let (group_columns, group_row, finished) = group_row(query, &specs, &key, states)?;
         if let Some(h) = having {
