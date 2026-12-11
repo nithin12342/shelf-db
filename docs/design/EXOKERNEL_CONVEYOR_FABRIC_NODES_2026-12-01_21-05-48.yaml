@@ -3,7 +3,7 @@
 # Remote: origin https://github.com/nithin12342/shelf-db.git
 # Branch: combined-stack-feature-improvement
 # Top commit at writing: 6ea90aff935e27a96cd2d465e8ffc7a64694c89c
-# Companion plan: EXOKERNEL_CONVEYOR_FABRIC_PLAN_2026-12-01_21-05-48.md
+# Companion plan: docs/design/EXOKERNEL_CONVEYOR_FABRIC_PLAN_2026-12-01_21-05-48.md
 # All nodes are planned. No node is done at plan time.
 
 plan:
