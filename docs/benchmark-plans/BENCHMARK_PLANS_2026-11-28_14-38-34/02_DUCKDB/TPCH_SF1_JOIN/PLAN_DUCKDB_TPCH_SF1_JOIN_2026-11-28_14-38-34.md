@@ -24,11 +24,11 @@ Table 1 answers this question: what identifies this pair? Rows are attributes. C
 | Attribute | Recorded value | Source |
 |---|---|---|
 | Pair | DuckDB versus ShelfDB | This plan |
-| Benchmark family | Transaction Processing Council benchmark H (TPC-H) | `BENCHMARK_SOURCES.md`, row 3 |
-| Original link | `https://www.tpc.org/tpch/` | `BENCHMARK_SOURCES.md`, row 1 |
+| Benchmark family | Transaction Processing Council benchmark H (TPC-H) | `docs/reports/BENCHMARK_SOURCES.md`, row 3 |
+| Original link | `https://www.tpc.org/tpch/` | `docs/reports/BENCHMARK_SOURCES.md`, row 1 |
 | Tool link | `https://github.com/gregrahn/tpch-kit` | Master index, Table 3 |
-| Scale factor | 1, named SF1 | `DATASETS.md`, row 5 |
-| Join shape | `customer`, `orders`, and `lineitem` | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 6 |
+| Scale factor | 1, named SF1 | `docs/design/DATASETS.md`, row 5 |
+| Join shape | `customer`, `orders`, and `lineitem` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 6 |
 
 ## 4. Dataset and subset
 
@@ -39,7 +39,7 @@ Table 2 answers this question: which data does this pair use? Rows are data attr
 | Data set | TPC-H scale factor 1 | Generate it locally with `dbgen`. |
 | Subset | `customer.tbl`, `orders.tbl`, and `lineitem.tbl` | Run `dbgen -s 1`. |
 | Row counts | 150,000 customers, 1,500,000 orders, 6,001,215 line items | Read `duckdb_bench.py`, line 25. |
-| Mainframe path | `D:\bench\build\tpch-dbgen\*.tbl` | Read `DATASETS.md`, row 5. |
+| Mainframe path | `D:\bench\build\tpch-dbgen\*.tbl` | Read `docs/design/DATASETS.md`, row 5. |
 | Bundle path | `tpch/sf1_tbl/` | Extract this path only. |
 
 ## 5. Test-case document and specific cases
@@ -48,17 +48,17 @@ Table 3 answers this question: which recorded cases does this pair cover? Rows a
 
 | Document path | Specific case | Recorded result |
 |---|---|---|
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 6, Table 3 | TPC-H SF1 three-table join | DuckDB 1.5.4, 167.6 ms, 3 repetitions, gate PASS |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 6, Table 3 | TPC-H SF1 three-table join | DuckDB 1.5.4, 167.6 ms, 3 repetitions, gate PASS |
 | Same table | ShelfDB `fiber_join_bench` | 3.7 ms query and 29.0 ms total, quiet pass |
 | Same table | ShelfDB `fiber_join_bench` | 9.6 ms query and 82.5 ms total, shared pass |
-| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 2 | Problem 2, relational join over 6 million line items | DuckDB 158.30 ms, ShelfDB 8.70 ms |
-| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md`, section 3.1, item 2 | Problem 2, raw join and fiber join | DuckDB 158.30 ms, ShelfDB 2,500 ms raw and 5.50 ms fiber |
-| `RUNTIME_COMPARISON.md`, section 3 | TPC-H SF1 suite join | DuckDB 419 ms, ShelfDB fiber join 3.6 ms |
+| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 2 | Problem 2, relational join over 6 million line items | DuckDB 158.30 ms, ShelfDB 8.70 ms |
+| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md`, section 3.1, item 2 | Problem 2, raw join and fiber join | DuckDB 158.30 ms, ShelfDB 2,500 ms raw and 5.50 ms fiber |
+| `docs/reports/RUNTIME_COMPARISON.md`, section 3 | TPC-H SF1 suite join | DuckDB 419 ms, ShelfDB fiber join 3.6 ms |
 | `recursive test/QUERIES_2026-11-22_15-04-04.md`, section 2 | TPC-H scan and join | Names and source mapping only |
 
 ## 6. Exact query text
 
-The join text is exact. It comes from `sheaf-db/tests/e2e/realtime_bench/duckdb_bench.py`, lines 63 to 65. The description in `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 6, matches it.
+The join text is exact. It comes from `sheaf-db/tests/e2e/realtime_bench/duckdb_bench.py`, lines 63 to 65. The description in `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 6, matches it.
 
 ```sql
 SELECT c_name, SUM(l_extendedprice) FROM customer JOIN orders ON o_custkey=c_custkey
@@ -125,7 +125,7 @@ Table 7 answers this question: which files hold the evidence? Rows are files. Co
 | `sheaf-db/tests/e2e/realtime_bench/results/duckdb.json` | Recorded DuckDB join time | Read the `join_ms` entry. |
 | `sheaf-db/tests/e2e/realtime_bench/results/shelf_bins_20261026.json` | Shared pass join time and load | Read the join entries. |
 | `sheaf-db/tests/e2e/realtime_bench/results/shelf_bins_20261026_quiet.json` | Quiet pass join time and load | Read the join entries. |
-| `ADVERSARIAL_ANALYSIS.md`, Table 3 in section 3 | Cached 7.9 ms query and 40.6 MB bundle | Read the recorded values. |
+| `docs/design/ADVERSARIAL_ANALYSIS.md`, Table 3 in section 3 | Cached 7.9 ms query and 40.6 MB bundle | Read the recorded values. |
 | `results/local_docker_benchmark_<timestamp>/02_DUCKDB/TPCH_SF1_JOIN/environment.json` | Image digest and data subset | Write it during the run. |
 | Same folder, `pulls.txt` and `container_inspect.txt` | Pull and limit record | Write it during the run. |
 | Same folder, `manifest.json`, `load.txt`, `result.csv`, `checksums.txt` | Rows, load, times, checksums | Write it during the run. |
