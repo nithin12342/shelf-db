@@ -6,5 +6,7 @@
 // module owns that rule. No leader, term, or vote exists in this tier.
 
 pub mod gluing;
+pub mod named;
+pub mod quorum;
 
 pub use gluing::{Boundary, GluingCluster, GluingError};
