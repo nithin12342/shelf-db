@@ -8,6 +8,7 @@
 // the typed local scan or the BCSF 16-byte slab.
 
 pub mod acc;
+pub mod cardinality;
 pub mod expr_map;
 pub mod fold;
 pub mod order_by;
