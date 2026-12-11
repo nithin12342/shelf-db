@@ -15,14 +15,14 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 
 | Item | Value | Source document |
 |---|---|---|
-| Original benchmark link | `TQL_APPLICATION_COMPARISON_2026-10-26.md` section 7, Table 4 | Tracked local document |
-| Original benchmark link | `RUNTIME_COMPARISON.md` section 3, point lookup row | Tracked local document |
-| Data set and subset | TPC-H scale factor 1, 20,000 random `customer` keys | `TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 4 |
-| Data set size | 1.101 gigabyte (GB), 6,001,215 `lineitem` rows | `DATASETS.md` row 5 |
-| Exact test-case document path | `TQL_APPLICATION_COMPARISON_2026-10-26.md` section 7 | Tracked local document |
-| Specific test cases | Table 4 row "Redis 5.0.14.1": median 270.5 microseconds, 99th percentile 451.8 microseconds, 20,000 lookups | `TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 4 |
-| Native shape | `HGETALL` of two hashes in a Lua script. Names only. | `TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 1 row 4 |
-| ShelfDB binary name | `range_slice_bench` | `TQL_APPLICATION_COMPARISON_2026-10-26.md` section 7 |
+| Original benchmark link | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` section 7, Table 4 | Tracked local document |
+| Original benchmark link | `docs/reports/RUNTIME_COMPARISON.md` section 3, point lookup row | Tracked local document |
+| Data set and subset | TPC-H scale factor 1, 20,000 random `customer` keys | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 4 |
+| Data set size | 1.101 gigabyte (GB), 6,001,215 `lineitem` rows | `docs/design/DATASETS.md` row 5 |
+| Exact test-case document path | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` section 7 | Tracked local document |
+| Specific test cases | Table 4 row "Redis 5.0.14.1": median 270.5 microseconds, 99th percentile 451.8 microseconds, 20,000 lookups | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 4 |
+| Native shape | `HGETALL` of two hashes in a Lua script. Names only. | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 1 row 4 |
+| ShelfDB binary name | `range_slice_bench` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` section 7 |
 
 ## 3. Query text and command status
 
@@ -89,7 +89,7 @@ Table 3 answers this question: which files hold the evidence for this pair. Rows
 
 | File | Claim it supports | Origin |
 |---|---|---|
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 4 | Redis median, 99th percentile, and lookup count | Tracked |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 4 | Redis median, 99th percentile, and lookup count | Tracked |
 | `sheaf-db/tests/e2e/realtime_bench/results/redis.json` | Published Redis run entries | Tracked |
 | `results/local_docker_benchmark_<run_timestamp>/environment.json` | Host, Docker version, image digest, and subset | New run |
 | `results/local_docker_benchmark_<run_timestamp>/pulls.txt` | Image pull record | New run |
