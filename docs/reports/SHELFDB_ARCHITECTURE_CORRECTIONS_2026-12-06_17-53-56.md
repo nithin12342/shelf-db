@@ -112,6 +112,6 @@ Test gate for the first closed mechanism is in
 
 ## 6. References
 
-- `SHELFDB_TRANSFORMATION_GAPS_2026-12-06_17-01-30.md` (the register to correct).
-- `SHELFDB_TRANSFORMATION_GAP_IMPLEMENTATION_PLAN_2026-12-06_17-01-30.md` (the plan to correct).
+- `docs/reports/SHELFDB_TRANSFORMATION_GAPS_2026-12-06_17-01-30.md` (the register to correct).
+- `docs/design/SHELFDB_TRANSFORMATION_GAP_IMPLEMENTATION_PLAN_2026-12-06_17-01-30.md` (the plan to correct).
 - `SKELETON.md` (the source of truth for the code).
