@@ -60,7 +60,7 @@ The processor supports Advanced Vector Extensions 2 and fused multiply-add. It d
 
 ## 4. Hardware basis recorded in the repository, not used here
 
-`VON_NEUMANN_LIMITS.md` and `VON_NEUMANN_LIMITS_STORAGE.md` name an Intel Core i7-1165G7 with 16 GiB of double data rate type 4 memory, 12 MiB of level three cache, and a 512 GB Kingston solid state drive. They record 2.92 FLOP per byte, 11.5 GB/s at one thread, 3.20 GB/s sequential solid state read, and 1.31 ms per durable write.
+`docs/design/VON_NEUMANN_LIMITS.md` and `docs/design/VON_NEUMANN_LIMITS_STORAGE.md` name an Intel Core i7-1165G7 with 16 GiB of double data rate type 4 memory, 12 MiB of level three cache, and a 512 GB Kingston solid state drive. They record 2.92 FLOP per byte, 11.5 GB/s at one thread, 3.20 GB/s sequential solid state read, and 1.31 ms per durable write.
 
 Those numbers do not apply here. This host reports 8 GiB of memory, 4 MiB of level three cache, and a different solid state drive. I show them only to explain why the table's hardware basis needs a new measurement.
 
