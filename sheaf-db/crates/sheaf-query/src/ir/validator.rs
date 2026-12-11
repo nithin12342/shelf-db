@@ -7,6 +7,7 @@
 // rejected here, which IS the Eulerian δ²=0 gate at query level.
 use std::collections::{HashMap, HashSet};
 use super::super::syntax::ast::{EmitItem, Expr, Program, RichExpr, Stmt};
+use super::topological_validator::validate_topological;
 use sheaf_core::poset::ordering::can_be_face;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -382,6 +383,7 @@ pub fn validate_program(p: &Program) -> Vec<ValidationError> {
                     expr_fields_gated(e, &bound, &mut errs, aggregating, &q.group_by);
                 }
             }
+            Stmt::Topological(t) => errs.extend(validate_topological(t, &cell_fields)),
         }
     }
     errs
