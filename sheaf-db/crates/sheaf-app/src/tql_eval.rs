@@ -9,8 +9,25 @@
 // This module belongs to TQL. It holds no Structured Query Language (SQL)
 // tree and no relational scan.
 
-use crate::model::{BinaryOp, Expr, Result, Row, Value};
+// Timestamp: 2026-12-11_17-00-40 +05:30
+// Remote: origin https://github.com/nithin12342/shelf-db.git
+// Branch: combined-stack-feature-improvement
+// Base commit: e7d7915914fabaded4238696437cf34f020d8991
+//
+// First-class topological operators lower here onto the existing frontier,
+// pullback, gluing, and monotonic kernels. The flat rows come from the same
+// program that the production executor parses.
+
+use crate::exec::frontier::Frontier;
+use crate::exec::frontier_algorithm::{frontier_bfs, Backend, Unsupported};
+use crate::exec::incidence_csr::IncidenceCsr;
+use crate::exec::sieve::Sieve;
+use crate::model::{BinaryOp, ExecutionStats, Expr, QueryOutput, Result, Row, Value};
+use sheaf_query::ops::{frontier_model, glue, join, result::OpResult, table, temporal};
+use sheaf_query::syntax::ast::{Lit, Program, Stmt};
+use sheaf_query::syntax::topological_ast::TopoStmt;
 use std::cmp::Ordering;
+use std::time::Instant;
 
 pub mod value {
     use crate::model::{BinaryOp, Result, Value};
@@ -287,4 +304,150 @@ pub fn binary(left: &Value, op: BinaryOp, right: &Value) -> Result<Value> {
         Ge => ordering != Ordering::Less,
         _ => unreachable!(),
     }))
+}
+
+fn lit_value(lit: &Lit) -> Value {
+    match lit {
+        Lit::Int(v) => Value::Int(*v),
+        Lit::Float(v) => Value::Float(*v),
+        Lit::Str(v) => Value::Text(v.clone()),
+        Lit::Bool(v) => Value::Bool(*v),
+        Lit::Null => Value::Null,
+    }
+}
+
+fn kernel_output(result: OpResult, source: &str, note: String, scanned: usize, start: Instant) -> QueryOutput {
+    let output_rows = result.rows.len();
+    let rows = result
+        .rows
+        .iter()
+        .map(|row| row.iter().map(lit_value).collect::<Row>())
+        .collect();
+    QueryOutput {
+        columns: result.columns,
+        rows,
+        affected: 0,
+        tql: Some(source.to_owned()),
+        plan: vec![note],
+        stats: ExecutionStats {
+            scanned_rows: scanned,
+            output_rows,
+            elapsed_us: start.elapsed().as_micros(),
+            ..ExecutionStats::default()
+        },
+    }
+}
+
+fn unsupported_cause(error: Unsupported) -> String {
+    match error {
+        Unsupported::DepthLimitExceeded { limit, requested } => {
+            format!("FRONTIER BFS depth {requested} exceeds the universe limit {limit}")
+        }
+        Unsupported::UniverseTooLarge { vertices, max } => {
+            format!("FRONTIER BFS universe {vertices} exceeds the addressable maximum {max}")
+        }
+    }
+}
+
+/// Execute the single final topological statement of a parsed program. Every
+/// kernel reads the same declared rows that the scalar executor reads, and
+/// every failure returns a named cause instead of a default result.
+pub fn execute_topological(program: &Program, source: &str, start: Instant) -> Result<QueryOutput> {
+    let final_stmt = program.stmts.last().ok_or("a program requires a final statement")?;
+    let statement = match final_stmt {
+        Stmt::Topological(statement) => statement,
+        _ => return Err("the final statement must be a topological operator".into()),
+    };
+    for error in sheaf_query::ir::validator::validate_program(program) {
+        return Err(format!("{}:{}: {}", error.line, error.col, error.msg));
+    }
+    let tables = table::extract(&program.stmts)?;
+    let scanned: usize = tables.iter().map(|table| table.rows.len()).sum();
+
+    match statement {
+        TopoStmt::FrontierBfs { source: name, depth } => {
+            let model = frontier_model::build(name, &tables)?;
+            let incidence = IncidenceCsr::from_edges(model.vertex_count, &model.edges);
+            let sieve = Sieve::all(model.vertex_count);
+            let mut seeds = Frontier::new(model.vertex_count);
+            for vertex in model.seeds {
+                seeds.insert(vertex);
+            }
+            let expanded = frontier_bfs(&incidence, &sieve, &seeds, *depth, Backend::Prototype)
+                .map_err(unsupported_cause)?;
+            let rows: Vec<Row> = expanded
+                .frontier
+                .set_bits()
+                .map(|vertex| vec![Value::Int(vertex as i64)])
+                .collect();
+            let count = rows.len();
+            let note = format!(
+                "{}: source={name}, depth_requested={}, depth_reached={}, word_ops={}, incidence_touches={}, backend=prototype",
+                statement.name(), depth, expanded.depth, expanded.word_ops, expanded.incidence_touches
+            );
+            Ok(QueryOutput {
+                columns: vec!["vertex".to_string()],
+                rows,
+                affected: 0,
+                tql: Some(source.to_owned()),
+                plan: vec![note],
+                stats: ExecutionStats {
+                    scanned_rows: scanned,
+                    output_rows: count,
+                    elapsed_us: start.elapsed().as_micros(),
+                    ..ExecutionStats::default()
+                },
+            })
+        }
+        TopoStmt::PullbackJoin { left, right } => {
+            let result = join::pullback(left, right, &tables)?;
+            Ok(kernel_output(
+                result,
+                source,
+                format!("{}: left={left}, right={right}", statement.name()),
+                scanned,
+                start,
+            ))
+        }
+        TopoStmt::GlueSections { a, b } => {
+            let result = glue::check(a, b, &tables)?;
+            Ok(kernel_output(
+                result,
+                source,
+                format!("{}: a={a}, b={b}, check=local_cocycle", statement.name()),
+                scanned,
+                start,
+            ))
+        }
+        TopoStmt::SampleBy { interval } => {
+            let result = temporal::sample(*interval, &tables)?;
+            Ok(kernel_output(
+                result,
+                source,
+                format!("{}: interval={interval}", statement.name()),
+                scanned,
+                start,
+            ))
+        }
+        TopoStmt::LatestOn { key } => {
+            let result = temporal::latest(key, &tables)?;
+            Ok(kernel_output(
+                result,
+                source,
+                format!("{}: key={key}", statement.name()),
+                scanned,
+                start,
+            ))
+        }
+        TopoStmt::AsOfJoin { left, right } => {
+            let result = temporal::asof_join(left, right, &tables)?;
+            Ok(kernel_output(
+                result,
+                source,
+                format!("{}: left={left}, right={right}", statement.name()),
+                scanned,
+                start,
+            ))
+        }
+    }
 }
