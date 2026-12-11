@@ -13,9 +13,9 @@ Give the repository a production-grade folder structure. Move the HTML code into
 
 | Finding | Evidence |
 |---|---|
-| Two tracked HTML files sit at the repository root | `git ls-tree -r --name-only main` and the same command on `combined-stack-feature-improvement` both return `architecture_storage_structure.html` and the Gemini conversation export `.html` |
-| The two branches hold the same two HTML blobs | `git rev-parse main:architecture_storage_structure.html` and `git rev-parse combined-stack-feature-improvement:architecture_storage_structure.html` both return `34bc5647d96d1916aae5e0a6d4b73ff4a91f868b` |
-| A 3.1 MB transcript embeds HTML source blocks | `Implement_combined_stack_feature_2026-11-15_19-20.md` holds 74 `<file_content>` blocks, three of them from the HTML visualizer |
+| Two tracked HTML files sit at the repository root | `git ls-tree -r --name-only main` and the same command on `combined-stack-feature-improvement` both return `docs/html/architecture_storage_structure.html` and the Gemini conversation export `.html` |
+| The two branches hold the same two HTML blobs | `git rev-parse main:docs/html/architecture_storage_structure.html` and `git rev-parse combined-stack-feature-improvement:docs/html/architecture_storage_structure.html` both return `34bc5647d96d1916aae5e0a6d4b73ff4a91f868b` |
+| A 3.1 MB transcript embeds HTML source blocks | `docs/archive/Implement_combined_stack_feature_2026-11-15_19-20.md` holds 74 `<file_content>` blocks, three of them from the HTML visualizer |
 | The root holds 121 tracked entries | `git ls-tree --name-only HEAD` excluding folders |
 | GitHub shows source, not a rendered page | No GitHub Pages workflow exists. GitHub serves `.html` as text in the file view. |
 
