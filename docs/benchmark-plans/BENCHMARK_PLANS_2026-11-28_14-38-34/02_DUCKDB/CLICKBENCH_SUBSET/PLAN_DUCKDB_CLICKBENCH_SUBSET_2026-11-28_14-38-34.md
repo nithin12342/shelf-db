@@ -24,7 +24,7 @@ Table 1 answers this question: what identifies this pair? Rows are attributes. C
 | Attribute | Recorded value | Source |
 |---|---|---|
 | Pair | DuckDB versus ShelfDB | This plan |
-| Benchmark family | ClickBench | `BENCHMARK_SOURCES.md`, row 3 |
+| Benchmark family | ClickBench | `docs/reports/BENCHMARK_SOURCES.md`, row 3 |
 | Original link | `https://github.com/ClickHouse/ClickBench` | Master index, Table 3 |
 | Result dashboard | `https://benchmark.clickhouse.com/` | Extracted ClickBench README, line 3 |
 | Query count | 43 queries in `queries.sql` | Extracted ClickBench README, line 49 and line 83 |
@@ -37,7 +37,7 @@ Table 2 answers this question: which data does this pair use? Rows are data attr
 |---|---|---|
 | Data set | ClickBench hits, 99,997,497 rows in the full set | Read extracted ClickBench README, line 62. |
 | Source file | `hits.parquet` | Download from `https://datasets.clickhouse.com/hits_compatible/hits.parquet`. |
-| Low-power subset | First 100,000 rows | Read `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4.10. |
+| Low-power subset | First 100,000 rows | Read `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4.10. |
 | Table shape | One flat table | Read extracted ClickBench README, line 60. |
 | Data mount | `-v <subset directory>:/data:ro` | Mount the subset only. |
 
@@ -47,9 +47,9 @@ Table 3 answers this question: which recorded cases does this pair cover? Rows a
 
 | Document path | Specific case | Recorded detail |
 |---|---|---|
-| `BENCHMARK_SOURCES.md`, row 3 | ClickBench for the columnar engine | Names the original benchmark link |
-| `DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md`, section 4, item 6 | ClickBench workload | Analytical and nested JSON queries |
-| `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4.10 | ClickBench subset | 100,000 rows, not the full set |
+| `docs/reports/BENCHMARK_SOURCES.md`, row 3 | ClickBench for the columnar engine | Names the original benchmark link |
+| `docs/reports/DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md`, section 4, item 6 | ClickBench workload | Analytical and nested JSON queries |
+| `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4.10 | ClickBench subset | 100,000 rows, not the full set |
 | `attached_bundle_review_2026-11-28_14-19-54/docs/ClickBench-main__ClickBench-main_README.md`, line 83 | The 43 queries in `queries.sql` | The file holds the query text |
 | `master index`, Table 3 | ClickBench source link | `https://github.com/ClickHouse/ClickBench` |
 
@@ -94,7 +94,7 @@ Table 6 answers this question: which commands produce the two sides of the pair?
 | Original query loop | `./run.sh` from the same directory | Three runs for each query |
 | Matching ShelfDB command | `cargo run --release -p sheaf-app -- --db data\shelf_clickbench sql "<exact text from queries.sql>"` | One result and checksum per query |
 
-The ShelfDB command uses the SQL interface shape from `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md`, line 148. The operator must put exact query text in the placeholder. The command must not carry invented SQL. Run one warm-up pass. Do not time it. Use the second and third runs as the hot times, as the extracted ClickBench README, lines 163 to 172, instructs. Capture time, row count, and result checksum for each query.
+The ShelfDB command uses the SQL interface shape from `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md`, line 148. The operator must put exact query text in the placeholder. The command must not carry invented SQL. Run one warm-up pass. Do not time it. Use the second and third runs as the hot times, as the extracted ClickBench README, lines 163 to 172, instructs. Capture time, row count, and result checksum for each query.
 
 ## 10. Evidence files
 
@@ -102,7 +102,7 @@ Table 7 answers this question: which files hold the evidence? Rows are files. Co
 
 | File | Claim | Action |
 |---|---|---|
-| `BENCHMARK_SOURCES.md`, row 3 | DuckDB link to ClickBench | Read the recorded link. |
+| `docs/reports/BENCHMARK_SOURCES.md`, row 3 | DuckDB link to ClickBench | Read the recorded link. |
 | Extracted ClickBench README, lines 78 to 85 | Required output format | Read the load, size, and runtime rules. |
 | `results/local_docker_benchmark_<timestamp>/02_DUCKDB/CLICKBENCH_SUBSET/environment.json` | Image digest, data subset, query numbers | Write it during the run. |
 | Same folder, `pulls.txt` and `container_inspect.txt` | Pull and limit record | Write it during the run. |
