@@ -394,7 +394,7 @@ That is the whole architectural claim, and it is a real one. It is also strictly
 | Soft errors 2.13 per day | `physical_limits_probe` section I, `C_soft_error_errors_per_day` |
 | NAND endurance 3.2 years | `physical_limits_probe` section I, `C_nand_years_to_exhaust_rating` |
 | Fiber join 3.2 ms against DuckDB 158 ms | `results/fiber.json` |
-| BCSF 33 bytes per row | `COMPLEXITY_ANALYSIS.md` section 2, row 1 |
+| BCSF 33 bytes per row | `docs/design/COMPLEXITY_ANALYSIS.md` section 2, row 1 |
 | All gates pass | `tests/e2e/von_neumann/run.sh` |
 
 **Reproduce everything:**
