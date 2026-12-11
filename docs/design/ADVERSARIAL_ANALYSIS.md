@@ -167,7 +167,7 @@ If `q2edges` is pre-aggregated into one row per name, the query does not touch t
 
 ### 4.5 The CRC is a hidden second pass, and it is not the bottleneck
 
-The bundle verifies a CRC32C over every section it fetches, so every fetch moves the data twice. The repository measured the hardware CRC at 8.5 to 23 ms per 42.5 MB (`CONVERSATION_LOG_2026-10-21.md`, event 5). Tool `crc_pass.rs` applies that rate to the real section sizes:
+The bundle verifies a CRC32C over every section it fetches, so every fetch moves the data twice. The repository measured the hardware CRC at 8.5 to 23 ms per 42.5 MB (`docs/archive/CONVERSATION_LOG_2026-10-21.md`, event 5). Tool `crc_pass.rs` applies that rate to the real section sizes:
 
 | Query | Bytes fetched | Read at 19.2 GB/s | CRC verify | Traffic ratio |
 |---|---|---|---|---|
@@ -216,9 +216,9 @@ Compare with the TPC-H fiber, which is a genuine pre-aggregate: one row per (cus
 | ScyllaDB | 21.35 s | `imdb_multi_engine.json` |
 | MariaDB | 26.99 s | `imdb_multi_engine.json` |
 | PostgreSQL | 46.2 s | `imdb_job.json`, `pg_load_s` |
-| **ShelfDB** | **51.1 s** | `CONVERSATION_LOG_2026-10-21.md` event 10 |
+| **ShelfDB** | **51.1 s** | `docs/archive/CONVERSATION_LOG_2026-10-21.md` event 10 |
 
-**ShelfDB has the slowest setup of every engine compared, and it is 511 times DuckDB's.** The comparison tables in `RUNTIME_COMPARISON.md` report query time only. The setup column exists in the table but carries the bundle build time in the "One-time load" column while the engines' load times sit in a different table.
+**ShelfDB has the slowest setup of every engine compared, and it is 511 times DuckDB's.** The comparison tables in `docs/reports/RUNTIME_COMPARISON.md` report query time only. The setup column exists in the table but carries the bundle build time in the "One-time load" column while the engines' load times sit in a different table.
 
 **For a workload that runs the query once, ShelfDB loses to DuckDB by 511 times.** For a workload that runs it more than a handful of times, the bundle pays for itself. The break-even for all three IMDb queries together is 4 queries (section 4.4, tool `q1_decompose.rs`).
 
@@ -267,7 +267,7 @@ ShelfDB total is its bundle build plus its Q1 section load plus its Q1 query. Th
 
 **The bundle build is the reason.** It is 511 times DuckDB's load at the benchmark build and 1,127 times at the full rebuild, and every opponent loads in less time than ShelfDB's build except Neo4j and ScyllaDB (CQL).
 
-**This total-time column does not exist in `RUNTIME_COMPARISON.md`.** The table there has a "One-time load (s)" column that carries the bundle build time, but the engines' load times live in a different table, so no reader can compute the total-time comparison. Adding it is a documentation change, not a code change, and it is the single most important correction this analysis produces.
+**This total-time column does not exist in `docs/reports/RUNTIME_COMPARISON.md`.** The table there has a "One-time load (s)" column that carries the bundle build time, but the engines' load times live in a different table, so no reader can compute the total-time comparison. Adding it is a documentation change, not a code change, and it is the single most important correction this analysis produces.
 
 **The fair framing, stated plainly:** the bundle is an INDEX, and an index is only worth building for a workload that queries the same shape more than a handful of times. The break-even against the 51.1 s build is 4 queries for the full IMDb suite (section 4.4). A workload that queries once must not use a bundle.
 
@@ -290,13 +290,13 @@ ShelfDB total is its bundle build plus its Q1 section load plus its Q1 query. Th
 
 | Operation | ShelfDB | Opponent | Margin | Source |
 |---|---|---|---|---|
-| Point lookup, p50 | 10.5 ns | ScyllaDB 11,625.1 µs | 1,107,152x | `RUNTIME_COMPARISON.md` |
+| Point lookup, p50 | 10.5 ns | ScyllaDB 11,625.1 µs | 1,107,152x | `docs/reports/RUNTIME_COMPARISON.md` |
 | Point lookup, p50 | 10.5 ns | Redis 417.6 µs | 39,771x | same |
 | Range slice, 10k rows | <0.1 ms | ScyllaDB 83.7 ms | 837x+ | same |
 | Mixed 32-thread | 217,522 ops/s | MongoDB 4,875 ops/s | 44.6x | same |
 | TPC-H join | 3.2 ms | DuckDB 158 ms | 49.4x | `fiber.json` and this session |
 | TPC-H join | 3.2 ms | PostgreSQL 3,040 ms | 950x | same |
-| Graph traversal, 600,000 paths | 41.7 ms | Neo4j 637 to 878 ms | 15x to 21x | `RUNTIME_COMPARISON.md` |
+| Graph traversal, 600,000 paths | 41.7 ms | Neo4j 637 to 878 ms | 15x to 21x | `docs/reports/RUNTIME_COMPARISON.md` |
 
 **These are the wins that come from the architecture's central idea**, because they are the operations where the answer is materialized. The point lookup at 10.5 ns is 118 times faster than the measured L2 latency of 1.31 ns per level, which means the TIFI index and the in-process design are doing the work.
 
@@ -342,7 +342,7 @@ ShelfDB total is its bundle build plus its Q1 section load plus its Q1 query. Th
 | Q3 | 1,746.9 | 0.086 to 0.424 | 4,120x to 20,313x |
 | Suite wall, cached | 21,180.2 | 16.1 to 80.5 | 263x to 1,315x |
 
-**CORRECTION, 2026-10-22.** The Q1 row previously read "141.3, the measured 1.40x accumulator gain". The 1.40x was measured on the TPC-H scan kernel, and it does not reach this path. The bench `crates/sheaf-engine/src/bin/q1_kernel_bench.rs` measures the same change on the IMDb Q1 path at 0.851x to 0.986x, and a 4-thread sharded version at 0.961x to 1.059x. The Q1 projection is the answer fiber, at 0.058 ms to 0.093 ms against 153 ms to 174 ms. See `CODE_CHANGES_AND_EXPECTED_GAINS.md`.
+**CORRECTION, 2026-10-22.** The Q1 row previously read "141.3, the measured 1.40x accumulator gain". The 1.40x was measured on the TPC-H scan kernel, and it does not reach this path. The bench `crates/sheaf-engine/src/bin/q1_kernel_bench.rs` measures the same change on the IMDb Q1 path at 0.851x to 0.986x, and a 4-thread sharded version at 0.961x to 1.059x. The Q1 projection is the answer fiber, at 0.058 ms to 0.093 ms against 153 ms to 174 ms. See `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md`.
 
 ### 7.1 What can make it even better, beyond the measurable list
 
@@ -427,7 +427,7 @@ The previous projection claimed a floor of 0.0014 ms for Q2. **That was wrong, a
 | The 42% to 86% ceiling utilization | `physical_limits_probe` section H, `H_utilization_of_ceiling` |
 | The 19.2 GB/s bus peak and 25.6 GB/s ceiling | `mt_scan_bench` 48 MB in 2.5 ms, and the probe's DRAM peak |
 | The 133.61 ns DRAM latency | `physical_limits_probe` section A |
-| The 51.1 s bundle build | `CONVERSATION_LOG_2026-10-21.md` event 10 |
+| The 51.1 s bundle build | `docs/archive/CONVERSATION_LOG_2026-10-21.md` event 10 |
 | The 300 TBW rating and 3.2 years | `physical_limits_probe` section I, `C_nand_years_to_exhaust_rating` |
 | The 64 MB domain assumption | `SPEC-016`, `ARCHITECTURE.md` as-built delta A8 |
 
