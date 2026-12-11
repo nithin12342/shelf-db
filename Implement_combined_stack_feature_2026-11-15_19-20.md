@@ -16516,43 +16516,7 @@ After analyzing the codebase, the subagent believes that the following snippets 
 25	    "problem_benchmarks": {},
 26	    "manual_cli_cases": []
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\architecture_storage_structure.html" startLine="98" endLine="290">
-98	      font-size: 0.9rem;
-99	      font-weight: 600;
-100	      cursor: pointer;
-101	      border-bottom: 2px solid transparent;
-102	      white-space: nowrap;
-103	      transition: all 0.2s ease;
-104	    }
-105	
-106	    .tab-btn:hover {
-107	      color: var(--text-main);
-108	      background: var(--bg-secondary);
-   ...
-250	      padding: 6px 14px;
-251	      font-size: 0.82rem;
-252	      border-radius: 4px;
-253	      cursor: pointer;
-254	      font-family: var(--font-mono);
-255	      transition: all 0.15s ease;
-256	    }
-257	
-258	    .control-btn:hover {
-259	      background: var(--bg-card-hover);
-260	      border-color: var(--accent-blue);
-   ...
-280	
-281	    .binary-block {
-282	      padding: 12px 8px;
-283	      text-align: center;
-284	      border-right: 1px solid var(--border-color);
-285	      transition: background 0.2s ease;
-286	      cursor: pointer;
-287	    }
-288	
-289	    .binary-block:last-child {
-290	      border-right: none;
-</file_content>
+HTML source moved to docs/html/architecture_storage_structure_lines_98_290.html
 <file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\crates\sheaf-runtime\src\affinity.rs" startLine="1" endLine="73">
 1	// affinity.rs - thread-per-core NUMA topology, spec Pillar 4.
 2	//
@@ -37872,19 +37836,7 @@ After analyzing the codebase, the subagent believes that the following snippets 
 7	  [int]$IntervalSec = 600
 8	)
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\architecture_storage_structure.html" startLine="788" endLine="798">
-788	  <!-- TAB 4: THREE-TIER OVERVIEW (PRESERVED BLOCK DIAGRAM) -->
-789	  <div id="overview" class="tab-content">
-790	    <div class="card">
-791	      <h2>The Three Storage Layers (Block Diagram)</h2>
-792	      <p>
-793	        The database splits data storage into three distinct layers based on write and read cost trade-offs. 
-794	        Each layer serves a specific role in the system lifecycle.
-795	      </p>
-796	
-797	      <div class="diagram-container">
-798	        <svg viewBox="0 0 940 380" width="940" height="380">
-</file_content>
+HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 <file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\crates\sheaf-engine\src\bin\sheaf_db_app.rs" startLine="1" endLine="25">
 1	// crates/sheaf-engine/src/bin/sheaf_db_app.rs — standalone executable application
 2	// Full pipeline: ingest TQL script → parse → validate → BCSF build → kernel
@@ -40705,19 +40657,7 @@ After analyzing the codebase, the subagent believes that the following snippets 
 35	
 36	# Query 2: Point lookup at specific timestamp
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\architecture_storage_structure.html" startLine="1" endLine="11">
-1	<!DOCTYPE html>
-2	<html lang="en">
-3	<head>
-4	  <meta charset="UTF-8">
-5	  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-6	  <title>Sheaf-DB Storage Architecture & Native Topology Visualizer</title>
-7	  <style>
-8	    :root {
-9	      --bg-primary: #0b0f17;
-10	      --bg-secondary: #131b28;
-11	      --bg-card: #1a2436;
-</file_content>
+HTML source moved to docs/html/architecture_storage_structure_lines_1_11.html
 <file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\crates\sheaf-engine\src\bin\join_bench.rs" startLine="1" endLine="18">
 1	// crates/sheaf-engine/src/bin/join_bench.rs — Test 2: multi-table join challenge
 2	// TPC-H SF1 customer(150k) ⋈ orders(1.5M) ⋈ lineitem(6M), GROUP BY segment.
