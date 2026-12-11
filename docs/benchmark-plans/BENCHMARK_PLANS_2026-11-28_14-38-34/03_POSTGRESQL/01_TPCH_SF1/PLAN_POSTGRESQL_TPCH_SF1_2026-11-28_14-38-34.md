@@ -24,10 +24,10 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 |---|---|
 | Original benchmark link | `https://github.com/gregrahn/tpch-kit` |
 | Specification link | `https://www.tpc.org/tpch/` |
-| Data set document | `DATASETS.md`, rows 4 and 5 |
-| Test case document | `RUNTIME_COMPARISON.md`, section 3 |
+| Data set document | `docs/design/DATASETS.md`, rows 4 and 5 |
+| Test case document | `docs/reports/RUNTIME_COMPARISON.md`, section 3 |
 | Exact query document | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt`, case 3 native SQL |
-| Runner document | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 2 and Table 3 |
+| Runner document | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 2 and Table 3 |
 | Tool README | `attached_bundle_review_2026-11-28_14-19-54/docs/tpch-kit-master__tpch-kit-master_dbgen_README` |
 
 ## 4. Data set and subset
@@ -55,7 +55,7 @@ Table 3 answers this question: which cases run and which text exists. Rows are c
 | SQL corpus statement 5 (Q05) | Count of lineitem rows with quantity below 5 | Exact SQL in the source | `recursive test/SQL_CORPUS_2026-11-22_15-04-04.sql` |
 | SQL corpus statement 6 (Q06) | Sum of extended price over lineitem | Exact SQL in the source | `recursive test/SQL_CORPUS_2026-11-22_15-04-04.sql` |
 | SQL corpus statement 24 (Q24) | Count of all lineitem rows | Exact SQL in the source | `recursive test/SQL_CORPUS_2026-11-22_15-04-04.sql` |
-| Benchmark suite case | Three-table join of customer, orders, and lineitem | Description only. No exact SQL. | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 3 |
+| Benchmark suite case | Three-table join of customer, orders, and lineitem | Description only. No exact SQL. | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 3 |
 
 The source gives this exact SQL text for the analytical filter case:
 
@@ -112,14 +112,14 @@ Table 5 answers this question: which commands run. Rows are steps. Columns are t
 | Build the generator | `make MACHINE=LINUX DATABASE=POSTGRESQL` | TPC-H kit tool README |
 | Generate the scale factor 1 data | `./dbgen -s 1` | TPC-H kit tool README |
 | Generate the validation query | `./qgen -d 1` | TPC-H kit tool README |
-| Original multi-engine runner | `py run_all.py --keep-up` | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
+| Original multi-engine runner | `py run_all.py --keep-up` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
 | Load lineitem from the pipe-delimited file | `psql -h 127.0.0.1 -U bench -d bench -c "\copy lineitem FROM '/data/lineitem.tbl' WITH (FORMAT csv, DELIMITER '|')"` | This plan |
 | Measure the exact scan SQL | `psql -h 127.0.0.1 -U bench -d bench -f /data/scan.sql` | This plan |
 | Measure the exact count SQL | `psql -h 127.0.0.1 -U bench -d bench -f /data/count.sql` | This plan |
-| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_tpch sql "SELECT COUNT(*) FROM lineitem"` | `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
-| ShelfDB scan binary | `cargo run -p sheaf-engine --bin tpch_scan_bench --release` | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
-| ShelfDB fused scan binary | `cargo run -p sheaf-engine --bin fused_scan_bench --release` | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
-| ShelfDB fiber join binary | `cargo run -p sheaf-engine --bin fiber_join_bench --release` | `ADVERSARIAL_ANALYSIS.md`, section 11 |
+| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_tpch sql "SELECT COUNT(*) FROM lineitem"` | `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
+| ShelfDB scan binary | `cargo run -p sheaf-engine --bin tpch_scan_bench --release` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
+| ShelfDB fused scan binary | `cargo run -p sheaf-engine --bin fused_scan_bench --release` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
+| ShelfDB fiber join binary | `cargo run -p sheaf-engine --bin fiber_join_bench --release` | `docs/design/ADVERSARIAL_ANALYSIS.md`, section 11 |
 
 ## 8. Evidence files
 
