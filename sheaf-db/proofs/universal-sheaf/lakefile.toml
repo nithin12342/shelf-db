@@ -1,0 +1,7 @@
+name = "universalsheaf"
+version = "0.1.0"
+jobs = 1
+defaultTargets = ["UniversalSheaf"]
+
+[[lean_lib]]
+name = "UniversalSheaf"
