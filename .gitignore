@@ -67,4 +67,8 @@ tools_work/
 
 # HTML assets are local documentation artifacts, not database source code.
 # A saved conversation export once made GitHub show this repository as HTML.
+# Cover every HTML variant so none can enter the index or the remote tree.
 *.html
+*.htm
+*.xhtml
+*.shtml
