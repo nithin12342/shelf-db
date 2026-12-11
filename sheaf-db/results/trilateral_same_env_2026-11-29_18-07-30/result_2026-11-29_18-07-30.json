@@ -1,0 +1,315 @@
+{
+    "pair":  "Trilateral comparison in one environment with data loaded",
+    "timestamp":  "2026-11-29_18-07-30 +05:30",
+    "remote":  "origin https://github.com/nithin12342/shelf-db.git",
+    "branch":  "combined-stack-feature-improvement",
+    "top_commit":  "8fff9cafacc3d7f0fbbba6e6f9733dd17e58a26d",
+    "observed_windows":  [
+                             {
+                                 "end":  "2026-11-29 18:16:09 +05:30",
+                                 "stage":  "SQLite load and run",
+                                 "start":  "2026-11-29 18:14:57 +05:30"
+                             },
+                             {
+                                 "end":  "2026-11-29 18:18:10 +05:30",
+                                 "stage":  "PostgreSQL load and run",
+                                 "start":  "2026-11-29 18:17:11 +05:30"
+                             },
+                             {
+                                 "end":  "2026-11-29 18:20:51 +05:30",
+                                 "stage":  "MongoDB load and run",
+                                 "start":  "2026-11-29 18:18:32 +05:30"
+                             },
+                             {
+                                 "end":  "2026-11-29 18:27:50 +05:30",
+                                 "stage":  "ShelfDB two variants",
+                                 "start":  "2026-11-29 18:27:39 +05:30"
+                             }
+                         ],
+    "environment":  "One Windows 11 host. PostgreSQL and MongoDB containers use cpus=1, memory=2g, pids-limit=128. SQLite and ShelfDB are native processes. One worker per query batch.",
+    "dataset":  "100 customer, 400 orders, 800 lineitem rows. The same CSV files loaded into SQLite, PostgreSQL, and MongoDB. ShelfDB uses the matching data/shelf_synthetic database.",
+    "loaded_counts":  "SQLite 100/400/800; PostgreSQL 100/400/800; MongoDB 100/400/800; ShelfDB 100/400/800",
+    "caveat":  "ShelfDB CPU affinity was denied on this host. ShelfDB times are in-process. External times include process startup. The setups are not identical.",
+    "results":  [
+                    {
+                        "side":  "SQLITE",
+                        "query":  "Q01",
+                        "mode":  "external",
+                        "elapsed_us":  12800,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "SQLITE",
+                        "query":  "Q03",
+                        "mode":  "external",
+                        "elapsed_us":  12200,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "SQLITE",
+                        "query":  "Q09",
+                        "mode":  "external",
+                        "elapsed_us":  12000,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "SQLITE",
+                        "query":  "Q10",
+                        "mode":  "external",
+                        "elapsed_us":  12500,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "POSTGRES",
+                        "query":  "Q01",
+                        "mode":  "external",
+                        "elapsed_us":  65600,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "POSTGRES",
+                        "query":  "Q03",
+                        "mode":  "external",
+                        "elapsed_us":  60000,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "POSTGRES",
+                        "query":  "Q09",
+                        "mode":  "external",
+                        "elapsed_us":  63500,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "POSTGRES",
+                        "query":  "Q10",
+                        "mode":  "external",
+                        "elapsed_us":  71300,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "MONGODB",
+                        "query":  "Q01",
+                        "mode":  "external",
+                        "elapsed_us":  1523500,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "MONGODB",
+                        "query":  "Q03",
+                        "mode":  "external",
+                        "elapsed_us":  1311400,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "MONGODB",
+                        "query":  "Q09",
+                        "mode":  "external",
+                        "elapsed_us":  1341200,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "MONGODB",
+                        "query":  "Q10",
+                        "mode":  "external",
+                        "elapsed_us":  1355700,
+                        "wall_us":  null,
+                        "rows":  null,
+                        "checksum":  null,
+                        "source":  "external process, startup included"
+                    },
+                    {
+                        "side":  "multistack",
+                        "query":  "Q01",
+                        "mode":  "sql",
+                        "elapsed_us":  93,
+                        "wall_us":  652697,
+                        "rows":  1,
+                        "checksum":  "-686234571",
+                        "source":  "zig-native,c11-native,cpp23"
+                    },
+                    {
+                        "side":  "multistack",
+                        "query":  "Q01",
+                        "mode":  "dql",
+                        "elapsed_us":  88,
+                        "wall_us":  631152,
+                        "rows":  1,
+                        "checksum":  "-686234571",
+                        "source":  "zig-native,c11-native,cpp23"
+                    },
+                    {
+                        "side":  "multistack",
+                        "query":  "Q03",
+                        "mode":  "sql",
+                        "elapsed_us":  2746,
+                        "wall_us":  644911,
+                        "rows":  1,
+                        "checksum":  "-1798850475",
+                        "source":  "zig-native,c11-native,cpp23"
+                    },
+                    {
+                        "side":  "multistack",
+                        "query":  "Q03",
+                        "mode":  "dql",
+                        "elapsed_us":  2148,
+                        "wall_us":  684167,
+                        "rows":  1,
+                        "checksum":  "-1798850475",
+                        "source":  "zig-native,c11-native,cpp23"
+                    },
+                    {
+                        "side":  "multistack",
+                        "query":  "Q09",
+                        "mode":  "sql",
+                        "elapsed_us":  2128,
+                        "wall_us":  673361,
+                        "rows":  20,
+                        "checksum":  "949243675",
+                        "source":  "zig-native,c11-native,cpp23"
+                    },
+                    {
+                        "side":  "multistack",
+                        "query":  "Q09",
+                        "mode":  "dql",
+                        "elapsed_us":  1559,
+                        "wall_us":  640902,
+                        "rows":  20,
+                        "checksum":  "949243675",
+                        "source":  "zig-native,c11-native,cpp23"
+                    },
+                    {
+                        "side":  "multistack",
+                        "query":  "Q10",
+                        "mode":  "sql",
+                        "elapsed_us":  3076,
+                        "wall_us":  676910,
+                        "rows":  158,
+                        "checksum":  "874271197",
+                        "source":  "zig-native,c11-native,cpp23"
+                    },
+                    {
+                        "side":  "multistack",
+                        "query":  "Q10",
+                        "mode":  "dql",
+                        "elapsed_us":  2752,
+                        "wall_us":  670096,
+                        "rows":  158,
+                        "checksum":  "874271197",
+                        "source":  "zig-native,c11-native,cpp23"
+                    },
+                    {
+                        "side":  "pure_rust",
+                        "query":  "Q01",
+                        "mode":  "sql",
+                        "elapsed_us":  95,
+                        "wall_us":  983816,
+                        "rows":  1,
+                        "checksum":  "-686234571",
+                        "source":  "rust-fallback"
+                    },
+                    {
+                        "side":  "pure_rust",
+                        "query":  "Q01",
+                        "mode":  "dql",
+                        "elapsed_us":  94,
+                        "wall_us":  626485,
+                        "rows":  1,
+                        "checksum":  "-686234571",
+                        "source":  "rust-fallback"
+                    },
+                    {
+                        "side":  "pure_rust",
+                        "query":  "Q03",
+                        "mode":  "sql",
+                        "elapsed_us":  2186,
+                        "wall_us":  685977,
+                        "rows":  1,
+                        "checksum":  "-1798850475",
+                        "source":  "rust-fallback"
+                    },
+                    {
+                        "side":  "pure_rust",
+                        "query":  "Q03",
+                        "mode":  "dql",
+                        "elapsed_us":  3064,
+                        "wall_us":  630852,
+                        "rows":  1,
+                        "checksum":  "-1798850475",
+                        "source":  "rust-fallback"
+                    },
+                    {
+                        "side":  "pure_rust",
+                        "query":  "Q09",
+                        "mode":  "sql",
+                        "elapsed_us":  1878,
+                        "wall_us":  621857,
+                        "rows":  20,
+                        "checksum":  "949243675",
+                        "source":  "rust-fallback"
+                    },
+                    {
+                        "side":  "pure_rust",
+                        "query":  "Q09",
+                        "mode":  "dql",
+                        "elapsed_us":  1875,
+                        "wall_us":  634162,
+                        "rows":  20,
+                        "checksum":  "949243675",
+                        "source":  "rust-fallback"
+                    },
+                    {
+                        "side":  "pure_rust",
+                        "query":  "Q10",
+                        "mode":  "sql",
+                        "elapsed_us":  3261,
+                        "wall_us":  653302,
+                        "rows":  158,
+                        "checksum":  "874271197",
+                        "source":  "rust-fallback"
+                    },
+                    {
+                        "side":  "pure_rust",
+                        "query":  "Q10",
+                        "mode":  "dql",
+                        "elapsed_us":  2636,
+                        "wall_us":  638580,
+                        "rows":  158,
+                        "checksum":  "874271197",
+                        "source":  "rust-fallback"
+                    }
+                ]
+}

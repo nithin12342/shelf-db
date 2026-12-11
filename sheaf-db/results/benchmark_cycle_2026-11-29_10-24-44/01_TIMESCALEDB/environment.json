@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-29_10-24-44 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "45c601f2c0f6382f4c199972437a5e851e88fba0",
+  "host": "Windows 11, AMD Ryzen 3 with Radeon integrated graphics, low power",
+  "docker": "29.9.3, Linux engine",
+  "image": "timescale/timescaledb:latest-pg16",
+  "tool": "TSBS built from tsbs-master.zip with Go 1.27.4",
+  "data_file": "tools_work/tsbs/generated/data_timescaledb.csv",
+  "row_count": 100000
+}

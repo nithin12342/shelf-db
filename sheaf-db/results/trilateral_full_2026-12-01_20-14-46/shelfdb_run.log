@@ -1,0 +1,26 @@
+# ShelfDB and kdb+ in-process run record.
+# Timestamp: 2026-12-01_22-07-01 +05:30
+# Remote: origin https://github.com/nithin12342/shelf-db.git
+# Branch: combined-stack-feature-improvement
+#
+# Four ShelfDB runs and one kdb+ run, with the observed window of each run.
+# The tick_bench harness reports in-process time. It does not start a container.
+#
+# Build state:
+#   tick_bench.exe       native cpp23 kernel and zig storage
+#   tick_bench_pure.exe  rust-fallback, built with SHEAF_NATIVE_DISABLE=1
+#
+# commands
+#   tick_bench.exe      --db data\shelf_kdb_tick --rows 100000 --query all --mode hypercell --out rust\rust_multistack.json
+#   tick_bench.exe      --db data\shelf_kdb_tick --rows 100000 --query all --mode compat --reps 5 --out compat\compat_multistack.json
+#   tick_bench_pure.exe --db data\shelf_kdb_tick --rows 100000 --query all --mode hypercell --out rust\rust_pure.json
+#   tick_bench_pure.exe --db data\shelf_kdb_tick --rows 100000 --query all --mode compat --reps 5 --out compat\compat_pure.json
+#   sheaf-kdb.exe --dll <pykx>\lib\w64\q.dll --qhome <pykx>\lib --csv data\quotes.csv --out external\KDB\kdb.json --reps 5
+#
+# run windows, local time with the UTC offset
+run, backend, start, stop, wall_ms
+rust_hypercell_native, cpp23, 2026-12-01 21:56:06 +05:30, 2026-12-01 21:56:18 +05:30, 11691
+compat_native, zig, 2026-12-01 21:56:18 +05:30, 2026-12-01 21:56:27 +05:30, 9011
+rust_hypercell_fallback, rust-fallback, 2026-12-01 21:59:17 +05:30, 2026-12-01 21:59:28 +05:30, 11210
+compat_fallback, rust-fallback, 2026-12-01 21:59:28 +05:30, 2026-12-01 21:59:37 +05:30, 8989
+kdb_plus, kdb+ 5f through q.dll, 2026-12-01 22:05:37 +05:30, 2026-12-01 22:05:37 +05:30, 462

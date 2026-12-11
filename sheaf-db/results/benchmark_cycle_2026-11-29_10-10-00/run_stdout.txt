@@ -1,0 +1,7 @@
+
+Welcome to KDB-X Community Edition!
+For Community support, please visit https://kx.com/slack
+Tutorials can be found at https://github.com/KxSystems/tutorials
+Ready to go beyond the Community Edition? Email preview@kx.com
+
+{"licensed": true, "q": "5f", "kdb_rows": 2, "shelfb_rows": 2, "match": true}

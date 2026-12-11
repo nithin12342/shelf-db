@@ -1,0 +1,162 @@
+[
+  {
+    "engine": "SQLite",
+    "id": "A-Q01",
+    "opponent_us": 20000,
+    "shelfb_us": 98.5,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "SQLite",
+    "id": "A-Q03",
+    "opponent_us": 20000,
+    "shelfb_us": 2607,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "SQLite",
+    "id": "A-Q10",
+    "opponent_us": 20000,
+    "shelfb_us": 2642.5,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "SQLite",
+    "id": "A-Q09",
+    "opponent_us": 20000,
+    "shelfb_us": 1590,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "DuckDB",
+    "id": "A-Q01",
+    "opponent_us": 50000,
+    "shelfb_us": 122.5,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "DuckDB",
+    "id": "A-Q03",
+    "opponent_us": 50000,
+    "shelfb_us": 2562,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "DuckDB",
+    "id": "A-Q10",
+    "opponent_us": 65000,
+    "shelfb_us": 2724.5,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "DuckDB",
+    "id": "A-Q09",
+    "opponent_us": 65000,
+    "shelfb_us": 1636.5,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "PostgreSQL",
+    "id": "A-Q01",
+    "opponent_us": 50000,
+    "shelfb_us": 562,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "PostgreSQL",
+    "id": "A-Q03",
+    "opponent_us": 50000,
+    "shelfb_us": 3392.5,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "PostgreSQL",
+    "id": "A-Q10",
+    "opponent_us": 50000,
+    "shelfb_us": 2854.5,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "PostgreSQL",
+    "id": "A-Q09",
+    "opponent_us": 50000,
+    "shelfb_us": 1768,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "MariaDB",
+    "id": "A-Q01",
+    "opponent_us": 50000,
+    "shelfb_us": 93,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "MariaDB",
+    "id": "A-Q03",
+    "opponent_us": 50000,
+    "shelfb_us": 2193,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "MariaDB",
+    "id": "A-Q10",
+    "opponent_us": 50000,
+    "shelfb_us": 2750,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "MariaDB",
+    "id": "A-Q09",
+    "opponent_us": 50000,
+    "shelfb_us": 1671.5,
+    "checksum_match": true,
+    "note": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+  },
+  {
+    "engine": "MongoDB",
+    "id": "A-Q01",
+    "opponent_us": 1000000.0,
+    "shelfb_us": 758,
+    "checksum_match": true,
+    "note": "mongosh process startup included in opponent time"
+  },
+  {
+    "engine": "MongoDB",
+    "id": "A-Q03",
+    "opponent_us": 900000.0,
+    "shelfb_us": 2242,
+    "checksum_match": true,
+    "note": "mongosh process startup included in opponent time"
+  },
+  {
+    "engine": "MongoDB",
+    "id": "A-Q09",
+    "opponent_us": 1000000.0,
+    "shelfb_us": 1567,
+    "checksum_match": true,
+    "note": "mongosh process startup included in opponent time"
+  },
+  {
+    "engine": "MongoDB",
+    "id": "A-Q10",
+    "opponent_us": 1000000.0,
+    "shelfb_us": 2691,
+    "checksum_match": true,
+    "note": "mongosh process startup included in opponent time"
+  }
+]

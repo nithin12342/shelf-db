@@ -1,0 +1,1 @@
+﻿{"backends":["storage=zig-native","wal=c11-native","kernel=cpp23"],"epoch":1304,"error":null,"memory_only":false,"ok":true,"results":[],"storage":"C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\sheaf-db\\data\\shelf_synthetic"}

@@ -1,0 +1,17 @@
+variant,query,mode,elapsed_us,rows,checksum,backends
+pure_rust,Q01,sql,173,1,-686234571,
+pure_rust,Q01,dql,167,1,-686234571,native
+pure_rust,Q05,sql,5249,1,-1798850475,
+pure_rust,Q05,dql,3593,1,-1798850475,native
+pure_rust,Q10,sql,3652,158,874271197,
+pure_rust,Q10,dql,4270,158,874271197,native
+pure_rust,Q14,sql,3438,20,949243675,
+pure_rust,Q14,dql,2313,20,949243675,native
+multistack,Q01,sql,228,1,-686234571,
+multistack,Q01,dql,146,1,-686234571,native
+multistack,Q05,sql,3335,1,-1798850475,
+multistack,Q05,dql,3361,1,-1798850475,native
+multistack,Q10,sql,4139,158,874271197,
+multistack,Q10,dql,3959,158,874271197,native
+multistack,Q14,sql,4125,20,949243675,
+multistack,Q14,dql,3547,20,949243675,native

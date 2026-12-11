@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-12-01_19-55-56 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "4fc4330afbce3b5865c762725c14c2737d126587",
+  "kdb_external_us": {
+    "window": 7437.8,
+    "slice": 51.9,
+    "point": 34.8,
+    "scan": 42.1
+  },
+  "timescaledb_batch50_ms": {
+    "single-groupby-1-1-1": [966, 1082, 980],
+    "lastpoint": [63345, 55008, 50536]
+  },
+  "questdb_batch50_ms": {
+    "single-groupby-1-1-1": [79, 73, 77],
+    "lastpoint": [74, 145, 69]
+  },
+  "mongodb_tpch_batch10_ms": {
+    "Q01": 22182,
+    "Q05": 14993,
+    "Q10": 16121,
+    "Q14": 14942
+  },
+  "shelfdb_match_rows_100k_us": {
+    "rust_shelf_db": {
+      "window": { "elapsed_us": 42192, "rows": 1, "start": "2026-12-01T19:54:47+05:30", "stop": "2026-12-01T19:54:50+05:30" },
+      "slice": { "elapsed_us": 62482, "rows": 1, "start": "2026-12-01T19:54:50+05:30", "stop": "2026-12-01T19:54:53+05:30" },
+      "point": { "elapsed_us": 627, "rows": 1, "start": "2026-12-01T19:54:53+05:30", "stop": "2026-12-01T19:54:55+05:30" },
+      "scan": { "elapsed_us": 256794, "rows": 1, "start": "2026-12-01T19:54:55+05:30", "stop": "2026-12-01T19:54:58+05:30" }
+    },
+    "compatibility_shelf_db": {
+      "window": { "elapsed_us": 40684, "rows": 1, "start": "2026-12-01T19:54:58+05:30", "stop": "2026-12-01T19:55:00+05:30" },
+      "slice": { "elapsed_us": 61799, "rows": 1, "start": "2026-12-01T19:55:00+05:30", "stop": "2026-12-01T19:55:03+05:30" },
+      "point": { "elapsed_us": 576, "rows": 1, "start": "2026-12-01T19:55:03+05:30", "stop": "2026-12-01T19:55:05+05:30" },
+      "scan": { "elapsed_us": 282802, "rows": 1, "start": "2026-12-01T19:55:05+05:30", "stop": "2026-12-01T19:55:08+05:30" }
+    }
+  },
+  "shelfdb_match_hypercell_256_us": {
+    "rust_shelf_db": {
+      "backend": "Rust fallback",
+      "window": { "elapsed_us": 3686, "rows": 100 },
+      "slice": { "elapsed_us": 3689, "rows": 101 },
+      "point": { "elapsed_us": 2761, "rows": 1 },
+      "scan": { "elapsed_us": 3875, "rows": 256 },
+      "single-groupby-1-1-1": { "elapsed_us": 3468, "rows": 7 },
+      "lastpoint": { "elapsed_us": 2869, "rows": 16 }
+    },
+    "compatibility_shelf_db": {
+      "backend": "native C++",
+      "window": { "elapsed_us": 3621, "rows": 100 },
+      "slice": { "elapsed_us": 3627, "rows": 101 },
+      "point": { "elapsed_us": 2665, "rows": 1 },
+      "scan": { "elapsed_us": 4319, "rows": 256 },
+      "single-groupby-1-1-1": { "elapsed_us": 3488, "rows": 7 },
+      "lastpoint": { "elapsed_us": 3001, "rows": 16 }
+    }
+  }
+}

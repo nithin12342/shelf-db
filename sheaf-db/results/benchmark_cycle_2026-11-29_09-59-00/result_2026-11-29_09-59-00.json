@@ -1,0 +1,65 @@
+{
+  "pair": "Kdb+ time series versus ShelfDB",
+  "timestamp": "2026-11-29_09-59-00 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "1abfd4db978ef4a111b17f09fc036659e47fb756",
+  "dataset": "100000 synthetic tick rows generated in q, same values loaded into ShelfDB",
+  "license_gate": "Licensed True, q 5f",
+  "observed_windows": [
+    {
+      "stage": "Kdb+ embedded q run",
+      "start": "2026-11-29 09:59:35 +05:30",
+      "end": "2026-11-29 09:59:47 +05:30"
+    },
+    {
+      "stage": "ShelfDB load and run",
+      "start": "2026-11-29 10:01:24 +05:30",
+      "end": "2026-11-29 10:02:25 +05:30"
+    }
+  ],
+  "limits": "One logical processor affinity for each process. Kdb+ has no container. No image pull applies.",
+  "fallback_observed": false,
+  "backends": [
+    "storage=zig-native",
+    "wal=c11-native",
+    "kernel=cpp23"
+  ],
+  "queries": [
+    {
+      "id": "window",
+      "kdb_client_us": 5430.2,
+      "kdb_internal_us": 5560.0,
+      "shelfb_elapsed_us": 388587,
+      "checksum_match": true,
+      "checksum": "ccfdd9350c23904bac7069316b857c6cea079c9aa1ca07d62df2dbf078f26ccc"
+    },
+    {
+      "id": "slice",
+      "kdb_client_us": 185.7,
+      "kdb_internal_us": 0.0,
+      "shelfb_elapsed_us": 19247,
+      "checksum_match": true,
+      "checksum": "7a6e6fb6a98956c6c6b74787d58293625f87be6ffd7db74159e88123d5bceade"
+    },
+    {
+      "id": "point",
+      "kdb_client_us": 45.6,
+      "kdb_internal_us": 0.0,
+      "shelfb_elapsed_us": 526,
+      "checksum_match": true,
+      "checksum": "21b5b569c32408abb515da55164993253c4e0088f20b52ed7ab597a62049cc00"
+    },
+    {
+      "id": "scan",
+      "kdb_client_us": 43.0,
+      "kdb_internal_us": 10.0,
+      "shelfb_elapsed_us": 174415,
+      "checksum_match": true,
+      "checksum": "39581c8ba412bb887f195c3f003534ae2c8f9c9ca13309754b53df021b3f3809"
+    }
+  ],
+  "measurement_note": "Kdb+ client time includes the Python bridge. Kdb+ internal time is the q do-loop timer. ShelfDB time is in-process elapsed_us. These scopes differ.",
+  "gate": "PASS, four of four row checksums match, license gate passed, native backends",
+  "recorded_at": "2026-11-29_10-05-00 +05:30"
+}

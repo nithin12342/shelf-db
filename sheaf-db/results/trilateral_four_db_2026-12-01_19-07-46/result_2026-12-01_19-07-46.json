@@ -1,0 +1,62 @@
+{
+  "pair": "Four-database trilateral run with recorded start and stop times",
+  "timestamp": "2026-12-01_19-07-46 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "c069ee987bc02ca34ba0b73f14be6675e153cafd",
+  "hardware": "AMD Ryzen 3 7320U, 4 cores, 8 threads, 8 GiB memory. Each container used one CPU, 2 GB memory, and 128 process identifiers.",
+  "entities": [
+    "external database",
+    "pure Rust ShelfDB, force-fallback build",
+    "multi-stack ShelfDB, native Zig, C11, C++23 build"
+  ],
+  "runs": [
+    {
+      "database": "Kdb+",
+      "start": "2026-12-01 19:09:40 +05:30",
+      "stop": "2026-12-01 19:10:16 +05:30",
+      "duration_s": 36,
+      "licensed": true,
+      "q_version": "5f",
+      "query_ms": { "window": 7437.8, "slice": 51.9, "point": 34.8, "scan": 42.1 },
+      "shelfb_status": "unsupported for the Tick shapes. The tick cell type is absent in the current ShelfDB build."
+    },
+    {
+      "database": "MongoDB",
+      "start": "2026-12-01 19:13:03 +05:30",
+      "stop": "2026-12-01 19:14:33 +05:30",
+      "duration_s": 90,
+      "loaded_counts": "100 customer, 400 orders, 800 lineitem documents",
+      "batch_ms": { "Q01": 22182, "Q05": 14993, "Q10": 16121, "Q14": 14942 },
+      "shelfb_status": "pass on both builds in SQL mode and DQL mode with matching row checksums"
+    },
+    {
+      "database": "TimescaleDB",
+      "start": "2026-12-01 19:15:53 +05:30",
+      "stop": "2026-12-01 19:21:21 +05:30",
+      "duration_s": 328,
+      "loaded_counts": "100 tags, 100000 readings",
+      "batch_ms": { "single-groupby-1-1-1": [966, 1082, 980], "lastpoint": [63345, 55008, 50536] },
+      "shelfb_status": "unsupported for TSBS. The Tick cell type is absent in the current ShelfDB build."
+    },
+    {
+      "database": "QuestDB",
+      "start": "2026-12-01 19:21:50 +05:30",
+      "stop": "2026-12-01 19:22:25 +05:30",
+      "duration_s": 35,
+      "loaded_rows": 100000,
+      "batch_ms": { "single-groupby-1-1-1": [79, 73, 77], "lastpoint": [74, 145, 69] },
+      "shelfb_status": "unsupported for TSBS. The Tick cell type is absent in the current ShelfDB build."
+    },
+    {
+      "database": "ShelfDB both builds",
+      "start": "2026-12-01 19:22:46 +05:30",
+      "stop": "2026-12-01 19:23:04 +05:30",
+      "duration_s": 18,
+      "note": "SQL mode and DQL mode on Q01, Q05, Q14, Q10. All row checksums matched."
+    }
+  ],
+  "measurement_note": "External times include process startup. ShelfDB elapsed_us is in-process. The setups are not identical.",
+  "gate": "PASS for the four external databases and the ShelfDB SQL and DQL side where a matching query exists. Three ShelfDB sides report unsupported with the named Tick cause.",
+  "recorded_at": "2026-12-01_19-25-00 +05:30"
+}

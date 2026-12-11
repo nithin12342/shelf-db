@@ -1,0 +1,1 @@
+MATCH ROWS ("q": "quotes") WHERE "q"."i" >= 15000 AND "q"."i" <= 25000 EMIT ROWS { AVG("q"."price"), SUM("q"."size") };

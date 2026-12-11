@@ -6,7 +6,7 @@
 // faces and by sorted-subset virtual faces otherwise — anything else is
 // rejected here, which IS the Eulerian δ²=0 gate at query level.
 use std::collections::{HashMap, HashSet};
-use super::super::syntax::ast::{Expr, Program, Stmt};
+use super::super::syntax::ast::{EmitItem, Expr, Program, RichExpr, Stmt};
 use sheaf_core::poset::ordering::can_be_face;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -42,6 +42,101 @@ fn expr_fields(e: &Expr, bound: &HashMap<String, Vec<String>>, errs: &mut Vec<Va
                 }),
             }
         }
+        Expr::Rich(inner) => rich_fields(inner, bound, errs, false, &[]),
+    }
+}
+
+/// Walk a scalar expression tree. `aggregating` makes a bare field path valid
+/// only when that path is a group key, because the fold builds the group row
+/// from the key and the finished aggregates (G04, G10).
+fn rich_fields(
+    e: &RichExpr,
+    bound: &HashMap<String, Vec<String>>,
+    errs: &mut Vec<ValidationError>,
+    aggregating: bool,
+    group_by: &[Vec<String>],
+) {
+    match e {
+        RichExpr::Path(path) => {
+            if aggregating && !group_by.iter().any(|g| g == path) {
+                errs.push(ValidationError {
+                    line: 1,
+                    col: 1,
+                    msg: format!("scalar expression field {:?} must be a group key or an aggregate", path),
+                });
+            }
+            check_field_path(path, bound, errs, "expression");
+        }
+        RichExpr::Literal(_) => {}
+        RichExpr::Cmp { left, right, .. } | RichExpr::Arith { left, right, .. } => {
+            rich_fields(left, bound, errs, aggregating, group_by);
+            rich_fields(right, bound, errs, aggregating, group_by);
+        }
+        RichExpr::IsNull { operand, .. } | RichExpr::Like { operand, .. } => {
+            rich_fields(operand, bound, errs, aggregating, group_by);
+        }
+        RichExpr::Agg(_, path) => {
+            if !aggregating {
+                errs.push(ValidationError {
+                    line: 1,
+                    col: 1,
+                    msg: format!("aggregate {:?} requires GROUP BY or an aggregate query", path),
+                });
+            }
+            check_field_path(path, bound, errs, "aggregate");
+        }
+    }
+}
+
+/// Walk a boolean expression with the group gate. The old `Cmp` node is a
+/// path against a literal, so it is a bare field path in the group sense.
+fn expr_fields_gated(
+    e: &Expr,
+    bound: &HashMap<String, Vec<String>>,
+    errs: &mut Vec<ValidationError>,
+    aggregating: bool,
+    group_by: &[Vec<String>],
+) {
+    match e {
+        Expr::And(a, b) | Expr::Or(a, b) => {
+            expr_fields_gated(a, bound, errs, aggregating, group_by);
+            expr_fields_gated(b, bound, errs, aggregating, group_by);
+        }
+        Expr::Not(inner) => expr_fields_gated(inner, bound, errs, aggregating, group_by),
+        Expr::Cmp { path, .. } => {
+            if aggregating && !group_by.iter().any(|g| g == path) {
+                errs.push(ValidationError {
+                    line: 1,
+                    col: 1,
+                    msg: format!("filtered field {:?} must be a group key or an aggregate", path),
+                });
+            }
+            check_field_path(path, bound, errs, "filter");
+        }
+        Expr::Rich(inner) => rich_fields(inner, bound, errs, aggregating, group_by),
+    }
+}
+
+fn check_field_path(
+    path: &[String],
+    bound: &HashMap<String, Vec<String>>,
+    errs: &mut Vec<ValidationError>,
+    what: &str,
+) {
+    if path.len() != 2 {
+        errs.push(ValidationError { line: 1, col: 1, msg: format!("{what} path {:?} needs var.field form", path) });
+        return;
+    }
+    match bound.get(&path[0]) {
+        Some(fields) if fields.contains(&path[1]) => {}
+        Some(_) => errs.push(ValidationError {
+            line: 1, col: 1,
+            msg: format!("unknown {what} field '{}' on '{}'", path[1], path[0]),
+        }),
+        None => errs.push(ValidationError {
+            line: 1, col: 1,
+            msg: format!("unbound variable '{}'", path[0]),
+        }),
     }
 }
 
@@ -217,6 +312,11 @@ pub fn validate_program(p: &Program) -> Vec<ValidationError> {
                 if let Some(e) = &q.where_clause {
                     expr_fields(e, &bound, &mut errs);
                 }
+                for path in &q.group_by {
+                    check_field_path(path, &bound, &mut errs, "group");
+                }
+                let aggregating = !q.group_by.is_empty()
+                    || q.emit.iter().any(|item| matches!(item, super::super::syntax::ast::EmitItem::Aggregate(..)));
                 if let Some(vars) = &q.restrict {
                     for v in vars {
                         if !bound.contains_key(v) {
@@ -242,31 +342,44 @@ pub fn validate_program(p: &Program) -> Vec<ValidationError> {
                     errs.push(ValidationError { line: 1, col: 1, msg: "EMIT list must not be empty".to_string() });
                 }
                 for item in &q.emit {
-                    if let super::super::syntax::ast::EmitItem::Field(path) = item {
-                        if path.len() < 2 {
-                            errs.push(ValidationError { line: 1, col: 1, msg: "emit path needs var.field form".to_string() });
-                            continue;
+                    match item {
+                        EmitItem::Field(path) => {
+                            check_field_path(path, &bound, &mut errs, "emit");
+                            if aggregating && !q.group_by.iter().any(|g| g == path) {
+                                errs.push(ValidationError {
+                                    line: 1, col: 1,
+                                    msg: format!("emit field {:?} must be a group key in an aggregate query", path),
+                                });
+                            }
                         }
-                        match bound.get(&path[0]) {
-                            Some(fields) if fields.contains(&path[1]) => {}
-                            Some(_) => errs.push(ValidationError {
-                                line: 1,
-                                col: 1,
-                                msg: format!("unknown emit field '{}' on '{}'", path[1], path[0]),
-                            }),
-                            None => {
-                                // Hypercell-own fields resolve against its type.
-                                let hf = cell_fields.get(&q.hyper_type).cloned().unwrap_or_default();
-                                if path[0] != q.hyper_var || !hf.contains(&path[1]) {
-                                    errs.push(ValidationError {
-                                        line: 1,
-                                        col: 1,
-                                        msg: format!("unbound emit path '{:?}'", path),
-                                    });
-                                }
+                        EmitItem::Aggregate(_, path) => {
+                            check_field_path(path, &bound, &mut errs, "aggregate");
+                        }
+                        EmitItem::Expr(expr) => {
+                            // A plain scalar expression is checked by the
+                            // normal field walker. In an aggregate query it
+                            // may read only the group key and aggregates.
+                            expr_fields_gated(expr, &bound, &mut errs, aggregating, &q.group_by);
+                        }
+                        EmitItem::SectionEnergy | EmitItem::CohomologyState => {
+                            if aggregating {
+                                errs.push(ValidationError {
+                                    line: 1, col: 1,
+                                    msg: "SECTION_ENERGY and COHOMOLOGY_STATE require the harmonic solve and cannot be aggregated".to_string(),
+                                });
                             }
                         }
                     }
+                }
+                // HAVING filters a finished group row (G04). It needs a fold.
+                if let Some(e) = &q.having {
+                    if !aggregating {
+                        errs.push(ValidationError {
+                            line: 1, col: 1,
+                            msg: "HAVING requires GROUP BY or an aggregate".to_string(),
+                        });
+                    }
+                    expr_fields_gated(e, &bound, &mut errs, aggregating, &q.group_by);
                 }
             }
         }

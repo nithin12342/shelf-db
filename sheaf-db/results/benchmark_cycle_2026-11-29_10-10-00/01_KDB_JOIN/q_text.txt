@@ -1,0 +1,1 @@
+select from ((payments lj accounts) lj merchants) lj countries where amount > 2000, risk = 1

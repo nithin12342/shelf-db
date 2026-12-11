@@ -16,5 +16,5 @@
   },
   "bundle_open_ms": 0.1,
   "wall_ms": 21180.2,
-  "_note": "ShelfDB IMDb numbers measured in the SAME window as the engine matrix (2026-10-21 10:31, engines+containers resident). The idle-box control (322/11,883/1,541 ms totals) is in RUNTIME_COMPARISON.md's box-state table; results/imdb_shelf.json holds the latest (idle) run."
+  "_note": "ShelfDB IMDb numbers measured in the SAME window as the engine matrix (2026-10-21 10:31, engines+containers resident). The idle-box control (322/11,883/1,541 ms totals) is in docs/reports/RUNTIME_COMPARISON.md's box-state table; results/imdb_shelf.json holds the latest (idle) run."
 }

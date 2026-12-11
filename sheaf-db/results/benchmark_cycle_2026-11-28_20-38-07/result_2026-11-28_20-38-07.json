@@ -1,0 +1,22 @@
+{
+  "pair": "ScyllaDB versus ShelfDB, TPC-H-like subset",
+  "timestamp": "2026-11-28_20-38-07 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "9d0f6f748a5ea02900c4a07dc894f0a80e41085b",
+  "dataset": "data/synthetic_sf001, 100 customers, 400 orders, 800 lineitem rows",
+  "container": "scylladb/scylla:5.4, cpus=1, memory=2g, pids-limit=128",
+  "observed_windows": [
+    {
+      "stage": "ScyllaDB startup attempt",
+      "start": "2026-11-28 20:39:00 +05:30",
+      "end": "2026-11-28 20:40:30 +05:30"
+    }
+  ],
+  "fallback_observed": false,
+  "status": "unsupported",
+  "cause": "ScyllaDB Seastar requires 1021313024 bytes but only 500000000 bytes were available under the 2 GB container limit",
+  "measurements": [],
+  "gate": "unsupported with a named cause, no benchmark result claimed",
+  "recorded_at": "2026-11-28_20-41-00 +05:30"
+}

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-29_10-36-40 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "64dd810885c4bf53e5dd0f9be1b80eb03b446bf1",
+  "host": "Windows 11, AMD Ryzen 3 with Radeon integrated graphics, low power",
+  "docker": "29.9.3, Linux engine",
+  "image": "questdb/questdb:latest",
+  "tool": "TSBS built from tsbs-master.zip with Go 1.27.4",
+  "data_file": "tools_work/tsbs/generated/data_influx.txt",
+  "row_count": 100000
+}

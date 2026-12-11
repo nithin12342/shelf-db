@@ -38,6 +38,10 @@ impl Parser {
         self.toks.get(self.pos)
     }
 
+    pub(super) fn peek_next(&self) -> Option<&Tok> {
+        self.toks.get(self.pos + 1).map(|s| &s.tok)
+    }
+
     pub(super) fn span_here(&self) -> Span {
         self.peek().map(|s| s.span.clone()).unwrap_or(Span { line: 0, col: 0 })
     }
@@ -169,9 +173,13 @@ impl Parser {
                     self.bump();
                     Ok(Lit::Bool(v))
                 }
-                _ => self.err("literal (int, float, string, or bool)"),
+                Tok::Kw(k) if k == "NULL" => {
+                    self.bump();
+                    Ok(Lit::Null)
+                }
+                _ => self.err("literal (int, float, string, bool, or NULL)"),
             },
-            None => self.err("literal (int, float, string, or bool)"),
+            None => self.err("literal (int, float, string, bool, or NULL)"),
         }
     }
 
@@ -277,6 +285,21 @@ impl Parser {
         } else {
             None
         };
+        // GROUP BY is optional. An aggregate query without GROUP BY emits one
+        // global row. A grouped query emits one row per distinct key.
+        let mut group_by: Vec<Vec<String>> = Vec::new();
+        if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "GROUP")) {
+            self.bump();
+            self.eat_kw("BY")?;
+            loop {
+                group_by.push(self.parse_path()?);
+                if matches!(self.peek().map(|s| &s.tok), Some(Tok::Comma)) {
+                    self.bump();
+                } else {
+                    break;
+                }
+            }
+        }
         let restrict = if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "RESTRICT")) {
             self.bump();
             self.eat_kw("TO")?;
@@ -337,24 +360,36 @@ impl Parser {
         };
         self.eat_kw("EMIT")?;
         self.eat_kw("SECTION")?;
-        self.eat(&Tok::LBrace, "'{'")?;
-        let mut emit = Vec::new();
-        if !matches!(self.peek().map(|s| &s.tok), Some(Tok::RBrace)) {
+        let emit = self.parse_emit_list()?;
+        // HAVING filters a finished group row (G04). It follows the emit block
+        // and is applied before ORDER BY and LIMIT.
+        let having = if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "HAVING")) {
+            self.bump();
+            Some(self.parse_or()?)
+        } else {
+            None
+        };
+        // ORDER BY and LIMIT follow the emit block (G01, G02, G03, G58).
+        // The parser keeps them as query fields. The executor applies them to
+        // the finished row set, so the scan order does not change.
+        let mut order_by: Vec<(Vec<String>, bool)> = Vec::new();
+        if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "ORDER")) {
+            self.bump();
+            self.eat_kw("BY")?;
             loop {
-                match self.peek() {
-                    Some(s) => match &s.tok {
-                        Tok::Ident(v) if v == "SECTION_ENERGY" => {
-                            self.bump();
-                            emit.push(EmitItem::SectionEnergy);
-                        }
-                        Tok::Ident(v) if v == "COHOMOLOGY_STATE" => {
-                            self.bump();
-                            emit.push(EmitItem::CohomologyState);
-                        }
-                        _ => emit.push(EmitItem::Field(self.parse_path()?)),
-                    },
-                    None => return self.err("emit item"),
-                }
+                let path = self.parse_path()?;
+                let ascending = match self.peek().map(|s| &s.tok) {
+                    Some(s) if is_kw(s, "DESC") => {
+                        self.bump();
+                        false
+                    }
+                    Some(s) if is_kw(s, "ASC") => {
+                        self.bump();
+                        true
+                    }
+                    _ => true,
+                };
+                order_by.push((path, ascending));
                 if matches!(self.peek().map(|s| &s.tok), Some(Tok::Comma)) {
                     self.bump();
                 } else {
@@ -362,7 +397,33 @@ impl Parser {
                 }
             }
         }
-        self.eat(&Tok::RBrace, "'}'")?;
+        let limit = if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "LIMIT")) {
+            self.bump();
+            let count = match self.peek().map(|s| &s.tok) {
+                Some(Tok::Int(v)) if *v >= 0 => {
+                    let n = *v as usize;
+                    self.bump();
+                    n
+                }
+                _ => return self.err("a nonnegative LIMIT count"),
+            };
+            let offset = if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "OFFSET")) {
+                self.bump();
+                match self.peek().map(|s| &s.tok) {
+                    Some(Tok::Int(v)) if *v >= 0 => {
+                        let n = *v as usize;
+                        self.bump();
+                        n
+                    }
+                    _ => return self.err("a nonnegative OFFSET count"),
+                }
+            } else {
+                0
+            };
+            Some((offset, count))
+        } else {
+            None
+        };
         self.eat(&Tok::Semi, "';'")?;
         Ok(Stmt::Query(Query {
             hyper_var,
@@ -370,8 +431,12 @@ impl Parser {
             overs,
             where_clause,
             restrict,
+            group_by,
             solve: SolveParams { regularization, max_iterations: max_iterations.max(0) as usize, energy_threshold },
             emit,
+            having,
+            order_by,
+            limit,
         }))
     }
 

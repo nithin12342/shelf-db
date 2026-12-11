@@ -1,0 +1,48 @@
+{
+ "ResultFormatVersion": "0.1",
+ "RunnerConfig": {
+  "DBName": "benchmark",
+  "Limit": 50,
+  "LimitRPS": 0,
+  "MemProfile": "",
+  "HDRLatenciesFile": "",
+  "Workers": 1,
+  "PrintResponses": false,
+  "Debug": 0,
+  "FileName": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\tools_work\\tsbs\\generated\\queries_questdb_single-groupby-1-1-1.txt",
+  "BurnIn": 0,
+  "PrintInterval": 0,
+  "PrewarmQueries": false,
+  "ResultsFile": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\sheaf-db\\results\\benchmark_cycle_2026-11-29_10-36-40\\01_QUESTDB\\results_single-groupby-1-1-1_pass1.json"
+ },
+ "StartTime": 1795928862000,
+ "EndTime": 1795928863000,
+ "DurationMillis": 1212,
+ "Totals": {
+  "burnIn": 0,
+  "limit": 50,
+  "overallQuantiles": {
+   "QuestDB_1_cpu_metric_s_random_1_hosts_random_1h0m0s_by_1m": {
+    "q0": 0,
+    "q100": 110.047,
+    "q50": 4.165,
+    "q95": 87.135,
+    "q99": 110.047,
+    "q999": 110.047
+   },
+   "all_queries": {
+    "q0": 0,
+    "q100": 110.047,
+    "q50": 4.165,
+    "q95": 87.135,
+    "q99": 110.047,
+    "q999": 110.047
+   }
+  },
+  "overallQueryRates": {
+   "QuestDB_1_cpu_metric_s_random_1_hosts_random_1h0m0s_by_1m": 41.25463258582965,
+   "all_queries": 41.25463258582965
+  },
+  "prewarmQueries": false
+ }
+}

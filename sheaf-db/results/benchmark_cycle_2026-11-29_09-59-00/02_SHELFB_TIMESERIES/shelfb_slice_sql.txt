@@ -1,0 +1,1 @@
+SELECT AVG(price) AS a, SUM(size) AS s FROM quotes WHERE i >= 900 AND i <= 4500

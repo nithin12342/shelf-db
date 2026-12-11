@@ -1,0 +1,389 @@
+{
+  "pair": "Trilateral comparison, current benchmark corpus",
+  "timestamp": "2026-11-29_17-12-16 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "c24b9595c01d845b4c77b8646f714b18b5fd76b5",
+  "entities": [
+    "pure Rust ShelfDB, force-fallback build",
+    "multi-stack ShelfDB, native Zig, C11, C++23 build",
+    "external databases from the current benchmark cycle"
+  ],
+  "observed_windows": [
+    {
+      "stage": "binary builds",
+      "start": "2026-11-29 17:14:40 +05:30",
+      "end": "2026-11-29 17:16:16 +05:30"
+    },
+    {
+      "stage": "two ShelfDB variants, two modes",
+      "start": "2026-11-29 17:26:15 +05:30",
+      "end": "2026-11-29 17:26:26 +05:30"
+    }
+  ],
+  "measurement_note": "ShelfDB rows use in-process elapsed_us and process wall microseconds. External rows use current-cycle opponent microseconds that include process startup. The setups are not identical.",
+  "gate": "PASS, eight ShelfDB runs, all checksum matches, no fallback reported as a win",
+  "recorded_at": "2026-11-29_17-45:00 +05:30",
+  "results": [
+    {
+      "query": "A-Q01",
+      "side": "pure_rust",
+      "mode": "native DQL",
+      "elapsed_us": 86,
+      "wall_us": 591006.999835372,
+      "rows": 1,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q01",
+      "side": "pure_rust",
+      "mode": "SQL compatibility layer",
+      "elapsed_us": 92,
+      "wall_us": 618866.0999760032,
+      "rows": 1,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q03",
+      "side": "pure_rust",
+      "mode": "native DQL",
+      "elapsed_us": 2132,
+      "wall_us": 591079.399921,
+      "rows": 1,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q03",
+      "side": "pure_rust",
+      "mode": "SQL compatibility layer",
+      "elapsed_us": 2206,
+      "wall_us": 582329.000113532,
+      "rows": 1,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q09",
+      "side": "pure_rust",
+      "mode": "native DQL",
+      "elapsed_us": 1515,
+      "wall_us": 586865.299846977,
+      "rows": 20,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q09",
+      "side": "pure_rust",
+      "mode": "SQL compatibility layer",
+      "elapsed_us": 1534,
+      "wall_us": 601369.8999304324,
+      "rows": 20,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q10",
+      "side": "pure_rust",
+      "mode": "native DQL",
+      "elapsed_us": 2855,
+      "wall_us": 626916.1000382155,
+      "rows": 158,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q10",
+      "side": "pure_rust",
+      "mode": "SQL compatibility layer",
+      "elapsed_us": 2896,
+      "wall_us": 656224.3001535535,
+      "rows": 158,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q01",
+      "side": "multistack",
+      "mode": "native DQL",
+      "elapsed_us": 91,
+      "wall_us": 634392.7001580596,
+      "rows": 1,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q01",
+      "side": "multistack",
+      "mode": "SQL compatibility layer",
+      "elapsed_us": 91,
+      "wall_us": 646278.9000943303,
+      "rows": 1,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q03",
+      "side": "multistack",
+      "mode": "native DQL",
+      "elapsed_us": 2270,
+      "wall_us": 610773.9000581205,
+      "rows": 1,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q03",
+      "side": "multistack",
+      "mode": "SQL compatibility layer",
+      "elapsed_us": 2130,
+      "wall_us": 642117.8998425603,
+      "rows": 1,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q09",
+      "side": "multistack",
+      "mode": "native DQL",
+      "elapsed_us": 1573,
+      "wall_us": 619904.7002010047,
+      "rows": 20,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q09",
+      "side": "multistack",
+      "mode": "SQL compatibility layer",
+      "elapsed_us": 1683,
+      "wall_us": 643321.0000395775,
+      "rows": 20,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q10",
+      "side": "multistack",
+      "mode": "native DQL",
+      "elapsed_us": 2600,
+      "wall_us": 645321.5000219643,
+      "rows": 158,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q10",
+      "side": "multistack",
+      "mode": "SQL compatibility layer",
+      "elapsed_us": 2827,
+      "wall_us": 610790.5998360366,
+      "rows": 158,
+      "checksum_match": true,
+      "backend": "not reported"
+    },
+    {
+      "query": "A-Q01",
+      "side": "SQLite",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 20000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q03",
+      "side": "SQLite",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 20000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q10",
+      "side": "SQLite",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 20000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q09",
+      "side": "SQLite",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 20000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q01",
+      "side": "DuckDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 50000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q03",
+      "side": "DuckDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 50000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q10",
+      "side": "DuckDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 65000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q09",
+      "side": "DuckDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 65000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q01",
+      "side": "PostgreSQL",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 50000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q03",
+      "side": "PostgreSQL",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 50000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q10",
+      "side": "PostgreSQL",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 50000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q09",
+      "side": "PostgreSQL",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 50000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q01",
+      "side": "MariaDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 50000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q03",
+      "side": "MariaDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 50000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q10",
+      "side": "MariaDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 50000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q09",
+      "side": "MariaDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 50000,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "opponent time includes process startup; ShelfDB time is in-process elapsed_us"
+    },
+    {
+      "query": "A-Q01",
+      "side": "MongoDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 1000000.0,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "mongosh process startup included in opponent time"
+    },
+    {
+      "query": "A-Q03",
+      "side": "MongoDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 900000.0,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "mongosh process startup included in opponent time"
+    },
+    {
+      "query": "A-Q09",
+      "side": "MongoDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 1000000.0,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "mongosh process startup included in opponent time"
+    },
+    {
+      "query": "A-Q10",
+      "side": "MongoDB",
+      "mode": "current benchmark cycle",
+      "elapsed_us": 1000000.0,
+      "wall_us": null,
+      "rows": null,
+      "checksum_match": true,
+      "backend": "mongosh process startup included in opponent time"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+DEFINE CELL TYPE Symbol (dim: 0, discrete: { sym_id: u64 }, continuous: Float32[4]);

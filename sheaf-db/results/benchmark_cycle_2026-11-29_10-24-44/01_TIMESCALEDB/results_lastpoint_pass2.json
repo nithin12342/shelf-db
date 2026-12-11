@@ -1,0 +1,48 @@
+{
+ "ResultFormatVersion": "0.1",
+ "RunnerConfig": {
+  "DBName": "benchmark",
+  "Limit": 50,
+  "LimitRPS": 0,
+  "MemProfile": "",
+  "HDRLatenciesFile": "",
+  "Workers": 1,
+  "PrintResponses": false,
+  "Debug": 0,
+  "FileName": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\tools_work\\tsbs\\generated\\queries_timescaledb_lastpoint.txt",
+  "BurnIn": 0,
+  "PrintInterval": 0,
+  "PrewarmQueries": false,
+  "ResultsFile": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\sheaf-db\\results\\benchmark_cycle_2026-11-29_10-24-44\\01_TIMESCALEDB\\results_lastpoint_pass2.json"
+ },
+ "StartTime": 1795928425000,
+ "EndTime": 1795928425000,
+ "DurationMillis": 216,
+ "Totals": {
+  "burnIn": 0,
+  "limit": 50,
+  "overallQuantiles": {
+   "TimescaleDB_last_row_per_host": {
+    "q0": 0,
+    "q100": 55.049,
+    "q50": 2.958,
+    "q95": 4.671,
+    "q99": 55.049,
+    "q999": 55.049
+   },
+   "all_queries": {
+    "q0": 0,
+    "q100": 55.049,
+    "q50": 2.958,
+    "q95": 4.671,
+    "q99": 55.049,
+    "q999": 55.049
+   }
+  },
+  "overallQueryRates": {
+   "TimescaleDB_last_row_per_host": 230.7874097159653,
+   "all_queries": 230.7874097159653
+  },
+  "prewarmQueries": false
+ }
+}

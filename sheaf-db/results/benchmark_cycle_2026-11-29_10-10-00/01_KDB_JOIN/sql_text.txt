@@ -1,0 +1,6 @@
+SELECT p.pay_id, a.name, m.category, c.region, p.amount, p.risk
+FROM payment p
+JOIN account a ON p.acct_id = a.acct_id
+JOIN merchant m ON p.merchant_id = m.merchant_id
+JOIN country c ON p.c_code = c.c_code
+WHERE p.amount > 2000 AND p.risk = 1;

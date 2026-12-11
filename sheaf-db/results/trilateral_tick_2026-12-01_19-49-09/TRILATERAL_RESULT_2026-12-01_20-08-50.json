@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-01_20-08-50 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "58795fa794261490b0077ab796adb96131c8d60a",
+  "rust_shelf_db_tql_us": {
+    "backend": "Rust fallback",
+    "window": { "elapsed_us": 3814, "rows": 100, "start": "2026-12-01T20:08:11+05:30", "stop": "2026-12-01T20:08:12+05:30" },
+    "slice": { "elapsed_us": 3982, "rows": 101, "start": "2026-12-01T20:08:12+05:30", "stop": "2026-12-01T20:08:12+05:30" },
+    "point": { "elapsed_us": 3015, "rows": 1, "start": "2026-12-01T20:08:12+05:30", "stop": "2026-12-01T20:08:12+05:30" },
+    "scan": { "elapsed_us": 4034, "rows": 256, "start": "2026-12-01T20:08:12+05:30", "stop": "2026-12-01T20:08:12+05:30" },
+    "single-groupby-1-1-1": { "elapsed_us": 3864, "rows": 7, "start": "2026-12-01T20:08:12+05:30", "stop": "2026-12-01T20:08:12+05:30" },
+    "lastpoint": { "elapsed_us": 3023, "rows": 16, "start": "2026-12-01T20:08:12+05:30", "stop": "2026-12-01T20:08:12+05:30" }
+  },
+  "compatibility_shelf_db_sql_us": {
+    "backend": "native-sql",
+    "window": { "elapsed_us": 47165, "rows": 1, "start": "2026-12-01T20:08:12+05:30", "stop": "2026-12-01T20:08:15+05:30" },
+    "slice": { "elapsed_us": 76751, "rows": 1, "start": "2026-12-01T20:08:15+05:30", "stop": "2026-12-01T20:08:18+05:30" },
+    "point": { "elapsed_us": 519, "rows": 1, "start": "2026-12-01T20:08:18+05:30", "stop": "2026-12-01T20:08:20+05:30" },
+    "scan": { "elapsed_us": 408501, "rows": 1, "start": "2026-12-01T20:08:20+05:30", "stop": "2026-12-01T20:08:23+05:30" },
+    "single-groupby-1-1-1": { "elapsed_us": 33981, "rows": 1, "start": "2026-12-01T20:08:40+05:30", "stop": "2026-12-01T20:08:42+05:30" },
+    "lastpoint": { "elapsed_us": 544, "rows": 1, "start": "2026-12-01T20:08:43+05:30", "stop": "2026-12-01T20:08:45+05:30" }
+  }
+}

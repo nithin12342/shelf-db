@@ -1,0 +1,5 @@
+id,pass,elapsed_us,wall_us,unit,scanned_rows,pages_skipped
+window,measured,388587,2659414.7998839617,us,100000,0
+slice,measured,20202,2288727.00012289,us,3616,6024
+point,measured,526,2201548.800105229,us,16,6249
+scan,measured,174415,2415657.199919224,us,100000,0

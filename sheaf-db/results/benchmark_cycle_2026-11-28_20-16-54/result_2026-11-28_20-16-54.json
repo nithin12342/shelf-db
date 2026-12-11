@@ -1,0 +1,26 @@
+{
+  "pair": "Valkey key-value workload versus ShelfDB",
+  "timestamp": "2026-11-28_20-16-54 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "7396feef02efb83ac16cb8305d872631501d8870",
+  "dataset": "in-memory generated keys, 10000 SET and GET operations",
+  "container": "valkey/valkey:8-alpine, cpus=1, memory=2g, pids-limit=128",
+  "observed_windows": [
+    {
+      "stage": "Valkey benchmark",
+      "start": "2026-11-28 20:26:37 +05:30",
+      "end": "2026-11-28 20:26:50 +05:30"
+    }
+  ],
+  "fallback_observed": false,
+  "shelfdb_result": "unsupported",
+  "shelfdb_cause": "no approved document names a ShelfDB point-lookup binary for the Valkey workload",
+  "measurements": [
+    { "operation": "SET", "throughput_rps": 5485.46, "runs": 3 },
+    { "operation": "GET", "throughput_rps": 5633.8, "runs": 3 },
+    { "operation": "batch_wall_ms", "value_ms": 3000, "runs": 3 }
+  ],
+  "gate": "unsupported for ShelfDB, no fallback observed",
+  "recorded_at": "2026-11-28_20-27-00 +05:30"
+}

@@ -1,0 +1,60 @@
+{
+  "pair": "MongoDB document workload versus ShelfDB",
+  "timestamp": "2026-11-29_09-33-38 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "top_commit": "72377a2bb234dfa52ac117adf6466b39f7de5d31",
+  "dataset": "100 customer documents, 400 order documents, 800 lineitem documents",
+  "container": "mongo:7, cpus=1, memory=2g, pids-limit=128, wiredTiger default cache",
+  "observed_windows": [
+    {
+      "stage": "Document load",
+      "start": "2026-11-29 09:35:00 +05:30",
+      "end": "2026-11-29 09:36:00 +05:30"
+    },
+    {
+      "stage": "mongosh query batches",
+      "start": "2026-11-29 09:36:58 +05:30",
+      "end": "2026-11-29 09:43:17 +05:30"
+    },
+    {
+      "stage": "ShelfDB comparison",
+      "start": "2026-11-29 09:44:00 +05:30",
+      "end": "2026-11-29 09:45:00 +05:30"
+    }
+  ],
+  "status": "complete",
+  "fallback_observed": false,
+  "backends": [
+    "storage=zig-native",
+    "wal=c11-native",
+    "kernel=cpp23"
+  ],
+  "parity": [
+    { "id": "Q01", "rows": 1, "checksum_match": true },
+    { "id": "Q05", "rows": 1, "checksum_match": true },
+    { "id": "Q14", "rows": 20, "checksum_match": true },
+    { "id": "Q10", "rows": 158, "checksum_match": true }
+  ],
+  "query_time_ms_median": {
+    "measurement_setup": "MongoDB time is one mongosh process launch per query. It includes Node.js process startup of about 900 ms. ShelfDB time is in-process elapsed_us from the sql command. These setups are not identical.",
+    "Q01": 1000.0,
+    "Q05": 900.0,
+    "Q14": 1000.0,
+    "Q10": 1000.0
+  },
+  "shelfb_elapsed_us": {
+    "Q01": 758,
+    "Q05": 2242,
+    "Q14": 1567,
+    "Q10": 2691
+  },
+  "shelfb_scan_stats": {
+    "Q01": { "scanned_rows": 16, "candidate_rows": 1, "pages_skipped": 6 },
+    "Q05": { "scanned_rows": 496, "candidate_rows": 56, "pages_skipped": 19 },
+    "Q14": { "scanned_rows": 400, "candidate_rows": 400, "pages_skipped": 0 },
+    "Q10": { "scanned_rows": 500, "candidate_rows": 158, "pages_skipped": 0 }
+  },
+  "gate": "PASS, four of four row checksums match, native backends, no fallback",
+  "recorded_at": "2026-11-29_09-45-00 +05:30"
+}

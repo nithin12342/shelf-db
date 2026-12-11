@@ -1,0 +1,48 @@
+{
+ "ResultFormatVersion": "0.1",
+ "RunnerConfig": {
+  "DBName": "benchmark",
+  "Limit": 50,
+  "LimitRPS": 0,
+  "MemProfile": "",
+  "HDRLatenciesFile": "",
+  "Workers": 1,
+  "PrintResponses": false,
+  "Debug": 0,
+  "FileName": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\tools_work\\tsbs\\generated\\queries_questdb_lastpoint.txt",
+  "BurnIn": 0,
+  "PrintInterval": 0,
+  "PrewarmQueries": false,
+  "ResultsFile": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\sheaf-db\\results\\exhaustive_1h_2026-11-29_18-47-27\\QUESTDB\\lastpoint_pass3.json"
+ },
+ "StartTime": 1795959842000,
+ "EndTime": 1795959843000,
+ "DurationMillis": 916,
+ "Totals": {
+  "burnIn": 0,
+  "limit": 50,
+  "overallQuantiles": {
+   "QuestDB_last_row_per_host": {
+    "q0": 0,
+    "q100": 94.543,
+    "q50": 2.906,
+    "q95": 89.111,
+    "q99": 94.543,
+    "q999": 94.543
+   },
+   "all_queries": {
+    "q0": 0,
+    "q100": 94.543,
+    "q50": 2.906,
+    "q95": 89.111,
+    "q99": 94.543,
+    "q999": 94.543
+   }
+  },
+  "overallQueryRates": {
+   "QuestDB_last_row_per_host": 54.63930301230849,
+   "all_queries": 54.63930301230849
+  },
+  "prewarmQueries": false
+ }
+}

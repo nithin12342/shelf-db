@@ -1,0 +1,1 @@
+SELECT i/60 AS b, AVG(price) AS a, SUM(size) AS s FROM quotes GROUP BY i/60

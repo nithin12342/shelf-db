@@ -1,0 +1,9 @@
+variant,query,mode,start_utc,stop_utc,elapsed_us,output_rows,ok,backend
+rust-shelf-db,window,MATCH_HYPERCELL,2026-12-01T19.55.25+05:30,2026-12-01T19.55.25+05:30,3686,100,True,Rust fallback
+rust-shelf-db,slice,MATCH_HYPERCELL,2026-12-01T19.55.25+05:30,2026-12-01T19.55.25+05:30,3689,101,True,Rust fallback
+rust-shelf-db,point,MATCH_HYPERCELL,2026-12-01T19.55.25+05:30,2026-12-01T19.55.26+05:30,2761,1,True,Rust fallback
+rust-shelf-db,scan,MATCH_HYPERCELL,2026-12-01T19.55.26+05:30,2026-12-01T19.55.26+05:30,3875,256,True,Rust fallback
+compatibility-shelf-db,window,MATCH_HYPERCELL,2026-12-01T19.55.26+05:30,2026-12-01T19.55.26+05:30,3621,100,True,native C++
+compatibility-shelf-db,slice,MATCH_HYPERCELL,2026-12-01T19.55.26+05:30,2026-12-01T19.55.26+05:30,3627,101,True,native C++
+compatibility-shelf-db,point,MATCH_HYPERCELL,2026-12-01T19.55.26+05:30,2026-12-01T19.55.26+05:30,2665,1,True,native C++
+compatibility-shelf-db,scan,MATCH_HYPERCELL,2026-12-01T19.55.26+05:30,2026-12-01T19.55.26+05:30,4319,256,True,native C++

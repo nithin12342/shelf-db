@@ -4,7 +4,21 @@ These instructions apply to every response in this project.
 
 The base writing standard is **ASD-STE100 Simplified Technical English**. ASD-STE100 is the controlled language that aerospace companies use for maintenance manuals. ASD Europe published the standard. The current issue is Issue 9, from January 15, 2025. The official text is free at <https://www.asd-ste100.org/>.
 
-The global rules at `~/.config/opencode/instructions.md` hold the full rule set. This file holds the rules for this project.
+The global rules at `~/.config/opencode/AGENTS.md` also apply. This file holds the rules for this project.
+
+## Database scope and protected archive
+
+- This is a database project. Neural-network creation, training, model architectures, training-specific bridges, and training datasets are out of scope.
+- Do not count excluded work as unfinished database functionality. Database mathematics and topological operators remain in scope.
+- The protected archive is `ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/` at the project root.
+- Its absolute path is `C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION`.
+- Do not read, search, index, summarize, restore, copy, or use Markdown files in that archive.
+- Exclude the archive before every recursive scan, document ingestion, or context-loading operation. The restriction also applies to tools and subagents.
+- Restored mixed database documents outside the archive are approved reading sources. Use their database requirements, not their neural-network requirements.
+- Do not recover excluded neural-network requirements through Git history, compressed bundles, old conversation context, or duplicate files.
+- Start document discovery at `FEATURE_DOCUMENT_CHRONOLOGY/chronology.json`. Its ordered groups identify authoritative originals and historical copies.
+- The active `AGENTS.md` and `SKELETON.md` take priority over historical copies. Historical results do not prove current implementation status.
+- Preserve this exclusion during instruction-file updates. Only a new explicit user request that reopens archive access can change it.
 
 ---
 
@@ -80,44 +94,112 @@ The global rules at `~/.config/opencode/instructions.md` hold the full rule set.
 
 ## 3. Project rules
 
-1. Push to the remote only with `py push_personal.py`. Read `PUSH_RULES.md` before the first push.
-2. Do not run `git push`, `git fetch`, `git pull`, or any other command that touches a remote.
+1. Push with normal `git push` to the connected remote `origin`. The user retired the `scripts/maintenance/push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
+2. Make one separate commit for every file creation and for every file modification. Do not combine several files into one commit. This is the granular commit rule. When one file holds changes for several features, make one commit for each feature change in that file. Name the feature and the file in the commit message. One revert must undo one feature change.
 3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.
-4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first.
+4. Follow the Intention Engineering methodology in the global rules file. Load the `intention-engineering` skill first when that skill is available in the session.
 5. Compare the databases with a Topological Query Language (TQL) query. A TQL query is a declarative query over a cellular complex.
 6. Give the TQL text, the native equivalent, and the measured time for each engine in the comparison.
 7. State a TQL optimizer cost as an estimate. Do not state it as an execution time. The TQL-to-fiber execution bridge (OPT-004) is not built.
 
 ---
 
-## 4. The document set (read the plan of record first)
+## 3b. Next-generation stack rules (user instruction, 2026-11-09)
+
+These rules govern the SheafDB next-generation implementation on the `combined-stack-feature-improvement` branch.
+
+1. No code file exceeds 500 lines.
+2. Add new features as new code files. Do not grow existing files to hold new features.
+3. Use an object-oriented, SOLID structure. Separate interfaces from implementations.
+4. Use the right language at the right tier: C++23 for math kernels, Zig for physical storage, C11 for the WAL and hardware paths, Rust for orchestration and ingress, Lean 4 for proofs. Add procedural macros and Rust metaprogramming only for compile-time specialization of those tiers. Do not move native math, storage, or hardware work into Rust because a macro generates it.
+5. Network agreement must use sheaf gluing consensus. Do not use Raft voting loops.
+6. Keep the folder structure logical and navigatable. Write comment lines that explain the logic.
+7. Write native code even when its toolchain is not installed yet. The user installs the toolchains later. Keep the Rust workspace buildable without them through fallback backends.
+
+## 3b-i. Benchmark debugging cycle — MANDATORY (user instruction, 2026-11-28)
+
+These rules apply to every database benchmark in this repository.
+
+1. Run database benchmarks one pair at a time. Do not run two database containers at once.
+2. Use one central processing unit and 2 gigabytes of memory for each container unless the benchmark plan states another limit.
+3. Record the observed start time and end time with the UTC offset.
+4. Record the native or fallback source for every ShelfDB path.
+5. Record the measured time for the opponent and for ShelfDB.
+6. Mark a fallback with `fallback observed` and its named cause.
+7. If a fallback occurs, stop that benchmark pair. Investigate the fallback. Fix its root cause. Re-run only after the fix gate passes.
+8. Do not report a fallback as a performance win. Do not hide a fallback to improve a table.
+9. If the benchmark plan names no ShelfDB runner for a case, record `unsupported` with that cause.
+
+## 3c. Feature completion and test rule (user instruction, 2026-11-15)
+
+These rules apply to every feature on every branch. They also apply to every global and project instruction file.
+
+1. Write a test for each feature. The test must call the production code path with real input.
+2. The test must compare the real output with a stated expected result.
+3. Do not hard-code an output value in the feature code or in the test. A constant must not produce the expected result.
+4. Do not add a silent fallback. A declared fallback must report its use and must return an explicit result.
+5. A platform-gated feature must report `unsupported` with a clear error. It must not return a fake result.
+6. Record the test command and the test output in the commit message or in the evidence file.
+7. A feature with no passing test is not complete. Do not count it as done.
+
+## 3d. Artifact naming and provenance (user instruction, 2026-11-22)
+
+These rules apply to every document, plan, report, and evidence file in this repository.
+
+1. Put a timestamp in every new file name. The format is `YYYY-MM-DD_HH-MM-SS`.
+2. The timestamp gives the year, month, date, hour, minute, and second.
+3. Put the same timestamp in a header line inside the file, with the local time and the UTC offset.
+4. Name the repository remote in full. The remote for this repository is `origin https://github.com/nithin12342/shelf-db.git`.
+5. Name the branch. The active branch is `combined-stack-feature-improvement`, unless the user selects another branch.
+6. Name the full 40-character commit hash that is the top of that branch when the file is written.
+7. Read the hash from `git rev-parse HEAD` before you write it. Do not name a commit that does not exist.
+8. Source code files keep their language-required names. Put the timestamp in the header comment of each new source file.
+9. The granular commit rule still applies. Make one commit for one file creation or one file modification.
+10. A result that does not name its remote, branch, and top commit is not reproducible. Do not count it as evidence.
+
+**Repository identity at this writing.** Remote `origin https://github.com/nithin12342/shelf-db.git`. Branch `combined-stack-feature-improvement`. Top commit `1aae55de9bbd3e75fdb2a63b26cff7de4b17669b` on 2026-11-22 at 09:02:56 +05:30.
+
+---
+
+## 4. The document set
+
+Start with `FEATURE_DOCUMENT_CHRONOLOGY/chronology.json` for the ordered database reading path and the excluded neural-network sections.
+Read requirements before implementation records. Read the performance plan of record before performance changes.
 
 `SKELETON.md` holds the source of truth for the code. These documents hold the analysis. Every
 number in every one of them names a committed result file, or a derivation shown in full.
 
 | Document | What it answers |
 |---|---|
-| `PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
-| `PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
-| `CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
-| `SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
-| `RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
-| `ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
-| `ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
-| `SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
-| `VON_NEUMANN_LIMITS.md` and `VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
-| `PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
-| `FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
-| `CONVERSATION_LOG_2026-10-21.md` and `CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
-| `CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
-| `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
-| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
-| `TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
-| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
-| `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
-| `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
-| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
+| `FEATURE_DOCUMENT_CHRONOLOGY/chronology.json` | Ordered agent reading index, canonical sources, and excluded sections. |
+| `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` | Restored database requirements. Neural-network sections are excluded. |
+| `docs/bundles/Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md` | Mainly a neural-system proposal. Database storage and shared mathematics are background only. |
+| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Restored database schema and query guidance. Training sections are excluded. |
+| `docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md` | Database architecture decisions and historical context. |
+| `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
+| `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
+| `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
+| `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
+| `docs/reports/RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
+| `docs/design/ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
+| `docs/design/ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
+| `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
+| `docs/design/VON_NEUMANN_LIMITS.md` and `docs/design/VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
+| `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
+| `docs/design/FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
+| `docs/archive/CONVERSATION_LOG_2026-10-21.md` and `docs/archive/CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
+| `docs/reports/CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
+| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
+| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
+| `docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
+| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
+| `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
+| `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
+| `docs/design/MISSING_FEATURE_IMPLEMENTATION_PLAN_2026-11-15.md` | The 17-node plan for the open audit gaps, with the test gate for each node. |
+| `results/CONSOLIDATED_FEATURE_INVENTORY_2026-11-22.md` | The derived feature count: 48 in scope, 30 implemented, 11 partial, 7 absent. |
+| `docs/design/IMPLEMENTATION_PLAN_MISSING_FEATURES_2026-11-22_09-02-56.md` | The 16-node plan that closes the 18 open features from the inventory. |
+| `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` | The on-laptop run plan: compile, load a data set, run SQL, convert to TQL, optimize, and measure. |
 
 **Two rules that came out of the sessions.**
 
@@ -126,3 +208,31 @@ number in every one of them names a committed result file, or a derivation shown
 2. A claim about a production code path comes from a measurement of that path. The 7.14x
    whole-file read waste was measured in an analysis tool, and the production reader was
    already section-scoped.
+
+<!-- gortex:communities:start -->
+## Community Skills
+
+| Area | Description | Explore |
+|------|-------------|---------|
+| Crates Clone | 413 symbols | `analyze(operation:"communities", id:"community-32")` |
+| Crates Len Aggregate | 387 symbols | `analyze(operation:"communities", id:"community-15")` |
+| Crates Sheaf Native Kernelerror | 282 symbols | `analyze(operation:"communities", id:"community-95")` |
+| Sheaf Codec Src 24 Dirs | 282 symbols | `analyze(operation:"communities", id:"community-46")` |
+| Crates Push | 233 symbols | `analyze(operation:"communities", id:"community-156")` |
+| Crates Sheaf Codec | 180 symbols | `analyze(operation:"communities", id:"community-33")` |
+| Crates Collect | 172 symbols | `analyze(operation:"communities", id:"community-48")` |
+| Crates Main Adversarial | 167 symbols | `analyze(operation:"communities", id:"community-41")` |
+| E2e Realtime Bench 3 Dirs | 118 symbols | `analyze(operation:"communities", id:"community-239")` |
+| Crates Tok | 117 symbols | `analyze(operation:"communities", id:"community-136")` |
+| Crates Value | 116 symbols | `analyze(operation:"communities", id:"community-13")` |
+| Crates Len Bottleneck Probe | 99 symbols | `analyze(operation:"communities", id:"community-159")` |
+| Crates Main Hodge Bench | 99 symbols | `analyze(operation:"communities", id:"community-47")` |
+| Crates Expr | 98 symbols | `analyze(operation:"communities", id:"community-12")` |
+| Sheaf Vcs Src Add Edge | 93 symbols | `analyze(operation:"communities", id:"community-186")` |
+| Crates Insert | 92 symbols | `analyze(operation:"communities", id:"community-147")` |
+| Crates Token | 87 symbols | `analyze(operation:"communities", id:"community-23")` |
+| Sheaf Storage Src Len | 87 symbols | `analyze(operation:"communities", id:"community-175")` |
+| Crates New | 80 symbols | `analyze(operation:"communities", id:"community-18")` |
+| Src Bin 6 Dirs | 80 symbols | `analyze(operation:"communities", id:"community-117")` |
+
+<!-- gortex:communities:end -->

@@ -1,0 +1,201 @@
+{
+  "backend": "cpp23",
+  "command": "tick_bench",
+  "database": "data\\shelf_kdb_tick",
+  "load_us": 345581,
+  "mode": "hypercell",
+  "open_us": 2389350,
+  "results": [
+    {
+      "build_us": 27090,
+      "candidate_rows": 100000,
+      "checksum": "5b1d7a4c53dd7bd6",
+      "columns": [
+        "t.bucket",
+        "AVG(t.price)",
+        "SUM(t.size)"
+      ],
+      "elapsed_us": 1490453,
+      "first_rows": [
+        [
+          "0",
+          "150",
+          "7270"
+        ],
+        [
+          "1",
+          "150",
+          "7370"
+        ],
+        [
+          "2",
+          "150",
+          "7470"
+        ]
+      ],
+      "ok": true,
+      "output_rows": 1667,
+      "plan": [
+        "timing: parse_us=638946, load_us=179780, source_bytes=14114877, cells=100001",
+        "Rust aggregate fold: typed local scan, ordered boundary match, WHERE, GROUP BY (1 keys), EMIT. The harmonic solve is not executed because the aggregate projection does not use its output.",
+        "cells=100001, group_rows=1667, aggregate_items=2"
+      ],
+      "program_bytes": 14114877,
+      "program_fnv1a": "13976e77dfbdb08e",
+      "query": "window",
+      "scanned_rows": 100000,
+      "tick_rows": 100000
+    },
+    {
+      "build_us": 26303,
+      "candidate_rows": 3600,
+      "checksum": "34e2f552eed47cc9",
+      "columns": [
+        "AVG(t.price)",
+        "SUM(t.size)"
+      ],
+      "elapsed_us": 1268354,
+      "first_rows": [
+        [
+          "150",
+          "448200"
+        ]
+      ],
+      "ok": true,
+      "output_rows": 1,
+      "plan": [
+        "timing: parse_us=642973, load_us=187693, source_bytes=14114887, cells=100001",
+        "Rust aggregate fold: typed local scan, ordered boundary match, WHERE, GROUP BY (0 keys), EMIT. The harmonic solve is not executed because the aggregate projection does not use its output.",
+        "cells=100001, group_rows=1, aggregate_items=2"
+      ],
+      "program_bytes": 14114887,
+      "program_fnv1a": "1ba7cc44ebc45c6f",
+      "query": "slice",
+      "scanned_rows": 100000,
+      "tick_rows": 100000
+    },
+    {
+      "build_us": 25988,
+      "candidate_rows": 1,
+      "checksum": "94f67c9532309138",
+      "columns": [
+        "t.price",
+        "t.size"
+      ],
+      "elapsed_us": 1087386,
+      "first_rows": [
+        [
+          "150",
+          "135"
+        ]
+      ],
+      "ok": true,
+      "output_rows": 1,
+      "plan": [
+        "timing: parse_us=606239, load_us=182541, source_bytes=14114860, cells=100001",
+        "native C++: typed local scan, ordered boundary match, WHERE, compact CSR, shifted conjugate gradient, EMIT",
+        "Parity signs alternate +,- in boundary order. Stalk projections are solved coordinates. Discrete projection maps are shape-checked only. State labels classify energy, not a cohomology proof.",
+        "Tick(3535): cols=2, rows=2, nnz=2, iterations=1, converged=true, energy=0.0000980296, projections: s=[0.00990099, 0.0]"
+      ],
+      "program_bytes": 14114860,
+      "program_fnv1a": "ab84fb78a092f452",
+      "query": "point",
+      "scanned_rows": 100000,
+      "tick_rows": 100000
+    },
+    {
+      "build_us": 37240,
+      "candidate_rows": 100000,
+      "checksum": "ce58885e9204b290",
+      "columns": [
+        "AVG(t.price)"
+      ],
+      "elapsed_us": 1071537,
+      "first_rows": [
+        [
+          "150"
+        ]
+      ],
+      "ok": true,
+      "output_rows": 1,
+      "plan": [
+        "timing: parse_us=630039, load_us=197013, source_bytes=14114836, cells=100001",
+        "Rust aggregate fold: typed local scan, ordered boundary match, WHERE, GROUP BY (0 keys), EMIT. The harmonic solve is not executed because the aggregate projection does not use its output.",
+        "cells=100001, group_rows=1, aggregate_items=1"
+      ],
+      "program_bytes": 14114836,
+      "program_fnv1a": "7c620bd6455ac1dd",
+      "query": "scan",
+      "scanned_rows": 100000,
+      "tick_rows": 100000
+    },
+    {
+      "build_us": 29113,
+      "candidate_rows": 3600,
+      "checksum": "8de080c543b49519",
+      "columns": [
+        "t.bucket",
+        "AVG(t.price)"
+      ],
+      "elapsed_us": 1214590,
+      "first_rows": [
+        [
+          "0",
+          "150"
+        ],
+        [
+          "1",
+          "150"
+        ],
+        [
+          "2",
+          "150"
+        ]
+      ],
+      "ok": true,
+      "output_rows": 60,
+      "plan": [
+        "timing: parse_us=674031, load_us=175813, source_bytes=14114900, cells=100001",
+        "Rust aggregate fold: typed local scan, ordered boundary match, WHERE, GROUP BY (1 keys), EMIT. The harmonic solve is not executed because the aggregate projection does not use its output.",
+        "cells=100001, group_rows=60, aggregate_items=1"
+      ],
+      "program_bytes": 14114900,
+      "program_fnv1a": "06cd41820717d703",
+      "query": "single-groupby-1-1-1",
+      "scanned_rows": 100000,
+      "tick_rows": 100000
+    },
+    {
+      "build_us": 25134,
+      "candidate_rows": 100000,
+      "checksum": "9365b7cadac1e14f",
+      "columns": [
+        "LAST(t.time)",
+        "LAST(t.price)",
+        "LAST(t.size)"
+      ],
+      "elapsed_us": 1339324,
+      "first_rows": [
+        [
+          "99999",
+          "150",
+          "149"
+        ]
+      ],
+      "ok": true,
+      "output_rows": 1,
+      "plan": [
+        "timing: parse_us=611197, load_us=188479, source_bytes=14114865, cells=100001",
+        "Rust aggregate fold: typed local scan, ordered boundary match, WHERE, GROUP BY (0 keys), EMIT. The harmonic solve is not executed because the aggregate projection does not use its output.",
+        "cells=100001, group_rows=1, aggregate_items=3"
+      ],
+      "program_bytes": 14114865,
+      "program_fnv1a": "5c3ee32e8a67fe9b",
+      "query": "lastpoint",
+      "scanned_rows": 100000,
+      "tick_rows": 100000
+    }
+  ],
+  "rows": 100000,
+  "source_label": "cpp23"
+}

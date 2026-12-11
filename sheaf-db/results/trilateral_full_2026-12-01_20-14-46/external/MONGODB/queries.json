@@ -1,0 +1,98 @@
+[
+    {
+        "query":  "window",
+        "execution_ms":  [
+                             186,
+                             193,
+                             196,
+                             206,
+                             224
+                         ],
+        "median_ms":  196,
+        "min_ms":  186,
+        "output_rows":  1667,
+        "expected_rows":  1667,
+        "docs_examined":  100000,
+        "keys_examined":  0
+    },
+    {
+        "query":  "slice",
+        "execution_ms":  [
+                             78,
+                             81,
+                             86,
+                             89,
+                             104
+                         ],
+        "median_ms":  86,
+        "min_ms":  78,
+        "output_rows":  1,
+        "expected_rows":  1,
+        "docs_examined":  100000,
+        "keys_examined":  0
+    },
+    {
+        "query":  "point",
+        "execution_ms":  [
+                             59,
+                             68,
+                             72,
+                             73,
+                             74
+                         ],
+        "median_ms":  72,
+        "min_ms":  59,
+        "output_rows":  1,
+        "expected_rows":  1,
+        "docs_examined":  100000,
+        "keys_examined":  0
+    },
+    {
+        "query":  "scan",
+        "execution_ms":  [
+                             141,
+                             141,
+                             146,
+                             150,
+                             184
+                         ],
+        "median_ms":  146,
+        "min_ms":  141,
+        "output_rows":  1,
+        "expected_rows":  1,
+        "docs_examined":  100000,
+        "keys_examined":  0
+    },
+    {
+        "query":  "single-groupby-1-1-1",
+        "execution_ms":  [
+                             83,
+                             88,
+                             90,
+                             92,
+                             95
+                         ],
+        "median_ms":  90,
+        "min_ms":  83,
+        "output_rows":  60,
+        "expected_rows":  60,
+        "docs_examined":  100000,
+        "keys_examined":  0
+    },
+    {
+        "query":  "lastpoint",
+        "execution_ms":  [
+                             77,
+                             84,
+                             87,
+                             91,
+                             95
+                         ],
+        "median_ms":  87,
+        "min_ms":  77,
+        "output_rows":  1,
+        "expected_rows":  1,
+        "docs_examined":  100000,
+        "keys_examined":  0
+    }
+]

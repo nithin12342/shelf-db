@@ -1,0 +1,664 @@
+# Exokernel Conveyor Fabric node ledger
+# Timestamp: 2026-12-01_21-05-48 +05:30
+# Remote: origin https://github.com/nithin12342/shelf-db.git
+# Branch: combined-stack-feature-improvement
+# Top commit at writing: 6ea90aff935e27a96cd2d465e8ffc7a64694c89c
+# Companion plan: docs/design/EXOKERNEL_CONVEYOR_FABRIC_PLAN_2026-12-01_21-05-48.md
+# All nodes are planned. No node is done at plan time.
+
+plan:
+  id: CONVEYOR-FABRIC
+  timestamp_local: "2026-12-01_21-05-48 +05:30"
+  remote: "origin https://github.com/nithin12342/shelf-db.git"
+  branch: combined-stack-feature-improvement
+  base_commit: 6ea90aff935e27a96cd2d465e8ffc7a64694c89c
+  state: planned
+  node_count: 31
+  local_testable: 26
+  hardware_gated: 5
+  data_flow_order: [FabricCapability, FabricMemory, ShardCover, ConveyorTransport, GluingAgreement, AcceleratorPipeline]
+
+requirements:
+  - {id: REQ-101, text: "Report every fabric capability with a named cause when absent", spec_id: SPEC-101}
+  - {id: REQ-102, text: "Select Standard or Fabric mode and refuse an impossible mode", spec_id: SPEC-102}
+  - {id: REQ-103, text: "Provide 1 GB aligned pinned arenas with platform backends", spec_id: SPEC-103}
+  - {id: REQ-104, text: "Register arena memory for device access and report the real result", spec_id: SPEC-104}
+  - {id: REQ-105, text: "Run one non-preemptive worker loop per core with NUMA placement", spec_id: SPEC-105}
+  - {id: REQ-106, text: "Place BCSF segments in the pinned arena", spec_id: SPEC-106}
+  - {id: REQ-107, text: "Frame data as 4 KB micro-tiles with a 64-byte header", spec_id: SPEC-107}
+  - {id: REQ-108, text: "Move tiles through a credit-based ring with a doorbell port", spec_id: SPEC-108}
+  - {id: REQ-109, text: "Expose received tiles without a host copy", spec_id: SPEC-109}
+  - {id: REQ-110, text: "Apply deltas once in any order and survive drop, reorder, and partition", spec_id: SPEC-110}
+  - {id: REQ-111, text: "Build a canonical open cover with minimum cut weight", spec_id: SPEC-111}
+  - {id: REQ-112, text: "Assign every cell to a shard and never lose a cell", spec_id: SPEC-112}
+  - {id: REQ-113, text: "Replicate only boundary intersection ghost stalks", spec_id: SPEC-113}
+  - {id: REQ-114, text: "Reject a section that fails cross-shard gluing", spec_id: SPEC-114}
+  - {id: REQ-115, text: "Move tiles between two real processes over TCP", spec_id: SPEC-115}
+  - {id: REQ-116, text: "Use one-sided RDMA writes into a registered arena", spec_id: SPEC-116}
+  - {id: REQ-117, text: "Keep payloads confidential at line rate or refuse Fabric mode", spec_id: SPEC-117}
+  - {id: REQ-118, text: "Exchange boundary cochains, not full partitions", spec_id: SPEC-118}
+  - {id: REQ-119, text: "Reach zero coboundary without a vote and emit a certificate", spec_id: SPEC-119}
+  - {id: REQ-120, text: "Detect a non-zero obstruction and name the conflict cells", spec_id: SPEC-120}
+  - {id: REQ-121, text: "Give the same query result in Standard mode and Fabric mode", spec_id: SPEC-121}
+  - {id: REQ-122, text: "Measure tile latency, throughput, and convergence with provenance", spec_id: SPEC-122}
+  - {id: REQ-123, text: "Intake tiles into an accelerator without a host DRAM ferry", spec_id: SPEC-123}
+  - {id: REQ-124, text: "Evaluate the factored Laplacian on streamed tiles", spec_id: SPEC-124}
+  - {id: REQ-125, text: "Report unsupported for every missing hardware tier", spec_id: SPEC-125}
+
+contexts:
+  - name: FabricCapability
+    reason_separate: "owns host truth and never moves data"
+    sot_id: SOT-101
+    invariant: "a capability result names available or unsupported with a cause"
+    folder_id: FOLDER-201
+    ports_in: [host probes]
+    ports_out: [mode decision]
+  - name: FabricMemory
+    reason_separate: "owns physical memory and never evaluates topology"
+    sot_id: SOT-102
+    invariant: "every pinned byte belongs to one arena and one registration epoch"
+    folder_id: FOLDER-202
+    ports_in: [size, alignment]
+    ports_out: [arena views, registration handles]
+  - name: ShardCover
+    reason_separate: "owns partition math and never touches the wire"
+    sot_id: SOT-103
+    invariant: "every cell belongs to one shard and no hyperedge interior is split"
+    folder_id: FOLDER-203
+    ports_in: [cells, boundaries, cut weights]
+    ports_out: [shard map, ghost links]
+  - name: ConveyorTransport
+    reason_separate: "owns tile movement and never interprets a stalk"
+    sot_id: SOT-104
+    invariant: "a tile is delivered once or the receiver names the exact gap"
+    folder_id: FOLDER-204
+    ports_in: [tiles, deltas]
+    ports_out: [tile views, acks, credits]
+  - name: GluingAgreement
+    reason_separate: "owns cross-shard agreement and never owns storage"
+    sot_id: SOT-105
+    invariant: "a committed global section has zero boundary coboundary within tolerance"
+    folder_id: FOLDER-205
+    ports_in: [boundary cochains]
+    ports_out: [certificate, conflict cells]
+  - name: AcceleratorPipeline
+    reason_separate: "owns device intake and never changes database semantics"
+    sot_id: SOT-106
+    invariant: "the device result matches the CPU reference within tolerance"
+    folder_id: FOLDER-206
+    ports_in: [tile views]
+    ports_out: [Laplacian partials]
+
+nodes:
+  - node_id: CF-01
+    parent: FILE-202
+    children: [CF-02, CF-03, CF-04, CF-07, CF-09]
+    dependencies: []
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: low
+    complexity: moderate
+    owner: builder
+    platform: all
+    acceptance_criteria: "The artifact states the processor count, the large-page result, the RDMA result, and the GPU result. No absent device returns available."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_capability"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf01/result.json"
+    traceability: {req_id: REQ-101, spec_id: SPEC-101, sot_id: SOT-101, folder_id: FOLDER-201, file_id: FILE-202, class_id: CLASS-201, method_id: METHOD-201, verify_id: VERIFY-201}
+    skeleton_impact: new_port
+
+  - node_id: CF-02
+    parent: FILE-204
+    children: [CF-03, CF-25]
+    dependencies: [CF-01]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: simple
+    owner: builder
+    platform: all
+    acceptance_criteria: "A host without RDMA and without a crypto device refuses Fabric mode and names both facts. Standard mode starts."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_mode"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf02/result.json"
+    traceability: {req_id: REQ-102, spec_id: SPEC-102, sot_id: SOT-101, folder_id: FOLDER-201, file_id: FILE-204, class_id: CLASS-202, method_id: METHOD-202, verify_id: VERIFY-202}
+    skeleton_impact: new_port
+
+  - node_id: CF-03
+    parent: FILE-205
+    children: []
+    dependencies: [CF-01, CF-02]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: low
+    complexity: simple
+    owner: builder
+    platform: all
+    acceptance_criteria: "The command writes a JSON file with the remote, the branch, the commit, and the timestamp with the offset."
+    verification_evidence:
+      verification_command: "cargo run -p sheaf-engine --bin fabric_probe -- --out sheaf-db/tests/e2e/conveyor_fabric/cf03/capability.json"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf03/capability.json"
+    traceability: {req_id: REQ-101, spec_id: SPEC-101, sot_id: SOT-101, folder_id: FOLDER-201, file_id: FILE-205, class_id: CLASS-203, method_id: METHOD-203, verify_id: VERIFY-203}
+    skeleton_impact: none
+
+  - node_id: CF-04
+    parent: FILE-206
+    children: [CF-05, CF-06, CF-08]
+    dependencies: [CF-01]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "A 1 GB reservation returns a base aligned to the request or returns Unsupported with the cause. The base does not change across 1,000 views."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_arena"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf04/result.json"
+    traceability: {req_id: REQ-103, spec_id: SPEC-103, sot_id: SOT-102, folder_id: FOLDER-202, file_id: FILE-206, class_id: CLASS-204, method_id: METHOD-204, verify_id: VERIFY-204}
+    skeleton_impact: new_port
+
+  - node_id: CF-05
+    parent: FILE-207
+    children: [CF-06]
+    dependencies: [CF-04]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: "Linux huge pages, Windows large pages, or explicit unsupported"
+    acceptance_criteria: "The selected backend is recorded. Absent large pages return Unsupported with the cause and do not allocate 4 KB silently."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_large_pages"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf05/result.json"
+    traceability: {req_id: REQ-103, spec_id: SPEC-103, sot_id: SOT-102, folder_id: FOLDER-202, file_id: FILE-207, class_id: CLASS-205, method_id: METHOD-205, verify_id: VERIFY-205}
+    skeleton_impact: new_port
+
+  - node_id: CF-06
+    parent: FILE-210
+    children: [CF-08, CF-19]
+    dependencies: [CF-04, CF-05]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: "verbs device, or explicit unsupported"
+    acceptance_criteria: "Registration on this host returns unsupported with the cause no RDMA verbs device. A stale epoch returns StaleEpoch."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_registration"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf06/result.json"
+    traceability: {req_id: REQ-104, spec_id: SPEC-104, sot_id: SOT-102, folder_id: FOLDER-202, file_id: FILE-210, class_id: CLASS-206, method_id: METHOD-206, verify_id: VERIFY-206}
+    skeleton_impact: new_port
+
+  - node_id: CF-07
+    parent: FILE-211
+    children: []
+    dependencies: [CF-01]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "With four workers and 10,000 tasks every task runs on its declared logical processor. The artifact reports zero migrations."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_executor"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf07/result.json"
+    traceability: {req_id: REQ-105, spec_id: SPEC-105, sot_id: SOT-102, folder_id: FOLDER-202, file_id: FILE-211, class_id: CLASS-207, method_id: METHOD-207, verify_id: VERIFY-207}
+    skeleton_impact: none
+
+  - node_id: CF-08
+    parent: FILE-212
+    children: [CF-26]
+    dependencies: [CF-04, CF-06]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: moderate
+    owner: builder
+    platform: all
+    acceptance_criteria: "The same segment bytes give the same cell slices from the pinned view and the file view."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-storage --test bcsf_pinned"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf08/result.json"
+    traceability: {req_id: REQ-106, spec_id: SPEC-106, sot_id: SOT-102, folder_id: FOLDER-202, file_id: FILE-212, class_id: CLASS-208, method_id: METHOD-208, verify_id: VERIFY-208}
+    skeleton_impact: none
+
+  - node_id: CF-09
+    parent: FILE-214
+    children: [CF-10, CF-12, CF-13, CF-18]
+    dependencies: [CF-01]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: low
+    complexity: moderate
+    owner: builder
+    platform: all
+    acceptance_criteria: "A size of 4,097 bytes is rejected. A flipped payload bit returns HashMismatch. A valid tile survives an encode and decode round trip."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_tile"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf09/result.json"
+    traceability: {req_id: REQ-107, spec_id: SPEC-107, sot_id: SOT-104, folder_id: FOLDER-204, file_id: FILE-214, class_id: CLASS-209, method_id: METHOD-209, verify_id: VERIFY-209}
+    skeleton_impact: new_port
+
+  - node_id: CF-10
+    parent: FILE-215
+    children: [CF-11, CF-12, CF-13, CF-18]
+    dependencies: [CF-09]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "With 64 slots and 100,000 tiles no tile is lost. A full ring returns NoCredit and never overwrites."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_ring"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf10/result.json"
+    traceability: {req_id: REQ-108, spec_id: SPEC-108, sot_id: SOT-104, folder_id: FOLDER-204, file_id: FILE-215, class_id: CLASS-210, method_id: METHOD-210, verify_id: VERIFY-210}
+    skeleton_impact: new_port
+
+  - node_id: CF-11
+    parent: FILE-216
+    children: [CF-20, CF-30]
+    dependencies: [CF-10]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: low
+    complexity: simple
+    owner: builder
+    platform: all
+    acceptance_criteria: "The host backend reports backend host. The RDMA backend reports unsupported on this host. A caller cannot mistake one for the other."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_doorbell"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf11/result.json"
+    traceability: {req_id: REQ-108, spec_id: SPEC-108, sot_id: SOT-104, folder_id: FOLDER-204, file_id: FILE-216, class_id: CLASS-211, method_id: METHOD-211, verify_id: VERIFY-211}
+    skeleton_impact: new_port
+
+  - node_id: CF-12
+    parent: FILE-217
+    children: [CF-28]
+    dependencies: [CF-09, CF-10]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: moderate
+    owner: builder
+    platform: all
+    acceptance_criteria: "For 10,000 tiles the receive path records zero payload copies. The view ends before the credit returns."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_zero_copy"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf12/result.json"
+    traceability: {req_id: REQ-109, spec_id: SPEC-109, sot_id: SOT-104, folder_id: FOLDER-204, file_id: FILE-217, class_id: CLASS-212, method_id: METHOD-212, verify_id: VERIFY-212}
+    skeleton_impact: none
+
+  - node_id: CF-13
+    parent: FILE-236
+    children: [CF-18, CF-23]
+    dependencies: [CF-09, CF-10]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "The final fingerprint is equal for the ordered run and the hostile run. A dropped tile leaves an exact gap list. A duplicate applies once."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_order"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf13/result.json"
+    traceability: {req_id: REQ-110, spec_id: SPEC-110, sot_id: SOT-104, folder_id: FOLDER-204, file_id: FILE-236, class_id: CLASS-213, method_id: METHOD-213, verify_id: VERIFY-213}
+    skeleton_impact: none
+
+  - node_id: CF-14
+    parent: FILE-223
+    children: [CF-15]
+    dependencies: []
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "For 1,000 cells and four shards every cell is covered, the cut weight is at most the greedy baseline, and the result is deterministic."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-vcs --test sharding_cover"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf14/result.json"
+    traceability: {req_id: REQ-111, spec_id: SPEC-111, sot_id: SOT-103, folder_id: FOLDER-203, file_id: FILE-223, class_id: CLASS-214, method_id: METHOD-214, verify_id: VERIFY-214}
+    skeleton_impact: new_port
+
+  - node_id: CF-15
+    parent: FILE-224
+    children: [CF-16]
+    dependencies: [CF-14]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: moderate
+    owner: builder
+    platform: all
+    acceptance_criteria: "The union of the shard cells equals the input cells. No hyperedge interior is split."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-vcs --test sharding_assignment"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf15/result.json"
+    traceability: {req_id: REQ-112, spec_id: SPEC-112, sot_id: SOT-103, folder_id: FOLDER-203, file_id: FILE-224, class_id: CLASS-215, method_id: METHOD-215, verify_id: VERIFY-215}
+    skeleton_impact: none
+
+  - node_id: CF-16
+    parent: FILE-225
+    children: [CF-17, CF-22]
+    dependencies: [CF-15]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "The ghost count equals the boundary count. A byte difference at the same version returns GhostDiverged with the cell identifier."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-vcs --test sharding_ghost"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf16/result.json"
+    traceability: {req_id: REQ-113, spec_id: SPEC-113, sot_id: SOT-103, folder_id: FOLDER-203, file_id: FILE-225, class_id: CLASS-216, method_id: METHOD-216, verify_id: VERIFY-216}
+    skeleton_impact: none
+
+  - node_id: CF-17
+    parent: FILE-226
+    children: [CF-26]
+    dependencies: [CF-16]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "A global section is accepted. A section that differs at one ghost cell returns GlueConflict with that cell only."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-vcs --test sharding_glue"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf17/result.json"
+    traceability: {req_id: REQ-114, spec_id: SPEC-114, sot_id: SOT-103, folder_id: FOLDER-203, file_id: FILE-226, class_id: CLASS-217, method_id: METHOD-217, verify_id: VERIFY-217}
+    skeleton_impact: none
+
+  - node_id: CF-18
+    parent: FILE-218
+    children: [CF-19, CF-22, CF-25, CF-26, CF-28]
+    dependencies: [CF-09, CF-10, CF-13]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "Two processes move 10,000 tiles once each. The received fingerprint equals the sent fingerprint. The artifact names both process identifiers."
+    verification_evidence:
+      verification_command: "cargo run -p sheaf-engine --bin fabric_cluster -- --role sender --tiles 10000"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf18/"
+    traceability: {req_id: REQ-115, spec_id: SPEC-115, sot_id: SOT-104, folder_id: FOLDER-204, file_id: FILE-218, class_id: CLASS-218, method_id: METHOD-218, verify_id: VERIFY-218}
+    skeleton_impact: none
+
+  - node_id: CF-19
+    parent: FILE-219
+    children: [CF-20, CF-21]
+    dependencies: [CF-06, CF-18]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: "Linux with a RoCEv2 device, or explicit unsupported"
+    acceptance_criteria: "With a device 10,000 tiles arrive with the same fingerprint and a named device. On this host the path returns unsupported with the cause no RDMA verbs device."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_rdma"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf19/result.json"
+    traceability: {req_id: REQ-116, spec_id: SPEC-116, sot_id: SOT-104, folder_id: FOLDER-204, file_id: FILE-219, class_id: CLASS-219, method_id: METHOD-219, verify_id: VERIFY-219}
+    skeleton_impact: none
+
+  - node_id: CF-20
+    parent: FILE-221
+    children: [CF-30]
+    dependencies: [CF-11, CF-19]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: "RDMA device plus accelerator"
+    acceptance_criteria: "A full ring stalls the sender. A release resumes it. The credit count returns to the slot count. The artifact reports the stall count."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --features rdma --test fabric_credit_remote"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf20/result.json"
+    traceability: {req_id: REQ-116, spec_id: SPEC-116, sot_id: SOT-104, folder_id: FOLDER-204, file_id: FILE-221, class_id: CLASS-220, method_id: METHOD-220, verify_id: VERIFY-220}
+    skeleton_impact: none
+
+  - node_id: CF-21
+    parent: FILE-220
+    children: [CF-25]
+    dependencies: [CF-19]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: "DPU or SmartNIC with PSP or IPsec offload"
+    acceptance_criteria: "Fabric mode on this host refuses an untrusted link and names the missing crypto capability. No software TLS path runs as a substitute."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_crypto"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf21/result.json"
+    traceability: {req_id: REQ-117, spec_id: SPEC-117, sot_id: SOT-104, folder_id: FOLDER-204, file_id: FILE-220, class_id: CLASS-221, method_id: METHOD-221, verify_id: VERIFY-221}
+    skeleton_impact: none
+
+  - node_id: CF-22
+    parent: FILE-227
+    children: [CF-23]
+    dependencies: [CF-16, CF-18]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "The byte count of one exchange equals the ghost payload plus the header. The count does not grow with the interior cell count."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test fabric_exchange"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf22/result.json"
+    traceability: {req_id: REQ-118, spec_id: SPEC-118, sot_id: SOT-105, folder_id: FOLDER-205, file_id: FILE-227, class_id: CLASS-222, method_id: METHOD-222, verify_id: VERIFY-222}
+    skeleton_impact: new_port
+
+  - node_id: CF-23
+    parent: FILE-228
+    children: [CF-24, CF-26]
+    dependencies: [CF-22, CF-13]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "Two nodes with a one-cell difference reach zero residual within 32 iterations. The certificate names both nodes and the final residual."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-runtime --test gluing_fabric"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf23/result.json"
+    traceability: {req_id: REQ-119, spec_id: SPEC-119, sot_id: SOT-105, folder_id: FOLDER-205, file_id: FILE-228, class_id: CLASS-223, method_id: METHOD-223, verify_id: VERIFY-223}
+    skeleton_impact: new_port
+
+  - node_id: CF-24
+    parent: FILE-229
+    children: []
+    dependencies: [CF-23]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "After a heal the three processes hold one global section. A conflict returns the exact cells and commits nothing."
+    verification_evidence:
+      verification_command: "cargo run -p sheaf-engine --bin fabric_cluster -- --mode glue --nodes 3"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf24/"
+    traceability: {req_id: REQ-120, spec_id: SPEC-120, sot_id: SOT-105, folder_id: FOLDER-205, file_id: FILE-229, class_id: CLASS-224, method_id: METHOD-224, verify_id: VERIFY-224}
+    skeleton_impact: none
+
+  - node_id: CF-25
+    parent: FILE-237
+    children: [CF-26]
+    dependencies: [CF-02, CF-18, CF-21]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "Standard mode starts. Fabric mode refuses and names each missing capability. No process starts in Fabric mode with a hidden TCP substitute."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-app --test fabric_mode_start"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf25/result.json"
+    traceability: {req_id: REQ-102, spec_id: SPEC-102, sot_id: SOT-101, folder_id: FOLDER-201, file_id: FILE-237, class_id: CLASS-225, method_id: METHOD-225, verify_id: VERIFY-225}
+    skeleton_impact: new_port
+
+  - node_id: CF-26
+    parent: FILE-238
+    children: [CF-27]
+    dependencies: [CF-08, CF-17, CF-18, CF-23, CF-25]
+    priority: critical
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: all
+    acceptance_criteria: "The Standard row set and the Fabric row set are equal row by row. The TQL text and the native equivalent are in the evidence. Timings are labeled TCP."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-app --test fabric_parity"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf26/result.json"
+    traceability: {req_id: REQ-121, spec_id: SPEC-121, sot_id: SOT-101, folder_id: FOLDER-201, file_id: FILE-238, class_id: CLASS-226, method_id: METHOD-226, verify_id: VERIFY-226}
+    skeleton_impact: none
+
+  - node_id: CF-27
+    parent: FILE-234
+    children: []
+    dependencies: [CF-26]
+    priority: high
+    status: stub
+    plan_state: planned
+    risk: medium
+    complexity: moderate
+    owner: builder
+    platform: all
+    acceptance_criteria: "Every measurement has a unit and a provenance line. A fallback stops the run and names the cause. No RDMA latency appears on this host."
+    verification_evidence:
+      verification_command: "cargo run -p sheaf-engine --bin fabric_bench -- --tiles 100000 --out sheaf-db/tests/e2e/conveyor_fabric/cf27/result.json"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf27/result.json"
+    traceability: {req_id: REQ-122, spec_id: SPEC-122, sot_id: SOT-101, folder_id: FOLDER-201, file_id: FILE-234, class_id: CLASS-227, method_id: METHOD-227, verify_id: VERIFY-227}
+    skeleton_impact: none
+
+  - node_id: CF-28
+    parent: FILE-230
+    children: [CF-29]
+    dependencies: [CF-12, CF-18]
+    priority: normal
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: "host copy backend, device backend gated"
+    acceptance_criteria: "The contract moves one tile from a ring slot to a destination window. The artifact names the backend. A device claim without a device is impossible."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-native --test fabric_intake"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf28/result.json"
+    traceability: {req_id: REQ-123, spec_id: SPEC-123, sot_id: SOT-106, folder_id: FOLDER-206, file_id: FILE-230, class_id: CLASS-228, method_id: METHOD-228, verify_id: VERIFY-228}
+    skeleton_impact: new_port
+
+  - node_id: CF-29
+    parent: FILE-231
+    children: [CF-30, CF-31]
+    dependencies: [CF-28]
+    priority: normal
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: "C++23 reference now, device path gated"
+    acceptance_criteria: "On one tile the kernel result matches the CPU reference within 1e-5 relative error. The result reports the backend."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-native --test fabric_warp"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf29/result.json"
+    traceability: {req_id: REQ-124, spec_id: SPEC-124, sot_id: SOT-106, folder_id: FOLDER-206, file_id: FILE-231, class_id: CLASS-229, method_id: METHOD-229, verify_id: VERIFY-229}
+    skeleton_impact: none
+
+  - node_id: CF-30
+    parent: FILE-239
+    children: [CF-31]
+    dependencies: [CF-11, CF-20, CF-29]
+    priority: low
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: complex
+    owner: builder
+    platform: "GPU with NVSHMEM or an equivalent device write path"
+    acceptance_criteria: "On a device host the credit returns without a host copy. On this host the node reports unsupported with the cause."
+    verification_evidence:
+      verification_command: "cargo test -p sheaf-native --features cuda --test fabric_device_doorbell"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf30/result.json"
+    traceability: {req_id: REQ-123, spec_id: SPEC-123, sot_id: SOT-106, folder_id: FOLDER-206, file_id: FILE-239, class_id: CLASS-230, method_id: METHOD-230, verify_id: VERIFY-230}
+    skeleton_impact: none
+
+  - node_id: CF-31
+    parent: FILE-234
+    children: []
+    dependencies: [CF-29, CF-30]
+    priority: low
+    status: stub
+    plan_state: planned
+    risk: high
+    complexity: moderate
+    owner: builder
+    platform: "NVIDIA device, or explicit unsupported"
+    acceptance_criteria: "The record names the device or reports unsupported with the cause. No datasheet number enters the table."
+    verification_evidence:
+      verification_command: "cargo run -p sheaf-engine --bin fabric_bench -- --accel --out sheaf-db/tests/e2e/conveyor_fabric/cf31/result.json"
+      expected_output: "sheaf-db/tests/e2e/conveyor_fabric/cf31/result.json"
+    traceability: {req_id: REQ-125, spec_id: SPEC-125, sot_id: SOT-106, folder_id: FOLDER-206, file_id: FILE-234, class_id: CLASS-231, method_id: METHOD-231, verify_id: VERIFY-231}
+    skeleton_impact: none
+
+gates:
+  - {id: G0, name: Compile, pass: "zero errors with justified warnings", fail: "return to implementation"}
+  - {id: G1, name: Real execution, pass: "runs on real input", fail: "return to implementation"}
+  - {id: G2, name: Expected match, pass: "artifact equals the stated value", fail: "return to implementation"}
+  - {id: G3, name: Consumer shape, pass: "next node reads the artifact unchanged", fail: "return to file design"}
+  - {id: G4, name: Provenance, pass: "remote, branch, commit, timestamp present", fail: "reject the evidence"}
+  - {id: G5, name: Honesty, pass: "missing platform reports unsupported with a cause", fail: "reject the node"}
+
+evidence_rules:
+  - "One commit per file creation or file modification."
+  - "A result file without a commit hash is not evidence."
+  - "A fallback stops the benchmark pair."
+  - "A TCP loopback number never appears in an RDMA row."
+  - "A datasheet number never appears in a measured table."

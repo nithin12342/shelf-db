@@ -1,0 +1,48 @@
+{
+ "ResultFormatVersion": "0.1",
+ "RunnerConfig": {
+  "DBName": "postgres",
+  "Limit": 50,
+  "LimitRPS": 0,
+  "MemProfile": "",
+  "HDRLatenciesFile": "",
+  "Workers": 1,
+  "PrintResponses": false,
+  "Debug": 0,
+  "FileName": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\tools_work\\tsbs\\generated\\queries_timescaledb_single-groupby-1-1-1.txt",
+  "BurnIn": 0,
+  "PrintInterval": 0,
+  "PrewarmQueries": false,
+  "ResultsFile": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\sheaf-db\\results\\trilateral_four_db_2026-12-01_19-07-46\\TIMESCALEDB\\single-groupby-1-1-1_pass3.json"
+ },
+ "StartTime": 1796132861000,
+ "EndTime": 1796132862000,
+ "DurationMillis": 933,
+ "Totals": {
+  "burnIn": 0,
+  "limit": 50,
+  "overallQuantiles": {
+   "TimescaleDB_1_cpu_metric_s_random_1_hosts_random_1h0m0s_by_1m": {
+    "q0": 0,
+    "q100": 68.055,
+    "q50": 16.561,
+    "q95": 28.842,
+    "q99": 68.055,
+    "q999": 68.055
+   },
+   "all_queries": {
+    "q0": 0,
+    "q100": 68.055,
+    "q50": 16.561,
+    "q95": 28.842,
+    "q99": 68.055,
+    "q999": 68.055
+   }
+  },
+  "overallQueryRates": {
+   "TimescaleDB_1_cpu_metric_s_random_1_hosts_random_1h0m0s_by_1m": 53.5777507460166,
+   "all_queries": 53.5777507460166
+  },
+  "prewarmQueries": false
+ }
+}
