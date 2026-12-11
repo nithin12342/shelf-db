@@ -1,4 +1,4 @@
-# SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md: Complete Context Injection for Write Path Optimization
+# docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md: Complete Context Injection for Write Path Optimization
 
 ## 1. Concept Definitions
 
@@ -179,7 +179,7 @@ To make sure that the write optimization succeeds without regression, execute th
 3. **Execute the concurrent streaming benchmark:**
    ```powershell
    cd D:\d2
-   py run_continuous_streaming_benchmark.py
+   py scripts/benchmark/run_continuous_streaming_benchmark.py
    ```
 4. **Validation criteria:**
    - Write throughput must exceed **100,000 writes/second** (up from 20,316 writes/s).
@@ -191,7 +191,7 @@ To make sure that the write optimization succeeds without regression, execute th
 
 ## 9. Evidence Files
 
-- Full Benchmark Report: [`CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md`](file:///d:/d2/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md)
+- Full Benchmark Report: [`docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md`](file:///d:/d2/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md)
 - Telemetry Results File: [`results/CONTINUOUS_STREAMING_RESULTS_20261028.json`](file:///d:/d2/results/CONTINUOUS_STREAMING_RESULTS_20261028.json)
 - Storage Complex Code: [`sheaf-storage/src/lsp/mem_complex.rs`](file:///d:/d2/sheaf-db/crates/sheaf-storage/src/lsp/mem_complex.rs)
 - Ring Buffer WAL Implementation: [`sheaf-storage/src/lsp/ring_wal.rs`](file:///d:/d2/sheaf-db/crates/sheaf-storage/src/lsp/ring_wal.rs)
