@@ -1,7 +1,7 @@
 # The shelf database against the seven, area by area, current and projected
 
 > **CORRECTION, 2026-10-22 12:40:00.** Two figures in this document were wrong, and
-> `CODE_CHANGES_AND_EXPECTED_GAINS.md` gives the measurements that disprove them.
+> `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` gives the measurements that disprove them.
 >
 > 1. **The projected Q1 query was 141.3 ms from the 4-accumulator fix. That fix does
 >    not apply to this path.** The 1.40x was measured on the TPC-H scan kernel. On the
@@ -16,7 +16,7 @@
 
 **Report timestamp:** 2026-10-22 11:20:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 05:50:00 UTC.
 **Analysis window covered:** 2026-10-21 21:34:47 to 2026-10-22 11:20:00 local, which is 2026-10-21 16:04:47 to 2026-10-22 05:50:00 UTC.
-**Companion documents:** `ADVERSARIAL_ANALYSIS.md` (the three attacks), `ARCHITECTURE_GAINS.md` (the improvement candidates and the timestamped record), `SHELF_DATA_REPRESENTATION_REPORT.md` (the representation question), `VON_NEUMANN_LIMITS.md` (the 18 physical limits), `PROJECTION_THEORETICAL_MAXIMUM.md` (the earlier projection, since corrected), `RUNTIME_COMPARISON.md` (the existing comparison).
+**Companion documents:** `docs/design/ADVERSARIAL_ANALYSIS.md` (the three attacks), `docs/design/ARCHITECTURE_GAINS.md` (the improvement candidates and the timestamped record), `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` (the representation question), `docs/design/VON_NEUMANN_LIMITS.md` (the 18 physical limits), `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` (the earlier projection, since corrected), `docs/reports/RUNTIME_COMPARISON.md` (the existing comparison).
 
 **Rule for this document.** Every current value is read from a committed result file, and the file and the run are named. Every projected value comes from a measured floor, and the derivation is stated. Where a value is a model rather than a measurement, the table says so.
 
@@ -75,7 +75,7 @@ The shelf database was measured four times on the IMDb suite with the same binar
 | TPC-H join, 6,001,215 lineitem rows | **158.3 ms** | 2,500 ms raw | **15.8x slower** | `duckdb.json` run2_quiet_box, `join.json` |
 | TPC-H join, with the answer fiber | 158.3 ms | **7.9 ms** | **20.0x faster** | `fiber_join_bench`, 2026-10-22 |
 | TPC-H scan plus aggregate | 6.4 ms | 4.0 ms | **1.60x faster** | `duckdb.json` run2_quiet_box, `mt_scan.json` |
-| TPC-H point lookup, p50 | 1,100.1 µs | 10.5 ns | **104,771x faster** | `duckdb.json`, `RUNTIME_COMPARISON.md` |
+| TPC-H point lookup, p50 | 1,100.1 µs | 10.5 ns | **104,771x faster** | `duckdb.json`, `docs/reports/RUNTIME_COMPARISON.md` |
 | TPC-H insert, p50 | 2,415.4 µs | 6.9 µs durable | **350x faster** | `duckdb.json`, `wal_insert.json` |
 | IMDb load of 7 tables | **0.1 s** | 51.1 s to 112.7 s | **511x to 1,127x slower** | `imdb_job.json`, `imdb_shelf_runs.json` |
 
@@ -109,7 +109,7 @@ The shelf database was measured four times on the IMDb suite with the same binar
 | IMDb Q1 | 208.3 ms | 197.8 ms | 1.05x faster | `imdb_multi_engine.json` run `20261021_1551` |
 | IMDb load, 2.5M rows | 21.35 s | 51.1 s to 112.7 s | 2.4x to 5.3x slower | `imdb_multi_engine.json` |
 | Point lookup, p50, 500k keys | 11,625.1 µs | 10.5 ns | **1,107,152x faster** | `scylladb.json` run10_20261021 |
-| Range slice, 10,000 rows | 56.7 ms to 105.5 ms over 10 runs | **<0.1 ms** | **567x to 1,055x faster** | `scylladb.json` runs 5 to 9, `RUNTIME_COMPARISON.md` |
+| Range slice, 10,000 rows | 56.7 ms to 105.5 ms over 10 runs | **<0.1 ms** | **567x to 1,055x faster** | `scylladb.json` runs 5 to 9, `docs/reports/RUNTIME_COMPARISON.md` |
 | IMDb range slice, 10,000 rows | 274.1 ms | <0.1 ms | 2,741x faster | `imdb_multi_engine.json` run `20261021_1551` |
 | Total time, IMDb Q1 | 21,556.4 ms | 51,448.9 ms | 0.42x, slower | section 4 |
 
@@ -124,11 +124,11 @@ The shelf database was measured four times on the IMDb suite with the same binar
 | IMDb Q1 | 271.1 ms | 197.8 ms | 1.37x faster | `imdb_scylla.json` |
 | IMDb write-time join build, 215,309 rows | 97,443.5 ms | 51,100 ms to 112,721 ms | 1.1x to 2.1x faster | `imdb_scylla.json`, `imdb_shelf_runs.json` |
 | Total time, IMDb Q1 | 97,714.6 ms | 51,448.9 ms | **1.90x faster** | section 4 |
-| Point lookup, p50 | 16.7 ms (recorded) | 10.5 ns | 1,590,476x faster | `RUNTIME_COMPARISON.md` |
+| Point lookup, p50 | 16.7 ms (recorded) | 10.5 ns | 1,590,476x faster | `docs/reports/RUNTIME_COMPARISON.md` |
 
 **ScyllaDB CQL resolves the join at write time, and that costs it a 97.4 s insert.** The shelf database resolves the join at query time and still comes out ahead on total time, because its build is 1.1x to 2.1x cheaper.
 
-**A second recorded CQL run exists.** `RUNTIME_COMPARISON.md` section 1b records a 90 ms query with a 28,094 ms build, and it notes that the 90 ms beats the shelf database's 143 ms on that shape. That run used the clustering-range scan on a narrower slice. The 271.1 ms number is the full IMDb Q1 shape with the full build.
+**A second recorded CQL run exists.** `docs/reports/RUNTIME_COMPARISON.md` section 1b records a 90 ms query with a 28,094 ms build, and it notes that the 90 ms beats the shelf database's 143 ms on that shape. That run used the clustering-range scan on a narrower slice. The 271.1 ms number is the full IMDb Q1 shape with the full build.
 
 ### Table 5: SQLite, the embedded engine
 
@@ -299,7 +299,7 @@ The projected shelf total is the 28,180 ms parallel build plus the P2 suite wall
 
 ### Table 13: The projected query-time comparison
 
-**Rows = architecture. Columns = the opponent query time and the projected shelf query time. The projection is the answer fiber, so it needs the build of `CODE_CHANGES_AND_EXPECTED_GAINS.md` change C1.**
+**Rows = architecture. Columns = the opponent query time and the projected shelf query time. The projection is the answer fiber, so it needs the build of `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` change C1.**
 
 | Architecture | Opponent query (ms) | Shelf now (ms) | Shelf projected (ms) | Projected margin |
 |---|---|---|---|---|
@@ -392,6 +392,6 @@ The projected shelf total is the 28,180 ms parallel build plus the P2 suite wall
 | The section load split | `crates/sheaf-engine/src/bin/bundle_load_bench.rs`, the `LOAD_` lines |
 | The build stages | `imdb_fiber_bench` stdout, forced rebuild 2026-10-22 |
 | The bundle read waste | `tools/arch_gains.rs` C1, and `Bundle::open` in `shared/fiber_snapshot.rs` |
-| The existing seven-database comparison | `RUNTIME_COMPARISON.md` |
+| The existing seven-database comparison | `docs/reports/RUNTIME_COMPARISON.md` |
 
 **Report generated:** 2026-10-22 11:20:00 local (Asia/Kolkata), 2026-10-22 05:50:00 UTC.
