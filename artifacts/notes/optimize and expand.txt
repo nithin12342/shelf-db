@@ -438,7 +438,7 @@ Rows represent the five problems. Columns give the workload area, the winning op
 #### 2.1 Problem 1: Durable Single-Row Writes (Lost to SQLite by 4.06x)
 
 **Operational Context:** Real-time online transaction processing (OLTP) where an application writes single records with durable disk synchronization.
-**Measured Evidence:** SQLite completed single durable inserts in **1.70 &mu;s** at median. ShelfDB required **6.90 &mu;s** at median ([DETAILED_LOSS_ANALYSIS_2026-10-23.md](file:///d:/d2/DETAILED_LOSS_ANALYSIS_2026-10-23.md#L44-L64)). SQLite ran 4.06 times faster.
+**Measured Evidence:** SQLite completed single durable inserts in **1.70 &mu;s** at median. ShelfDB required **6.90 &mu;s** at median ([docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md](file:///d:/d2/DETAILED_LOSS_ANALYSIS_2026-10-23.md#L44-L64)). SQLite ran 4.06 times faster.
 **Architectural Root Cause:** 
   1. SQLite writes raw records into 4 KB database page caches with a single mutex.
 
@@ -452,7 +452,7 @@ Rows represent the five problems. Columns give the workload area, the winning op
 #### 2.2 Problem 2: Raw Relational Joins Without Fiber Bundles (Lost to DuckDB by 15.8x)
 
 **Operational Context:** Ad-hoc analytical queries across flat, un-indexed tables without prior topological compilation (for example, joining raw TPC-H lineitem and orders tables).
-**Measured Evidence:** DuckDB executed the three-table join over 6,001,215 rows in **158.30 ms**. ShelfDB without a pre-compiled fiber bundle required **2,500.00 ms** ([DETAILED_LOSS_ANALYSIS_2026-10-23.md](file:///d:/d2/DETAILED_LOSS_ANALYSIS_2026-10-23.md#L67-L86)). DuckDB ran 15.79 times faster.
+**Measured Evidence:** DuckDB executed the three-table join over 6,001,215 rows in **158.30 ms**. ShelfDB without a pre-compiled fiber bundle required **2,500.00 ms** ([docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md](file:///d:/d2/DETAILED_LOSS_ANALYSIS_2026-10-23.md#L67-L86)). DuckDB ran 15.79 times faster.
 **Architectural Root Cause:**
   1. DuckDB compiles vectorized radix hash tables in parallel across all CPU cores and probes them with vector instructions.
 
@@ -468,7 +468,7 @@ Rows represent the five problems. Columns give the workload area, the winning op
 #### 2.3 Problem 3: Analytical Scans with a Single Accumulator (Lost to DuckDB by 1.36x)
 
 **Operational Context:** High-throughput sequential scans that aggregate a single column over millions of rows.
-**Measured Evidence:** DuckDB scanned 6,001,215 lineitem rows in **5.60 ms**. The baseline ShelfDB scan required **7.60 ms** ([DETAILED_LOSS_ANALYSIS_2026-10-23.md](file:///d:/d2/DETAILED_LOSS_ANALYSIS_2026-10-23.md#L88-L108)). DuckDB was 1.36 times faster.
+**Measured Evidence:** DuckDB scanned 6,001,215 lineitem rows in **5.60 ms**. The baseline ShelfDB scan required **7.60 ms** ([docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md](file:///d:/d2/DETAILED_LOSS_ANALYSIS_2026-10-23.md#L88-L108)). DuckDB was 1.36 times faster.
 **Architectural Root Cause:**
   1. The baseline ShelfDB loop updated one CPU register accumulator (`acc += stalk[i]`).
 
@@ -482,7 +482,7 @@ Rows represent the five problems. Columns give the workload area, the winning op
 #### 2.4 Problem 4: Cold Ingest and Setup Latency (Lost to All Engines by 26x to 511x)
 
 **Operational Context:** Loading raw text files (CSV or TSV) from disk into the database for the first time.
-**Measured Evidence:** SQLite loaded the IMDb dataset in **1.91 s**. DuckDB loaded tables in **0.10 s to 156.00 s**. ShelfDB required **51.10 s to 112.72 s** to build the fiber bundle ([ADVERSARIAL_ANALYSIS.md](file:///d:/d2/ADVERSARIAL_ANALYSIS.md#L43-L60)).
+**Measured Evidence:** SQLite loaded the IMDb dataset in **1.91 s**. DuckDB loaded tables in **0.10 s to 156.00 s**. ShelfDB required **51.10 s to 112.72 s** to build the fiber bundle ([docs/design/ADVERSARIAL_ANALYSIS.md](file:///d:/d2/ADVERSARIAL_ANALYSIS.md#L43-L60)).
 **Architectural Root Cause:**
   1. Relational databases parse text lines and append binary rows directly into storage pages.
 
@@ -496,7 +496,7 @@ Rows represent the five problems. Columns give the workload area, the winning op
 #### 2.5 Problem 5: Pure 1D Vector Array Slice Filtering (Lost to Kdb+ by 4.8x)
 
 **Operational Context:** In-memory numerical time-series range filtering over contiguous timestamp arrays.
-**Measured Evidence:** On 100,000 tick records, the internal Kdb+ q engine executed a 1-hour time slice filter in **10.00 &mu;s**. ShelfDB executed the same slice filter in **48.00 &mu;s** ([KDB_TIMESERIES_COMPARISON_2026-10-27.md](file:///d:/d2/KDB_TIMESERIES_COMPARISON_2026-10-27.md#L97-L115)). Kdb+ was 4.80 times faster.
+**Measured Evidence:** On 100,000 tick records, the internal Kdb+ q engine executed a 1-hour time slice filter in **10.00 &mu;s**. ShelfDB executed the same slice filter in **48.00 &mu;s** ([docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md](file:///d:/d2/KDB_TIMESERIES_COMPARISON_2026-10-27.md#L97-L115)). Kdb+ was 4.80 times faster.
 **Architectural Root Cause:**
   1. Kdb+ stores time-series data as flat, memory-mapped vectors with no cell wrappers.
 
