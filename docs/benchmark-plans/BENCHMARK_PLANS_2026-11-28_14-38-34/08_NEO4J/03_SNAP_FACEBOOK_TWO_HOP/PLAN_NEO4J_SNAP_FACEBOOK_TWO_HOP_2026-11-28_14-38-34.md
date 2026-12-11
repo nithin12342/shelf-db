@@ -24,16 +24,16 @@ Table 1 answers this question: which original links belong to this pair. Rows ar
 |---|---|
 | SNAP Facebook data set | `https://snap.stanford.edu/data/ego-Facebook.html` |
 | Alternate link in the master index | `https://snap.stanford.edu/data/egonets-Facebook.html` |
-| Graph source record | `BENCHMARK_SOURCES.md`, row 6 |
+| Graph source record | `docs/reports/BENCHMARK_SOURCES.md`, row 6 |
 
 Table 2 answers this question: which data set and subset this pair uses. Rows are items. Columns are the item, the recorded value, and the source.
 
 | Item | Recorded value | Source |
 |---|---|---|
-| Archive | `D:\d2\data\facebook_combined.txt.gz`, 0.0002 gigabyte | `DATASETS.md`, row 2 |
-| Extracted edge list | `D:\bench\datasets\facebook_combined.txt`, 0.0009 gigabyte | `DATASETS.md`, row 2b |
-| Nodes | 4,039 | `DATASETS.md`, row 2b |
-| Edges | 88,234 | `DATASETS.md`, row 2b |
+| Archive | `D:\d2\data\facebook_combined.txt.gz`, 0.0002 gigabyte | `docs/design/DATASETS.md`, row 2 |
+| Extracted edge list | `D:\bench\datasets\facebook_combined.txt`, 0.0009 gigabyte | `docs/design/DATASETS.md`, row 2b |
+| Nodes | 4,039 | `docs/design/DATASETS.md`, row 2b |
+| Edges | 88,234 | `docs/design/DATASETS.md`, row 2b |
 | Bundle path | `graph/facebook_combined.txt.gz` | `DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, Table 1 |
 
 Extract only this file from `shelf_db_all_datasets.zip`. Do not extract the full bundle.
@@ -44,19 +44,19 @@ Table 3 answers this question: which documents name this test case. Rows are doc
 
 | Document | Exact path | Specific case |
 |---|---|---|
-| Data set index | `DATASETS.md` | Row 2, used by Facebook two-hop and triangle tests |
-| Benchmark source index | `BENCHMARK_SOURCES.md` | Row 6, Facebook edges for the graph engine, and the local data file row |
-| Execution plan | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | Section 4, item 7. Section 6, Table 2, row 7: Neo4j Facebook two-hop |
+| Data set index | `docs/design/DATASETS.md` | Row 2, used by Facebook two-hop and triangle tests |
+| Benchmark source index | `docs/reports/BENCHMARK_SOURCES.md` | Row 6, Facebook edges for the graph engine, and the local data file row |
+| Execution plan | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | Section 4, item 7. Section 6, Table 2, row 7: Neo4j Facebook two-hop |
 | Master index | `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/MASTER_INDEX_2026-11-28_14-38-34.md` | Section 4, Table 3, SNAP Facebook row |
-| Dataset bundle investigation | `DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md` | Section 2, item 7: graph work with SNAP Facebook |
+| Dataset bundle investigation | `docs/reports/DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md` | Section 2, item 7: graph work with SNAP Facebook |
 
-The specific test case is the Facebook two-hop test. The triangle test is also named in `DATASETS.md` row 2. This plan does not run the triangle test.
+The specific test case is the Facebook two-hop test. The triangle test is also named in `docs/design/DATASETS.md` row 2. This plan does not run the triangle test.
 
 The approved documents give a workload name only. They give no exact Cypher text for this case. Do not invent Cypher. Record the real command that the operator runs in the evidence folder.
 
 ## 5. Container image and pull step
 
-The plan image is `neo4j:5-community`, recorded in `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, section 4. The recorded live engine version is Neo4j 5.26.32, recorded in `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, section 2.
+The plan image is `neo4j:5-community`, recorded in `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, section 4. The recorded live engine version is Neo4j 5.26.32, recorded in `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, section 2.
 
 Run this pull step before the container starts.
 
@@ -89,7 +89,7 @@ Table 5 answers this question: which command runs each side of this pair. Rows a
 
 | Role | Command | Status |
 |---|---|---|
-| Original benchmark command | Not recorded in the approved sources. Use the workload name `FB 2-hop` from `DATASETS.md` row 2 and record the real command at run time. | Name only |
+| Original benchmark command | Not recorded in the approved sources. Use the workload name `FB 2-hop` from `docs/design/DATASETS.md` row 2 and record the real command at run time. | Name only |
 | Container run shape | `docker run --rm --name bench-neo4j --cpus=1 --memory=2g --pids-limit=128 -p 7474:7474 -p 7687:7687 neo4j:5-community` | From the execution plan |
 | Matching ShelfDB command | Not recorded. A proposed shape is `cargo run -p sheaf-engine --bin graph_bench --release` on a graph built from this edge list. The operator must build that graph and record it. | Proposed, not measured |
 
@@ -130,6 +130,6 @@ A pair is complete only when every row has outcome PASS. Report `unsupported` wi
 ## Warnings
 
 - **WARNING:** Do not run Docker, a release build, and the benchmark at the same time. The laptop can stall.
-- **CAUTION:** `DATASETS.md` gives two different source addresses for the Facebook graph. Use the address in row 2 first. Record the address that you used.
+- **CAUTION:** `docs/design/DATASETS.md` gives two different source addresses for the Facebook graph. Use the address in row 2 first. Record the address that you used.
 - **CAUTION:** The approved sources give no Cypher text and no ShelfDB command for this case. Do not invent either one.
 - **NOTE:** This is a plan only. No image was pulled and no benchmark ran.
