@@ -23,10 +23,10 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 | Item | Value |
 |---|---|
 | Original benchmark link | `https://datasets.imdbws.com/` |
-| Data set document | `DATASETS.md`, row 6 |
+| Data set document | `docs/design/DATASETS.md`, row 6 |
 | Exact query document | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt`, case 1 native SQL |
-| Test case document | `RUNTIME_COMPARISON.md`, section 1 and section 2 |
-| Runner document | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 6 |
+| Test case document | `docs/reports/RUNTIME_COMPARISON.md`, section 1 and section 2 |
+| Runner document | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 6 |
 | Load record | `sheaf-db/tests/e2e/realtime_bench/results/pg_imdb_load_session_20261026.txt` |
 
 ## 4. Data set and subset
@@ -52,9 +52,9 @@ Table 3 answers this question: which cases run and which text exists. Rows are c
 | Case identifier | Case name | Text status | Source |
 |---|---|---|---|
 | Application case 1 (TQL case 1) | Internet Movie Database join and filter | Exact SQL in the source | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` |
-| Matrix case | First Internet Movie Database query (Q1) filter and aggregate | Exact SQL in the source | `RUNTIME_COMPARISON.md`, section 1 |
-| Complex case | Second Internet Movie Database query (Q2) four-table top ten | Names only. TQL grammar cannot express this shape. | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 10 |
-| Complex case | Third Internet Movie Database query (Q3) four-table decade rollup | Names only. TQL grammar cannot express this shape. | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 10 |
+| Matrix case | First Internet Movie Database query (Q1) filter and aggregate | Exact SQL in the source | `docs/reports/RUNTIME_COMPARISON.md`, section 1 |
+| Complex case | Second Internet Movie Database query (Q2) four-table top ten | Names only. TQL grammar cannot express this shape. | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 10 |
+| Complex case | Third Internet Movie Database query (Q3) four-table decade rollup | Names only. TQL grammar cannot express this shape. | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 10 |
 
 The source gives this exact SQL text for the first Internet Movie Database query:
 
@@ -101,13 +101,13 @@ Table 5 answers this question: which commands run. Rows are steps. Columns are t
 
 | Step | Command | Source |
 |---|---|---|
-| Original complex query runner | `py imdb_complex_bench.py` | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 14 |
-| Original multi-engine runner | `py imdb_multi_engine_bench.py --engines sqlite,mariadb,redis,scylladb,neo4j` | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
+| Original complex query runner | `py imdb_complex_bench.py` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 14 |
+| Original multi-engine runner | `py imdb_multi_engine_bench.py --engines sqlite,mariadb,redis,scylladb,neo4j` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
 | Load the subset | `psql -h 127.0.0.1 -U bench -d bench -f /data/load_subset.sql` | This plan |
 | Measure the exact SQL | `psql -h 127.0.0.1 -U bench -d bench -f /data/imdb_q1.sql` | This plan |
-| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_imdb sql "<exact SQL from section 5>"` | `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
-| ShelfDB Internet Movie Database binary | `cargo run -p sheaf-engine --bin imdb_fiber_bench --release` | `ADVERSARIAL_ANALYSIS.md`, section 11 |
-| ShelfDB answer binary | `cargo run --release --bin imdb_fiber_bench` | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
+| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_imdb sql "<exact SQL from section 5>"` | `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
+| ShelfDB Internet Movie Database binary | `cargo run -p sheaf-engine --bin imdb_fiber_bench --release` | `docs/design/ADVERSARIAL_ANALYSIS.md`, section 11 |
+| ShelfDB answer binary | `cargo run --release --bin imdb_fiber_bench` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
 
 ## 8. Evidence files
 
