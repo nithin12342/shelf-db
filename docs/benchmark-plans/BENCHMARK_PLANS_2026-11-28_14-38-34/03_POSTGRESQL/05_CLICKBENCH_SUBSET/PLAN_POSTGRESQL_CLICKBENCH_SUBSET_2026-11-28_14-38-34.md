@@ -25,7 +25,7 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 |---|---|
 | Original benchmark link | `https://github.com/ClickHouse/ClickBench` |
 | Benchmark site | `https://benchmark.clickhouse.com/` |
-| Data set document | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4, rule 10 |
+| Data set document | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4, rule 10 |
 | Test case document | `attached_bundle_review_2026-11-28_14-19-54/docs/ClickBench-main__ClickBench-main_README.md` |
 | Data download link | `https://datasets.clickhouse.com/hits_compatible/hits.csv.gz` |
 | Query definition in the tool | `queries.sql` in each system directory of the upstream tool |
@@ -96,7 +96,7 @@ Table 5 answers this question: which commands run. Rows are steps. Columns are t
 | Original sub-task scripts | `./install`, `./load`, `./query` | ClickBench main README |
 | Load the subset | `psql -h 127.0.0.1 -U bench -d bench -f /data/create.sql` | This plan |
 | Measure one named case | `psql -h 127.0.0.1 -U bench -d bench -f /data/<query name>.sql` | This plan after text is supplied |
-| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_clickbench sql "<supplied SQL>"` | `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
+| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_clickbench sql "<supplied SQL>"` | `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
 
 ## 8. Evidence files
 
