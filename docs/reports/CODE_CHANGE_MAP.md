@@ -14,16 +14,16 @@
 | 7 | `35d2173` + `019b0b4` | laplacian/tikhonov + `fused_scan_bench.rs` | hoist/scale/diag/cache + 4-way unroll (1.7 ms) | Committed |
 | 8 | `0d863b2` + `88fa66f` | chebyshev/components/energy/p0 + `fiber_snap_bench.rs` crc | P0 triple gate + snapshot crc framing | Committed |
 | 9 | `471741a` | `p0_gates_bench.rs` stress fixtures | d8 exact, giant 2000-face, ill-conditioned converge | Committed |
-| 10 | (docs) | `COMPLEXITY_ANALYSIS.md` (NEW) + map sync | 15 formulas vs wall, 10 probes, unroll update | Uncommitted |
+| 10 | (docs) | `docs/design/COMPLEXITY_ANALYSIS.md` (NEW) + map sync | 15 formulas vs wall, 10 probes, unroll update | Uncommitted |
 
 ## Uncommitted (working tree)
 
 | File | Type | Action needed |
 |---|---|---|
 | `AGENTS.md` (NEW) | Response-format rule | Commit if wanted |
-| `SHEAF_THEORY_REVIEW.md` (NEW) | Theory efficiency review + related-theory appendix | Commit if wanted |
-| `VON_NEUMANN_MAPPING.md` (NEW) | Math→machine translation | Commit if wanted |
-| `CODE_CHANGE_MAP.md` (NEW, this file) | Change inventory | Commit if wanted |
+| `docs/design/SHEAF_THEORY_REVIEW.md` (NEW) | Theory efficiency review + related-theory appendix | Commit if wanted |
+| `docs/design/VON_NEUMANN_MAPPING.md` (NEW) | Math→machine translation | Commit if wanted |
+| `docs/reports/CODE_CHANGE_MAP.md` (NEW, this file) | Change inventory | Commit if wanted |
 | `facebook_combined.txt.gz`, `ieee-fraud-detection.zip` | Data archives | Leave untracked (data, not code) |
 | `D:\bench\data\fiber_snapshot.bin` | Build artifact (outside repo) | Keep on disk (speeds reruns) |
 
@@ -53,12 +53,12 @@ reverted pair : 8684aa2 (bad rematch) / 03aaec0 (revert) — history only
 
 | # | Commit | Files | Lines | Purpose | State |
 |---|---|---|---|---|---|
-| 19 | `b582cc1` | `SEVEN_DATABASE_AREA_COMPARISON.md` (NEW) + 4 docs (edits) + `results/imdb_shelf_runs.json` (NEW) + 3 tools (edits) | about 900 | The area-by-area comparison, the four-run archive, and the tool provenance | Committed |
-| 20 | `1c2623d` | `CODE_CHANGES_AND_EXPECTED_GAINS.md` (NEW) + `bundle_load_bench.rs` (NEW) + `q1_kernel_bench.rs` (NEW) + 4 docs (edits) | about 700 | The code changes C1 to C6 with the measured gains, and the two benches that measured them | Committed |
-| 21 | `af79df7` | `PERFORMANCE_WASTE_ANALYSIS.md` (NEW) + `SKELETON.md` (edit) | about 230 | Where the performance goes, for both comparison tables | Committed |
-| 22 | this commit | `PERFORMANCE_FIX_PLAN_2026-10-22.md` (NEW) + `CONVERSATION_LOG_2026-10-22.md` (NEW) + 8 docs (edits) | about 800 | The fix plan METHOD-059 to METHOD-066, and the session record | Committed |
+| 19 | `b582cc1` | `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` (NEW) + 4 docs (edits) + `results/imdb_shelf_runs.json` (NEW) + 3 tools (edits) | about 900 | The area-by-area comparison, the four-run archive, and the tool provenance | Committed |
+| 20 | `1c2623d` | `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` (NEW) + `bundle_load_bench.rs` (NEW) + `q1_kernel_bench.rs` (NEW) + 4 docs (edits) | about 700 | The code changes C1 to C6 with the measured gains, and the two benches that measured them | Committed |
+| 21 | `af79df7` | `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` (NEW) + `SKELETON.md` (edit) | about 230 | Where the performance goes, for both comparison tables | Committed |
+| 22 | this commit | `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` (NEW) + `docs/archive/CONVERSATION_LOG_2026-10-22.md` (NEW) + 8 docs (edits) | about 800 | The fix plan METHOD-059 to METHOD-066, and the session record | Committed |
 
-## Planned, from `PERFORMANCE_FIX_PLAN_2026-10-22.md`
+## Planned, from `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`
 
 | Node | Target file(s) | Lines | Source | Gate |
 |---|---|---|---|---|
