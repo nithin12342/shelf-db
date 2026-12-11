@@ -21,7 +21,7 @@ Table 1 answers this question: which sources define the benchmark and the data. 
 | Official specification | `https://www.tpc.org/tpch/` | Benchmark rules and reference data |
 | Extracted kit README | `attached_bundle_review_2026-11-28_14-19-54/docs/tpch-kit-master__tpch-kit-master_README.md` | Build and generation commands |
 | Extracted generator README | `attached_bundle_review_2026-11-28_14-19-54/docs/tpch-kit-master__tpch-kit-master_dbgen_README` | Command-line arguments for `dbgen` and `qgen` |
-| Data set record | `DATASETS.md` | SF1 tables, 1.101 gigabytes |
+| Data set record | `docs/design/DATASETS.md` | SF1 tables, 1.101 gigabytes |
 | Bundle folder | `shelf_db_all_datasets.zip`, folder `tpch/sf1_tbl/` | Generated SF1 tables |
 
 The data set is the eight SF1 tables. The measured cases use `lineitem` with 6,001,215 rows. The three-table case also uses `orders` and `customer`. The TQL case also names `partsupp`. The SQL corpus in `recursive test/SQL_CORPUS_2026-11-22_15-04-04.sql` uses `region`, `nation`, `part`, and `supplier`. Load those tables from the same SF1 generation. Do not mix a 0.01 scale subset with SF1 in one timing row.
@@ -32,20 +32,20 @@ Table 2 answers this question: which documents name the SF1 cases. Rows are docu
 
 | Document path | Table or section | Specific case |
 |---|---|---|
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 2 | TPC-H SF1 scan and aggregate |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 3 | TPC-H SF1 three-table join |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 1, case 3 | TQL analytical filter shape |
-| `RUNTIME_COMPARISON.md` | Section 3 | MariaDB join, 52,444 ms |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 2 | TPC-H SF1 scan and aggregate |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 3 | TPC-H SF1 three-table join |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 1, case 3 | TQL analytical filter shape |
+| `docs/reports/RUNTIME_COMPARISON.md` | Section 3 | MariaDB join, 52,444 ms |
 | `recursive test/SQL_CORPUS_2026-11-22_15-04-04.sql` | Statements Q05, Q06, Q12, Q16, Q21, Q24 | Line-item count, sum, null filter, join, urgent-order filter, total count |
 | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` | Case 3 | TQL text and native SQL text |
 
-The recorded MariaDB version is 13.0.2. Table 2 records 1,279.3 milliseconds for the scan and aggregate. Table 3 records 23,086.1 milliseconds for the join. `RUNTIME_COMPARISON.md` records 52,444 milliseconds for the join in a different run. Do not mix those two join numbers in one row.
+The recorded MariaDB version is 13.0.2. Table 2 records 1,279.3 milliseconds for the scan and aggregate. Table 3 records 23,086.1 milliseconds for the join. `docs/reports/RUNTIME_COMPARISON.md` records 52,444 milliseconds for the join in a different run. Do not mix those two join numbers in one row.
 
 ## 4. Exact query text
 
 The source gives exact text for the scan and aggregate. It gives a description only for the three-table join. Do not invent SQL for that join.
 
-Exact SQL for the scan and aggregate, from Table 1 case 3 of `TQL_APPLICATION_COMPARISON_2026-10-26.md`:
+Exact SQL for the scan and aggregate, from Table 1 case 3 of `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`:
 
 ```sql
 SELECT AVG(l_extendedprice), SUM(l_extendedprice) FROM lineitem WHERE l_extendedprice > 100.0
@@ -57,7 +57,7 @@ Exact TQL for case 3, from `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.tx
 MATCH HYPERCELL l: LineItem OVER (o: Order, p: PartSupp) WHERE l.shipdate < 19980902 SOLVE HARMONIC (REGULARIZATION: 0.01, MAX_ITERATIONS: 25, ENERGY_THRESHOLD: 0.005) EMIT SECTION { l.line_id, l.quantity, SECTION_ENERGY };
 ```
 
-Description for the three-table join, quoted from Table 3 of `TQL_APPLICATION_COMPARISON_2026-10-26.md`:
+Description for the three-table join, quoted from Table 3 of `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`:
 
 > The query joins `customer`, `orders`, and `lineitem`, filters `l_shipdate < DATE '1995-01-01'`, groups by `c_name`, and returns the top 100 rows.
 
@@ -106,7 +106,7 @@ Table 5 answers this question: which commands the run uses. Rows are steps. Colu
 | ShelfDB fused scan | `cargo run --release --bin fused_scan_bench` | Fused scan timing from the tracked result file |
 | ShelfDB join | `cargo run --release --bin fiber_join_bench --dir=D:\bench\build\tpch-dbgen --snap=D:\bench\data\fiber_snapshot.bin` | Load, query, and total milliseconds |
 
-Do not run `py run_all.py --keep-up` on this laptop. That runner starts seven engines. Run only the MariaDB case in one container. The two `--dir` and `--snap` paths come from `run_cli_manual_suite.py`. Make sure that those paths exist before the run.
+Do not run `py run_all.py --keep-up` on this laptop. That runner starts seven engines. Run only the MariaDB case in one container. The two `--dir` and `--snap` paths come from `scripts/benchmark/run_cli_manual_suite.py`. Make sure that those paths exist before the run.
 
 ## 8. Evidence files
 
@@ -118,7 +118,7 @@ Table 6 answers this question: which files hold the evidence. Rows are files. Co
 | `sheaf-db/tests/e2e/realtime_bench/results/duckdb.json`, `sqlite.json`, `pg.json` | Opponent times in the same table | Read of each `run*` entry |
 | `sheaf-db/tests/e2e/realtime_bench/results/shelf_bins_20261026_quiet.json` | ShelfDB scan 6.2 ms, fused 1.7 ms, join total 29.0 ms | `py _capture_shelf_bins.py --from-log results/shelf_bins_20261026.log --stamp "2026-10-26 11:44 UTC+05:30" --out shelf_bins_20261026_quiet.json` |
 | `sheaf-db/tests/e2e/realtime_bench/results/shelf_bins_20261026.json` | ShelfDB scan 11.4 ms, fused 2.2 ms, join total 82.5 ms | `py _capture_shelf_bins.py` |
-| `results/MANUAL_CLI_EXECUTION_20261027.json` | Native CLI problem workloads | `py run_cli_manual_suite.py` |
+| `results/MANUAL_CLI_EXECUTION_20261027.json` | Native CLI problem workloads | `py scripts/benchmark/run_cli_manual_suite.py` |
 | `results/local_docker_benchmark_<timestamp>/environment.json` | Host, image digest, data subset | Written before the pull |
 | `results/local_docker_benchmark_<timestamp>/mariadb/result.csv` | One row per query, with times and checksum | Written after three measured passes |
 
