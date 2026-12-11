@@ -19,8 +19,8 @@ Table 1 answers this question: which source defines the benchmark and the data. 
 | Source name | Link | Use |
 |---|---|---|
 | IMDb data set | `https://datasets.imdbws.com/` | Source of the title tables |
-| Runtime comparison | Local file `RUNTIME_COMPARISON.md` | Measured query time, load time, and truth values |
-| TQL application comparison | Local file `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Exact native SQL and the measured ScyllaDB row |
+| Runtime comparison | Local file `docs/reports/RUNTIME_COMPARISON.md` | Measured query time, load time, and truth values |
+| TQL application comparison | Local file `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Exact native SQL and the measured ScyllaDB row |
 | Tool source | Local file `sheaf-db/tests/e2e/realtime_bench/imdb_scylla_bench.py` | Write-time join, CQL transport, and gate |
 
 ## 3. Data set and subset
@@ -42,9 +42,9 @@ Table 3 answers this question: where the exact case lives. Rows are documents. C
 
 | Document path | Section | Specific case |
 |---|---|---|
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 4 and section 9, Table 6 | Case 1, IMDb join and filter |
-| `RUNTIME_COMPARISON.md` | Section 1 and section 1b | IMDb Q1, two-table filter and aggregate |
-| `CONVERSATION_LOG_2026-10-21.md` | Row 8 of the correction table | ScyllaDB IMDb case, 90 millisecond query |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 4 and section 9, Table 6 | Case 1, IMDb join and filter |
+| `docs/reports/RUNTIME_COMPARISON.md` | Section 1 and section 1b | IMDb Q1, two-table filter and aggregate |
+| `docs/archive/CONVERSATION_LOG_2026-10-21.md` | Row 8 of the correction table | ScyllaDB IMDb case, 90 millisecond query |
 | `recursive test/QUERIES_2026-11-22_15-04-04.md` | Section 3 | Exact IMDb Q1 SQL text |
 
 ## 5. Exact query text
@@ -79,7 +79,7 @@ Table 4 answers this question: which image the run uses. Rows are image facts. C
 |---|---|
 | Image name | `scylladb/scylla:latest` |
 | Pull command | `docker pull scylladb/scylla:latest` |
-| Historical image versions | 3.0.8 in `RUNTIME_COMPARISON.md`, 6.2 in `HIGH_VARIANCE_50_TEST_CASES_REPORT.md` |
+| Historical image versions | 3.0.8 in `docs/reports/RUNTIME_COMPARISON.md`, 6.2 in `docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md` |
 | Historical start form | `scylladb/scylla --smp 2 --memory 4G` with a data volume |
 | Native Windows build | None recorded. Use Docker. |
 
