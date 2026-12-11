@@ -2,7 +2,7 @@
 
 **Branch:** `combined-stack-feature-improvement`
 **Remote:** `origin` (`https://github.com/nithin12342/shelf-db.git`)
-**Plan of record:** `SheafDB_Next_Gen_Technical_Specification.md` (606 lines)
+**Plan of record:** `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` (606 lines)
 **Status at last push:** `5765339` Add C11 WAL tier build module with io_uring selection
 **Author of this record:** Crouton Alpha session (continuation of a prior agent session)
 
