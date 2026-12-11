@@ -24,10 +24,10 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 | Item | Value |
 |---|---|
 | Original benchmark link | `https://www.kaggle.com/competitions/ieee-fraud-detection/data` |
-| Data set document | `DATASETS.md`, rows 1 and 1b |
-| Test case document | `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 3 |
+| Data set document | `docs/design/DATASETS.md`, rows 1 and 1b |
+| Test case document | `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 3 |
 | Case name document | `recursive test/CASE_NAMES_2026-11-22_15-04-04.md` |
-| Original runner | `run_cli_manual_suite.py` |
+| Original runner | `scripts/benchmark/run_cli_manual_suite.py` |
 | Evidence record | `results/MANUAL_CLI_EXECUTION_20261027.json` |
 
 ## 4. Data set and subset
@@ -133,10 +133,10 @@ Table 5 answers this question: which commands run after the missing query text i
 
 | Step | Command | Source |
 |---|---|---|
-| Original runner | `py run_cli_manual_suite.py` | `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 1 |
+| Original runner | `py scripts/benchmark/run_cli_manual_suite.py` | `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 1 |
 | Load the subset | `psql -h 127.0.0.1 -U bench -d bench -f /data/load_subset.sql` | This plan |
 | Measure one named case | `psql -h 127.0.0.1 -U bench -d bench -f /data/<case name>.sql` | This plan after text is supplied |
-| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_fraud sql "<supplied SQL>"` | `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
+| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_fraud sql "<supplied SQL>"` | `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
 | ShelfDB fraud application binary | `cargo run -p sheaf-engine --bin sheaf_db_app --release` | `sheaf-db/crates/sheaf-engine/src/bin/sheaf_db_app.rs` |
 
 ## 8. Evidence files
