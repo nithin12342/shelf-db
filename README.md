@@ -43,9 +43,11 @@ Run these commands from `sheaf-db/` for the Rust workspace.
 
 ## 3. HTML assets
 
-Two HTML files were at the repository root on both `main` and `combined-stack-feature-improvement`. They are design artifacts, not backend components. The storage visualizer is a single static page with inline CSS, SVG, and JavaScript. The Gemini file is a saved conversation. Neither file is served by a database process.
+HTML files live in `docs/html/` for local viewing only. Git does not track `*.html`. The root `.gitignore` carries that rule. GitHub therefore does not classify this database repository as an HTML project.
 
-GitHub shows their source because GitHub serves `.html` as text in the file view. No GitHub Pages workflow renders them. A 3.1 MB transcript also pasted three HTML source blocks into a Markdown file. Those blocks now live in `docs/html/` and the transcript holds pointer lines.
+The two earlier root files were design artifacts. The storage visualizer is a static page with inline CSS, SVG, and JavaScript. The Gemini file is a saved conversation. Neither file is served by a database process. A 3.1 MB transcript had also pasted three HTML source blocks into Markdown. Those blocks were extracted. The transcript now holds pointer lines.
+
+`docs/html/README.md` names the local files and explains the rule.
 
 ## 4. Document order
 
