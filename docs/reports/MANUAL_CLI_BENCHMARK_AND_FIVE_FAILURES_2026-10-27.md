@@ -1,4 +1,4 @@
-# MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md - Manual CLI Benchmark and Five Failure Workloads
+# docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md - Manual CLI Benchmark and Five Failure Workloads
 
 **Document date:** 2026-10-27.  
 **Re-benchmark execution timestamp:** 2026-10-28 16:54:30 IST to 2026-10-28 16:54:50 IST (19.29 s). IST is Indian Standard Time, UTC+05:30.  
