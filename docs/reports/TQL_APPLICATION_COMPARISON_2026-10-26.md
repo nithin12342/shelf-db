@@ -1,4 +1,4 @@
-# TQL_APPLICATION_COMPARISON_2026-10-26.md - live application comparison with topological queries
+# docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md - live application comparison with topological queries
 
 **Document date:** 2026-10-27.
 **Main measurement window:** 2026-10-26 11:24:59 IST to 2026-10-26 14:25:24 IST. IST is Indian Standard Time, UTC+05:30.
@@ -208,7 +208,7 @@ Rows are the ShelfDB query paths. Columns are the section size, the load time, t
 
 The scan oracle is the compute reference for Q1. It runs after the timed answer path, and it proves that the stored answer equals the computed answer. The oracle reports one total for three questions, so this report does not split it per query. The total was 17,894 ms.
 
-The bundle build is the one-time cost that makes the answer sections. The recorded build is 164.8 s in the IMDb Q1 row of `RUNTIME_COMPARISON.md`. This run reused an existing bundle, so the build did not run again.
+The bundle build is the one-time cost that makes the answer sections. The recorded build is 164.8 s in the IMDb Q1 row of `docs/reports/RUNTIME_COMPARISON.md`. This run reused an existing bundle, so the build did not run again.
 
 ---
 
@@ -288,7 +288,7 @@ The list gives the measured step and the clock time in IST.
 ## 16. Repository changes in this window
 
 1. `AGENTS.md`. Added project rules 5, 6, and 7 for TQL comparison. Added the row for this document to the document table.
-2. `TQL_APPLICATION_COMPARISON_2026-10-26.md`. This document.
+2. `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`. This document.
 3. `sheaf-db/tests/e2e/realtime_bench/results/shelf_bins_20261026.json`. The shared pass: four binaries and the four TQL gains.
 4. `sheaf-db/tests/e2e/realtime_bench/results/shelf_bins_20261026_quiet.json`. The quiet pass: five binaries, parsed from the pass log.
 5. `sheaf-db/tests/e2e/realtime_bench/_capture_shelf_bins.py`. The capture tool for both passes.
