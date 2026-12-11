@@ -217,7 +217,7 @@ This part prepares a run. It does not run a benchmark.
 
 Keep the sets separate. Do not rank across them.
 
-Era A, the original Rust era. Use the five workloads from `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`. Use durable single-row write, six million row join, six million row scan, IMDb cold ingest, and the one-dimensional tick slice. Add the 12 SQL statements from `SQL_TQL_CORPUS_2026-11-22_11-53-08.md` with their rendered TQL.
+Era A, the original Rust era. Use the five workloads from `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`. Use durable single-row write, six million row join, six million row scan, IMDb cold ingest, and the one-dimensional tick slice. Add the 12 SQL statements from `docs/reports/SQL_TQL_CORPUS_2026-11-22_11-53-08.md` with their rendered TQL.
 
 Era B, the current multi-stack era. Use the four TPC-H-like queries Q01, Q05, Q14, Q10. Use the four Kdb+ tick queries. Use the five-row fraud join. Use the TSBS query types `single-groupby-1-1-1` and `lastpoint`.
 
