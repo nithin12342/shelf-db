@@ -12,4 +12,6 @@ pub mod cardinality;
 pub mod expr_map;
 pub mod fold;
 pub mod order_by;
+pub mod radix;
 pub mod string_pred;
+pub mod window_stride;
