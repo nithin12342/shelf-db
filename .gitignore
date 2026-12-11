@@ -22,6 +22,8 @@ Cargo.lock
 **/.zig-cache/
 zig-out/
 **/zig-out/
+zig-out-runtime/
+**/zig-out-runtime/
 
 # Local protoc binary and protobuf includes for the gRPC code generator.
 sheaf-db/tools/protoc/
