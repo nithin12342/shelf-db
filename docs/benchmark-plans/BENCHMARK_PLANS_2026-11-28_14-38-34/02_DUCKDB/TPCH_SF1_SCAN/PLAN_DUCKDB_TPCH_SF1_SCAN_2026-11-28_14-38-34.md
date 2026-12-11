@@ -24,10 +24,10 @@ Table 1 answers this question: what identifies this pair? Rows are attributes. C
 | Attribute | Recorded value | Source |
 |---|---|---|
 | Pair | DuckDB versus ShelfDB | This plan |
-| Benchmark family | Transaction Processing Council benchmark H (TPC-H) | `BENCHMARK_SOURCES.md`, row 3 |
-| Original link | `https://www.tpc.org/tpch/` | `BENCHMARK_SOURCES.md`, row 1 |
+| Benchmark family | Transaction Processing Council benchmark H (TPC-H) | `docs/reports/BENCHMARK_SOURCES.md`, row 3 |
+| Original link | `https://www.tpc.org/tpch/` | `docs/reports/BENCHMARK_SOURCES.md`, row 1 |
 | Tool link | `https://github.com/gregrahn/tpch-kit` | Master index, Table 3 |
-| Scale factor | 1, named SF1 | `DATASETS.md`, row 5 |
+| Scale factor | 1, named SF1 | `docs/design/DATASETS.md`, row 5 |
 | Truth rows | 6,001,215 `lineitem` rows | `duckdb_bench.py`, line 25 |
 
 ## 4. Dataset and subset
@@ -38,7 +38,7 @@ Table 2 answers this question: which data does this pair use? Rows are data attr
 |---|---|---|
 | Data set | TPC-H scale factor 1 | Generate it locally with `dbgen`. |
 | Subset | `lineitem.tbl`, 6,001,215 rows | Run `dbgen -s 1 -f -T L`. |
-| Mainframe path | `D:\bench\build\tpch-dbgen\lineitem.tbl` | Read `DATASETS.md`, row 5. |
+| Mainframe path | `D:\bench\build\tpch-dbgen\lineitem.tbl` | Read `docs/design/DATASETS.md`, row 5. |
 | Bundle path | `tpch/sf1_tbl/lineitem.tbl` | Extract this path only. |
 | Schema | `l_extendedprice DOUBLE, l_discount DOUBLE` | Read `duckdb_bench.py`, line 21. |
 
@@ -48,16 +48,16 @@ Table 3 answers this question: which recorded cases does this pair cover? Rows a
 
 | Document path | Specific case | Recorded result |
 |---|---|---|
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 5, Table 2 | TPC-H SF1 scan and aggregate | DuckDB 1.5.4, 11.6 ms, 5 repetitions, gate PASS |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 5, Table 2 | TPC-H SF1 scan and aggregate | DuckDB 1.5.4, 11.6 ms, 5 repetitions, gate PASS |
 | Same table | ShelfDB `tpch_scan_bench` | 6.2 ms quiet, 11.4 ms shared |
 | Same table | ShelfDB `fused_scan_bench` | 1.7 ms quiet, 2.2 ms shared |
-| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 2 | Problem 3, analytical column scan | DuckDB 5.60 ms, ShelfDB 3.80 ms un-fused and 2.10 ms fused |
-| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md`, section 3.1, item 3 | Problem 3, loop fusion | Same recorded numbers |
+| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`, section 2 | Problem 3, analytical column scan | DuckDB 5.60 ms, ShelfDB 3.80 ms un-fused and 2.10 ms fused |
+| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md`, section 3.1, item 3 | Problem 3, loop fusion | Same recorded numbers |
 | `recursive test/QUERIES_2026-11-22_15-04-04.md`, section 2 | TPC-H scan and join | Names and source mapping only |
 
 ## 6. Exact query text
 
-The recovered text is exact. The SQL text comes from `sheaf-db/tests/e2e/realtime_bench/duckdb_bench.py`, line 76, and from `TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 1, case 3.
+The recovered text is exact. The SQL text comes from `sheaf-db/tests/e2e/realtime_bench/duckdb_bench.py`, line 76, and from `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 1, case 3.
 
 ```sql
 SELECT AVG(l_extendedprice), SUM(l_extendedprice) FROM lineitem WHERE l_extendedprice > 100.0
