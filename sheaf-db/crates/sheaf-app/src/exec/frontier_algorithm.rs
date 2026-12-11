@@ -1,11 +1,12 @@
-// Timestamp: 2026-12-11_15-33-22 +05:30
+// Timestamp: 2026-12-11_17-00-40, local time 17:00:40 +05:30 (Asia/Kolkata).
 // Remote: origin https://github.com/nithin12342/shelf-db.git
 // Branch: combined-stack-feature-improvement
-// Base commit: dd3cc1623765e58f84b8a6c68885c2aab95d51ea
+// Base commit: e7d7915914fabaded4238696437cf34f020d8991
 //
 // frontier_algorithm - layered frontier expansion with typed failure causes.
 // The Rust reference backend is named "prototype". The native Zig backend is
-// selected only by an explicit caller request and never by a silent fallback.
+// selected by an explicit caller request. Its archive is linked by build.rs,
+// so an absent kernel is a link error and never a runtime fallback.
 
 use super::frontier::Frontier;
 use super::incidence_csr::IncidenceCsr;
@@ -14,8 +15,41 @@ use super::sieve::Sieve;
 /// Largest universe that the word-based frontier can address in this build.
 pub const MAX_UNIVERSE: usize = 1_048_576;
 
-/// Named cause for the absent native expansion kernel.
-pub const NATIVE_BACKEND_CAUSE: &str = "Zig static library libfrontier_expand.a is not linked: sheaf-app has no build.rs link directive and no compiled static library in this build";
+/// ABI version pinned by the Rust tier for the linked Zig archive.
+pub const ZIG_ABI_VERSION: u32 = 1;
+
+/// Success status returned by every Zig kernel entry point.
+pub const ZIG_OK: i32 = 0;
+
+// C ABI of the static archive that build.rs links into this crate.
+//
+// These declarations are the only path from Rust to native code. build.rs
+// compiles the Zig sources and fails the build when the archive is absent.
+// The link attribute makes the requirement travel with the crate, including
+// when the declarations are included by path into an integration test.
+#[link(name = "sheaf_zig", kind = "static")]
+extern "C" {
+    fn sheaf_zig_abi_version() -> u32;
+    fn sheaf_zig_frontier_layer(
+        frontier_words: *const u64,
+        sieve_words: *const u64,
+        visited_words: *const u64,
+        offsets: *const usize,
+        adjacency: *const usize,
+        word_count: usize,
+        vertex_count: usize,
+        adjacency_count: usize,
+        out_words: *mut u64,
+        out_word_ops: *mut u64,
+        out_incidence_touches: *mut u64,
+    ) -> i32;
+    fn sheaf_zig_pullback_sieve(
+        excluded_words: *const u64,
+        out_words: *mut u64,
+        word_count: usize,
+        vertex_count: usize,
+    ) -> i32;
+}
 
 /// Explicit backend choice. No backend is chosen implicitly.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -39,8 +73,6 @@ impl Backend {
 /// Typed reason why a frontier operation can not run.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Unsupported {
-    /// The requested backend is not linked into this build.
-    BackendUnavailable { cause: &'static str },
     /// The requested depth exceeds the largest simple path in the universe.
     DepthLimitExceeded { limit: usize, requested: usize },
     /// The universe exceeds the addressable word range.
@@ -60,14 +92,91 @@ pub struct ExpansionResult {
     pub incidence_touches: u64,
 }
 
-/// Report whether the native Zig expansion kernel is linked in this build.
-pub fn native_backend_available() -> Result<(), Unsupported> {
-    Err(native_backend_unavailable())
+/// Report the ABI version of the linked Zig archive.
+///
+/// build.rs links the archive, so this call always reaches native code. A
+/// missing archive is a link error, never a runtime availability result.
+pub fn native_zig_abi_version() -> u32 {
+    unsafe { sheaf_zig_abi_version() }
 }
 
-fn native_backend_unavailable() -> Unsupported {
-    Unsupported::BackendUnavailable {
-        cause: NATIVE_BACKEND_CAUSE,
+/// Report that the native backend is present.
+///
+/// The static archive is a build dependency, not a runtime choice. This
+/// function keeps the call site explicit without adding a fallback path.
+pub fn native_backend_available() -> Result<(), Unsupported> {
+    assert_eq!(native_zig_abi_version(), ZIG_ABI_VERSION);
+    Ok(())
+}
+
+/// Call the Zig pullback-sieve kernel on raw bit words.
+///
+/// This helper is the typed Rust surface for parity tests of the second
+/// native kernel. Both word slices must have the same length.
+pub fn native_pullback_sieve_words(
+    excluded_words: &[u64],
+    out_words: &mut [u64],
+    vertex_count: usize,
+) -> i32 {
+    assert_eq!(
+        excluded_words.len(),
+        out_words.len(),
+        "sieve word arrays must have equal length"
+    );
+    unsafe {
+        sheaf_zig_pullback_sieve(
+            excluded_words.as_ptr(),
+            out_words.as_mut_ptr(),
+            out_words.len(),
+            vertex_count,
+        )
+    }
+}
+
+/// Compute one layer with the native Zig expansion kernel.
+fn expand_native_zig(
+    incidence: &IncidenceCsr,
+    sieve: &Sieve,
+    frontier: &Frontier,
+    visited: &Frontier,
+) -> ExpansionResult {
+    check_shape(incidence, sieve, frontier);
+    let vertex_count = incidence.vertex_count();
+    let word_count = frontier.word_count();
+    let mut out_words = vec![0u64; word_count];
+    let mut word_ops = 0u64;
+    let mut incidence_touches = 0u64;
+    let status = unsafe {
+        sheaf_zig_frontier_layer(
+            frontier.words().as_ptr(),
+            sieve.as_frontier().words().as_ptr(),
+            visited.words().as_ptr(),
+            incidence.offsets().as_ptr(),
+            incidence.adjacency().as_ptr(),
+            word_count,
+            vertex_count,
+            incidence.adjacency().len(),
+            out_words.as_mut_ptr(),
+            &mut word_ops,
+            &mut incidence_touches,
+        )
+    };
+    assert_eq!(
+        status, ZIG_OK,
+        "Zig frontier kernel rejected a valid shape with status {}",
+        status
+    );
+    let mut candidates = Frontier::new(vertex_count);
+    for vertex in 0..vertex_count {
+        if (out_words[vertex / 64] >> (vertex % 64)) & 1u64 == 1u64 {
+            candidates.insert(vertex);
+        }
+    }
+    ExpansionResult {
+        frontier: candidates,
+        depth: 1,
+        word_ops,
+        incidence_touches,
     }
 }
 
@@ -128,9 +237,8 @@ fn expand_prototype(
 /// Compute `next = (neighbors(frontier) and sieve) and not visited`.
 ///
 /// The prototype backend runs the Rust reference implementation. The native
-/// backend returns `Unsupported::BackendUnavailable` when the Zig static
-/// library is absent. The operation never substitutes one backend for the
-/// other without an explicit caller request.
+/// backend runs the linked Zig kernel. The operation never substitutes one
+/// backend for the other without an explicit caller request.
 pub fn anti_semi_join(
     incidence: &IncidenceCsr,
     sieve: &Sieve,
@@ -142,7 +250,7 @@ pub fn anti_semi_join(
     check_shape(incidence, sieve, frontier);
     match backend {
         Backend::Prototype => Ok(expand_prototype(incidence, sieve, frontier, visited)),
-        Backend::NativeZig => Err(native_backend_unavailable()),
+        Backend::NativeZig => Ok(expand_native_zig(incidence, sieve, frontier, visited)),
     }
 }
 
