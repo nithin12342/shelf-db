@@ -6,13 +6,13 @@ Branch: combined-stack-feature-improvement
 Top commit: a35244e417e43a317f1f545bf107f23c221af362
 
 This document answers one question. How does the code base add the 58 gaps in
-`SHELFDB_TRANSFORMATION_GAPS_2026-12-06_17-01-30.md`.
+`docs/reports/SHELFDB_TRANSFORMATION_GAPS_2026-12-06_17-01-30.md`.
 
 The answer is short. The 58 gaps collapse to 25 mechanisms. The plan adds one
 new module and one new test file for each mechanism. Each phase ends at a
 passing test gate. No phase changes the BCSF discrete slab from 16 bytes.
 
-Correction. `SHELFDB_ARCHITECTURE_CORRECTIONS_2026-12-06_17-53-56.md` corrects
+Correction. `docs/reports/SHELFDB_ARCHITECTURE_CORRECTIONS_2026-12-06_17-53-56.md` corrects
 seven claims. The mechanisms M09, M21, and M25 below carry the corrected
 scope text. The phase order does not change.
 
@@ -486,9 +486,9 @@ A mechanism is complete only when all of these are true.
 
 ## 15. References
 
-- `SHELFDB_TRANSFORMATION_GAPS_2026-12-06_17-01-30.md` (the 58 gaps).
-- `SHELFDB_TRANSFORMATION_SUPPORT_2026-12-06_17-01-30.md` (the 31 supported).
-- `TQL_VIEWPOINT_VS_GENUINE_LACK_2026-12-06_16-02-51.md` (the first mechanism list).
+- `docs/reports/SHELFDB_TRANSFORMATION_GAPS_2026-12-06_17-01-30.md` (the 58 gaps).
+- `docs/reports/SHELFDB_TRANSFORMATION_SUPPORT_2026-12-06_17-01-30.md` (the 31 supported).
+- `docs/design/TQL_VIEWPOINT_VS_GENUINE_LACK_2026-12-06_16-02-51.md` (the first mechanism list).
 - Grammar: `sheaf-db/crates/sheaf-query/src/syntax/`.
 - Executor: `sheaf-db/crates/sheaf-app/src/topological.rs`.
 - Storage: `sheaf-db/crates/sheaf-storage/src/bcsf/`.
