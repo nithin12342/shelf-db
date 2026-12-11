@@ -15,15 +15,15 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 
 | Item | Value | Source document |
 |---|---|---|
-| Original benchmark link | `TQL_APPLICATION_COMPARISON_2026-10-26.md` section 4, case 4 | Tracked local document |
+| Original benchmark link | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` section 4, case 4 | Tracked local document |
 | Original benchmark link | `sheaf-db/tests/e2e/realtime_bench/tql_workloads.conf`, named in the comparison | Tracked local file |
-| External tool link | None for case 4 in the approved sources | `TQL_APPLICATION_COMPARISON_2026-10-26.md` section 4 |
-| Data set and subset | Key-value workload with 10,000 rows. This is a workload input, not a corpus count. | `TQL_APPLICATION_COMPARISON_2026-10-26.md` section 12 |
-| Shape cells | Payment over Account, equality on `acct_id` 1001 | `TQL_APPLICATION_COMPARISON_2026-10-26.md` section 4, case 4 |
+| External tool link | None for case 4 in the approved sources | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` section 4 |
+| Data set and subset | Key-value workload with 10,000 rows. This is a workload input, not a corpus count. | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` section 12 |
+| Shape cells | Payment over Account, equality on `acct_id` 1001 | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` section 4, case 4 |
 | Exact test-case document path | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` lines 26 to 30 | Tracked local file |
-| Specific test cases | Case 4, key-value direct point lookup, and optimizer Table 9 case 4 | `TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 9 |
-| Native Redis shape | `HGETALL` of two hashes in a Lua script. Names only. | `TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 1 row 4 |
-| ShelfDB runner | `tql_seven_db_bench` | `TQL_APPLICATION_COMPARISON_2026-10-26.md` section 17 |
+| Specific test cases | Case 4, key-value direct point lookup, and optimizer Table 9 case 4 | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 9 |
+| Native Redis shape | `HGETALL` of two hashes in a Lua script. Names only. | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 1 row 4 |
+| ShelfDB runner | `tql_seven_db_bench` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` section 17 |
 
 ## 3. Exact query text
 
@@ -82,7 +82,7 @@ Table 3 answers this question: which files hold the evidence for this pair. Rows
 | File | Claim it supports | Origin |
 |---|---|---|
 | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` | Exact case 4 TQL and native SQL text | Tracked |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 9 | Case 4 estimates and gain | Tracked |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 9 | Case 4 estimates and gain | Tracked |
 | `sheaf-db/tests/e2e/realtime_bench/results/shelf_bins_20261026.json` | Shared pass optimizer costs | Tracked |
 | `sheaf-db/tests/e2e/realtime_bench/results/shelf_bins_20261026_quiet.json` | Quiet pass optimizer costs | Tracked |
 | `results/local_docker_benchmark_<run_timestamp>/environment.json` | Host, Docker version, image digest, and subset | New run |
