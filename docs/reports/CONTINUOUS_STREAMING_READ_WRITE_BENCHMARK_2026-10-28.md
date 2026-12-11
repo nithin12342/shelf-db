@@ -1,4 +1,4 @@
-# CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md: Sustained Streaming Read/Write Benchmark
+# docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md: Sustained Streaming Read/Write Benchmark
 
 ## 1. Execution Telemetry and Environment
 
@@ -51,6 +51,6 @@ Each row represents one database engine. Each column represents the engine name,
 ## 4. Evidence Files
 
 - Streaming Benchmark Harness: [`sheaf-engine/src/bin/streaming_rw_bench.rs`](file:///d:/d2/sheaf-db/crates/sheaf-engine/src/bin/streaming_rw_bench.rs)
-- Python Automation Suite: [`run_continuous_streaming_benchmark.py`](file:///d:/d2/run_continuous_streaming_benchmark.py)
+- Python Automation Suite: [`scripts/benchmark/run_continuous_streaming_benchmark.py`](file:///d:/d2/run_continuous_streaming_benchmark.py)
 - Telemetry Data: [`results/CONTINUOUS_STREAMING_RESULTS_20261028.json`](file:///d:/d2/results/CONTINUOUS_STREAMING_RESULTS_20261028.json)
 - Multi-Thread Lock-Free Harness: [`sheaf-engine/src/bin/mt_bench.rs`](file:///d:/d2/sheaf-db/crates/sheaf-engine/src/bin/mt_bench.rs)
