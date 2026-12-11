@@ -2,6 +2,7 @@
 // FILE-032. Depends on nothing. Plain data: parser builds it, TIR lowers it,
 // validator checks it. Discrete literal maps are ordered pairs (insertion
 // order preserved for canonical class hashing downstream).
+use super::topological_ast::TopoStmt;
 #[derive(Clone, Debug, PartialEq)]
 pub enum Lit {
     Int(i64),
@@ -212,6 +213,9 @@ pub enum Stmt {
     InsertCell(InsertCell),
     InsertHyper(InsertHyper),
     Query(Query),
+    /// A first-class topological operator statement, evaluated after the
+    /// DEFINE and INSERT prefix of the same program.
+    Topological(TopoStmt),
 }
 
 #[derive(Clone, Debug, PartialEq)]
