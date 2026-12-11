@@ -27,9 +27,9 @@ Table 1 answers this question: which document holds each fact for this pair. Row
 |---|---|---|
 | `attached_bundle_review_2026-11-28_14-19-54/docs/tsbs-master__tsbs-master_README.md` | Installation, use-case table, data generation, query generation, Appendix I | Install steps, exact example commands, query type names, MongoDB dev ops support |
 | `attached_bundle_review_2026-11-28_14-19-54/docs/tsbs-master__tsbs-master_docs_mongo.md` | Sections "Data format", `tsbs_load_mongo`, `tsbs_run_queries_mongo` | FlatBuffer schema and exact MongoDB flag names |
-| `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | Line 47 | Generate 100,000 tick rows. Do not generate 10 million rows. |
+| `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | Line 47 | Generate 100,000 tick rows. Do not generate 10 million rows. |
 | `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md` | Lines 33 and 48 | Extract `timeseries_tsbs/tsbs-master.zip`. Use image `mongo:7`. |
-| `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Sections 4 and 5 | Four ShelfDB query shapes and the measured 100,000-row results |
+| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Sections 4 and 5 | Four ShelfDB query shapes and the measured 100,000-row results |
 | `sheaf-db/crates/sheaf-engine/src/bin/timeseries_shelf_bench.rs` | Lines 8 to 18 and 35 to 143 | ShelfDB fixture and the four queries that the binary runs |
 
 ## 4. Original benchmark link
@@ -47,7 +47,7 @@ Table 2 answers this question: which data set and subset belong to this pair. Ro
 | Reason for the use case | MongoDB supports dev ops. MongoDB does not support the IoT use case. | TSBS README, use-case table |
 | PRNG seed | `123` | TSBS README, data generation example |
 | Start time | `2016-01-01T00:00:00Z` | TSBS README, data generation example |
-| Row limit | 100,000 tick rows | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, line 47 |
+| Row limit | 100,000 tick rows | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, line 47 |
 | Storage format for MongoDB | FlatBuffer, as the `mongo.fbs` schema defines | TSBS MongoDB supplemental guide |
 | Exact scale value | Not named in the approved documents. Do not invent one. | No source |
 
@@ -67,7 +67,7 @@ Table 3 answers this question: which exact text the source gives. Rows are actio
 | MongoDB query flags | TSBS MongoDB supplemental guide | `-url`, default `localhost:27017`. `-read-timeout`, default `10s`. |
 | MongoDB query document text | TSBS MongoDB supplemental guide | Not given. Do not invent query documents. |
 | Dev ops query type names | TSBS README, Appendix I | `single-groupby-1-1-1`, `single-groupby-1-1-12`, `single-groupby-1-8-1`, `single-groupby-5-1-1`, `single-groupby-5-1-12`, `single-groupby-5-8-1`, `cpu-max-all-1`, `cpu-max-all-8`, `double-groupby-1`, `double-groupby-5`, `double-groupby-all`, `high-cpu-all`, `high-cpu-1`, `lastpoint`, `groupby-orderby-limit`. Names only. |
-| ShelfDB query shapes | `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 4 | Window aggregation, range slice filter, exact point lookup, full column average. Section 4 holds the exact TQL, q, and SQL text. |
+| ShelfDB query shapes | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 4 | Window aggregation, range slice filter, exact point lookup, full column average. Section 4 holds the exact TQL, q, and SQL text. |
 | ShelfDB binary | `sheaf-db/crates/sheaf-engine/src/bin/timeseries_shelf_bench.rs` | Binary name `timeseries_shelf_bench`. No command line is given in the source. |
 
 **CAUTION:** The three verbatim source examples use the IoT use case and the `timescaledb` format. MongoDB does not support IoT. Do not run those examples unchanged for MongoDB. The extracted documents give no verbatim MongoDB command line. Use only the documented flag names. Record any adapted command in the evidence file.
@@ -87,13 +87,13 @@ Table 4 answers this question: which limits govern the local run. Rows are limit
 
 | Limit | Value | Source |
 |---|---|---|
-| Concurrent database containers | 1 | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Concurrent database containers | 1 | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 | Container central processing units | 1 | Same section |
 | Container memory | 2 gigabytes (2 GB) | Same section |
 | Benchmark threads | 1 worker | Same section |
 | Data rows | 100,000 | Same document, line 47 |
 | Measured passes | 3, after one untimed warm-up | `DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, section 5 |
-| Cooldown between pairs | 3 minutes | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Cooldown between pairs | 3 minutes | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 
 Use one worker in `tsbs_run_queries_mongo`. Do not use the example value of eight workers. Stop a load or a query step after 30 minutes.
 
@@ -126,7 +126,7 @@ kdb_reference.md
 summary.md
 ```
 
-Copy the ShelfDB reference values from `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 5, into `kdb_reference.md`. The `summary.md` file must name the remote, the branch, the top commit, the data set, the generator seed, the image digest, and the gate result.
+Copy the ShelfDB reference values from `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 5, into `kdb_reference.md`. The `summary.md` file must name the remote, the branch, the top commit, the data set, the generator seed, the image digest, and the gate result.
 
 ## 11. Acceptance gate
 
@@ -149,6 +149,6 @@ Table 6 answers this question: which conditions close this pair. Rows are condit
 
 ## Warnings
 
-- **CAUTION:** Do not compare the TSBS dev ops corpus with the ShelfDB in-memory tick fixture as a same-box ratio. The rule in `RUNTIME_COMPARISON.md` requires one data set per comparison row.
+- **CAUTION:** Do not compare the TSBS dev ops corpus with the ShelfDB in-memory tick fixture as a same-box ratio. The rule in `docs/reports/RUNTIME_COMPARISON.md` requires one data set per comparison row.
 - **CAUTION:** The ShelfDB binary builds its fixture in memory. It reads no external file. A like-for-like run needs a code change. This plan does not authorize one.
 - **NOTE:** This is a plan only. No image was pulled and no benchmark was run.
