@@ -59,6 +59,8 @@ const KEYWORDS: &[&str] = &[
     "RESTRICT", "TO", "SOLVE", "HARMONIC", "EMIT", "SECTION", "GROUP", "BY",
     "ORDER", "LIMIT", "OFFSET", "ASC", "DESC",
     "NULL", "IS", "LIKE", "ILIKE", "HAVING", "DISTINCT",
+    "FRONTIER", "BFS", "DEPTH", "PULLBACK", "JOIN", "GLUE", "SECTIONS", "WITH", "SAMPLE",
+    "LATEST", "ON", "ASOF",
 ];
 
 pub fn lex(src: &str) -> Result<Vec<Spanned>, LexError> {
