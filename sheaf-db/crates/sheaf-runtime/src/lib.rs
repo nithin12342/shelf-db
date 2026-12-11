@@ -34,6 +34,7 @@ pub mod nerve_queue;
 pub mod pin;
 pub mod pinning;
 pub mod replication;
+pub mod temporal;
 
 pub use epoch::{EpochGuard, EpochRegistry};
 pub use nerve_lockfree::LockFreeNerveRouter;
@@ -42,3 +43,7 @@ pub use nerve_port::{NerveError, NerveMessage, NerveTransport};
 pub use nerve_queue::{BoundedRing, RingError};
 pub use pin::PinnedStalkView;
 pub use pinning::{OsThreadPinner, PinError, PinErrorKind, PinToken, ThreadPinner};
+pub use temporal::{
+    parse_lineitem_row, parse_orders_row, AsOfPair, MonotonicTemporalStalk, Sample, SampleAgg,
+    TemporalCell, TemporalError, DEFAULT_SLAB_CELLS,
+};
