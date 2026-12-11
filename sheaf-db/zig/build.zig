@@ -30,4 +30,14 @@ pub fn build(b: *std.Build) void {
     b.getInstallStep().dependOn(&b.addInstallArtifact(library, .{
         .dest_sub_path = "libsheaf_zig.a",
     }).step);
+
+    const test_module = b.createModule(.{
+        .root_source_file = b.path("src/verif_specs.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
+    const test_exe = b.addTest(.{ .root_module = test_module });
+    const run_test = b.addRunArtifact(test_exe);
+    const test_step = b.step("test", "Run runtime safety specification tests");
+    test_step.dependOn(&run_test.step);
 }
