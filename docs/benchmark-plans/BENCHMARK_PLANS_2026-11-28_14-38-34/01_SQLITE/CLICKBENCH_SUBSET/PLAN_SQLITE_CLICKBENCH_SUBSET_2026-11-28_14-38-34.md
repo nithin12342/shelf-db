@@ -36,7 +36,7 @@ Table 2 answers this question: which data and subset the pair uses. Rows are fac
 |---|---|---|
 | Data set name | ClickHouse hits compatible | Extracted `ClickBench-main/README.md`, line 113 |
 | Full row count (count) | 99,997,497 | Same file, line 62 |
-| Low-power subset | first 100,000 rows | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4, item 10 |
+| Low-power subset | first 100,000 rows | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4, item 10 |
 | Bundle path | `tree_json_olap/` | Bundle root `README.md` |
 | SQLite database file | `D:\bench\data\sqlite\clickbench_100k.db` | Operator path. `PLAN.md`, line 75, names the SQLite data root. |
 | Target databases in the bundle | DuckDB, PostgreSQL, MariaDB, ShelfDB | Bundle root `README.md`, tree and nested JSON row |
@@ -51,7 +51,7 @@ Table 3 answers this question: which documents name the cases. Rows are document
 |---|---|---|
 | Extracted `ClickBench-main/README.md` | Q1 to Q43 by ordinal | Count and method, no SQL text |
 | Extracted `ClickBench-main/json/sqlite/README.md` | SQLite for JSON documents, queries 1 to 5 | Method, no SQL text |
-| `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | Section 4 item 10, 100,000-row slice | Data subset rule |
+| `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | Section 4 item 10, 100,000-row slice | Data subset rule |
 | Bundle root `README.md` | Tree and nested JSON workload | Data link and target list |
 
 The extracted local folder holds no `queries.sql`. The original repository holds that file for each system. Record the ordinal labels Q1 to Q43 only. For the low-power run, use Q1 to Q5 first. Do not write SQL from this plan.
@@ -75,7 +75,7 @@ Table 4 answers this question: which image and limits apply. Rows are items. Col
 | Alternative install | `sqlite3` CLI through Scoop | `sheaf-db/tests/e2e/realtime_bench/PLAN.md`, line 75 |
 | Optional isolation image | `alpine:3.20`. Install `sqlite` with `apk add --no-cache sqlite`. | Operator choice. No source document names this image. |
 | Pull step for the optional image | `docker pull alpine:3.20` | Operator choice |
-| Concurrent containers (count) | 1 | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Concurrent containers (count) | 1 | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 | Container CPUs (count) | 1 | Same section |
 | Container memory (GB) | 2 | Same section |
 | Benchmark threads (count) | 1 | Same section. SQLite executes one query in one thread. |
@@ -91,7 +91,7 @@ Table 5 answers this question: which command runs each step. Rows are steps. Col
 | Run the full original suite | ClickBench | `./benchmark.sh` from the chosen system directory | Extracted `ClickBench-main/README.md`, "How To Add a New Result" |
 | Load the SQLite slice | SQLite | `sqlite3 <database-file> < <load-script.sql>` | Local command shape. The 100,000-row slice supplies the rows. |
 | Run one ordinal query | SQLite | `sqlite3 <database-file> ".read <query-file.sql>"` | Local command shape. The SQL text comes from the original `queries.sql`. |
-| Run the ShelfDB SQL path | ShelfDB | `cargo run --release -p sheaf-app -- --db <clickbench-db> sql "<SQL>"` | `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md`, line 352 |
+| Run the ShelfDB SQL path | ShelfDB | `cargo run --release -p sheaf-app -- --db <clickbench-db> sql "<SQL>"` | `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md`, line 352 |
 | Run the ShelfDB TQL path | ShelfDB | `cargo run --release -p sheaf-app -- --db <clickbench-db> tql-file <FILE>` | Same plan, line 353 |
 
 Use one build job. The low-power plan uses `CARGO_BUILD_JOBS=1`. ClickBench normally runs each query three times. Run one warm-up and three measured passes on the low-power laptop.
@@ -104,9 +104,9 @@ Table 6 answers this question: which files hold the evidence. Rows are files. Co
 |---|---|
 | Extracted `ClickBench-main/README.md` | Original link, data links, query count, caching rules |
 | Extracted `ClickBench-main/json/sqlite/README.md` | SQLite install and single-thread behavior |
-| `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | 100,000-row slice rule |
+| `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | 100,000-row slice rule |
 | Bundle root `README.md` | Bundle path and target databases |
-| `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` | ShelfDB SQL and TQL ingress commands |
+| `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` | ShelfDB SQL and TQL ingress commands |
 | `results/CONSOLIDATED_FEATURE_INVENTORY_2026-11-22.md` | Application SQL read gate |
 
 ## 9. Acceptance gate
@@ -125,4 +125,4 @@ Table 6 answers this question: which files hold the evidence. Rows are files. Co
 
 - **CAUTION:** The local bundle holds no `queries.sql`. Do not treat the ordinal labels as query text.
 - **CAUTION:** JSONBench and ClickBench use different data. Do not compare a JSONBench number with a hits number.
-- **NOTE:** ClickBench rules discourage pre-aggregation. `ADVERSARIAL_ANALYSIS.md`, section 5.1, shows that ShelfDB answers depend on materialized structures. Report that difference with the timing.
+- **NOTE:** ClickBench rules discourage pre-aggregation. `docs/design/ADVERSARIAL_ANALYSIS.md`, section 5.1, shows that ShelfDB answers depend on materialized structures. Report that difference with the timing.
