@@ -88,10 +88,25 @@ Each row is one command and its result.
 | Commits from base to top | 117, one file per commit |
 | Push | once, after all commits |
 
-## 7. Warnings and notes
+## 7. Follow-up, HTML de-tracking and documentation paths
 
-- **CAUTION:** The `main` branch still has the old layout. This work is on `combined-stack-feature-improvement`. Merge or cherry-pick it to change `main`.
-- **NOTE:** The pre-existing uncommitted chronology deletions and untracked IDE folders were not staged. They stay as the user left them.
-- **NOTE:** The 5.7 MB Gemini HTML export is now a tracked file under `docs/html/`. Delete it in a separate change if the repository size matters more than the record.
+After this report was written, the user asked to stop tracking the HTML assets. The work added these changes.
+
+| Change | Result |
+|---|---|
+| `git rm --cached` on every tracked `.html` file | 5 files removed from the index, all kept on disk in `docs/html/` |
+| `.gitignore` rule `*.html` | GitHub no longer classifies the repository as HTML |
+| `docs/html/README.md` | Folder stays in Git and names the local files |
+| Documentation path update | 153 files, 2,482 old root references replaced |
+| Stale reference check | 1 reference, the local filename in `docs/html/README.md`, which is intentional |
+| Double-prefix check | 0 |
+| `cargo build --workspace` | no error |
+| `cargo test --workspace` | 0 failed |
+
+## 8. Warnings and notes
+
+- **CAUTION:** The `main` branch still has the old layout. A pull request carries this work to `main`.
+- **NOTE:** The 5.7 MB Gemini HTML export stays on disk and is no longer tracked.
+- **NOTE:** The pre-existing uncommitted chronology deletions and untracked IDE folders were not staged.
 - **NOTE:** Historical transcripts still describe their original source locations. The source-of-truth files point to the new layout.
 - **NOTE:** The Gortex graph was built from the old paths. Reindex before using graph navigation on the moved documents.
