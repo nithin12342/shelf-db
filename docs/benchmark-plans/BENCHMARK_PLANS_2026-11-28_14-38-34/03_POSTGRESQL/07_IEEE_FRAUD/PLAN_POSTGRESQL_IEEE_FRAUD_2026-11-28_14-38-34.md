@@ -24,10 +24,10 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 | Item | Value |
 |---|---|
 | Original benchmark link | `https://www.kaggle.com/c/ieee-fraud-detection/data` |
-| Data set document | `DATASETS.md`, rows 1 and 1b |
-| Test case document | `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, controlled five-row join table |
+| Data set document | `docs/design/DATASETS.md`, rows 1 and 1b |
+| Test case document | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, controlled five-row join table |
 | Exact query document | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt`, lines 70 to 79 |
-| Original runner | `bench_kdb_join.py` |
+| Original runner | `scripts/benchmark/bench_kdb_join.py` |
 | Runner document | `recursive test/QUERIES_2026-11-22_15-04-04.md`, section 2 |
 
 ## 4. Data set and subset
@@ -40,7 +40,7 @@ Table 2 answers this question: which data rows enter this run. Rows are data ite
 | Large source fraud labels | 20,663 | rows |
 | Low-power large subset | First 100,000 rows of each comma-separated file | rows per file |
 | Controlled data set | Five rows in payment, five rows in account, three rows in merchant, two rows in country | rows |
-| Controlled data source | `bench_kdb_join.py` | path |
+| Controlled data source | `scripts/benchmark/bench_kdb_join.py` | path |
 | Extracted large data path | `D:\bench\datasets\ieee-fraud\` | path |
 | Subset rule | Run the controlled five-row case first. Run the large subset only after the laptop stays responsive. | rule |
 
@@ -51,8 +51,8 @@ Table 3 answers this question: which cases run and which text exists. Rows are c
 | Case name | Text status | Source |
 |---|---|---|
 | Controlled five-row relational join | Exact SQL in the source | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` |
-| Large fraud file slice | Names only. No exact SQL in the source. | `DATASETS.md` |
-| 50 high-variance fraud cases | Names only. No SQL in the source. | `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` |
+| Large fraud file slice | Names only. No exact SQL in the source. | `docs/design/DATASETS.md` |
+| 50 high-variance fraud cases | Names only. No SQL in the source. | `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` |
 
 The source gives this exact SQL text for the controlled five-row case:
 
@@ -105,11 +105,11 @@ Table 5 answers this question: which commands run. Rows are steps. Columns are t
 
 | Step | Command | Source |
 |---|---|---|
-| Original runner | `py bench_kdb_join.py` | `bench_kdb_join.py` |
+| Original runner | `py scripts/benchmark/bench_kdb_join.py` | `scripts/benchmark/bench_kdb_join.py` |
 | Load the controlled five-row case | `psql -h 127.0.0.1 -U bench -d bench -f /data/controlled_five_row.sql` | This plan |
 | Measure the exact controlled case | `psql -h 127.0.0.1 -U bench -d bench -f /data/join.sql` | This plan |
 | Load the large subset | `psql -h 127.0.0.1 -U bench -d bench -f /data/load_subset.sql` | This plan |
-| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_fraud sql "<exact SQL from section 5>"` | `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
+| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_fraud sql "<exact SQL from section 5>"` | `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
 | ShelfDB fraud application binary | `cargo run -p sheaf-engine --bin sheaf_db_app --release` | `sheaf-db/crates/sheaf-engine/src/bin/sheaf_db_app.rs` |
 
 ## 8. Evidence files
