@@ -190,6 +190,7 @@ impl<'a> Local<'a> {
                 ast::Stmt::InsertHyper(c) => local.insert(Cell { typ: &c.type_name, id: c.id,
                     discrete: &c.discrete, stalk: &c.stalk, boundary: &c.boundary }, fields, true, max_cells)?,
                 ast::Stmt::Query(_) => {}
+                ast::Stmt::Topological(_) => {}
             }
         }
         for c in local.cells.values() {
@@ -326,8 +327,21 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
     let parsed = Instant::now();
     let (program, fields) = frontend(source, &limits)?;
     let parse_us = parsed.elapsed().as_micros();
-    let query = match program.stmts.last() {
-        Some(ast::Stmt::Query(q)) if program.stmts.iter().filter(|s| matches!(s, ast::Stmt::Query(_))).count() == 1 => q,
+    let final_stmt = program.stmts.last().ok_or("a program requires a final statement")?;
+    if matches!(final_stmt, ast::Stmt::Topological(_)) {
+        let operators = program
+            .stmts
+            .iter()
+            .filter(|s| matches!(s, ast::Stmt::Topological(_) | ast::Stmt::Query(_)))
+            .count();
+        if operators != 1 {
+            return Err("a program requires exactly one final query or topological operator".into());
+        }
+        let _ = Local::load(&program, &fields, limits.max_cells)?;
+        return crate::tql_eval::execute_topological(&program, source, start);
+    }
+    let query = match final_stmt {
+        ast::Stmt::Query(q) if program.stmts.iter().filter(|s| matches!(s, ast::Stmt::Query(_))).count() == 1 => q,
         _ => return Err("a program requires exactly one final MATCH query".into()),
     };
     // The legacy validator imposes equal source and target stalk sizes. Our
