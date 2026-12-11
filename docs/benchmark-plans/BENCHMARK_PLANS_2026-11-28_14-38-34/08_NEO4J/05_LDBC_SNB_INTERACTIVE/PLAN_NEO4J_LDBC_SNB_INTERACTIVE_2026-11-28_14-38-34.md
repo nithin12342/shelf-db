@@ -33,7 +33,7 @@ Table 2 answers this question: which data set and subset this pair uses. Rows ar
 | Item | Recorded value | Source |
 |---|---|---|
 | Neo4j data set | `social_network-csv_composite-longdateformatter-sf*`, from the pre-generated repository | Cypher README, section "Using pre-generated data sets" |
-| Local generator archive | `D:\d2\data\ldbc_snb_datagen_spark-main.zip`, 0.029 gigabyte | `DATASETS.md`, row 7 |
+| Local generator archive | `D:\d2\data\ldbc_snb_datagen_spark-main.zip`, 0.029 gigabyte | `docs/design/DATASETS.md`, row 7 |
 | Small test data | `cypher/test-data/` | Main README, section "Test data set" |
 | First subset | Small test data set. Do not use scale factor 100. | Main README and low-power limits |
 | Serializer | `CsvComposite` with `LongDateFormatter` | Cypher README, section "Generating the data set" |
@@ -49,7 +49,7 @@ Table 3 answers this question: which documents name this test case. Rows are doc
 | Attached main README | `attached_bundle_review_2026-11-28_14-19-54/docs/ldbc_snb_interactive_v1_impls-main__ldbc_snb_interactive_v1_impls-main_README.md` | Section "Driver modes": create validation parameters, validate, benchmark. Section "Developer's guide": 22 reads and 7 updates. |
 | Attached Cypher README | `attached_bundle_review_2026-11-28_14-19-54/docs/ldbc_snb_interactive_v1_impls-main__ldbc_snb_interactive_v1_impls-main_cypher_README.md` | Sections "Loading the data set", "Create validation parameters", "Validate", "Benchmark", and "Reload between runs" |
 | Master index | `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/MASTER_INDEX_2026-11-28_14-38-34.md` | Section 4, Table 3, LDBC SNB row |
-| Dataset bundle investigation | `DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md` | Section 4, item 5, and the warning on persistent updates |
+| Dataset bundle investigation | `docs/reports/DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md` | Section 4, item 5, and the warning on persistent updates |
 
 The attached README files name the query families. They do not print the exact Cypher text. The names are these.
 
@@ -62,7 +62,7 @@ Do not invent Cypher text. Do not copy query text from a source outside the atta
 
 ## 5. Container image and pull step
 
-The plan image is `neo4j:5-community`, recorded in `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, section 4. The Cypher README states that the Neo4j version is set in `cypher/scripts/vars.sh`. The recorded live engine version in this repository is Neo4j 5.26.32, recorded in `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, section 2.
+The plan image is `neo4j:5-community`, recorded in `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, section 4. The Cypher README states that the Neo4j version is set in `cypher/scripts/vars.sh`. The recorded live engine version in this repository is Neo4j 5.26.32, recorded in `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, section 2.
 
 The Cypher README requires Bash, Java 8, Docker 19 or later, and free space in `NEO4J_CONTAINER_ROOT`. The main README states that the project uses Java 11. Make sure that both toolchains are present before the run.
 
