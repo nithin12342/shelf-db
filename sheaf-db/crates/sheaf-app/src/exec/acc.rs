@@ -9,6 +9,7 @@
 // states add COUNT(DISTINCT x), MEDIAN, STDDEV, and QUANTILE (G06, G34).
 // Every aggregate skips a NULL value, as Structured Query Language (SQL) does.
 
+use crate::exec::cardinality::ExactCardinality;
 use crate::model::{Result, Value};
 use crate::tql_eval::value;
 use sheaf_query::syntax::ast::AggFn;
@@ -23,6 +24,31 @@ pub(crate) fn numeric(value: &Value, what: &str) -> Result<f64> {
     }
 }
 
+/// The largest key that the dense bit-plane index accepts. This bound caps
+/// the index at 262,144 words (2 MiB), so a key outside the range reports
+/// `unsupported` instead of resizing the vector to a huge length.
+const DENSE_KEY_MAX: u64 = 1 << 24;
+
+/// Map a non-negative integer or an integral non-negative float to a dense
+/// key. Both families share one u64 space, so `Int(5)` and `Float(5.0)` map to
+/// the same key and compare equal, as `tql_eval::value::compare` does. Other
+/// values return `None` and keep the hash bucket state. A numeric value past
+/// `DENSE_KEY_MAX` returns an explicit `unsupported` error.
+fn dense_key(value: &Value) -> Result<Option<u64>> {
+    let candidate = match value {
+        Value::Int(v) if *v >= 0 => Some(*v as u64),
+        Value::Float(v) if v.is_finite() && *v >= 0.0 && v.fract() == 0.0 => Some(*v as u64),
+        _ => None,
+    };
+    match candidate {
+        Some(key) if key > DENSE_KEY_MAX => Err(format!(
+            "unsupported: COUNT DISTINCT dense key {key} exceeds {DENSE_KEY_MAX}"
+        )),
+        Some(key) => Ok(Some(key)),
+        None => Ok(None),
+    }
+}
+
 /// One accumulator per aggregate emit item. SUM keeps an integer result while
 /// every input is an integer, so an integer column does not become a float.
 pub(crate) enum Acc {
@@ -32,7 +58,13 @@ pub(crate) enum Acc {
     Max(Option<Value>),
     Count(u64),
     Last(Value),
-    CountDistinct { buckets: HashMap<u64, Vec<Value>>, size: u64 },
+    /// Non-negative integers and integral non-negative floats use the dense
+    /// bit-plane index. Other values keep the hash bucket state.
+    CountDistinct {
+        dense: ExactCardinality,
+        buckets: HashMap<u64, Vec<Value>>,
+        fallback_keys: u64,
+    },
     Median(Vec<Value>),
     StdDev { count: u64, sum: f64, sum_sq: f64 },
     Quantile { q: f64, values: Vec<Value> },
@@ -47,7 +79,11 @@ impl Acc {
             AggFn::Max => Self::Max(None),
             AggFn::Count => Self::Count(0),
             AggFn::Last => Self::Last(Value::Null),
-            AggFn::CountDistinct => Self::CountDistinct { buckets: HashMap::new(), size: 0 },
+            AggFn::CountDistinct => Self::CountDistinct {
+                dense: ExactCardinality::new(),
+                buckets: HashMap::new(),
+                fallback_keys: 0,
+            },
             AggFn::Median => Self::Median(Vec::new()),
             AggFn::StdDev => Self::StdDev { count: 0, sum: 0.0, sum_sq: 0.0 },
             AggFn::Quantile(q) => Self::Quantile { q, values: Vec::new() },
@@ -103,12 +139,21 @@ impl Acc {
                 *count = count.checked_add(1).ok_or("COUNT overflow")?;
             }
             Self::Last(slot) => *slot = value,
-            Self::CountDistinct { buckets, size } => {
-                let key = value::hash(std::slice::from_ref(&value))?;
-                let bucket = buckets.entry(key).or_default();
-                if bucket.iter().all(|old| value::compare(&value, old) != Ok(Ordering::Equal)) {
-                    bucket.push(value);
-                    *size = size.checked_add(1).ok_or("COUNT DISTINCT overflow")?;
+            Self::CountDistinct { dense, buckets, fallback_keys } => {
+                if let Some(key) = dense_key(&value)? {
+                    dense.insert(key);
+                } else {
+                    let key = value::hash(std::slice::from_ref(&value))?;
+                    let bucket = buckets.entry(key).or_default();
+                    if bucket
+                        .iter()
+                        .all(|old| value::compare(&value, old) != Ok(Ordering::Equal))
+                    {
+                        bucket.push(value);
+                        *fallback_keys = fallback_keys
+                            .checked_add(1)
+                            .ok_or("COUNT DISTINCT overflow")?;
+                    }
                 }
             }
             Self::Median(values) => values.push(value),
@@ -144,7 +189,13 @@ impl Acc {
             Self::Min(value) | Self::Max(value) => value.unwrap_or(Value::Null),
             Self::Count(count) => Value::Int(count as i64),
             Self::Last(value) => value,
-            Self::CountDistinct { size, .. } => Value::Int(size as i64),
+            Self::CountDistinct { dense, fallback_keys, .. } => {
+                let total = dense
+                    .count()
+                    .checked_add(fallback_keys)
+                    .ok_or("COUNT DISTINCT overflow")?;
+                Value::Int(i64::try_from(total).map_err(|_| "COUNT DISTINCT result exceeds i64")?)
+            }
             Self::Median(values) => quantile(values, 0.5)?,
             Self::StdDev { count, sum, sum_sq } => {
                 if count < 2 {
@@ -157,6 +208,14 @@ impl Acc {
             }
             Self::Quantile { q, values } => quantile(values, q)?,
         })
+    }
+
+    /// Report whether any COUNT DISTINCT value used the hash bucket fallback.
+    pub fn used_fallback(&self) -> bool {
+        match self {
+            Self::CountDistinct { fallback_keys, .. } => *fallback_keys > 0,
+            _ => false,
+        }
     }
 
     pub(crate) fn function(&self) -> AggFn {
