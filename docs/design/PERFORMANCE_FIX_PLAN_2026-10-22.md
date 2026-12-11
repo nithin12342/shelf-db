@@ -1,8 +1,8 @@
-# PERFORMANCE_FIX_PLAN_2026-10-22.md: the plan to remove the measured waste
+# docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md: the plan to remove the measured waste
 
 **Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
 **Plan date:** 2026-10-22.
-**Trigger:** `PERFORMANCE_WASTE_ANALYSIS.md`, which measured where the time goes in both comparison tables.
+**Trigger:** `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md`, which measured where the time goes in both comparison tables.
 **Traceability:** REQ-058 / SPEC-058 / METHOD-059 through METHOD-066.
 **State:** planned. No node has been implemented. No gate has run for any node in this plan.
 
@@ -324,7 +324,7 @@ Rows = the node. Columns = the waste it removes, the file, the size, the gain, a
 | The section load split | `crates/sheaf-engine/src/bin/bundle_load_bench.rs`, the `LOAD_` lines |
 | The `field` helper and `id_of` | `crates/sheaf-engine/src/bin/imdb_fiber_bench.rs`, lines 45 to 69 |
 | The opponents' setup and query times | `results/imdb_job.json` and `results/imdb_multi_engine.json` |
-| The memory controller saturation, 75% to 95% | `VON_NEUMANN_LIMITS.md` section 2.5 |
+| The memory controller saturation, 75% to 95% | `docs/design/VON_NEUMANN_LIMITS.md` section 2.5 |
 | The TPC-H fiber read of 208 B and the 13.0 read amplification | `physical_limits_probe` section J, the committed gate artifact |
 | The build source file sizes | `D:\d2\data\imdb`, 927.5 + 28.7 + 1,065.6 + 4,362.0 MB |
 
