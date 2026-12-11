@@ -1,11 +1,11 @@
 # 7 Database Paradigms Breakdown - Google Gemini
 
-- Source file: `7 Database Paradigms Breakdown - Google Gemini (08_10_2026 12：09：49).html`
+- Source file: `docs/html/gemini_database_paradigms_conversation_2026-10-08.html`
 - Conversation saved: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
 - Markdown exported: `2026-10-08 12:22:32`
 - Turns: 14 requests + 14 responses
 - Note: the Gemini SingleFile export contains only one session timestamp (saved date above). No per-message timestamps are embedded, so each turn below is labelled sequentially with the session timestamp.
-- Attached images: `gemini_generated_image_1.jpg`
+- Attached images: `artifacts/images/gemini_generated_image_1.jpg`
 
 ---
 
@@ -628,7 +628,7 @@ This image provides a top-down view of how relationships are represented:
 
 Let me know if you would like to explore or proceed to write some code for any of the implementation phases!
 
-![AI generated image - Cellular Sheaf Database System blueprint](gemini_generated_image_1.jpg)
+![AI generated image - Cellular Sheaf Database System blueprint](artifacts/images/gemini_generated_image_1.jpg)
 
 ---
 
