@@ -1,4 +1,4 @@
-# KDB_TIMESERIES_COMPARISON_2026-10-27.md - Kdb+ Live Benchmark and Comparison
+# docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md - Kdb+ Live Benchmark and Comparison
 
 **Document date:** 2026-10-27.  
 **Experiment window:** 2026-10-27 10:04:23 IST to 2026-10-27 11:01:31 IST (57 min 8 s). IST is Indian Standard Time, UTC+05:30.  
