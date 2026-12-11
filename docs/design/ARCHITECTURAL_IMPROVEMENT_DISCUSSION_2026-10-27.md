@@ -1,4 +1,4 @@
-# ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+# docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
 
 ## Timestamp
 
@@ -24,10 +24,10 @@ The table records the five failure states that the review examined. Rows are fai
 
 | Failure state | Workload | Opponent time | ShelfDB time | Measured deficit | Evidence | Status |
 |---|---|---|---|---|---|---|
-| Durable single-point write | 10,000 single-row durable inserts | SQLite 3: 1.70 us | 6.90 us | 4.06x slower for ShelfDB | `DETAILED_LOSS_ANALYSIS_2026-10-23.md` Table 1. The SQLite value is in `results/sqlite.json` `insert_us` p50. The ShelfDB value has no committed result file. | Holds, permanent |
-| Raw join without fiber bundle | 6,001,215 lineitem rows | DuckDB 1.5: 205.00 ms median, 158.30 ms quiet | 2,500.00 ms | 12.20x slower for ShelfDB at the median, 15.79x at the quiet value | `DETAILED_LOSS_ANALYSIS_2026-10-23.md` Table 1 and section 3.2. No committed result file. | Holds, architectural boundary |
-| Analytical scan, single accumulator | 6,001,215 lineitem rows | DuckDB 1.5: 5.60 ms | 7.60 ms before fusion, 4.00 ms after fusion | 1.36x slower for ShelfDB before fusion. 1.40x faster for ShelfDB after fusion. | `DETAILED_LOSS_ANALYSIS_2026-10-23.md` Table 1 and section 3.3. `CODE_CHANGES_AND_EXPECTED_GAINS.md` C5 records the step from 4.0 ms to 2.9 ms. | Solved in two steps |
-| Cold ingest and setup | 3.6 GB IMDb TSV | DuckDB 1.5 and Redis: 0.10 s to 22.60 s | 51.10 s to 112.72 s | Latency margin 126.11% to 400.00% for ShelfDB | Opponent times: `DETAILED_LOSS_ANALYSIS_2026-10-23.md` Table 1. Build times: `PERFORMANCE_FIX_PLAN_2026-10-22.md` METHOD-056, 51,100 ms and 112,721 ms. | Holds, structural |
+| Durable single-point write | 10,000 single-row durable inserts | SQLite 3: 1.70 us | 6.90 us | 4.06x slower for ShelfDB | `docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md` Table 1. The SQLite value is in `results/sqlite.json` `insert_us` p50. The ShelfDB value has no committed result file. | Holds, permanent |
+| Raw join without fiber bundle | 6,001,215 lineitem rows | DuckDB 1.5: 205.00 ms median, 158.30 ms quiet | 2,500.00 ms | 12.20x slower for ShelfDB at the median, 15.79x at the quiet value | `docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md` Table 1 and section 3.2. No committed result file. | Holds, architectural boundary |
+| Analytical scan, single accumulator | 6,001,215 lineitem rows | DuckDB 1.5: 5.60 ms | 7.60 ms before fusion, 4.00 ms after fusion | 1.36x slower for ShelfDB before fusion. 1.40x faster for ShelfDB after fusion. | `docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md` Table 1 and section 3.3. `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` C5 records the step from 4.0 ms to 2.9 ms. | Solved in two steps |
+| Cold ingest and setup | 3.6 GB IMDb TSV | DuckDB 1.5 and Redis: 0.10 s to 22.60 s | 51.10 s to 112.72 s | Latency margin 126.11% to 400.00% for ShelfDB | Opponent times: `docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md` Table 1. Build times: `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` METHOD-056, 51,100 ms and 112,721 ms. | Holds, structural |
 | Pure 1D vector slice filter | 100,000 tick rows | Kdb+ 5f: 10.00 us in process, 153.3 us from the client | 48.00 us | Not established | Kdb+ values: `results/KDB_TIMESERIES_RESULTS.json`. The ShelfDB value has no committed result file. | Not established |
 
 Notes on Table 1:
@@ -175,14 +175,14 @@ This section records the corrections to the first version of this document.
 - ARCHITECTURE.md, section "Failure-state disposition (2026-10-27)"
 - ARCHITECTURE.md, section "Foreign-engine paths considered and rejected (2026-10-27)"
 - ARCHITECTURE.md, section "Sheaf-native resolution policy (2026-10-27)"
-- DETAILED_LOSS_ANALYSIS_2026-10-23.md, Table 1 and sections 3.1 to 3.4
-- CODE_CHANGES_AND_EXPECTED_GAINS.md, change C5
-- PERFORMANCE_FIX_PLAN_2026-10-22.md, section 9 and METHOD-056
+- docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md, Table 1 and sections 3.1 to 3.4
+- docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md, change C5
+- docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md, section 9 and METHOD-056
 - SKELETON.md, traceability chain for REQ-057 and REQ-058
 - sheaf-db/tests/e2e/realtime_bench/results/sqlite.json, `insert_us` p50
 - results/KDB_TIMESERIES_RESULTS.json, in-process and client-observed slice times
 - arXiv 2606.19529, checked on 2026-10-27. The title and the authors match Table 6.
 
-Four ShelfDB values in Table 1 have no committed result file: 6.90 us, 2,500.00 ms, 4.00 ms, and 48.00 us. `DETAILED_LOSS_ANALYSIS_2026-10-23.md` records them, and `CODE_CHANGES_AND_EXPECTED_GAINS.md` records the 4.00 ms value. The build times are in METHOD-056.
+Four ShelfDB values in Table 1 have no committed result file: 6.90 us, 2,500.00 ms, 4.00 ms, and 48.00 us. `docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md` records them, and `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` records the 4.00 ms value. The build times are in METHOD-056.
 
 The next measurement must write each of those values to a tracked result file. The table marks them until then.
