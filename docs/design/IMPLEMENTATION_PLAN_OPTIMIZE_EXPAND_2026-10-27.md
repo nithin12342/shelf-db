@@ -2,7 +2,7 @@
 
 **Plan date:** 2026-10-27.
 **Source of truth:** SKELETON.md.
-**Plan of record for performance:** PERFORMANCE_FIX_PLAN_2026-10-22.md.
+**Plan of record for performance:** docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md.
 **Writing standard:** ASD-STE100 Simplified Technical English.
 **Engineering method:** intention-engineering skill, phases 1 to 6, with gates.
 
@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-This plan turns the ideas in `optimize and expand.txt` into code. It lists every change to existing files, every new file, and every append. It defines the tests against the 50 test cases, the seven-engine matrix, and all existing tests. It sets the measurement gates that decide whether each change is accepted.
+This plan turns the ideas in `artifacts/notes/optimize and expand.txt` into code. It lists every change to existing files, every new file, and every append. It defines the tests against the 50 test cases, the seven-engine matrix, and all existing tests. It sets the measurement gates that decide whether each change is accepted.
 
 The plan keeps the cellular sheaf, the fiber bundle, and every layer in ARCHITECTURE.md. A change that replaces them with a relational, vector, or key-value engine is rejected, even if it is faster.
 
@@ -52,10 +52,10 @@ The table records the five failure states. Rows are failure states. Columns give
 
 | Failure state | Workload | Opponent time | ShelfDB time | Measured deficit | Evidence | Status |
 |---|---|---|---|---|---|---|
-| Durable single-row write | 10,000 single-row durable inserts | SQLite 3: 1.70 us (2026-10-23 run) | 6.90 us | 4.06x slower for ShelfDB | DETAILED_LOSS_ANALYSIS_2026-10-23.md Table 1. The ShelfDB value has no committed result file. | Holds, permanent boundary |
-| Raw join without fiber bundle | 6,001,215 lineitem rows | DuckDB 1.5: 205.00 ms median, 158.30 ms quiet | 2,500.00 ms | 12.20x slower at median, 15.79x at quiet | DETAILED_LOSS_ANALYSIS_2026-10-23.md Table 1 and section 3.2. No committed result file. | Holds, architectural boundary |
-| Analytical scan, single accumulator | 6,001,215 lineitem rows | DuckDB 1.5: 5.60 ms | 7.60 ms before fusion, 4.00 ms after fusion | 1.36x slower before fusion, 1.40x faster after fusion | DETAILED_LOSS_ANALYSIS_2026-10-23.md Table 1 and section 3.3 | Solved in two steps |
-| Cold ingest and setup | 3.6 GB IMDb TSV | DuckDB 1.5 and Redis: 0.10 s to 22.60 s | 51.10 s to 112.72 s before METHOD-063, 54.10 s to 61.10 s after | 126.11% to 400.00% slower for ShelfDB | PERFORMANCE_FIX_PLAN_2026-10-22.md METHOD-056 | Holds, structural |
+| Durable single-row write | 10,000 single-row durable inserts | SQLite 3: 1.70 us (2026-10-23 run) | 6.90 us | 4.06x slower for ShelfDB | docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md Table 1. The ShelfDB value has no committed result file. | Holds, permanent boundary |
+| Raw join without fiber bundle | 6,001,215 lineitem rows | DuckDB 1.5: 205.00 ms median, 158.30 ms quiet | 2,500.00 ms | 12.20x slower at median, 15.79x at quiet | docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md Table 1 and section 3.2. No committed result file. | Holds, architectural boundary |
+| Analytical scan, single accumulator | 6,001,215 lineitem rows | DuckDB 1.5: 5.60 ms | 7.60 ms before fusion, 4.00 ms after fusion | 1.36x slower before fusion, 1.40x faster after fusion | docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md Table 1 and section 3.3 | Solved in two steps |
+| Cold ingest and setup | 3.6 GB IMDb TSV | DuckDB 1.5 and Redis: 0.10 s to 22.60 s | 51.10 s to 112.72 s before METHOD-063, 54.10 s to 61.10 s after | 126.11% to 400.00% slower for ShelfDB | docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md METHOD-056 | Holds, structural |
 | Pure one-dimensional vector slice filter | 100,000 tick rows | Kdb+ 5f: 10.00 us in process, 153.3 us from the client | 48.00 us | Not established | results/KDB_TIMESERIES_RESULTS.json. The ShelfDB value has no committed result file. | Not established |
 
 Notes on Table 1:
