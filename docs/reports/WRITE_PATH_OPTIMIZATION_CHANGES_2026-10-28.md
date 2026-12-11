@@ -8,7 +8,7 @@
 
 ## Summary
 
-Implemented Solution 1 (lock-free ring WAL + group commit) and Solution 2 (thread-local staging skeleton via Rayon parallel sort) from `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md`. The read path and cold-ingest boundary validation are unchanged.
+Implemented Solution 1 (lock-free ring WAL + group commit) and Solution 2 (thread-local staging skeleton via Rayon parallel sort) from `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md`. The read path and cold-ingest boundary validation are unchanged.
 
 ## Files changed
 
