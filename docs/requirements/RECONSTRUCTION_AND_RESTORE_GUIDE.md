@@ -76,7 +76,7 @@ If you plan to run the IMDB or LDBC benchmarks:
    * `title.principals.tsv.gz`
    * `title.ratings.tsv.gz`
 3. Extract each `.tsv.gz` file into `d:\d2\data\imdb\`.
-4. See `DATASETS.md` for download URLs for IEEE-CIS fraud and SNAP Facebook datasets.
+4. See `docs/design/DATASETS.md` for download URLs for IEEE-CIS fraud and SNAP Facebook datasets.
 
 ---
 
@@ -86,8 +86,8 @@ To verify that the workspace runs correctly:
 
 ```powershell
 # Run manual CLI suite
-python run_cli_manual_suite.py
+python scripts/benchmark/run_cli_manual_suite.py
 
 # Push changes using the personal push script (requires .env)
-python push_personal.py
+python scripts/maintenance/push_personal.py
 ```
