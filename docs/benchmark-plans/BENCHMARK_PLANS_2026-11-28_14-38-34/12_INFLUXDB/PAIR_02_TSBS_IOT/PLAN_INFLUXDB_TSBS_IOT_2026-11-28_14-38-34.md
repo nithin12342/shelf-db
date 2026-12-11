@@ -33,7 +33,7 @@ Table 2 answers this question: which data subset this pair uses. Rows are proper
 
 | Property | Value | Source of value |
 |---|---|---|
-| Data family | TSBS time-series readings | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4 |
+| Data family | TSBS time-series readings | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4 |
 | Use case | `iot` | TSBS main README, generation example |
 | Data format | `influx`, InfluxDB line protocol | TSBS main README, format list |
 | Pseudo-random seed | 123 | TSBS main README, generation example |
@@ -43,7 +43,7 @@ Table 2 answers this question: which data subset this pair uses. Rows are proper
 | Log interval | `10s` | TSBS main README, generation example |
 | Scale for full example | 4,000 trucks | TSBS main README, generation example |
 | Scale for subset | 100 trucks | Low-power subset in this plan |
-| Target row count | 100,000 rows | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4 |
+| Target row count | 100,000 rows | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4 |
 | Generated file | `/tmp/influx-data.gz` | TSBS main README, generation example |
 
 The IoT use case also generates diagnostic rows. Make sure that the generated row count does not exceed 100,000. Reduce the scale before the load step when the count exceeds the target. Record the final count in `subset_manifest.json`.
@@ -107,7 +107,7 @@ Table 6 answers this question: which limits govern this pair. Rows are limits. C
 
 | Limit | Value | Source |
 |---|---|---|
-| Concurrent containers | 1 | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Concurrent containers | 1 | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 | Container central processing units | 1 | Same plan, section 2 |
 | Container memory | 2 GB | Same plan, section 2 |
 | Benchmark threads | 1 | Same plan, section 2 |
