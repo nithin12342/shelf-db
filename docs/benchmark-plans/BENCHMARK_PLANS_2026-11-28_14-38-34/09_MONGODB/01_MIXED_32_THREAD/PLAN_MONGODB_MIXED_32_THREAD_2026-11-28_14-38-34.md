@@ -24,7 +24,7 @@ Table 1 answers this question: which document holds each fact for this pair. Row
 
 | Document | Location | Fact |
 |---|---|---|
-| `RUNTIME_COMPARISON.md` | Section 3, row "mixed 32-thread", and section 4, row "Mixed 32-thread" | ShelfDB 217,522 operations per second. MongoDB 4,875 operations per second. ShelfDB wins by about 45 times. |
+| `docs/reports/RUNTIME_COMPARISON.md` | Section 3, row "mixed 32-thread", and section 4, row "Mixed 32-thread" | ShelfDB 217,522 operations per second. MongoDB 4,875 operations per second. ShelfDB wins by about 45 times. |
 | `sheaf-db/tests/e2e/realtime_bench/results/mongodb.json` | Run `run8_20261015`, field `mixed_32t` | MongoDB 4,875 operations per second, 16,000 operations, median 5,455 microseconds, 99th percentile 18,382.6 microseconds. |
 | `sheaf-db/tests/e2e/realtime_bench/results/mt.json` | Top level | ShelfDB 217,522 operations per second, 32,000 operations, median 5.8 microseconds, 99th percentile 1,472.9 microseconds. |
 | `sheaf-db/tests/e2e/realtime_bench/results/REALTIME_RESULTS.md` | Section 6 and fair-rerun table Test 5 | MongoDB 2,497 operations per second, median 9.47 milliseconds. Keep this value separate from 4,875 operations per second. |
@@ -34,7 +34,7 @@ Table 1 answers this question: which document holds each fact for this pair. Row
 
 ## 4. Original benchmark link
 
-No external benchmark tool owns this workload. The source is a local harness in this repository. The file `BENCHMARK_SOURCES.md` names the public results page at `https://github.com/nithin12342/shelf-theory-db/blob/main/sheaf-db/tests/e2e/realtime_bench/results/REALTIME_RESULTS.md`. Write this page in the evidence summary. Do not substitute Yahoo! Cloud Serving Benchmark (YCSB) for this local harness.
+No external benchmark tool owns this workload. The source is a local harness in this repository. The file `docs/reports/BENCHMARK_SOURCES.md` names the public results page at `https://github.com/nithin12342/shelf-theory-db/blob/main/sheaf-db/tests/e2e/realtime_bench/results/REALTIME_RESULTS.md`. Write this page in the evidence summary. Do not substitute Yahoo! Cloud Serving Benchmark (YCSB) for this local harness.
 
 ## 5. Data set and subset
 
@@ -80,12 +80,12 @@ Table 4 answers this question: which limits govern the local run. Rows are limit
 
 | Limit | Value | Source |
 |---|---|---|
-| Concurrent database containers | 1 | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Concurrent database containers | 1 | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 | Container central processing units | 1 | Same section |
 | Container memory | 2 gigabytes (2 GB) | Same section |
 | Benchmark threads | 1 | Same section |
 | Measured passes | 3, after one untimed warm-up | `DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, section 5 |
-| Cooldown between pairs | 3 minutes | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Cooldown between pairs | 3 minutes | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 
 **CAUTION:** Keep 32 threads for this pair. The thread count is the workload. Run the 32 threads inside one container with one central processing unit. Record this deviation from the one-thread limit in `summary.md`. Do not report a same-box ratio against the recorded 32-thread value.
 
