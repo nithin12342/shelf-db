@@ -4,7 +4,7 @@ This file answers one question: which of the 17 plan nodes are complete, and
 which command proves it.
 
 Branch: `combined-stack-feature-improvement`. Date: 2026-11-15.
-Plan: `MISSING_FEATURE_IMPLEMENTATION_PLAN_2026-11-15.md`.
+Plan: `docs/design/MISSING_FEATURE_IMPLEMENTATION_PLAN_2026-11-15.md`.
 
 Each row is one plan node. Each state comes from a cargo test command that
 calls the production code path with real input.
