@@ -25,8 +25,8 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 |---|---|
 | Original benchmark link | `https://github.com/brianfrankcooper/YCSB` |
 | Alternate runner link | `https://github.com/cmu-db/benchbase` |
-| Data set document | `DATASETS.md`, row 3 |
-| Test case document | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4, rule 9 |
+| Data set document | `docs/design/DATASETS.md`, row 3 |
+| Test case document | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 4, rule 9 |
 | Runner document | `attached_bundle_review_2026-11-28_14-19-54/docs/benchbase-main__benchbase-main_README.md` |
 | Extracted YCSB README | Not present in `attached_bundle_review_2026-11-28_14-19-54/docs/` |
 
@@ -50,12 +50,12 @@ Table 3 answers this question: which cases run and which text exists. Rows are c
 
 | Case name | Text status | Source |
 |---|---|---|
-| Workload A | Name only. No SQL in the source. | `DATASETS.md` |
-| Workload B | Name only. No SQL in the source. | `DATASETS.md` |
-| Workload C | Name only. No SQL in the source. | `DATASETS.md` |
-| Workload D | Name only. No SQL in the source. | `DATASETS.md` |
-| Workload E | Name only. No SQL in the source. | `DATASETS.md` |
-| Workload F | Name only. No SQL in the source. | `DATASETS.md` |
+| Workload A | Name only. No SQL in the source. | `docs/design/DATASETS.md` |
+| Workload B | Name only. No SQL in the source. | `docs/design/DATASETS.md` |
+| Workload C | Name only. No SQL in the source. | `docs/design/DATASETS.md` |
+| Workload D | Name only. No SQL in the source. | `docs/design/DATASETS.md` |
+| Workload E | Name only. No SQL in the source. | `docs/design/DATASETS.md` |
+| Workload F | Name only. No SQL in the source. | `docs/design/DATASETS.md` |
 
 The extracted BenchBase README names `ycsb` as a supported benchmark. It does not give the SQL text of the workloads. Do not invent SQL. A case that has no supplied text must report `unsupported` with the cause.
 
@@ -94,7 +94,7 @@ Table 5 answers this question: which commands run. Rows are steps. Columns are t
 | Clone the runner | `git clone --depth 1 https://github.com/cmu-db/benchbase.git` | BenchBase main README |
 | Build the PostgreSQL profile | `./mvnw clean package -P postgres` | BenchBase main README |
 | Original benchmark command shape | `java -jar benchbase.jar -b ycsb -c config/postgres/<YCSB configuration file> --create=true --load=true --execute=true` | BenchBase main README |
-| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_ycsb sql "<supplied SQL>"` | `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
+| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_ycsb sql "<supplied SQL>"` | `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
 | ShelfDB key-value case | No YCSB implementation exists in ShelfDB. Record `unsupported` with this cause. | This plan |
 
 The BenchBase README gives the exact TPC-C sample configuration path. It does not give the YCSB configuration file name. Do not invent that name. Resolve it from the cloned tool before the run.
