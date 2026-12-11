@@ -10,7 +10,7 @@ shown. No number is copied from a vendor datasheet and presented as ours. Where 
 spec is quoted, it is labelled `published` and sourced.
 
 **Part 2 of 2.** This file holds sections 2.6 to 6. The answer table, the machine parts, and
-the compute and memory limits (sections 0 to 2.5) are in `VON_NEUMANN_LIMITS.md`.
+the compute and memory limits (sections 0 to 2.5) are in `docs/design/VON_NEUMANN_LIMITS.md`.
 
 ---
 
@@ -299,7 +299,7 @@ probe makes that measurable rather than assumed.
 
 ### 3.3 Confirmation: the repo's "fewer bytes, not more FLOPs" thesis
 
-`VON_NEUMANN_MAPPING.md` already concluded "Efficiency = fewer bytes moved, not more
+`docs/design/VON_NEUMANN_MAPPING.md` already concluded "Efficiency = fewer bytes moved, not more
 FLOPs (memory wall binds)". This probe turns that from a qualitative claim into a
 **number**: the measured ridge point is **2.92 FLOP/byte**, and the project's kernel runs at
 **0.33-0.47 FLOP/byte**, 6-9× below the ridge. The kernel *is* memory-bound, and the
