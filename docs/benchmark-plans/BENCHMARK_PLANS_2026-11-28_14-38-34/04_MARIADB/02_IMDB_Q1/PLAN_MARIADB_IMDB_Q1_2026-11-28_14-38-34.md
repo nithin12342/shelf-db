@@ -19,9 +19,9 @@ Table 1 answers this question: which sources define the benchmark and the data. 
 |---|---|---|
 | IMDb data set | `https://datasets.imdbws.com/` | Seven tab-separated value (TSV) tables |
 | Extracted bundle README | `attached_bundle_review_2026-11-28_14-19-54/README.md` | Bundle folder `imdb/` |
-| Data set record | `DATASETS.md` | Seven compressed TSV files, 1.900 gigabytes recorded |
-| Query comparison | `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 6 with MariaDB 13.0.2 |
-| Runtime comparison | `RUNTIME_COMPARISON.md` | Section 1 with MariaDB 971 milliseconds |
+| Data set record | `docs/design/DATASETS.md` | Seven compressed TSV files, 1.900 gigabytes recorded |
+| Query comparison | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 6 with MariaDB 13.0.2 |
+| Runtime comparison | `docs/reports/RUNTIME_COMPARISON.md` | Section 1 with MariaDB 971 milliseconds |
 
 The full IMDb set holds 12,866,375 `title` rows across seven tables. Q1 uses `title.basics.tsv.gz` and `title.ratings.tsv.gz`. Start from those two tables. If the load exceeds the 30 minute stop rule, take a slice from both files and record the slice size in the manifest. Make sure that the slice keeps the join keys on both sides. Compute the truth for a slice with DuckDB and PostgreSQL before timing MariaDB. The published truth applies to the full set only.
 
@@ -31,20 +31,20 @@ Table 2 answers this question: which documents name the IMDb Q1 case. Rows are d
 
 | Document path | Table or section | Specific case |
 |---|---|---|
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 1, case 1 | IMDb join and filter shape |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 6 | IMDb Q1, MariaDB 1,074.4 milliseconds |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 8 | Q1 answer read, 24 bytes |
-| `RUNTIME_COMPARISON.md` | Section 1 | IMDb Q1, MariaDB 971 milliseconds |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 1, case 1 | IMDb join and filter shape |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 6 | IMDb Q1, MariaDB 1,074.4 milliseconds |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 8 | Q1 answer read, 24 bytes |
+| `docs/reports/RUNTIME_COMPARISON.md` | Section 1 | IMDb Q1, MariaDB 971 milliseconds |
 | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` | Case 1 | TQL text and native SQL text |
 | `recursive test/QUERIES_2026-11-22_15-04-04.md` | Section 3 | Exact Q1 SQL text |
 
-The recorded MariaDB version is 13.0.2. Table 6 records 1,074.4 milliseconds in the 2026-10-26 window. `RUNTIME_COMPARISON.md` records 971 milliseconds in the 2026-10-21 window. Do not mix those two numbers in one row. The truth value is count 44,906, sum of votes 294,435,444, and mean rating 8.14550616844068 for the full set.
+The recorded MariaDB version is 13.0.2. Table 6 records 1,074.4 milliseconds in the 2026-10-26 window. `docs/reports/RUNTIME_COMPARISON.md` records 971 milliseconds in the 2026-10-21 window. Do not mix those two numbers in one row. The truth value is count 44,906, sum of votes 294,435,444, and mean rating 8.14550616844068 for the full set.
 
 ## 4. Exact query text
 
 The source gives exact SQL for Q1. Write it verbatim. Do not change the predicates.
 
-Exact SQL for IMDb Q1, from Table 1 case 1 of `TQL_APPLICATION_COMPARISON_2026-10-26.md` and from `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt`:
+Exact SQL for IMDb Q1, from Table 1 case 1 of `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` and from `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt`:
 
 ```sql
 SELECT COUNT(*), AVG(r.averagerating), SUM(r.numvotes) FROM title_basics b JOIN title_ratings r ON r.tconst=b.tconst WHERE b.titletype='movie' AND b.startyear>=2000 AND r.averagerating>=7.5
@@ -111,7 +111,7 @@ Table 6 answers this question: which files hold the evidence. Rows are files. Co
 | `sheaf-db/tests/e2e/realtime_bench/results/imdb_job.json` | Q1 to Q4 with md5 gates | `py imdb_complex_bench.py` |
 | `sheaf-db/tests/e2e/realtime_bench/results/imdb_shelf.json` | Answer read and scan oracle | `cargo run --release --bin imdb_fiber_bench` |
 | `sheaf-db/tests/e2e/realtime_bench/results/pg_imdb_load_session_20261026.txt` | Load rows and seconds | PostgreSQL client output |
-| `results/MANUAL_CLI_EXECUTION_20261027.json` | Native CLI cold ingestion case | `py run_cli_manual_suite.py` |
+| `results/MANUAL_CLI_EXECUTION_20261027.json` | Native CLI cold ingestion case | `py scripts/benchmark/run_cli_manual_suite.py` |
 | `results/local_docker_benchmark_<timestamp>/environment.json` | Host, image digest, data subset | Written before the pull |
 | `results/local_docker_benchmark_<timestamp>/mariadb/result.csv` | One row with count, mean, sum, and time | Written after three measured passes |
 
