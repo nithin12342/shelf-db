@@ -1,7 +1,7 @@
 {
   "node": "C-07",
   "deviation": "D-07 eBPF VFS mount",
-  "spec_reference": "SheafDB_Next_Gen_Technical_Specification.md line 420 - eBPF-Interception Zero-Copy VFS Mount",
+  "spec_reference": "docs/requirements/SheafDB_Next_Gen_Technical_Specification.md line 420 - eBPF-Interception Zero-Copy VFS Mount",
   "recorded_at": "2026-11-22_13-01-47 +05:30",
   "remote": "origin https://github.com/nithin12342/shelf-db.git",
   "branch": "combined-stack-feature-improvement",
