@@ -3,7 +3,7 @@ Timestamp: 2026-11-22_15-04-04 +05:30
 Remote: origin https://github.com/nithin12342/shelf-db.git
 Branch: combined-stack-feature-improvement
 Top commit at writing: 8628c2c799f361e98fe11b00ec454ab682c40303
-Source documents: TQL_APPLICATION_COMPARISON_2026-10-26.md, KDB_TIMESERIES_COMPARISON_2026-10-27.md, bench_kdb_join.py
+Source documents: docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md, docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md, scripts/benchmark/bench_kdb_join.py
 
 [CASE 1: IMDb join and filter - TQL]
 MATCH HYPERCELL c: Casting OVER (t: Title, p: Person) WHERE t.year > 2000 AND t.rating > 75 SOLVE HARMONIC (REGULARIZATION: 0.01, MAX_ITERATIONS: 25, ENERGY_THRESHOLD: 0.005) EMIT SECTION { p.name, t.rating, SECTION_ENERGY };
