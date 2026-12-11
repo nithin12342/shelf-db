@@ -1,0 +1,6 @@
+name = "after_code_verification"
+version = "0.1.0"
+defaultTargets = ["AfterCodeVerification"]
+
+[[lean_lib]]
+name = "AfterCodeVerification"
