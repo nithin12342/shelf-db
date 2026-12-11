@@ -23,16 +23,16 @@ Table 1 answers this question: which original links belong to this pair. Rows ar
 | Role | Address |
 |---|---|
 | IMDb data set | `https://datasets.imdbws.com/` |
-| Native comparison record | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 4, case 2 |
+| Native comparison record | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 4, case 2 |
 
-The IMDb dump is a manual download. `DATASETS.md` row 6 records the seven `title.*.tsv.gz` files and `name.basics.tsv.gz`. The recorded local path is `D:\d2\data\`.
+The IMDb dump is a manual download. `docs/design/DATASETS.md` row 6 records the seven `title.*.tsv.gz` files and `name.basics.tsv.gz`. The recorded local path is `D:\d2\data\`.
 
 Table 2 answers this question: which data set and subset this pair uses. Rows are systems. Columns are the system, the subset, and the source.
 
 | System | Subset | Source |
 |---|---|---|
-| Neo4j | Person and Title nodes with PRINCIPAL relationships from the IMDb name and title tables | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 4 |
-| ShelfDB | The IMDb fiber bundle. Section `q2edges` holds actor credits. `ADVERSARIAL_ANALYSIS.md` records 6,386,000 edges for the measured bundle. | `ADVERSARIAL_ANALYSIS.md`, section 5.1 |
+| Neo4j | Person and Title nodes with PRINCIPAL relationships from the IMDb name and title tables | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 4 |
+| ShelfDB | The IMDb fiber bundle. Section `q2edges` holds actor credits. `docs/design/ADVERSARIAL_ANALYSIS.md` records 6,386,000 edges for the measured bundle. | `docs/design/ADVERSARIAL_ANALYSIS.md`, section 5.1 |
 
 Extract only the files named in `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, Table 1. Do not extract the full bundle.
 
@@ -42,10 +42,10 @@ Table 3 answers this question: which documents name this test case. Rows are doc
 
 | Document | Exact path | Specific case |
 |---|---|---|
-| Live application comparison | `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 4, Table 1, case 2 native query. Section 17 evidence row for `imdb_multi_engine_bench.py` |
+| Live application comparison | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 4, Table 1, case 2 native query. Section 17 evidence row for `imdb_multi_engine_bench.py` |
 | Recursive test query index | `recursive test/QUERIES_2026-11-22_15-04-04.md` | Section 3, the IMDb Q2 Cypher text |
 | Consolidated query text | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` | `[CASE 2: native Cypher]` |
-| Adversarial analysis | `ADVERSARIAL_ANALYSIS.md` | Section 5.3, IMDb Q2 complex query |
+| Adversarial analysis | `docs/design/ADVERSARIAL_ANALYSIS.md` | Section 5.3, IMDb Q2 complex query |
 
 The exact Cypher text is this statement.
 
@@ -53,11 +53,11 @@ The exact Cypher text is this statement.
 MATCH (p:Person)<-[:PRINCIPAL]-(t:Title) WITH p, count(t) AS d WHERE d > 1 RETURN sum(d*(d-1)) AS pairs
 ```
 
-Do not change the text. Do not add a clause. `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 15, states that TQL cannot express Q2 today. The ShelfDB result is a stored Q2 answer section, not a Cypher pairs result.
+Do not change the text. Do not add a clause. `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 15, states that TQL cannot express Q2 today. The ShelfDB result is a stored Q2 answer section, not a Cypher pairs result.
 
 ## 5. Container image and pull step
 
-The measured engine version is Neo4j 5.26.32, recorded in `TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 5. The plan image is `neo4j:5-community`, recorded in `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, section 4.
+The measured engine version is Neo4j 5.26.32, recorded in `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, Table 5. The plan image is `neo4j:5-community`, recorded in `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, section 4.
 
 Run this pull step before the container starts.
 
@@ -90,8 +90,8 @@ Table 5 answers this question: which command runs each side of this pair. Rows a
 
 | Role | Command | Source |
 |---|---|---|
-| Original benchmark command | `py imdb_multi_engine_bench.py --engines sqlite,mariadb,redis,scylladb,neo4j` | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
-| Matching ShelfDB command | `cargo run -p sheaf-engine --bin imdb_fiber_bench --release` | `ADVERSARIAL_ANALYSIS.md`, section 11 |
+| Original benchmark command | `py imdb_multi_engine_bench.py --engines sqlite,mariadb,redis,scylladb,neo4j` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 17 |
+| Matching ShelfDB command | `cargo run -p sheaf-engine --bin imdb_fiber_bench --release` | `docs/design/ADVERSARIAL_ANALYSIS.md`, section 11 |
 
 Run one warm-up pass. Do not time it. Run three measured passes with one thread. Capture the real query time, the load time, and the result checksum for each pass.
 
@@ -131,5 +131,5 @@ A pair is complete only when every row has outcome PASS. Report `unsupported` wi
 
 - **WARNING:** Do not run Docker, a release build, and the benchmark at the same time. The laptop can stall.
 - **CAUTION:** The Cypher pairs result and the ShelfDB Q2 answer section have different output shapes. Record both. Do not present them as the same answer.
-- **CAUTION:** `RUNTIME_COMPARISON.md` section 7 marks the DuckDB setup figure as an upper bound. Do not quote it as a measured load time.
+- **CAUTION:** `docs/reports/RUNTIME_COMPARISON.md` section 7 marks the DuckDB setup figure as an upper bound. Do not quote it as a measured load time.
 - **NOTE:** This is a plan only. No image was pulled and no benchmark ran.
