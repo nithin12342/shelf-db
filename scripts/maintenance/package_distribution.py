@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""package_distribution.py - Compile and package standalone SheafDB application.
+"""scripts/maintenance/package_distribution.py - Compile and package standalone SheafDB application.
 
 This script compiles the production SheafDB binaries in release mode and
 assembles an installable, self-contained distribution package.
