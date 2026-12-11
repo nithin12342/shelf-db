@@ -19,8 +19,8 @@ Rows = the question. Columns = the answer and the evidence.
 | Q1 | What is the architecture? | A decomposition by hardware execution profile. It groups work that needs the same silicon into three planes: input-output, compute, and state. | Section 2 |
 | Q2 | How much of it exists here today? | Four of the six mechanisms exist in another form. The immutable read slice, the lock-free ring, the pre-aggregated read plane, and core pinning. | Section 3 |
 | Q3 | What does it change? | The write path. A sequencer removes the global write-ahead log (WAL) mutex, the global commit-clock mutex, and the per-face index locks. | Section 4.1 |
-| Q4 | Does it touch the largest measured gaps? | No. The pre-aggregate is 257x to 569x, the read waste is 7.14x, and the accumulator chain is 1.40x. The architecture changes none of the three. | `ARCHITECTURE_GAINS.md` sections 3.3, 3.4, 3.5 |
-| Q5 | Which element conflicts with a recorded decision? | The socket plane. This repository recorded in-process-only operation, because a remote hop turns a 10.5 ns read into about 70 us. | `CONTEXT.md` section 12 |
+| Q4 | Does it touch the largest measured gaps? | No. The pre-aggregate is 257x to 569x, the read waste is 7.14x, and the accumulator chain is 1.40x. The architecture changes none of the three. | `docs/design/ARCHITECTURE_GAINS.md` sections 3.3, 3.4, 3.5 |
+| Q5 | Which element conflicts with a recorded decision? | The socket plane. This repository recorded in-process-only operation, because a remote hop turns a 10.5 ns read into about 70 us. | `docs/design/CONTEXT.md` section 12 |
 | Q6 | Which element cannot be checked on this host? | The Linux `io_uring` interface and the Data Plane Development Kit (DPDK) drivers. The host runs Windows 11. | Section 5 |
 | Q7 | Which source claim has no measurement? | The branch prediction figure above 99.5 percent, and the sequencer figure of 5 to 10 million operations per second. The write gate here is 4 writers at 50,000 per second. | Section 5 |
 | Q8 | What does the architecture not move? | The memory bus, the durable write floor, the DRAM latency, and the parallel speedup ceiling. | Section 8 |
@@ -113,9 +113,9 @@ Rows = the mechanism in the source architecture. Columns = where it lives, the m
 | Immutable read slice | `bcsf/reader.rs` serves views over an immutable segment. `lsp/mem_complex.rs` keeps liveness in atomic bits. | Lookup median 11.64 ns over 1.2 million cells | `SKELETON.md` METHOD-001 |
 | Lock-free ring | `lsp/ring_wal.rs` uses a claim ticket, a sequence number, and the SSE4.2 CRC32C instruction. | Append path carries no mutex | `lsp/ring_wal.rs` |
 | Pre-aggregated read plane | `lsp/preagg.rs` keeps one accumulator per group. | 938,000 events per second at ingest, 5.3 us to read 5 groups | `SKELETON.md` METHOD-025 |
-| O(1) snapshot | A versioned tombstone table replaces the copied bitmap. | Snapshot creation 770.71 us to 0.23 us | `CONTEXT.md` section 13 |
+| O(1) snapshot | A versioned tombstone table replaces the copied bitmap. | Snapshot creation 770.71 us to 0.23 us | `docs/design/CONTEXT.md` section 13 |
 | Core pinning | `lsp/compactor.rs` pins the merge to one core through the core_affinity crate. | Merge rate held 644 to 734 million cells per second inside the merge window | `SKELETON.md` METHOD-003 |
-| Range read of the needed bytes | `bin/shared/imdb_fiber.rs` line 208 seeks to one section and verifies its CRC32C. | The 7.14x whole-file waste does not apply to this path | `ARCHITECTURE_GAINS.md` section 3.3 |
+| Range read of the needed bytes | `bin/shared/imdb_fiber.rs` line 208 seeks to one section and verifies its CRC32C. | The 7.14x whole-file waste does not apply to this path | `docs/design/ARCHITECTURE_GAINS.md` section 3.3 |
 
 **The state plane of the architecture is the design this repository already follows.** The base is immutable. The liveness is a bit. The reader takes a view. The write path is the one part that differs.
 
@@ -185,7 +185,7 @@ Two facts shape this delta. First, the whole-file read still exists in the first
 | WAL writer | a 64 KiB buffered writer over a pre-allocated 8 MiB file | `lsp/wal.rs` lines 57 and 58 |
 | Durability point | the flush writes the valid length and its CRC, so a torn header is visible | `lsp/wal.rs` line 75 |
 | Device sync | the flush does not call a device sync | `lsp/wal.rs` line 75 |
-| Durable write cost | 1307.6 us for a 4 KiB sync | `VON_NEUMANN_LIMITS.md` section 0 |
+| Durable write cost | 1307.6 us for a 4 KiB sync | `docs/design/VON_NEUMANN_LIMITS.md` section 0 |
 | Epoch append path | median 2.5 us per append, 20,000 epochs replay in order | `SKELETON.md` METHOD-026 |
 | Lock-free ring | present, with a claim ticket and hardware CRC32C | `lsp/ring_wal.rs` |
 
@@ -210,8 +210,8 @@ Rows = the claim in the source architecture. Columns = the measured value on thi
 Three observations follow from the ladder.
 
 1. **Sibling threads share one core.** Two threads on the two hardware threads of one physical core share the execution resources and the L1d. A pair that shares L1d also shares the issue width. On a 4 core host the compute plane then has one core, not two.
-2. **The L3 cliff is steep here.** The measured L2 to L3 step is 4.27 ns to 21.97 ns, a factor of 5.1 (`VON_NEUMANN_LIMITS.md` section 1.1). A domain that is sized to 64 MB sits in DRAM at 163.7 ns on this host.
-3. **The host runs Windows 11.** The `io_uring` interface does not exist there, and DPDK needs a Linux kernel with specific drivers. `CONTEXT.md` section 3 states that the build order never compiles to an imaginary target.
+2. **The L3 cliff is steep here.** The measured L2 to L3 step is 4.27 ns to 21.97 ns, a factor of 5.1 (`docs/design/VON_NEUMANN_LIMITS.md` section 1.1). A domain that is sized to 64 MB sits in DRAM at 163.7 ns on this host.
+3. **The host runs Windows 11.** The `io_uring` interface does not exist there, and DPDK needs a Linux kernel with specific drivers. `docs/design/CONTEXT.md` section 3 states that the build order never compiles to an imaginary target.
 
 **A note on the bimodal inlining.** The source architecture inlines the business logic in the input-output worker when the queue is empty. That rule applies to a read only. A write that runs in the input-output worker creates a second writer, and the one-writer order of the state disappears.
 
@@ -249,7 +249,7 @@ Each conflict gives the architecture element, the recorded decision with its sou
 | Item | Content |
 |---|---|
 | Architecture element | An input-output plane that terminates a network protocol, decrypts, and grants pacing tokens |
-| Recorded decision | The engine runs in process. A remote hop turns a 10.5 ns read into about 70 us, so the plan deleted the client and server split. `CONTEXT.md` sections 11 and 12 |
+| Recorded decision | The engine runs in process. A remote hop turns a 10.5 ns read into about 70 us, so the plan deleted the client and server split. `docs/design/CONTEXT.md` sections 11 and 12 |
 | Option A | Keep the socket plane for remote access. The nanosecond class of win does not cross a socket, so only the millisecond class of win survives the hop. |
 | Option B | Keep the engine in process and give the front end a different job. The front end then decodes and verifies bytes, and the plane split still holds for the local case. |
 
@@ -258,7 +258,7 @@ Each conflict gives the architecture element, the recorded decision with its sou
 | Item | Content |
 |---|---|
 | Architecture element | A storage plane that appends to the drive with `io_uring` and `O_DIRECT`, and polls with DPDK |
-| Recorded decision | The host runs Windows 11. The build order never compiles to an imaginary target. `CONTEXT.md` section 3 |
+| Recorded decision | The host runs Windows 11. The build order never compiles to an imaginary target. `docs/design/CONTEXT.md` section 3 |
 | Option A | Add a Linux server build that uses `io_uring` and direct append. The durable write floor of 1307.6 us still applies, and the gain needs a measurement on that host. |
 | Option B | Keep one portable storage path for every host. The buffered writer with the group-commit header stays, and the epoch append path at a median of 2.5 us stays the durable append. |
 
@@ -313,11 +313,11 @@ Rows = the claim. Columns = the file that holds the evidence.
 | Pre-aggregate ingest 938,000 events per second, readout 5.3 us | `SKELETON.md` METHOD-025 |
 | Epoch append median 2.5 us, 20,000 epochs replay in order | `SKELETON.md` METHOD-026 |
 | Read amplification 13.0 from the fiber against 6001.2 from a base scan, 208 B against 24,004,860 B | `SKELETON.md` METHOD-055 |
-| Latency ladder, 25.6 GB/s ceiling, 1307.6 us sync, 12 MiB L3, Amdahl 1.34x against 1.24x | `VON_NEUMANN_LIMITS.md` sections 0 and 1.1 |
+| Latency ladder, 25.6 GB/s ceiling, 1307.6 us sync, 12 MiB L3, Amdahl 1.34x against 1.24x | `docs/design/VON_NEUMANN_LIMITS.md` sections 0 and 1.1 |
 | Kernel utilization 42.3 percent at one thread, accumulator 1.47x | `SKELETON.md` METHOD-053 |
-| Read waste 7.14x, pre-aggregate 257x to 569x, accumulator 1.40x, page walk 534.4 ns | `ARCHITECTURE_GAINS.md` sections 3.3, 3.4, 3.5, 3.6 |
-| In-process decision, 10.5 ns to about 70 us over a loopback | `CONTEXT.md` section 12 |
-| Snapshot 770.71 us to 0.23 us, shadow merge 1 ms against 6 ms | `CONTEXT.md` section 13 |
+| Read waste 7.14x, pre-aggregate 257x to 569x, accumulator 1.40x, page walk 534.4 ns | `docs/design/ARCHITECTURE_GAINS.md` sections 3.3, 3.4, 3.5, 3.6 |
+| In-process decision, 10.5 ns to about 70 us over a loopback | `docs/design/CONTEXT.md` section 12 |
+| Snapshot 770.71 us to 0.23 us, shadow merge 1 ms against 6 ms | `docs/design/CONTEXT.md` section 13 |
 | Global WAL mutex, per-insert allocation, per-face star lock | `sheaf-db/crates/sheaf-storage/src/lsp/mem_complex.rs` lines 140, 182, 191 |
 | Global commit-clock mutex, striped face locks | `sheaf-db/crates/sheaf-engine/src/transaction/manager.rs` lines 40, 68, 70, 83 |
 | Buffered WAL writer, group-commit header, no device sync | `sheaf-db/crates/sheaf-storage/src/lsp/wal.rs` lines 57, 58, 75 |
