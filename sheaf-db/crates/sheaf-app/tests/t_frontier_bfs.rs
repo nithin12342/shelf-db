@@ -1,10 +1,12 @@
-// Timestamp: 2026-12-11_15-33-22 +05:30
+// Timestamp: 2026-12-11_17-00-40, local time 17:00:40 +05:30 (Asia/Kolkata).
 // Remote: origin https://github.com/nithin12342/shelf-db.git
 // Branch: combined-stack-feature-improvement
-// Base commit: dd3cc1623765e58f84b8a6c68885c2aab95d51ea
+// Base commit: e7d7915914fabaded4238696437cf34f020d8991
 //
 // t_frontier_bfs - integration tests for architecture experiment A.
 // The module files are included by path because mod.rs stays unchanged.
+// The native backend is linked Zig code, so the parity test below calls the
+// real C ABI on real rows from the trilateral data set.
 
 #![allow(dead_code)]
 
@@ -22,8 +24,9 @@ use std::path::{Path, PathBuf};
 
 use frontier::Frontier;
 use frontier_algorithm::{
-    anti_semi_join, frontier_bfs, native_backend_available, Backend, ExpansionResult, Unsupported,
-    MAX_UNIVERSE, NATIVE_BACKEND_CAUSE,
+    anti_semi_join, frontier_bfs, native_backend_available, native_pullback_sieve_words,
+    native_zig_abi_version, Backend, ExpansionResult, Unsupported, MAX_UNIVERSE, ZIG_ABI_VERSION,
+    ZIG_OK,
 };
 use incidence_csr::IncidenceCsr;
 use sieve::Sieve;
@@ -297,43 +300,83 @@ fn depth_limit_error_names_data_derived_limit() {
 }
 
 #[test]
-fn missing_native_backend_reports_named_cause() {
+fn native_zig_kernel_is_active_on_real_rows() {
     let model = build_model();
-    let incidence = IncidenceCsr::from_edges(model.vertex_count, &model.edges);
-    let sieve = Sieve::all(model.vertex_count);
-    let seeds = to_frontier(model.vertex_count, &lineitem_vertices(&model));
-    let visited = Frontier::new(model.vertex_count);
+    assert!(model.customer_rows.len() > 0);
+    assert!(model.order_rows.len() > 0);
+    assert!(model.lineitem_rows.len() > 0);
 
-    let got = frontier_bfs(&incidence, &sieve, &seeds, model.vertex_count, Backend::NativeZig)
-        .unwrap_err();
-    assert_eq!(
-        got,
-        Unsupported::BackendUnavailable {
-            cause: NATIVE_BACKEND_CAUSE,
-        }
-    );
+    let incidence = IncidenceCsr::from_edges(model.vertex_count, &model.edges);
+    let excluded = excluded_orders(&model);
+    let excluded_frontier = to_frontier(model.vertex_count, &excluded);
+    let sieve = Sieve::from_excluded(model.vertex_count, &excluded_frontier);
+    let seeds_set = lineitem_vertices(&model);
+    let seeds = to_frontier(model.vertex_count, &seeds_set);
+    let max_depth = model.vertex_count;
+
+    // The version comes from the linked Zig archive through live FFI.
+    assert_eq!(native_zig_abi_version(), ZIG_ABI_VERSION);
+    assert!(native_zig_abi_version() > 0);
+    native_backend_available().expect("the linked native backend must be available");
+
+    let allowed: BTreeSet<usize> = (0..model.vertex_count)
+        .filter(|vertex| !excluded.contains(vertex))
+        .collect();
+    let visited_layer: BTreeSet<usize> =
+        seeds_set.intersection(&allowed).copied().collect();
+    let (want_frontier, want_depth, want_word_ops, want_touches) =
+        independent_bfs(&model.adjacency, &allowed, &seeds_set, max_depth, model.word_count);
+
+    let native = frontier_bfs(&incidence, &sieve, &seeds, max_depth, Backend::NativeZig)
+        .expect("native Zig backend must run with real rows");
+    assert_eq!(native.frontier, to_frontier(model.vertex_count, &want_frontier));
+    assert_eq!(native.depth, want_depth);
+    assert_eq!(native.word_ops, want_word_ops);
+    assert_eq!(native.incidence_touches, want_touches);
+    assert!(want_depth > 1, "the walk must traverse more than one layer");
+    assert!(!want_frontier.is_empty(), "the walk must admit vertices");
+
+    let prototype = frontier_bfs(&incidence, &sieve, &seeds, max_depth, Backend::Prototype)
+        .expect("prototype backend must run with real rows");
+    assert_eq!(native, prototype, "native and reference backends must agree");
+
+    // One native layer must match the independent layer on real rows.
+    let taken = model.lineitem_rows.len() / 10;
+    let line_start = model.customer_rows.len() + model.order_rows.len();
+    let frontier_set: BTreeSet<usize> = (line_start..line_start + taken).collect();
+    let all_orders: BTreeSet<usize> = model.order_vertex.values().copied().collect();
+    let (want_layer, want_layer_touches) =
+        independent_layer(&model.adjacency, &allowed, &frontier_set, &visited_layer);
     let layer = anti_semi_join(
         &incidence,
         &sieve,
-        &seeds,
-        &visited,
+        &to_frontier(model.vertex_count, &frontier_set),
+        &to_frontier(model.vertex_count, &visited_layer),
         Backend::NativeZig,
     )
-    .unwrap_err();
-    assert_eq!(
-        layer,
-        Unsupported::BackendUnavailable {
-            cause: NATIVE_BACKEND_CAUSE,
-        }
-    );
-    assert_eq!(
-        native_backend_available().unwrap_err(),
-        Unsupported::BackendUnavailable {
-            cause: NATIVE_BACKEND_CAUSE,
-        }
-    );
-    assert!(NATIVE_BACKEND_CAUSE.contains("Zig"));
-    assert!(NATIVE_BACKEND_CAUSE.contains("not linked"));
+    .expect("native Zig layer must run with real rows");
+    assert_eq!(layer.frontier, to_frontier(model.vertex_count, &want_layer));
+    assert_eq!(layer.depth, 1);
+    assert_eq!(layer.word_ops, 2u64 * model.word_count as u64);
+    assert_eq!(layer.incidence_touches, want_layer_touches);
+    let blocked = anti_semi_join(
+        &incidence,
+        &sieve,
+        &to_frontier(model.vertex_count, &frontier_set),
+        &to_frontier(model.vertex_count, &all_orders),
+        Backend::NativeZig,
+    )
+    .expect("native Zig layer must run with real rows");
+    assert!(blocked.frontier.is_empty());
+
+    // The second Zig kernel computes the real sieve through live FFI.
+    let mut produced = vec![0u64; model.word_count];
+    let status =
+        native_pullback_sieve_words(excluded_frontier.words(), &mut produced, model.vertex_count);
+    assert_eq!(status, ZIG_OK);
+    assert_eq!(produced.as_slice(), sieve.as_frontier().words());
+
+    assert_eq!(Backend::NativeZig.as_str(), "native-zig");
     assert_eq!(Backend::Prototype.as_str(), "prototype");
 }
 
