@@ -19,7 +19,7 @@ Table 1 answers this question: which source defines the benchmark and the data. 
 | Source name | Link | Use |
 |---|---|---|
 | YCSB tool | `https://github.com/brianfrankcooper/YCSB` | Original tool link for the ScyllaDB KV row |
-| Benchmark sources | Local file `BENCHMARK_SOURCES.md` | Maps the wide-column row to YCSB |
+| Benchmark sources | Local file `docs/reports/BENCHMARK_SOURCES.md` | Maps the wide-column row to YCSB |
 | ScyllaDB bench source | Local file `sheaf-db/tests/e2e/realtime_bench/scylla_bench.py` | Exact CQL for the `bench.kv` slice |
 | Multi-engine source | Local file `sheaf-db/tests/e2e/realtime_bench/imdb_multi_engine_bench.py` | Exact CQL for the `imdb.by_year` slice |
 
@@ -42,10 +42,10 @@ Table 3 answers this question: where the exact cases live. Rows are documents. C
 
 | Document path | Section | Specific case |
 |---|---|---|
-| `RUNTIME_COMPARISON.md` | Section 3 and section 4 | ScyllaDB range slice 10k and ShelfDB range slice under 0.1 millisecond |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 4, Table 1, case 4 | Native SQL with a 10,000 row limit |
-| `SEVEN_DATABASE_AREA_COMPARISON.md` | Table 3 and table 8 | Range slice margin and run spread |
-| `CONVERSATION_LOG_2026-10-22.md` | Correction 6 | The 2,741x value belongs to the IMDb range slice |
+| `docs/reports/RUNTIME_COMPARISON.md` | Section 3 and section 4 | ScyllaDB range slice 10k and ShelfDB range slice under 0.1 millisecond |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 4, Table 1, case 4 | Native SQL with a 10,000 row limit |
+| `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | Table 3 and table 8 | Range slice margin and run spread |
+| `docs/archive/CONVERSATION_LOG_2026-10-22.md` | Correction 6 | The 2,741x value belongs to the IMDb range slice |
 
 Do not quote the 2,741x margin for the `bench.kv` slice. That margin belongs to the IMDb by-year case.
 
@@ -79,7 +79,7 @@ Table 4 answers this question: which image the run uses. Rows are image facts. C
 |---|---|
 | Image name | `scylladb/scylla:latest` |
 | Pull command | `docker pull scylladb/scylla:latest` |
-| Historical image versions | 3.0.8 in `RUNTIME_COMPARISON.md`, 6.2 in other result documents |
+| Historical image versions | 3.0.8 in `docs/reports/RUNTIME_COMPARISON.md`, 6.2 in other result documents |
 | Historical start form | `scylladb/scylla --smp 2 --memory 4G` with a data volume |
 | Native Windows build | None recorded. Use Docker. |
 
@@ -133,7 +133,7 @@ Table 6 answers this question: which files hold the recorded evidence. Rows are 
 | `sheaf-db/tests/e2e/realtime_bench/results/imdb_multi_engine.json` | IMDb by-year range time and row count |
 | `sheaf-db/tests/e2e/realtime_bench/results/shelf_bins_20261026_quiet.json` | ShelfDB related binary output |
 | `sheaf-db/crates/sheaf-engine/src/bin/range_slice_bench.rs` | Exact ShelfDB shape, key range, and gate thresholds |
-| `IMPLEMENTATION_RESULTS_2026-10-27.md` | Gate line `gate_range_target=PASS` |
+| `docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md` | Gate line `gate_range_target=PASS` |
 
 Table 7 answers this question: which files the new run writes. Rows are file names. Columns are the file name and the content. All files sit under `EVIDENCE_2026-11-28_14-38-34/`.
 
