@@ -2,7 +2,7 @@
 
 **Plan date:** 2026-10-27.
 **Source of truth:** SKELETON.md.
-**Baseline documents:** MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md, PERFORMANCE_WASTE_ANALYSIS.md.
+**Baseline documents:** docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md, docs/reports/PERFORMANCE_WASTE_ANALYSIS.md.
 **Writing standard:** ASD-STE100 Simplified Technical English.
 **Engineering method:** intention-engineering skill, phases 1 to 6, with gates.
 
@@ -28,7 +28,7 @@ The table records the hardware quantities that bound every workload. Rows are qu
 | Write-only p50 latency | 9.10 us | results/bottleneck.json, D_write_only_p50_ns | Durable write (no fsync) |
 | Software CRC32C per 8 bytes | 134 ns | results/bottleneck.json, E_crc_sw_ns | Durable write |
 | Hardware CRC32C per 8 bytes | 25 ns | results/bottleneck.json, E_crc_hw_ns | Durable write |
-| NVMe sequential read bandwidth | 3.00 GB/s | PERFORMANCE_WASTE_ANALYSIS.md | Cold ingest |
+| NVMe sequential read bandwidth | 3.00 GB/s | docs/reports/PERFORMANCE_WASTE_ANALYSIS.md | Cold ingest |
 | L2 cache size | 256 KB to 512 KB | CPU specification (i7-1165G7) | Join, slice filter |
 
 Notes on Table 1:
@@ -202,11 +202,11 @@ Every step ends with a gate. No step advances until its gate passes.
 ## 7. Sources
 
 1. results/bottleneck.json: A_memcpy_single_GBs=4.2, B_memcpy_4t_GBs=5.3, D_fsync_p50_ns=1206800, D_write_only_p50_ns=9100, E_crc_sw_ns=134, E_crc_hw_ns=25.
-2. MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md: cold build 112.72 s, join total 68.60 ms, query 9.50 ms, slice 104.40 us, scan 2.40 ms.
-3. PERFORMANCE_WASTE_ANALYSIS.md: 48 MB scan, 8.4 GB/s read bandwidth, 5.7 ms floor.
+2. docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md: cold build 112.72 s, join total 68.60 ms, query 9.50 ms, slice 104.40 us, scan 2.40 ms.
+3. docs/reports/PERFORMANCE_WASTE_ANALYSIS.md: 48 MB scan, 8.4 GB/s read bandwidth, 5.7 ms floor.
 4. results/KDB_TIMESERIES_RESULTS.json: Kdb+ 10.00 us in-process, 153.3 us client.
 5. sheaf-db/crates/sheaf-storage/src/lsp/delta_wal.rs: DeltaWal implementation, 5.50 us measured.
 6. sheaf-db/crates/sheaf-storage/src/lsp/dense_ts.rs: DenseTimeSeries implementation, 8.10 us measured.
 7. Hennessy and Patterson, Computer Architecture: A Quantitative Approach, 6th edition: memory bandwidth and cache hierarchy.
 8. Lemire, Langdale, and others, Parsing integers quickly: the SIMD approach: SWAR parsing technique.
-9. io_uring documentation: kernel bypass for durable writes.<|end|><|start|>write to=assistant<|channel|>analysis<|message|>Created file successfully: THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
+9. io_uring documentation: kernel bypass for durable writes.<|end|><|start|>write to=assistant<|channel|>analysis<|message|>Created file successfully: docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
