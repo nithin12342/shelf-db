@@ -12,12 +12,12 @@ Topological Query Language (TQL) grammar and its Binary Cellular Sheaf Format
 
 The answer is short. 58 transformations are a gap. Each row names the cause and
 the layer that blocks it. The code plan is in
-`SHELFDB_TRANSFORMATION_GAP_IMPLEMENTATION_PLAN_2026-12-06_17-01-30.md`.
+`docs/design/SHELFDB_TRANSFORMATION_GAP_IMPLEMENTATION_PLAN_2026-12-06_17-01-30.md`.
 
 A gap means no combination of existing productions computes the result. A
 rewrite that the active parser rejects does not count as a substitute.
 
-Correction. `SHELFDB_ARCHITECTURE_CORRECTIONS_2026-12-06_17-53-56.md` corrects
+Correction. `docs/reports/SHELFDB_ARCHITECTURE_CORRECTIONS_2026-12-06_17-53-56.md` corrects
 seven claims. The rows G12, G16, G19, G22, G50, and G57 in Table 2 carry the
 corrected cause text. No count in Table 3 changes.
 
@@ -162,6 +162,6 @@ Executor operator.
 ## 6. References
 
 - `database_operations_master_reference.md` (source).
-- `SHELFDB_TRANSFORMATION_SUPPORT_2026-12-06_17-01-30.md` (the 31 supported).
-- `SHELFDB_TRANSFORMATION_GAP_IMPLEMENTATION_PLAN_2026-12-06_17-01-30.md` (the code plan).
-- `TQL_VIEWPOINT_VS_GENUINE_LACK_2026-12-06_16-02-51.md` (prior mechanism list).
+- `docs/reports/SHELFDB_TRANSFORMATION_SUPPORT_2026-12-06_17-01-30.md` (the 31 supported).
+- `docs/design/SHELFDB_TRANSFORMATION_GAP_IMPLEMENTATION_PLAN_2026-12-06_17-01-30.md` (the code plan).
+- `docs/design/TQL_VIEWPOINT_VS_GENUINE_LACK_2026-12-06_16-02-51.md` (prior mechanism list).
