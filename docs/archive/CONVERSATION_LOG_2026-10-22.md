@@ -1,4 +1,4 @@
-# CONVERSATION_LOG_2026-10-22.md - session record: the seven-database area comparison, the code changes, and the performance waste plan
+# docs/archive/CONVERSATION_LOG_2026-10-22.md - session record: the seven-database area comparison, the code changes, and the performance waste plan
 
 **Session timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
 **Session date:** 2026-10-22.
@@ -7,35 +7,35 @@
 
 | # | Event | Evidence | Outcome |
 |---|---|---|---|
-| 1 | The seven-database area comparison was written | `SEVEN_DATABASE_AREA_COMPARISON.md` | Every current value read from a committed result file, every projected value from a measured floor |
+| 1 | The seven-database area comparison was written | `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | Every current value read from a committed result file, every projected value from a measured floor |
 | 2 | A 2.2x run spread was found in the shelf's own IMDb numbers | `results/imdb_shelf_runs.json` | Four committed runs archived: Q1 159.4 to 349.6 ms, Q2 10,804.2 to 21,493.8 ms, Q3 1,472.1 to 2,539.3 ms |
 | 3 | The ScyllaDB (CQL) load was corrected | `results/imdb_scylla.json` insert_ms 97,443.5 | 24.80 s was wrong. The CQL row on total time moved from 0.49x slower to 1.90x faster, and the headline from 7 of 8 losses to 6 of 8 |
-| 4 | The DuckDB setup gap was corrected | `ARCHITECTURE_GAINS.md` section 3.2 | 181x was a speedup ratio, not a gap. The gap is 282x |
+| 4 | The DuckDB setup gap was corrected | `docs/design/ARCHITECTURE_GAINS.md` section 3.2 | 181x was a speedup ratio, not a gap. The gap is 282x |
 | 5 | The PostgreSQL insert margin was corrected | `results/pg.json` and `results/wal_insert.json` | 15,159x was wrong. It is 15.16x, because both values are in microseconds |
 | 6 | The tool baselines were given a source | `tools/q1_decompose.rs`, `q2_decompose.rs`, `q2_projection.rs` | Every printed baseline now names its result file and its run key, so the numbers cannot drift again |
-| 7 | `VON_NEUMANN_LIMITS.md` was split | Two files, 392 and 404 lines | The file was 774 lines, over the 500-line SPEC-022 gate |
+| 7 | `docs/design/VON_NEUMANN_LIMITS.md` was split | Two files, 392 and 404 lines | The file was 774 lines, over the 500-line SPEC-022 gate |
 | 8 | The bundle reader was measured for the first time | `crates/sheaf-engine/src/bin/bundle_load_bench.rs` | **The 7.14x whole-file read waste does not exist.** The reader is section-scoped and pays 14.02% of the file |
 | 9 | The section load was decomposed | the same bench | The read is 62.5% to 69.2% and the CRC32C verify is 23.7% to 32.7% of the load |
 | 10 | The IMDb Q1 kernel was compared across four variants | `crates/sheaf-engine/src/bin/q1_kernel_bench.rs` | **The 1.40x accumulator gain does not reach the IMDb path.** It measures 0.851x to 0.986x there |
 | 11 | A 4-thread sharded Q1 was measured | the same bench | 0.961x to 1.059x. No gain. The node was rejected and the bench kept as the evidence |
 | 12 | The answer fiber was measured on the real bundle | the same bench | 0.0578 to 0.0932 ms against 153.4 to 173.6 ms, a 1,646x to 3,003x gain, and the build that produces it costs 70.3 to 90.4 ms |
 | 13 | The pre-sorted Q2 selection was measured | `tools/q2_decompose.rs` PART7 | 16.1 to 17.2 ms over 15,738,257 rows, so the pre-sorted section is 160 B and the query is 0.0013 ms |
-| 14 | The code changes were stated with their gates | `CODE_CHANGES_AND_EXPECTED_GAINS.md` | Six changes, C1 to C6, with C6 rejected |
-| 15 | The performance waste was decomposed for both tables | `PERFORMANCE_WASTE_ANALYSIS.md` | 93.2% to 99.7% of the query time is not byte movement, and 96.5% to 98.5% of the build is text handling |
+| 14 | The code changes were stated with their gates | `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` | Six changes, C1 to C6, with C6 rejected |
+| 15 | The performance waste was decomposed for both tables | `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` | 93.2% to 99.7% of the query time is not byte movement, and 96.5% to 98.5% of the build is text handling |
 | 16 | The build was decomposed row by row | the same document | 72,779,864 rows at 1,549 ns per row and 56.6 MB/s, with the measured hash insert at 116 to 137 ns |
-| 17 | The fix plan was written | `PERFORMANCE_FIX_PLAN_2026-10-22.md` | Eight nodes, METHOD-059 to METHOD-066, with the order as a dependency |
+| 17 | The fix plan was written | `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` | Eight nodes, METHOD-059 to METHOD-066, with the order as a dependency |
 
 ## Corrections filed against the pushed documents
 
 | # | Claim | Where it was | The measurement that disproves it | The correction |
 |---|---|---|---|---|
-| 1 | The bundle reader reads the whole file, a 7.14x waste | `ARCHITECTURE_GAINS.md` section 3.3 | `bundle_load_bench.rs`: the Q1 sections are 14.02% of the file and the open costs 0.068 ms to 0.442 ms | The reader is section-scoped. The real cost is the CRC32C verify at 23.7% to 32.7% of the load |
-| 2 | The 4-accumulator fix takes the IMDb Q1 query from 197.8 ms to 141.3 ms | `ARCHITECTURE_GAINS.md` section 4, `SEVEN_DATABASE_AREA_COMPARISON.md` table 11 | `q1_kernel_bench.rs`: 0.851x to 0.986x on the IMDb Q1 path over 4 runs | The projection is the answer fiber at 0.058 ms to 0.093 ms |
-| 3 | The ScyllaDB (CQL) load is 24.80 s | `ADVERSARIAL_ANALYSIS.md` section 6.1 | `results/imdb_scylla.json` insert_ms 97,443.5 | 97.44 s. The CQL total-time row moves from 0.49x slower to 1.90x faster |
-| 4 | The DuckDB setup gap after the parallel build is 181x | `ARCHITECTURE_GAINS.md` section 3.2 | 28,180 ms against DuckDB's 100 ms load | 282x. The 181x was the build speedup ratio |
-| 5 | The PostgreSQL insert margin is 15,159x | `SEVEN_DATABASE_AREA_COMPARISON.md` | 104.6 µs against 6.9 µs | 15.16x. Both values are in microseconds |
-| 6 | The ScyllaDB range-slice margin is 2,741x | `SEVEN_DATABASE_AREA_COMPARISON.md` table 3 | `results/scylladb.json` range_slice_ms 56.7 to 105.5 over 10 runs | 567x to 1,055x. The 2,741x belongs to the separate 274.1 ms IMDb range slice |
-| 7 | The Q2 floor is 22.0 ms to 48.7 ms | `ADVERSARIAL_ANALYSIS.md` section 4.4 | 8 runs of `q2_decompose.rs` PART5 | 15.6 ms to 79.7 ms. The box is often loaded, and the range is the honest result |
+| 1 | The bundle reader reads the whole file, a 7.14x waste | `docs/design/ARCHITECTURE_GAINS.md` section 3.3 | `bundle_load_bench.rs`: the Q1 sections are 14.02% of the file and the open costs 0.068 ms to 0.442 ms | The reader is section-scoped. The real cost is the CRC32C verify at 23.7% to 32.7% of the load |
+| 2 | The 4-accumulator fix takes the IMDb Q1 query from 197.8 ms to 141.3 ms | `docs/design/ARCHITECTURE_GAINS.md` section 4, `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` table 11 | `q1_kernel_bench.rs`: 0.851x to 0.986x on the IMDb Q1 path over 4 runs | The projection is the answer fiber at 0.058 ms to 0.093 ms |
+| 3 | The ScyllaDB (CQL) load is 24.80 s | `docs/design/ADVERSARIAL_ANALYSIS.md` section 6.1 | `results/imdb_scylla.json` insert_ms 97,443.5 | 97.44 s. The CQL total-time row moves from 0.49x slower to 1.90x faster |
+| 4 | The DuckDB setup gap after the parallel build is 181x | `docs/design/ARCHITECTURE_GAINS.md` section 3.2 | 28,180 ms against DuckDB's 100 ms load | 282x. The 181x was the build speedup ratio |
+| 5 | The PostgreSQL insert margin is 15,159x | `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | 104.6 µs against 6.9 µs | 15.16x. Both values are in microseconds |
+| 6 | The ScyllaDB range-slice margin is 2,741x | `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` table 3 | `results/scylladb.json` range_slice_ms 56.7 to 105.5 over 10 runs | 567x to 1,055x. The 2,741x belongs to the separate 274.1 ms IMDb range slice |
+| 7 | The Q2 floor is 22.0 ms to 48.7 ms | `docs/design/ADVERSARIAL_ANALYSIS.md` section 4.4 | 8 runs of `q2_decompose.rs` PART5 | 15.6 ms to 79.7 ms. The box is often loaded, and the range is the honest result |
 | 8 | The DuckDB setup of 0.1 s is a parse of the IMDb data | `results/imdb_job.json` | The NVMe floor for 6,383.8 MB is 1,995 ms at the measured 3.20 GB/s. 72,779,864 rows in 0.1 s is 16 cycles per row on 4 cores | Unexplained, not disproved. The repository holds no script for it. METHOD-065 produces the script |
 
 ## Measured results this session
