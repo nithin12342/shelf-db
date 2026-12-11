@@ -71,7 +71,7 @@ This plan prepares the trilateral benchmark execution after the user gives permi
 
 ## 3. Time Constraint and Container Limits
 
-The deterministic floor is 1.334 hours from `DETERMINISTIC_TIMING_ANALYSIS_2026-11-29_19-51-30.md`. Under a one-hour limit, the agent will complete Node A and Node B first, then run Node C and Node D. The agent will not start Transaction Processing Council Benchmark H Scale Factor 1 (TPC-H SF1) or Yahoo! Cloud Serving Benchmark (YCSB) inside the one-hour window. Each database container will run one pair at a time with 1 central processing unit (CPU) and 2 gigabytes of memory.
+The deterministic floor is 1.334 hours from `docs/reports/DETERMINISTIC_TIMING_ANALYSIS_2026-11-29_19-51-30.md`. Under a one-hour limit, the agent will complete Node A and Node B first, then run Node C and Node D. The agent will not start Transaction Processing Council Benchmark H Scale Factor 1 (TPC-H SF1) or Yahoo! Cloud Serving Benchmark (YCSB) inside the one-hour window. Each database container will run one pair at a time with 1 central processing unit (CPU) and 2 gigabytes of memory.
 
 ## 4. Required Output Table Format (ASD-STE100)
 
