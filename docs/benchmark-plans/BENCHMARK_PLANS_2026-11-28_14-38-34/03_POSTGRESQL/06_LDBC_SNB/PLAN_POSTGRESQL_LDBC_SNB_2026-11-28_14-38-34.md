@@ -25,7 +25,7 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 |---|---|
 | Original benchmark link | `https://github.com/ldbc/ldbc_snb_interactive_v1_impls` |
 | Benchmark specification | `https://github.com/ldbc/ldbc_snb_docs` |
-| Data set document | `DATASETS.md`, row 7 |
+| Data set document | `docs/design/DATASETS.md`, row 7 |
 | Test case document | `attached_bundle_review_2026-11-28_14-19-54/docs/ldbc_snb_interactive_v1_impls-main__ldbc_snb_interactive_v1_impls-main_README.md` |
 | PostgreSQL document | `attached_bundle_review_2026-11-28_14-19-54/docs/ldbc_snb_interactive_v1_impls-main__ldbc_snb_interactive_v1_impls-main_postgres_README.md` |
 | Small data document | `attached_bundle_review_2026-11-28_14-19-54/docs/ldbc_snb_interactive_v1_impls-main__ldbc_snb_interactive_v1_impls-main_test-data.md` |
@@ -100,7 +100,7 @@ Table 5 answers this question: which commands run. Rows are steps. Columns are t
 | Run the original validation mode | `driver/validate.sh` | LDBC SNB PostgreSQL README |
 | Run the original benchmark mode | `driver/benchmark.sh` | LDBC SNB PostgreSQL README |
 | Restore before a repeat run | `scripts/restore-database.sh` | LDBC SNB PostgreSQL README |
-| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_ldbc sql "<supplied SQL>"` | `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
+| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_ldbc sql "<supplied SQL>"` | `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
 | ShelfDB graph case | No LDBC implementation exists in ShelfDB. Record `unsupported` with this cause. | This plan |
 
 ## 8. Evidence files
