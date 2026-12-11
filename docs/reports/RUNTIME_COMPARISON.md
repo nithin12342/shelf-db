@@ -137,6 +137,6 @@ Two other corrections from the same session:
   On the IMDb Q1 path the same change measures 0.851x to 0.986x, and a 4-thread sharded map
   measures 0.961x to 1.059x. The wall on that path is latency on random probes.
 
-**The plan of record is `PERFORMANCE_FIX_PLAN_2026-10-22.md`.** The waste ledger is
-`PERFORMANCE_WASTE_ANALYSIS.md`. The area-by-area comparison is
-`SEVEN_DATABASE_AREA_COMPARISON.md`.
+**The plan of record is `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`.** The waste ledger is
+`docs/reports/PERFORMANCE_WASTE_ANALYSIS.md`. The area-by-area comparison is
+`docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md`.
