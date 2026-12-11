@@ -20,7 +20,7 @@ Table 1 answers this question: which source defines the benchmark and the data. 
 |---|---|---|
 | YCSB tool | `https://github.com/brianfrankcooper/YCSB` | Original tool link for the ScyllaDB KV row |
 | memtier tool | `https://github.com/redis/memtier_benchmark` | Tool link for KV load generation |
-| Benchmark sources | Local file `BENCHMARK_SOURCES.md` | Maps the wide-column row to YCSB |
+| Benchmark sources | Local file `docs/reports/BENCHMARK_SOURCES.md` | Maps the wide-column row to YCSB |
 | ScyllaDB bench source | Local file `sheaf-db/tests/e2e/realtime_bench/scylla_bench.py` | Exact CQL and lookup loop |
 
 ## 3. Data set and subset
@@ -42,12 +42,12 @@ Table 3 answers this question: where the exact case lives. Rows are documents. C
 
 | Document path | Section | Specific case |
 |---|---|---|
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 7, Table 4 | Key-value point lookup, median and 99th percentile, 5,000 lookups for ScyllaDB |
-| `RUNTIME_COMPARISON.md` | Section 3 and section 4 | ScyllaDB point lookup median and ShelfDB in-process point lookup |
-| `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md` | Table 1, ScyllaDB row | Point key lookup with 5,000 keys |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 13, Table 10 | ShelfDB point lookup not run |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 7, Table 4 | Key-value point lookup, median and 99th percentile, 5,000 lookups for ScyllaDB |
+| `docs/reports/RUNTIME_COMPARISON.md` | Section 3 and section 4 | ScyllaDB point lookup median and ShelfDB in-process point lookup |
+| `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md` | Table 1, ScyllaDB row | Point key lookup with 5,000 keys |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 13, Table 10 | ShelfDB point lookup not run |
 
-Recorded values differ by run. `TQL_APPLICATION_COMPARISON_2026-10-26.md` gives 15,912.5 microseconds median and 17,581.9 microseconds at the 99th percentile for ScyllaDB 3.0.8. `RUNTIME_COMPARISON.md` gives 11,625.1 microseconds for the median row and 10.5 nanoseconds for the ShelfDB in-process path. Name the source with every value.
+Recorded values differ by run. `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` gives 15,912.5 microseconds median and 17,581.9 microseconds at the 99th percentile for ScyllaDB 3.0.8. `docs/reports/RUNTIME_COMPARISON.md` gives 11,625.1 microseconds for the median row and 10.5 nanoseconds for the ShelfDB in-process path. Name the source with every value.
 
 ## 5. Exact query text
 
@@ -79,7 +79,7 @@ Table 4 answers this question: which image the run uses. Rows are image facts. C
 |---|---|
 | Image name | `scylladb/scylla:latest` |
 | Pull command | `docker pull scylladb/scylla:latest` |
-| Historical image versions | 3.0.8 in `TQL_APPLICATION_COMPARISON_2026-10-26.md`, 6.2 in other result documents |
+| Historical image versions | 3.0.8 in `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, 6.2 in other result documents |
 | Historical start form | `scylladb/scylla --smp 2 --memory 4G` with a data volume |
 | Native Windows build | None recorded. Use Docker. |
 
@@ -128,7 +128,7 @@ The related binary measures a range slice. Do not use it as a point lookup.
 cargo run --release --bin range_slice_bench
 ```
 
-The 10.5 nanosecond ShelfDB value in `RUNTIME_COMPARISON.md` is an in-process measurement. It is not the output of a command in this pair. Do not present it as a new run.
+The 10.5 nanosecond ShelfDB value in `docs/reports/RUNTIME_COMPARISON.md` is an in-process measurement. It is not the output of a command in this pair. Do not present it as a new run.
 
 ## 10. Evidence files
 
@@ -140,7 +140,7 @@ Table 6 answers this question: which files hold the recorded evidence. Rows are 
 | `sheaf-db/tests/e2e/realtime_bench/results/redis.json` | KV lookup context for the other engine |
 | `sheaf-db/tests/e2e/realtime_bench/results/shelf_bins_20261026.json` | ShelfDB binaries and optimizer output |
 | `sheaf-db/tests/e2e/realtime_bench/results/RUN_SUMMARY_20261026_1144.json` | Runner coverage and skip record |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 4 and Table 10 values |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Table 4 and Table 10 values |
 
 Table 7 answers this question: which files the new run writes. Rows are file names. Columns are the file name and the content. All files sit under `EVIDENCE_2026-11-28_14-38-34/`.
 
