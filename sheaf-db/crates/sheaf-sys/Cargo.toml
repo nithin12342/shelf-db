@@ -1,0 +1,14 @@
+# Timestamp: 2026-12-11_17-00-40, local time 17:00:40 +05:30 (Asia/Kolkata).
+# Remote: origin https://github.com/nithin12342/shelf-db.git
+# Branch: combined-stack-feature-improvement
+# Base commit: e7d7915914fabaded4238696437cf34f020d8991
+# Working HEAD at write time: ea1148c99581582512ff7ecfa194dac799d972e2
+[package]
+name = "sheaf-sys"
+version = "0.1.0"
+edition = "2021"
+links = "sheaf_native"
+build = "build.rs"
+description = "Rust FFI bindings for the SheafDB systems ABI tier"
+
+[dependencies]
