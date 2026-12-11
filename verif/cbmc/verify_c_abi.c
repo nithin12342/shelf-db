@@ -11,6 +11,10 @@
 #include <stddef.h>
 #include "sheaf_abi.h"
 
+uint64_t nondet_uint64(void);
+uint32_t nondet_uint32(void);
+size_t nondet_size_t(void);
+
 extern void *sheaf_slab_map(size_t bytes);
 
 void harness_cell_descriptor(void) {
