@@ -23,7 +23,7 @@ Table 1 answers this question: which sources define the benchmark and the data. 
 | MariaDB ColumnStore note | `attached_bundle_review_2026-11-28_14-19-54/docs/ClickBench-main__ClickBench-main_mariadb-columnstore_README.md` | Recorded load failure |
 | MariaDB and DuckDB note | `attached_bundle_review_2026-11-28_14-19-54/docs/ClickBench-main__ClickBench-main_mariadb-duckdb_README.md` | Experimental storage engine |
 | JSONBench MariaDB note | `attached_bundle_review_2026-11-28_14-19-54/docs/ClickBench-main__ClickBench-main_json_mariadb_README.md` | JSON workload configuration |
-| Execution plan | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | 100,000-row ClickBench slice |
+| Execution plan | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | 100,000-row ClickBench slice |
 
 The full ClickBench data set is `hits.csv.gz` at `https://datasets.clickhouse.com/hits_compatible/hits.csv.gz`. It holds 99,997,497 rows in one flat table. Use a 100,000-row slice for this laptop. Download and decompress the slice before the load. Record the slice digest in the manifest. Do not compare a 100,000-row time with a published 99,997,497-row time.
 
@@ -40,7 +40,7 @@ Table 2 answers this question: which documents name the ClickBench cases. Rows a
 | `attached_bundle_review_2026-11-28_14-19-54/docs/ClickBench-main__ClickBench-main_README.md` | Caching | One cold run and two hot runs per query |
 | `attached_bundle_review_2026-11-28_14-19-54/docs/ClickBench-main__ClickBench-main_mariadb-columnstore_README.md` | Full text | `LOAD DATA LOCAL INFILE` failure |
 | `attached_bundle_review_2026-11-28_14-19-54/docs/ClickBench-main__ClickBench-main_mariadb-duckdb_README.md` | Full text | Plug-in version and checksum note |
-| `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | Section 4, item 10 | 100,000-row slice |
+| `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` | Section 4, item 10 | 100,000-row slice |
 
 The specific cases are query 1 (Q1) to query 43 (Q43) in `queries.sql`. Table 3 answers this question: which query groups the benchmark names. Rows are groups. Columns are the group, the identifier, and the statement from the source.
 
