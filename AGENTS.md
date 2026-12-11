@@ -94,7 +94,7 @@ The global rules at `~/.config/opencode/AGENTS.md` also apply. This file holds t
 
 ## 3. Project rules
 
-1. Push with normal `git push` to the connected remote `origin`. The user retired the `push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
+1. Push with normal `git push` to the connected remote `origin`. The user retired the `scripts/maintenance/push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
 2. Make one separate commit for every file creation and for every file modification. Do not combine several files into one commit. This is the granular commit rule. When one file holds changes for several features, make one commit for each feature change in that file. Name the feature and the file in the commit message. One revert must undo one feature change.
 3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.
 4. Follow the Intention Engineering methodology in the global rules file. Load the `intention-engineering` skill first when that skill is available in the session.
@@ -172,34 +172,34 @@ number in every one of them names a committed result file, or a derivation shown
 | Document | What it answers |
 |---|---|
 | `FEATURE_DOCUMENT_CHRONOLOGY/chronology.json` | Ordered agent reading index, canonical sources, and excluded sections. |
-| `SheafDB_Next_Gen_Technical_Specification.md` | Restored database requirements. Neural-network sections are excluded. |
-| `Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md` | Mainly a neural-system proposal. Database storage and shared mathematics are background only. |
-| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Restored database schema and query guidance. Training sections are excluded. |
-| `ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md` | Database architecture decisions and historical context. |
-| `PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
-| `PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
-| `CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
-| `SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
-| `RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
-| `ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
-| `ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
-| `SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
-| `VON_NEUMANN_LIMITS.md` and `VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
-| `PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
-| `FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
-| `CONVERSATION_LOG_2026-10-21.md` and `CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
-| `CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
-| `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
-| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
-| `TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
-| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
-| `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
-| `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
-| `MISSING_FEATURE_IMPLEMENTATION_PLAN_2026-11-15.md` | The 17-node plan for the open audit gaps, with the test gate for each node. |
+| `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` | Restored database requirements. Neural-network sections are excluded. |
+| `docs/bundles/Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md` | Mainly a neural-system proposal. Database storage and shared mathematics are background only. |
+| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Restored database schema and query guidance. Training sections are excluded. |
+| `docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md` | Database architecture decisions and historical context. |
+| `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
+| `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
+| `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
+| `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
+| `docs/reports/RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
+| `docs/design/ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
+| `docs/design/ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
+| `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
+| `docs/design/VON_NEUMANN_LIMITS.md` and `docs/design/VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
+| `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
+| `docs/design/FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
+| `docs/archive/CONVERSATION_LOG_2026-10-21.md` and `docs/archive/CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
+| `docs/reports/CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
+| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
+| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
+| `docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
+| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
+| `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
+| `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
+| `docs/design/MISSING_FEATURE_IMPLEMENTATION_PLAN_2026-11-15.md` | The 17-node plan for the open audit gaps, with the test gate for each node. |
 | `results/CONSOLIDATED_FEATURE_INVENTORY_2026-11-22.md` | The derived feature count: 48 in scope, 30 implemented, 11 partial, 7 absent. |
-| `IMPLEMENTATION_PLAN_MISSING_FEATURES_2026-11-22_09-02-56.md` | The 16-node plan that closes the 18 open features from the inventory. |
-| `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` | The on-laptop run plan: compile, load a data set, run SQL, convert to TQL, optimize, and measure. |
+| `docs/design/IMPLEMENTATION_PLAN_MISSING_FEATURES_2026-11-22_09-02-56.md` | The 16-node plan that closes the 18 open features from the inventory. |
+| `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` | The on-laptop run plan: compile, load a data set, run SQL, convert to TQL, optimize, and measure. |
 
 **Two rules that came out of the sessions.**
 
@@ -208,3 +208,31 @@ number in every one of them names a committed result file, or a derivation shown
 2. A claim about a production code path comes from a measurement of that path. The 7.14x
    whole-file read waste was measured in an analysis tool, and the production reader was
    already section-scoped.
+
+<!-- gortex:communities:start -->
+## Community Skills
+
+| Area | Description | Explore |
+|------|-------------|---------|
+| Crates Clone | 413 symbols | `analyze(operation:"communities", id:"community-32")` |
+| Crates Len Aggregate | 387 symbols | `analyze(operation:"communities", id:"community-15")` |
+| Crates Sheaf Native Kernelerror | 282 symbols | `analyze(operation:"communities", id:"community-95")` |
+| Sheaf Codec Src 24 Dirs | 282 symbols | `analyze(operation:"communities", id:"community-46")` |
+| Crates Push | 233 symbols | `analyze(operation:"communities", id:"community-156")` |
+| Crates Sheaf Codec | 180 symbols | `analyze(operation:"communities", id:"community-33")` |
+| Crates Collect | 172 symbols | `analyze(operation:"communities", id:"community-48")` |
+| Crates Main Adversarial | 167 symbols | `analyze(operation:"communities", id:"community-41")` |
+| E2e Realtime Bench 3 Dirs | 118 symbols | `analyze(operation:"communities", id:"community-239")` |
+| Crates Tok | 117 symbols | `analyze(operation:"communities", id:"community-136")` |
+| Crates Value | 116 symbols | `analyze(operation:"communities", id:"community-13")` |
+| Crates Len Bottleneck Probe | 99 symbols | `analyze(operation:"communities", id:"community-159")` |
+| Crates Main Hodge Bench | 99 symbols | `analyze(operation:"communities", id:"community-47")` |
+| Crates Expr | 98 symbols | `analyze(operation:"communities", id:"community-12")` |
+| Sheaf Vcs Src Add Edge | 93 symbols | `analyze(operation:"communities", id:"community-186")` |
+| Crates Insert | 92 symbols | `analyze(operation:"communities", id:"community-147")` |
+| Crates Token | 87 symbols | `analyze(operation:"communities", id:"community-23")` |
+| Sheaf Storage Src Len | 87 symbols | `analyze(operation:"communities", id:"community-175")` |
+| Crates New | 80 symbols | `analyze(operation:"communities", id:"community-18")` |
+| Src Bin 6 Dirs | 80 symbols | `analyze(operation:"communities", id:"community-117")` |
+
+<!-- gortex:communities:end -->
