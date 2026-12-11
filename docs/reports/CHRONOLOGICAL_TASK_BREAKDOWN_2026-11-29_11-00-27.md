@@ -7,9 +7,9 @@ Top commit at writing: `7863fff4b9e442767abf21b3a97c19ab06ee6adc`.
 
 ## 1. Selected run
 
-The selected benchmark is `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`. The exact internal execution timestamp is 2026-10-28 17:54:46 IST to 2026-10-28 17:55:13 IST. Total elapsed duration is 26.72 seconds. IST means Indian Standard Time, UTC+05:30.
+The selected benchmark is `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`. The exact internal execution timestamp is 2026-10-28 17:54:46 IST to 2026-10-28 17:55:13 IST. Total elapsed duration is 26.72 seconds. IST means Indian Standard Time, UTC+05:30.
 
-This run uses the perfected build. Its title names the pre-folded topological fiber bundle. Its method names the 4-accumulator fused scan. The earlier unoptimized build is `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md`. That report records five deficit workloads, a raw join of 2,500.00 ms, and an un-fused scan of 7.60 ms. The selected run replaces those numbers with a fiber join of 8.70 ms and a fused scan of 3.80 ms.
+This run uses the perfected build. Its title names the pre-folded topological fiber bundle. Its method names the 4-accumulator fused scan. The earlier unoptimized build is `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md`. That report records five deficit workloads, a raw join of 2,500.00 ms, and an un-fused scan of 7.60 ms. The selected run replaces those numbers with a fiber join of 8.70 ms and a fused scan of 3.80 ms.
 
 ShelfDB achieved near-top performance in this run. It wins 45 of 50 high-variance cases. It wins all 44 matching-query cases. It wins four of the five problem workloads. It concedes only cold full ingestion.
 
@@ -18,13 +18,13 @@ ShelfDB achieved near-top performance in this run. It wins 45 of 50 high-varianc
 I excluded `ARCHIVED_NEURAL_NETWORK_DOCUMENTATION` before every recursive scan. I sorted documents by their internal timestamps, not by filesystem times.
 
 1. 2026-10-13 21:01:34 IST. `sheaf-db/tests/e2e/realtime_bench/results/RUN_LOG.md`. Final full evaluation.
-2. 2026-10-23 17:35:00 IST. `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`. Seven-engine live matrix.
-3. 2026-10-26. `TQL_APPLICATION_COMPARISON_2026-10-26.md`. Live application comparison.
-4. 2026-10-27, re-run 2026-10-28 16:54:30 IST. `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md`. Earlier unoptimized build.
-5. 2026-10-28 17:54:46 IST. `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`. Perfected build. Selected.
-6. 2026-10-28 19:16:51 IST. `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md`. Later single-workload streaming run. It has no task set, so I did not select it.
+2. 2026-10-23 17:35:00 IST. `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`. Seven-engine live matrix.
+3. 2026-10-26. `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`. Live application comparison.
+4. 2026-10-27, re-run 2026-10-28 16:54:30 IST. `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md`. Earlier unoptimized build.
+5. 2026-10-28 17:54:46 IST. `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md`. Perfected build. Selected.
+6. 2026-10-28 19:16:51 IST. `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md`. Later single-workload streaming run. It has no task set, so I did not select it.
 7. 2026-10-29 11:29:44 IST. `results/MANUAL_CLI_EXECUTION_20261027.json`. Raw evidence with a conflicting timestamp and lower values.
-8. 2026-10-29. `TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md`. Inventory, not a run.
+8. 2026-10-29. `docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md`. Inventory, not a run.
 9. 2026-11-28 to 2026-11-29. `sheaf-db/results/benchmark_cycle_*`. Multi-stack runs that I conducted.
 
 ## 3. Task 1: durable single-row write and reference sync commit
