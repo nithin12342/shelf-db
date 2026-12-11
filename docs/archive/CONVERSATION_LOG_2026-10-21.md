@@ -1,4 +1,4 @@
-# CONVERSATION_LOG_2026-10-21.md — session record: comparison repair, NoSQL challenger, fiber-bundle cache
+# docs/archive/CONVERSATION_LOG_2026-10-21.md — session record: comparison repair, NoSQL challenger, fiber-bundle cache
 
 | # | Event | Evidence | Outcome |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 | 9 | Cross-dataset comparison error found | MongoDB 29.7 ms was the synthetic corpus; IMDb is 183,618.6 ms | table corrected; rule: every row names its dataset |
 | 10 | B2 (IMDb sectioned bundle) built | `shared/imdb_fiber.rs` + `imdb_fiber_bench.rs` | 178.96 s build → 51.1 s once; Q1 240 ms, Q2 ~10 s, Q3 ~1.2 s; exact |
 | 11 | B1 (TPCH bench wired to the cached bundle) | `fiber_join_bench.rs` cached path | 4,200 ms pre-fold → 24.8–54.5 ms (77–169x), totals exact |
-| 12 | B13 gate policy + N8 model row | headers in both fiber benches; `COMPLEXITY_ANALYSIS.md` | build/query always separate; compile-time axis 109.3 s recorded; A9 closed |
+| 12 | B13 gate policy + N8 model row | headers in both fiber benches; `docs/design/COMPLEXITY_ANALYSIS.md` | build/query always separate; compile-time axis 109.3 s recorded; A9 closed |
 
 ## Adversarial findings (all found by gates, all recorded)
 
