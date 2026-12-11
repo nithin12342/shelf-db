@@ -24,7 +24,7 @@ Table 1 answers this question: what identifies this pair? Rows are attributes. C
 | Attribute | Recorded value | Source |
 |---|---|---|
 | Pair | DuckDB versus ShelfDB | This plan |
-| Benchmark family | BenchBase with TPC-C | `DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md`, section 4, item 2 |
+| Benchmark family | BenchBase with TPC-C | `docs/reports/DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md`, section 4, item 2 |
 | Original link | `https://github.com/cmu-db/benchbase` | Master index, Table 3 |
 | Workload name | `tpcc` | Extracted BenchBase README, line 40 |
 | Database profiles | `postgres`, `mysql`, `mariadb`, `sqlite`, `cockroachdb`, `phoenix`, `spanner` | Extracted BenchBase README, line 90 |
@@ -49,8 +49,8 @@ Table 3 answers this question: which recorded cases does this pair cover? Rows a
 
 | Document path | Specific case | Recorded detail |
 |---|---|---|
-| `BENCHMARK_SOURCES.md`, row 1 | TPC-C link | `https://www.tpc.org/tpcc/` |
-| `DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md`, section 4, item 2 | BenchBase TPC-C | Java and Maven workload |
+| `docs/reports/BENCHMARK_SOURCES.md`, row 1 | TPC-C link | `https://www.tpc.org/tpcc/` |
+| `docs/reports/DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md`, section 4, item 2 | BenchBase TPC-C | Java and Maven workload |
 | `attached_bundle_review_2026-11-28_14-19-54/docs/benchbase-main__benchbase-main_README.md`, lines 61 to 80 | `tpcc` benchmark | Named workload in the framework list |
 | Same README, line 40 | TPC-C execution command | Create, load, and execute flags |
 | Master index, Table 3 | BenchBase source link | `https://github.com/cmu-db/benchbase` |
