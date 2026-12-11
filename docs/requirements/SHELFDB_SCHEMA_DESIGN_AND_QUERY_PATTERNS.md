@@ -1,4 +1,4 @@
-# SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md: Complete Schema Design and Query Guide
+# docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md: Complete Schema Design and Query Guide
 
 ## 1. Concept Definitions
 
