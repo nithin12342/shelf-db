@@ -162,7 +162,7 @@ Rows are phases. Columns are the phase, the nodes, the exit gate, and the host s
 
 ## 6. Node specification
 
-Every node below carries the node schema from the Intention Engineering method. The machine-readable copy is in `EXOKERNEL_CONVEYOR_FABRIC_NODES_2026-12-01_21-05-48.yaml`.
+Every node below carries the node schema from the Intention Engineering method. The machine-readable copy is in `docs/design/EXOKERNEL_CONVEYOR_FABRIC_NODES_2026-12-01_21-05-48.yaml`.
 
 Common rules for every node:
 
