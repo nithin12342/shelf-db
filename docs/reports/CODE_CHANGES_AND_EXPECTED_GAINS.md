@@ -1,7 +1,7 @@
 # The code changes, the build they need, and the gains they produce
 
 **Report timestamp:** 2026-10-22 12:40:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:10:00 UTC.
-**Companion documents:** `SEVEN_DATABASE_AREA_COMPARISON.md` (the opponent comparison), `ARCHITECTURE_GAINS.md` (the improvement candidates), `ADVERSARIAL_ANALYSIS.md` (the three attacks), `VON_NEUMANN_LIMITS.md` (the physical limits).
+**Companion documents:** `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` (the opponent comparison), `docs/design/ARCHITECTURE_GAINS.md` (the improvement candidates), `docs/design/ADVERSARIAL_ANALYSIS.md` (the three attacks), `docs/design/VON_NEUMANN_LIMITS.md` (the physical limits).
 
 **Rule for this document.** Every current value comes from a named file and a named run. Every expected gain is either a measurement of the change on this host, or a model with its basis stated. Two claims in the earlier documents are wrong, and section 2 gives the measurements that disprove them.
 
@@ -28,7 +28,7 @@ Rows = the code change. Columns = the file, the size of the change, the measured
 
 ### 2.1 The bundle reader does not read the whole file
 
-`ARCHITECTURE_GAINS.md` section 3.3 claims that the bundle reader reads all 1,439,107,807 bytes for a 201,692,415-byte need, a 7.14x waste. **That claim is wrong.** The claim came from a measurement of the analysis tool's own `std::fs::read`, not of the production reader.
+`docs/design/ARCHITECTURE_GAINS.md` section 3.3 claims that the bundle reader reads all 1,439,107,807 bytes for a 201,692,415-byte need, a 7.14x waste. **That claim is wrong.** The claim came from a measurement of the analysis tool's own `std::fs::read`, not of the production reader.
 
 The production reader is section-scoped. `BundleReader::open` in `crates/sheaf-engine/src/bin/shared/imdb_fiber.rs` reads the header and the index only, and `BundleReader::section` seeks to the section offset and reads that section's bytes.
 
@@ -53,7 +53,7 @@ The new bench `crates/sheaf-engine/src/bin/bundle_load_bench.rs` measures the re
 
 ### 2.2 The 4-accumulator fix does not transfer to the IMDb Q1 path
 
-`ARCHITECTURE_GAINS.md` section 3.5 and `SEVEN_DATABASE_AREA_COMPARISON.md` project the IMDb Q1 query from 197.8 ms to 141.3 ms by applying the measured 1.40x accumulator gain. **That projection is wrong.**
+`docs/design/ARCHITECTURE_GAINS.md` section 3.5 and `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` project the IMDb Q1 query from 197.8 ms to 141.3 ms by applying the measured 1.40x accumulator gain. **That projection is wrong.**
 
 The 1.40x was measured on `mt_scan.rs`, a tight streaming loop. The IMDb Q1 path is a random-probe loop over a HashMap, and the accumulator chain is not the bottleneck there.
 
@@ -297,7 +297,7 @@ The new bench `crates/sheaf-engine/src/bin/q1_kernel_bench.rs` measures four var
 | The build stages and the source file sizes | `imdb_fiber_bench` stdout, forced rebuild 2026-10-22 |
 | The shelf IMDb numbers | `results/imdb_shelf_runs.json` and `results/imdb_shelf_matrixwindow.json` |
 | DuckDB's IMDb numbers | `results/imdb_job.json` |
-| The memory controller saturation and the Amdahl fit | `VON_NEUMANN_LIMITS.md` sections 2.5 and 3.1 |
+| The memory controller saturation and the Amdahl fit | `docs/design/VON_NEUMANN_LIMITS.md` sections 2.5 and 3.1 |
 | The TPC-H scan and fiber join | `results/mt_scan.json` and `results/fiber.json` |
 
 **Report generated:** 2026-10-22 12:40:00 local (Asia/Kolkata), 2026-10-22 07:10:00 UTC.
@@ -308,7 +308,7 @@ The new bench `crates/sheaf-engine/src/bin/q1_kernel_bench.rs` measures four var
 
 **Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
 
-The plan of record is `PERFORMANCE_FIX_PLAN_2026-10-22.md`. It supersedes the change list in this document, and it carries the same gains with the node numbers that the skeleton uses.
+The plan of record is `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`. It supersedes the change list in this document, and it carries the same gains with the node numbers that the skeleton uses.
 
 | This document | The plan node | Note |
 |---|---|---|
