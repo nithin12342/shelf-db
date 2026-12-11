@@ -16,12 +16,12 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 | Item | Value | Source document |
 |---|---|---|
 | Original benchmark link | `https://github.com/redis/memtier_benchmark` | `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/MASTER_INDEX_2026-11-28_14-38-34.md` Table 3 |
-| Valkey benchmark order | Order 6, point lookup with memtier | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 row 6 |
-| Data set and subset | Generated keys and values, 100,000 keys | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` section 4 item 9 |
+| Valkey benchmark order | Order 6, point lookup with memtier | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 row 6 |
+| Data set and subset | Generated keys and values, 100,000 keys | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` section 4 item 9 |
 | Exact test-case document path | `attached_bundle_review_2026-11-28_14-19-54/docs/memtier_benchmark-master__memtier_benchmark-master_README.md` | Local extracted README, excluded from Git |
 | Specific test cases | SET and GET commands plus the built-in read and write ratio workload | Memtier README lines 10, 16, and 231 |
-| ShelfDB harness name | `streaming_rw_bench` | `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` section 4 |
-| Published Valkey result | None in the approved documents | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 |
+| ShelfDB harness name | `streaming_rw_bench` | `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` section 4 |
+| Published Valkey result | None in the approved documents | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 |
 
 ## 3. Exact command text from the source
 
@@ -85,7 +85,7 @@ Table 3 answers this question: which files hold the evidence for this pair. Rows
 
 | File | Claim it supports | Origin |
 |---|---|---|
-| `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | ShelfDB harness name and prior mixed-work results | Tracked |
+| `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | ShelfDB harness name and prior mixed-work results | Tracked |
 | `results/local_docker_benchmark_<run_timestamp>/environment.json` | Host, Docker version, image digest, and subset | New run |
 | `results/local_docker_benchmark_<run_timestamp>/pulls.txt` | Image pull record | New run |
 | `results/local_docker_benchmark_<run_timestamp>/container_inspect.txt` | Applied CPU and memory limits | New run |
