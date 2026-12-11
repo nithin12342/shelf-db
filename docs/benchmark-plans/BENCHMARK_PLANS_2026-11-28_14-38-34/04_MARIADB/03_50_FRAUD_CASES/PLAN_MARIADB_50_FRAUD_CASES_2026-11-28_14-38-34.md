@@ -17,12 +17,12 @@ Table 1 answers this question: which sources define the case suite and the data.
 
 | Source | Link or path | Content |
 |---|---|---|
-| Case suite record | `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | 50 case names, matched rows, and times |
-| Runner record | `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | MariaDB 11 median and mean across 50 cases |
+| Case suite record | `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | 50 case names, matched rows, and times |
+| Runner record | `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | MariaDB 11 median and mean across 50 cases |
 | Extracted bundle README | `attached_bundle_review_2026-11-28_14-19-54/README.md` | Bundle folder `ieee_fraud/` |
 | Fraud data source | `https://www.kaggle.com/c/ieee-fraud-detection/data` | IEEE-CIS fraud comma-separated value (CSV) files |
-| Data set record | `DATASETS.md` | 590,540 rows and 20,663 frauds in the extracted set |
-| Local runner | `run_cli_manual_suite.py` | Runner command and output record |
+| Data set record | `docs/design/DATASETS.md` | 590,540 rows and 20,663 frauds in the extracted set |
+| Local runner | `scripts/benchmark/run_cli_manual_suite.py` | Runner command and output record |
 
 The suite uses fraud data. The case document gives matched row counts. It does not give the row identifiers or the SQL text. Take the first 100,000 rows of each selected CSV file as the loading subset. Record the exact subset in the manifest. Do not claim that the published matched row counts apply to a subset. Compute the truth for the subset before timing MariaDB.
 
@@ -32,11 +32,11 @@ Table 2 answers this question: which documents name the 50 cases. Rows are docum
 
 | Document path | Section | Specific cases |
 |---|---|---|
-| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Section 3 | TC-01 to TC-50 (cases 1 to 50) |
+| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Section 3 | TC-01 to TC-50 (cases 1 to 50) |
 | `recursive test/CASE_NAMES_2026-11-22_15-04-04.md` | List | The same 50 case names |
-| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Section 4.1 | MariaDB 11 median 2,037.9 microseconds and mean 4,031.1 microseconds |
-| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Section 4.2 | Manual CLI re-benchmark of the 50 cases |
-| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Section 3, TC-02 | MariaDB is the best competitor at 1,875.3 microseconds |
+| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Section 4.1 | MariaDB 11 median 2,037.9 microseconds and mean 4,031.1 microseconds |
+| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Section 4.2 | Manual CLI re-benchmark of the 50 cases |
+| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Section 3, TC-02 | MariaDB is the best competitor at 1,875.3 microseconds |
 
 Table 3 answers this question: which cases the suite names. Rows are cases. Columns are the case identifier, the case name, the matched row count from the source, and the best competitor from the source. ShelfDB is not a row in this table because every case names ShelfDB as the measured system.
 
@@ -110,7 +110,7 @@ Table 4 answers this question: which image and steps the run uses. Rows are comp
 | MariaDB | Pull one image | `docker pull mariadb:13.0.2` |
 | MariaDB | Start one container | `docker run --rm --name mariadb --cpus=1 --memory=2g --pids-limit=128 -e MARIADB_ROOT_PASSWORD=<password> -v <subset>:/data:ro mariadb:13.0.2` |
 | Fraud data | Extract a subset | Take the first 100,000 rows of each selected IEEE-CIS CSV file |
-| Case definitions | Obtain the recorded definitions | Read `run_cli_manual_suite.py` and the case names in Table 3 |
+| Case definitions | Obtain the recorded definitions | Read `scripts/benchmark/run_cli_manual_suite.py` and the case names in Table 3 |
 
 The case document records MariaDB 13.0.2 for TC-02. The manual CLI document records MariaDB 11 for the whole-suite summary. Use one version for one timing row and name it in `environment.json`. Record the image digest.
 
@@ -137,7 +137,7 @@ Table 6 answers this question: which commands the run uses. Rows are steps. Colu
 |---|---|---|
 | Load data | `mysql --local-infile=1 --host=127.0.0.1 --user=root --password=<password> <load_script.sql>` | Stated row count for each loaded table |
 | MariaDB timed case | `mysql --host=127.0.0.1 --user=root --password=<password> -e "<case SQL from the recorded suite>"` | One row per case, with matched rows and time |
-| Recorded suite runner | `py run_cli_manual_suite.py` | `results/MANUAL_CLI_EXECUTION_20261027.json` |
+| Recorded suite runner | `py scripts/benchmark/run_cli_manual_suite.py` | `results/MANUAL_CLI_EXECUTION_20261027.json` |
 | ShelfDB native CLI | `sheaf_db_app.exe` from the release directory | One result per case |
 
 Do not run the whole recorded suite while a container runs. Run the MariaDB cases in one container. Run the ShelfDB cases after the container stops. Make sure that both sides use the same subset and the same truth value.
@@ -148,10 +148,10 @@ Table 7 answers this question: which files hold the evidence. Rows are files. Co
 
 | File | Claim | Command or output |
 |---|---|---|
-| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Case names, matched rows, and MariaDB row for TC-02 | Section 3 table |
-| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | MariaDB 11 summary across 50 cases | Section 4.1 table |
+| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Case names, matched rows, and MariaDB row for TC-02 | Section 3 table |
+| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | MariaDB 11 summary across 50 cases | Section 4.1 table |
 | `recursive test/CASE_NAMES_2026-11-22_15-04-04.md` | The 50 case names | List |
-| `results/MANUAL_CLI_EXECUTION_20261027.json` | Native CLI output record | `py run_cli_manual_suite.py` |
+| `results/MANUAL_CLI_EXECUTION_20261027.json` | Native CLI output record | `py scripts/benchmark/run_cli_manual_suite.py` |
 | `results/local_docker_benchmark_<timestamp>/environment.json` | Host, image digest, data subset | Written before the pull |
 | `results/local_docker_benchmark_<timestamp>/mariadb/result.csv` | One row per case, with time and matched rows | Written after three measured passes |
 | `results/local_docker_benchmark_<timestamp>/summary.md` | Remote, branch, and commit | Written after the run |
