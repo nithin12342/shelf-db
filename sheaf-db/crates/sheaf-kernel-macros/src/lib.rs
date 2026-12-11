@@ -10,6 +10,10 @@
 
 extern crate proc_macro;
 
+mod cayley;
+mod sieve;
+mod stalk;
+
 use proc_macro::TokenStream;
 use proc_macro2::Span;
 use quote::{format_ident, quote};
@@ -193,4 +197,31 @@ pub fn rule_table(attr: TokenStream, item: TokenStream) -> TokenStream {
         #visibility use #rule_module::{SheafRule, TABLE as #table_name};
     }
     .into()
+}
+
+/// Derive a 64-byte aligned wrapper and a structure-of-arrays field layout.
+///
+/// The input struct is unchanged. The generated module exposes field sizes,
+/// alignments, offsets, and SoA strides as compile-time constants.
+#[proc_macro_derive(SheafStalk)]
+pub fn sheaf_stalk(item: TokenStream) -> TokenStream {
+    stalk::expand(item)
+}
+
+/// Attach a closed-form Cayley rational coefficient module to a function.
+///
+/// `#[sheaf_morphism(dim = 2)]` emits SO(2) coefficients. Dimension three is
+/// the default. The annotated function is emitted byte for byte.
+#[proc_macro_attribute]
+pub fn sheaf_morphism(attr: TokenStream, item: TokenStream) -> TokenStream {
+    cayley::expand(attr, item)
+}
+
+/// Attach compile-time incidence mask wiring to a function.
+///
+/// `#[pullback_sieve(bits = [0, 3, 7])]` builds one u64 mask. The sieve
+/// intersects two incidence words and keeps only the wired bits.
+#[proc_macro_attribute]
+pub fn pullback_sieve(attr: TokenStream, item: TokenStream) -> TokenStream {
+    sieve::expand(attr, item)
 }
