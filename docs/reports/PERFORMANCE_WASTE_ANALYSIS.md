@@ -2,7 +2,7 @@
 
 **Analysis timestamp:** 2026-10-22 12:33:59 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:03:59 UTC.
 **Analysis date:** 2026-10-22.
-**Companion documents:** `CODE_CHANGES_AND_EXPECTED_GAINS.md` (the code changes and their measured gains), `SEVEN_DATABASE_AREA_COMPARISON.md` (the opponent comparison), `ARCHITECTURE_GAINS.md` (the improvement candidates), `ADVERSARIAL_ANALYSIS.md` (the three attacks), `VON_NEUMANN_LIMITS.md` (the physical limits), `SHELF_DATA_REPRESENTATION_REPORT.md` (the representation).
+**Companion documents:** `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` (the code changes and their measured gains), `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` (the opponent comparison), `docs/design/ARCHITECTURE_GAINS.md` (the improvement candidates), `docs/design/ADVERSARIAL_ANALYSIS.md` (the three attacks), `docs/design/VON_NEUMANN_LIMITS.md` (the physical limits), `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` (the representation).
 
 **Rule for this document.** Every number comes from a named file and a named run, or from a derivation shown in full. Where a figure is a hypothesis with a measurement task, the table says so.
 
@@ -208,7 +208,7 @@ Rows = the waste. Columns = the measured size, the share of the thing it sits in
 | The measured hash insert cost | `tests/e2e/von_neumann/tools/cpu_floor.rs` and `q2_decompose.rs` PART1 |
 | The section load split | `crates/sheaf-engine/src/bin/bundle_load_bench.rs`, the `LOAD_` lines |
 | The TPC-H fiber read of 208 B and the 13.0 read amplification | `physical_limits_probe` section J, the committed gate artifact |
-| The memory controller saturation, 75% to 95% | `VON_NEUMANN_LIMITS.md` section 2.5 |
+| The memory controller saturation, 75% to 95% | `docs/design/VON_NEUMANN_LIMITS.md` section 2.5 |
 | The opponents' setup and query times | `results/imdb_job.json` and `results/imdb_multi_engine.json` |
 | The `field` helper and `id_of` | `crates/sheaf-engine/src/bin/imdb_fiber_bench.rs`, lines 45 to 69 |
 | The build source file sizes | `D:\d2\data\imdb`, 927.5 + 28.7 + 1,065.6 + 4,362.0 MB |
@@ -221,6 +221,6 @@ Rows = the waste. Columns = the measured size, the share of the thing it sits in
 
 **Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
 
-The plan that removes the waste measured in this document is `PERFORMANCE_FIX_PLAN_2026-10-22.md`. It names eight nodes, METHOD-059 through METHOD-066, with the file, the size, the gate, the evidence each must produce, and the order. The order is a dependency: the 4-thread parse must land before the pre-aggregates, because the pre-aggregate joins add 18,349 ms to the build.
+The plan that removes the waste measured in this document is `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`. It names eight nodes, METHOD-059 through METHOD-066, with the file, the size, the gate, the evidence each must produce, and the order. The order is a dependency: the 4-thread parse must land before the pre-aggregates, because the pre-aggregate joins add 18,349 ms to the build.
 
-The session record is `CONVERSATION_LOG_2026-10-22.md`. It lists the eight corrections filed against the pushed documents.
+The session record is `docs/archive/CONVERSATION_LOG_2026-10-22.md`. It lists the eight corrections filed against the pushed documents.
