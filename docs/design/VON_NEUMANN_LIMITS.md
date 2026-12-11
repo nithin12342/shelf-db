@@ -14,7 +14,7 @@ spec is quoted, it is labelled `published` and sourced.
 **Part 1 of 2.** This file holds the answer table, the machine parts, and the compute and
 memory limits (sections 0 to 2.5). The storage limits, the endurance limits, the comparison
 against the numbers already in this repository, and the reproduction steps are in
-`VON_NEUMANN_LIMITS_STORAGE.md`.
+`docs/design/VON_NEUMANN_LIMITS_STORAGE.md`.
 
 ## 0. Answer in one table
 
@@ -212,7 +212,7 @@ energy per operation" (Landauer's principle, Wikipedia).
 the Landauer limit, the same chip is ~350 000× more efficient. The binding
 constraints are **communication** (section 2.2) and **geometry** (section 2.3), not
 thermodynamics. This is why this project's optimisation target is *bytes moved*
-(`VON_NEUMANN_MAPPING.md`: "Efficiency = fewer bytes moved, not more FLOPs").
+(`docs/design/VON_NEUMANN_MAPPING.md`: "Efficiency = fewer bytes moved, not more FLOPs").
 
 ### 2.2 Signal flight: the speed of light in silicon
 
