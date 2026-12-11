@@ -1,4 +1,4 @@
-# fiber_progress_monitor.ps1 — 10-minute progress checkpoints for the bench run.
+# scripts/benchmark/fiber_progress_monitor.ps1 — 10-minute progress checkpoints for the bench run.
 # Appends one status line per checkpoint; exits (and thus alerts) when the run
 # finishes. Purely read-only against the run's output file.
 param(
