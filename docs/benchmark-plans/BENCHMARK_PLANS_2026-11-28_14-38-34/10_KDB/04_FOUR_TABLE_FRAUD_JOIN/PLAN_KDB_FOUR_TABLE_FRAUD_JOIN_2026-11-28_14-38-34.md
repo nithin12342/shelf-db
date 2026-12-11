@@ -27,9 +27,9 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 
 | Item | Value | Use |
 |---|---|---|
-| Original benchmark link | `bench_kdb_join.py` at the repository root | Committed benchmark script |
+| Original benchmark link | `scripts/benchmark/bench_kdb_join.py` at the repository root | Committed benchmark script |
 | External benchmark URL | None in the approved documents | Do not invent a URL |
-| Main comparison | `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 6.1 | Join text and timings |
+| Main comparison | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 6.1 | Join text and timings |
 | Raw evidence | `results/KDB_JOIN_RESULTS.json` | Measured values |
 | Consolidated text | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` | Exact q and SQL text |
 | Data catalog | `recursive test/DATASETS_2026-11-22_15-04-04.md`, section 3 | Controlled five-row family |
@@ -43,24 +43,24 @@ Table 2 answers this question: which data subset this pair uses. Rows are proper
 | Property | Value | Source of value |
 |---|---|---|
 | Data family | Controlled five-row fraud data | `recursive test/DATASETS_2026-11-22_15-04-04.md`, section 3 |
-| Account rows (count) | 5 | `bench_kdb_join.py`, lines 9 to 12 |
+| Account rows (count) | 5 | `scripts/benchmark/bench_kdb_join.py`, lines 9 to 12 |
 | Merchant rows (count) | 3 | Same file, lines 14 to 17 |
 | Country rows (count) | 2 | Same file, lines 19 to 21 |
 | Payment rows (count) | 5 | Same file, lines 23 to 30 |
 | Filter | amount greater than 2000 and risk equal to 1 | Same file, line 34 |
-| Low-power subset | The same five rows, no larger | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Low-power subset | The same five rows, no larger | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 
 The four tables are `Payment`, `Account`, `Merchant`, and `Country`. The script creates all four tables in memory. Do not use the IEEE-CIS fraud file for this pair.
 
 ## 5. Test-case document and specific test cases
 
-The exact test-case document path is `KDB_TIMESERIES_COMPARISON_2026-10-27.md`. Section 6.1, Table 6A, names the controlled five-row fraud join.
+The exact test-case document path is `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`. Section 6.1, Table 6A, names the controlled five-row fraud join.
 
 Table 3 answers this question: which cases this pair runs. Rows are cases. Columns are the case name, the document path, the location, and the status.
 
 | Case name | Document path | Location | Status |
 |---|---|---|---|
-| Controlled five-row fraud join | `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Section 6.1, Table 6A | Pass, historical |
+| Controlled five-row fraud join | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Section 6.1, Table 6A | Pass, historical |
 | KDB four-table fraud join | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` | Block "KDB FOUR-TABLE FRAUD JOIN" | Exact q and SQL text |
 | Fraud network two-hop traversal | `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` | Block "CASE 2" | Related TQL shape only |
 
@@ -107,9 +107,9 @@ Table 5 answers this question: which gate and install step this pair uses. Rows 
 
 | Item | Value | Source |
 |---|---|---|
-| Container image | None. Kdb+ runs as an embedded engine in the Python process. | `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 3 |
-| License gate | KDB-X Community Edition token. Write `unsupported` when the token is absent. | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 6 |
-| Install step | `pip install pykx`. This command is derived from the recorded PyKX 4.2.0 install. | `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, engineering record |
+| Container image | None. Kdb+ runs as an embedded engine in the Python process. | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 3 |
+| License gate | KDB-X Community Edition token. Write `unsupported` when the token is absent. | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 6 |
+| Install step | `pip install pykx`. This command is derived from the recorded PyKX 4.2.0 install. | `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`, engineering record |
 | License placement | `pykx/lib/kc.lic` and `~/.kx/kc.lic` | Same document, section 3 |
 | Gate output | `Licensed: True`, q version 5f | Same document, section 3 |
 | Image pull | Not applicable. No image exists in the approved sources. | Same document |
@@ -122,7 +122,7 @@ Table 6 answers this question: which limits govern this pair. Rows are limits. C
 
 | Limit | Value | Source |
 |---|---|---|
-| Concurrent database containers (count) | 1 | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Concurrent database containers (count) | 1 | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 | Container central processing units (count) | 1 | Same section |
 | Container memory (GB) | 2 | Same section |
 | Benchmark threads (count) | 1 | Same section |
@@ -138,7 +138,7 @@ Kdb+ uses one Python process. An isolation container keeps these limits. Run one
 The approved documents name the script. They give no verbatim command. This plan derives the following command from the script path.
 
 ```bash
-python bench_kdb_join.py
+python scripts/benchmark/bench_kdb_join.py
 ```
 
 The script writes `results/KDB_JOIN_RESULTS.json`. It measures 1,000 internal q iterations and 50 client passes. Run one untimed warm-up pass before the measured passes. Keep one thread.
