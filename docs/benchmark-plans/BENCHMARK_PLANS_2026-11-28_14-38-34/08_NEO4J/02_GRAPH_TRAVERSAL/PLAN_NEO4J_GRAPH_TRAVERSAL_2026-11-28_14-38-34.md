@@ -24,16 +24,16 @@ Table 1 answers this question: which original links belong to this pair. Rows ar
 |---|---|
 | Source data for the derived graph | `https://www.tpc.org/tpch/` |
 | Other recorded graph benchmark source | `https://graphalytics.org/` |
-| Live measurement record | `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, section 2 |
+| Live measurement record | `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, section 2 |
 
-The approved documents name no external graph suite for this exact traversal. Do not claim that Graphalytics ran. The TPC-H kit is recorded in `DATASETS.md` row 4 and `BENCHMARK_SOURCES.md` row 1.
+The approved documents name no external graph suite for this exact traversal. Do not claim that Graphalytics ran. The TPC-H kit is recorded in `docs/design/DATASETS.md` row 4 and `docs/reports/BENCHMARK_SOURCES.md` row 1.
 
 Table 2 answers this question: which data set and subset this pair uses. Rows are systems. Columns are the system, the subset, and the source.
 
 | System | Subset | Source |
 |---|---|---|
-| Neo4j | TPC-H derived graph with 150,000 customers, 1,500,000 orders, and 600,000 lines. Workload of 600,000 paths and 200 two-hop samples. | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 8 |
-| ShelfDB | In-memory graph of 4,350,000 cells in 151.4 megabyte | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 8 |
+| Neo4j | TPC-H derived graph with 150,000 customers, 1,500,000 orders, and 600,000 lines. Workload of 600,000 paths and 200 two-hop samples. | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 8 |
+| ShelfDB | In-memory graph of 4,350,000 cells in 151.4 megabyte | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 8 |
 
 Generate scale factor 0.01 first. Use scale factor 1 only after the small run passes. Do not generate more than the named subset.
 
@@ -43,10 +43,10 @@ Table 3 answers this question: which documents name this test case. Rows are doc
 
 | Document | Exact path | Specific case |
 |---|---|---|
-| Live application comparison | `TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 8, Table 5: full traversal and two-hop median |
-| Runtime comparison | `RUNTIME_COMPARISON.md` | Section 3: graph full traversal. Section 4: graph traversal row. Section 5: Neo4j slice caveat |
-| Live benchmark record | `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md` | Table 1: 600,000-path traversal and two-hop neighbor traversal |
-| Adversarial analysis | `ADVERSARIAL_ANALYSIS.md` | Section 6.3: graph traversal over 600,000 paths |
+| Live application comparison | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | Section 8, Table 5: full traversal and two-hop median |
+| Runtime comparison | `docs/reports/RUNTIME_COMPARISON.md` | Section 3: graph full traversal. Section 4: graph traversal row. Section 5: Neo4j slice caveat |
+| Live benchmark record | `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md` | Table 1: 600,000-path traversal and two-hop neighbor traversal |
+| Adversarial analysis | `docs/design/ADVERSARIAL_ANALYSIS.md` | Section 6.3: graph traversal over 600,000 paths |
 
 The approved documents give workload names for this case. They give no exact Cypher text for the traversal in these sources. The names are these.
 
@@ -58,7 +58,7 @@ Do not invent Cypher text. Do not write a query that the source documents do not
 
 ## 5. Container image and pull step
 
-The measured engine version is Neo4j 5.26.32, recorded in `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, section 2. The plan image is `neo4j:5-community`, recorded in `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, section 4.
+The measured engine version is Neo4j 5.26.32, recorded in `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, section 2. The plan image is `neo4j:5-community`, recorded in `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, section 4.
 
 Run this pull step before the container starts.
 
@@ -91,8 +91,8 @@ Table 5 answers this question: which command runs each side of this pair. Rows a
 
 | Role | Command | Source |
 |---|---|---|
-| Original benchmark command | `py run_all.py --keep-up` | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 14 and section 17 |
-| Matching ShelfDB command | `cargo run -p sheaf-engine --bin graph_bench --release` | `TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 8 and section 17 |
+| Original benchmark command | `py run_all.py --keep-up` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 14 and section 17 |
+| Matching ShelfDB command | `cargo run -p sheaf-engine --bin graph_bench --release` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md`, section 8 and section 17 |
 
 Run one warm-up pass. Do not time it. Run three measured passes with one thread. Capture the traversal time, the path count, and the result checksum for each pass.
 
@@ -133,5 +133,5 @@ A pair is complete only when every row has outcome PASS. Report `unsupported` wi
 
 - **WARNING:** Do not run Docker, a release build, and the benchmark at the same time. The laptop can stall.
 - **CAUTION:** The two systems hold different graphs. Compare the ratio, not the absolute graph size.
-- **CAUTION:** `CONVERSATION_LOG_2026-10-21.md` records an invalid traversal with zero paths after a label-agnostic delete. Make sure that the path count is greater than zero.
+- **CAUTION:** `docs/archive/CONVERSATION_LOG_2026-10-21.md` records an invalid traversal with zero paths after a label-agnostic delete. Make sure that the path count is greater than zero.
 - **NOTE:** This is a plan only. No image was pulled and no benchmark ran.
