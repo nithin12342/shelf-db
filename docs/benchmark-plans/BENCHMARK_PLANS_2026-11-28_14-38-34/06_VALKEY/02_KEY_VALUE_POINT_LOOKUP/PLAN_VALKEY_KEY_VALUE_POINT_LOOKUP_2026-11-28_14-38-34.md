@@ -16,14 +16,14 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 | Item | Value | Source document |
 |---|---|---|
 | Original benchmark link | `https://github.com/redis/memtier_benchmark` | `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/MASTER_INDEX_2026-11-28_14-38-34.md` Table 3 |
-| Workload assignment | Valkey, point lookup with memtier | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 row 6 |
-| Data set and subset | Generated keys, 100,000 keys | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` section 4 item 9 |
-| Shape reference | 20,000 key point lookups on Redis 5.0.14.1. Reference only, not a Valkey result. | `TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 4 |
-| Exact test-case document path | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 row 6 | Tracked local document |
+| Workload assignment | Valkey, point lookup with memtier | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 row 6 |
+| Data set and subset | Generated keys, 100,000 keys | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` section 4 item 9 |
+| Shape reference | 20,000 key point lookups on Redis 5.0.14.1. Reference only, not a Valkey result. | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 4 |
+| Exact test-case document path | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 row 6 | Tracked local document |
 | Exact test-case document path | `attached_bundle_review_2026-11-28_14-19-54/docs/memtier_benchmark-master__memtier_benchmark-master_README.md` | Local extracted README, excluded from Git |
-| Specific test cases | Point lookup with memtier and the read-only GET command | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 row 6 |
-| ShelfDB binary name | `range_slice_bench` | `TQL_APPLICATION_COMPARISON_2026-10-26.md` section 7 |
-| Published Valkey result | None in the approved documents | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 |
+| Specific test cases | Point lookup with memtier and the read-only GET command | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 row 6 |
+| ShelfDB binary name | `range_slice_bench` | `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` section 7 |
+| Published Valkey result | None in the approved documents | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 |
 
 ## 3. Query text and command status
 
@@ -89,8 +89,8 @@ Table 3 answers this question: which files hold the evidence for this pair. Rows
 
 | File | Claim it supports | Origin |
 |---|---|---|
-| `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 | Valkey workload assignment | Tracked |
-| `TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 4 | Redis reference shape and counts | Tracked |
+| `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md` Table 2 | Valkey workload assignment | Tracked |
+| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` Table 4 | Redis reference shape and counts | Tracked |
 | `results/local_docker_benchmark_<run_timestamp>/environment.json` | Host, Docker version, image digest, and subset | New run |
 | `results/local_docker_benchmark_<run_timestamp>/pulls.txt` | Image pull record | New run |
 | `results/local_docker_benchmark_<run_timestamp>/container_inspect.txt` | Applied CPU and memory limits | New run |
