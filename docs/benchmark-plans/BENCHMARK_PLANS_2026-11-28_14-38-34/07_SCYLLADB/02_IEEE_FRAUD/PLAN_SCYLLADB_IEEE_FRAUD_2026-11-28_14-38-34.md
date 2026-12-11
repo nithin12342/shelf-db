@@ -19,9 +19,9 @@ Table 1 answers this question: which source defines the benchmark and the data. 
 | Source name | Link | Use |
 |---|---|---|
 | IEEE-CIS fraud data | `https://www.kaggle.com/competitions/ieee-fraud-detection/data` | Source of the transaction data |
-| Benchmark sources | Local file `BENCHMARK_SOURCES.md` | Links the fraud data to the comparison pages |
-| High-variance case report | Local file `HIGH_VARIANCE_50_TEST_CASES_REPORT.md` | ScyllaDB 6.2 latency across the 50 cases |
-| 50-case result document | Local file `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Case names and matched row counts |
+| Benchmark sources | Local file `docs/reports/BENCHMARK_SOURCES.md` | Links the fraud data to the comparison pages |
+| High-variance case report | Local file `docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md` | ScyllaDB 6.2 latency across the 50 cases |
+| 50-case result document | Local file `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Case names and matched row counts |
 
 ## 3. Data set and subset
 
@@ -42,15 +42,15 @@ Table 3 answers this question: where the exact cases live. Rows are documents. C
 
 | Document path | Section | Specific cases |
 |---|---|---|
-| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Section 3 | TC-01 Strict High-Value Risk Equality, TC-02 Single Point Exact Account, TC-03 Ultra-High Outlier Amount, TC-04 Zero-Match Null Filtering, TC-50 Universal Boundary Full Scan |
+| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Section 3 | TC-01 Strict High-Value Risk Equality, TC-02 Single Point Exact Account, TC-03 Ultra-High Outlier Amount, TC-04 Zero-Match Null Filtering, TC-50 Universal Boundary Full Scan |
 | `recursive test/CASE_NAMES_2026-11-22_15-04-04.md` | List items 1 to 4 and 50 | The same five case names |
-| `HIGH_VARIANCE_50_TEST_CASES_REPORT.md` | Section 1 and section 5 | ScyllaDB 6.2 summary and ten representative cases |
+| `docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md` | Section 1 and section 5 | ScyllaDB 6.2 summary and ten representative cases |
 
 The source gives names and matched row counts. It gives no SQL text for these cases. This plan names the cases and does not write SQL for them.
 
 ## 5. Exact query text or names only
 
-The approved documents give no exact query text for TC-01, TC-02, TC-03, TC-04, or TC-50. Do not create query text from the case names. The four-table fraud join in `KDB_TIMESERIES_COMPARISON_2026-10-27.md` belongs to the Kdb+ pair. Do not use it in this ScyllaDB pair.
+The approved documents give no exact query text for TC-01, TC-02, TC-03, TC-04, or TC-50. Do not create query text from the case names. The four-table fraud join in `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` belongs to the Kdb+ pair. Do not use it in this ScyllaDB pair.
 
 The runner must load the named cases through the recorded runner. It must record the case name, the matched row count, the query time, and the checksum for each case.
 
@@ -62,7 +62,7 @@ Table 4 answers this question: which image the run uses. Rows are image facts. C
 |---|---|
 | Image name | `scylladb/scylla:latest` |
 | Pull command | `docker pull scylladb/scylla:latest` |
-| Historical image version | 6.2 in `HIGH_VARIANCE_50_TEST_CASES_REPORT.md` |
+| Historical image version | 6.2 in `docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md` |
 | Historical start form | `scylladb/scylla --smp 2 --memory 4G` with a data volume |
 | Native Windows build | None recorded. Use Docker. |
 
@@ -92,7 +92,7 @@ docker run --rm --name bench-scylla --cpus=1 --memory=2g --pids-limit=128 -p 904
 The 50-case result document records one runner command. The approved documents give no ScyllaDB-specific command for the fraud cases. Record that fact in the evidence. Do not invent a CQL command.
 
 ```text
-py run_cli_manual_suite.py
+py scripts/benchmark/run_cli_manual_suite.py
 ```
 
 The high-variance report records ScyllaDB 6.2 with a mean latency of 13,694.0 microseconds, a median latency of 13,425.8 microseconds, and a 95th percentile latency of 22,885.8 microseconds. Those numbers come from an earlier host and an earlier image. Do not join them to a new run.
@@ -100,7 +100,7 @@ The high-variance report records ScyllaDB 6.2 with a mean latency of 13,694.0 mi
 ## 9. Matching ShelfDB command
 
 ```text
-py run_cli_manual_suite.py
+py scripts/benchmark/run_cli_manual_suite.py
 ```
 
 The same runner produces the ShelfDB row for the same case names. Run it with one thread. Record the case name, the matched row count, the latency, and the checksum for each pass.
@@ -113,8 +113,8 @@ Table 6 answers this question: which files hold the recorded evidence. Rows are 
 |---|---|
 | `results/HIGH_VARIANCE_50_RESULTS.json` | Raw per-engine latency for the 50 cases |
 | `results/MANUAL_CLI_EXECUTION_20261027.json` | Runner output for the 50 cases and five workloads |
-| `HIGH_VARIANCE_50_TEST_CASES_REPORT.md` | ScyllaDB 6.2 summary and resource telemetry |
-| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Case names, matched rows, and ShelfDB latency |
+| `docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md` | ScyllaDB 6.2 summary and resource telemetry |
+| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Case names, matched rows, and ShelfDB latency |
 | `recursive test/CASE_NAMES_2026-11-22_15-04-04.md` | Consolidated case names |
 
 Table 7 answers this question: which files the new run writes. Rows are file names. Columns are the file name and the content. All files sit under `EVIDENCE_2026-11-28_14-38-34/`.
