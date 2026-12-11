@@ -25,7 +25,7 @@ Table 1 answers this question: which sources define this pair. Rows are source i
 |---|---|
 | Original benchmark link | `https://github.com/cmu-db/benchbase` |
 | Transaction processing specification | `https://www.tpc.org/tpcc/` |
-| Data set document | `DATASETS.md`, tool family note |
+| Data set document | `docs/design/DATASETS.md`, tool family note |
 | Test case document | `attached_bundle_review_2026-11-28_14-19-54/docs/benchbase-main__benchbase-main_README.md` |
 | Container document | `attached_bundle_review_2026-11-28_14-19-54/docs/benchbase-main__benchbase-main_docker_benchbase_README.md` |
 | Runner document | `attached_bundle_review_2026-11-28_14-19-54/docs/benchbase-main__benchbase-main_docker_README.md` |
@@ -97,7 +97,7 @@ Table 5 answers this question: which commands run. Rows are steps. Columns are t
 | Extract the distribution | `tar xvzf benchbase-postgres.tgz` | BenchBase main README |
 | Original benchmark command | `java -jar benchbase.jar -b tpcc -c config/postgres/sample_tpcc_config.xml --create=true --load=true --execute=true` | BenchBase main README |
 | Docker runner alternative | `./docker/build-run-benchmark-with-docker.sh tpcc` | BenchBase docker README |
-| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_tpcc sql "<supplied SQL>"` | `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
+| ShelfDB structured query | `cargo run --release -p sheaf-app -- --db data\shelf_tpcc sql "<supplied SQL>"` | `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md` |
 | ShelfDB transaction case | No binary matches a transaction processing workload. Record `unsupported` with this cause. | This plan |
 
 ## 8. Evidence files
