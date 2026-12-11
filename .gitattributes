@@ -1,0 +1,13 @@
+# Timestamp: 2026-12-11_14-12-09, local time 14:12:09 +05:30 (Asia/Kolkata).
+# Remote: origin https://github.com/nithin12342/shelf-db.git
+# Branch: combined-stack-feature-improvement
+# Base commit: 9045172e9ca53cb90326679b6e36592e5fde78e0
+#
+# HTML files are local documentation artifacts, not database source code.
+# GitHub Linguist still classified this repository as HTML after the files
+# were untracked, because its language bar used a stale, pre-removal tree.
+# Mark every HTML variant as not detectable so GitHub never counts it as code.
+*.html linguist-detectable=false linguist-generated=true
+*.htm linguist-detectable=false linguist-generated=true
+*.xhtml linguist-detectable=false linguist-generated=true
+*.shtml linguist-detectable=false linguist-generated=true
