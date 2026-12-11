@@ -1,6 +1,6 @@
 # CONTEXT — Cellular Sheaf Database (sheaf-db)
 
-Source: `7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md` (14 turns, saved `Thu Oct 08 2026 12:09:49 GMT+0530`).
+Source: `artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md` (14 turns, saved `Thu Oct 08 2026 12:09:49 GMT+0530`).
 Method: `@intention-engineering` — Planning output. No implementation detail below is actionable until `SKELETON.md` gates pass.
 
 ## 1. Business goal (one paragraph)
@@ -65,7 +65,7 @@ Exhaustive bottleneck probing (bottleneck_probe, results in results/bottleneck.j
 
 **Trigger.** Production-readiness review of the fiber (pre-fold) layer. Measured facts: bundle build is O(dataset) per run (TPC-H 1.8 s; IMDb Q2+Q3 178.96 s = 164% of a clean release build); fibers are a frozen snapshot with **no epoch stamp anywhere in storage**; `compactor.rs` renumbers live cells (`remap_base`), so fiber keys dangle after compaction; a build racing a compaction can produce a torn fiber whose CRC still validates (no version stamp).
 
-**Decision.** Scope A (N1-N4 + N6 + N8). Axis B (release-profile restructure) is separate and gated by a 3-part bar. Plan of record: `FIBER_LIFECYCLE_PLAN.md`. Traceability: REQ-036..042 / SPEC-036..042 / METHOD-030..037.
+**Decision.** Scope A (N1-N4 + N6 + N8). Axis B (release-profile restructure) is separate and gated by a 3-part bar. Plan of record: `docs/design/FIBER_LIFECYCLE_PLAN.md`. Traceability: REQ-036..042 / SPEC-036..042 / METHOD-030..037.
 
 **Axis A (runtime bundle).** Extract the pre-fold into `crates/sheaf-engine/src/bin/shared/fiber.rs` (METHOD-030), then add a fingerprint-bound bundle cache (epoch + row counts + schema version + bundle kind): unchanged data rebuilds in <1 s, any fingerprint change is a MISS (never a stale hit), cached answers must equal cold-build answers.
 
@@ -84,7 +84,7 @@ Exhaustive bottleneck probing (bottleneck_probe, results in results/bottleneck.j
 **Root cause of the stale Neo4j number.** The IMDb bench deleted all Neo4j nodes to load its own graph, wiping the TPC-H-derived graph that `neo4j_bench` measures (traversal "8.6 ms" over an empty DB, paths 0). The delete is now scoped to the `Title`/`Person` labels; Neo4j re-imported (2.25M nodes / 2.1M rels) and re-benched: traversal 1,398.5 ms, paths 600,000.
 
 **Fiber-bundle work (Axis A, the 179 s/run problem).**
-- **B3** zero-copy bundle load: read once, borrow the bytes, decode on the fly; integrity switched from the byte-wise IEEE CRC32 (150-250 ms per 42.5 MB) to the repo's SSE4.2 CRC32C (8.5-23 ms). Gate rewritten to a **same-run ratio** after three measurement bugs (dead-code-eliminated reference CRC, warm-vs-cold second read, cross-run baseline) - see CONVERSATION_LOG_2026-10-21.md.
+- **B3** zero-copy bundle load: read once, borrow the bytes, decode on the fly; integrity switched from the byte-wise IEEE CRC32 (150-250 ms per 42.5 MB) to the repo's SSE4.2 CRC32C (8.5-23 ms). Gate rewritten to a **same-run ratio** after three measurement bugs (dead-code-eliminated reference CRC, warm-vs-cold second read, cross-run baseline) - see docs/archive/CONVERSATION_LOG_2026-10-21.md.
 - **B2** IMDb sectioned bundle: the 178.96 s build is written once (51.1 s) into a container with per-section CRC32C; a run fetches only the sections its query needs. Q1 240 ms, Q2 ~10 s, Q3 ~1.2 s (10-65x), all exact.
 - **B1** TPCH fiber bench now uses the cached bundle: 4,200 ms pre-fold per run -> 24.8-54.5 ms (77-169x), totals exact.
 
@@ -127,7 +127,7 @@ from page-walk cost.
 
 **Method.** New probe `crates/sheaf-engine/src/bin/physical_limits_probe.rs` (REQ-057 /
 SPEC-057 / METHOD-052, FILE-099..102) measures this host's actual limits and prints the
-DERIVED physical floors beside them. Report: `VON_NEUMANN_LIMITS.md`. Gate:
+DERIVED physical floors beside them. Report: `docs/design/VON_NEUMANN_LIMITS.md`. Gate:
 `tests/e2e/von_neumann/run.sh` (6 physics-invariant gates + 2 clock cross-checks).
 
 **Key numbers (3 runs, medians; host: i7-1165G7, 16 GiB DDR4-3200 single channel, 512 GB NVMe):**
@@ -146,7 +146,7 @@ DERIVED physical floors beside them. Report: `VON_NEUMANN_LIMITS.md`. Gate:
 | Si signal flight (10 mm) | — | 120 ps | c/3.6 |
 | HDD areal density (10 yr) | — | 1.20 Tb/in² | K·V ≥ kT·ln(t/τ0) |
 
-**Two repo corrections filed (see VON_NEUMANN_LIMITS.md §3):**
+**Two repo corrections filed (see docs/design/VON_NEUMANN_LIMITS.md §3):**
 1. **Thread scaling is 1.47×, not 1.25×.** The old 1.25× came from counting a *memcpy*'s
    write traffic against the read bus. A pure read stream gives 11.5 → 17.0 GB/s (1T → 4T);
    4→8 adds only 13% because the 64-bit DDR bus is 75-95% saturated. The wall is the
@@ -157,7 +157,7 @@ DERIVED physical floors beside them. Report: `VON_NEUMANN_LIMITS.md`. Gate:
    measured directly. The 64 MB figure is a SERVER target; domains should be sized to the
    measured LLC of the target class.
 
-**One design thesis confirmed numerically.** `VON_NEUMANN_MAPPING.md` said "fewer bytes
+**One design thesis confirmed numerically.** `docs/design/VON_NEUMANN_MAPPING.md` said "fewer bytes
 moved, not more FLOPs". Now it is a number: the measured ridge point is 2.92 FLOP/byte and
 this project's d×d matvec runs at 0.33-0.47 FLOP/byte — 6-9× below the ridge, i.e.
 structurally memory-bound. f32, the factored Laplacian, SoA fused columns, pre-aggregation
@@ -200,9 +200,9 @@ fix, not a hardware limit, and it is the next change to make.**
 
 **Trigger.** The question "why is the mathematically optimal architecture slow, and where is the
 performance wasted" needed an answer that was measured, for both comparison tables. The
-measurements are in `PERFORMANCE_WASTE_ANALYSIS.md`. The plan of record is
-`PERFORMANCE_FIX_PLAN_2026-10-22.md`, timestamped 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC. The session record is
-`CONVERSATION_LOG_2026-10-22.md`. Traceability: REQ-058 / SPEC-058 / METHOD-059..066.
+measurements are in `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md`. The plan of record is
+`docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`, timestamped 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC. The session record is
+`docs/archive/CONVERSATION_LOG_2026-10-22.md`. Traceability: REQ-058 / SPEC-058 / METHOD-059..066.
 
 **The answer.** The shelf database is not slow because it moves bytes. It is slow because it
 resolves the join at query time, and because its build parses text one byte at a time. The von
