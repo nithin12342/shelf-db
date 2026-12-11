@@ -33,7 +33,7 @@ Every query below uses `(REGULARIZATION: 0.01, MAX_ITERATIONS: 25, ENERGY_THRESH
 
 ## 4. Set A. TPC-H-like queries
 
-Source corpus. `SQL_TQL_CORPUS_2026-11-22_11-53-08.md`.
+Source corpus. `docs/reports/SQL_TQL_CORPUS_2026-11-22_11-53-08.md`.
 Databases. SQLite, DuckDB, PostgreSQL, MariaDB.
 
 ### A-Q01
@@ -226,7 +226,7 @@ EMIT SECTION { r.clustering, r.value, SECTION_ENERGY };
 
 ## 8. Set E. Kdb+ time-series queries
 
-Source. `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` and `KDB_TIMESERIES_COMPARISON_2026-10-27.md`.
+Source. `recursive test/TQL_AND_NATIVE_2026-11-22_15-04-04.txt` and `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md`.
 
 ### E-SHAPE1, one-minute window aggregation
 
