@@ -200,7 +200,16 @@ impl Parser {
             Some(s) if is_kw(&s.tok, "DEFINE") => self.parse_define(),
             Some(s) if is_kw(&s.tok, "INSERT") => self.parse_insert(),
             Some(s) if is_kw(&s.tok, "MATCH") => self.parse_query(),
-            _ => self.err("DEFINE, INSERT, or MATCH"),
+            Some(s) if is_kw(&s.tok, "FRONTIER")
+                || is_kw(&s.tok, "PULLBACK")
+                || is_kw(&s.tok, "GLUE")
+                || is_kw(&s.tok, "SAMPLE")
+                || is_kw(&s.tok, "LATEST")
+                || is_kw(&s.tok, "ASOF") =>
+            {
+                super::topological_parser::parse_topological_stmt(self)
+            }
+            _ => self.err("DEFINE, INSERT, MATCH, FRONTIER, PULLBACK, GLUE, SAMPLE, LATEST, or ASOF"),
         }
     }
 
