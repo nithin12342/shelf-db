@@ -1,4 +1,4 @@
-# TQL_COST_OPTIMIZER_PLAN_2026-10-23.md - operational plan for the TQL statistical cost optimizer
+# docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md - operational plan for the TQL statistical cost optimizer
 
 **Document date:** 2026-10-23.
 **Status:** Plan of record for Topological Query Language statistical optimization.
