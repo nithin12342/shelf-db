@@ -2,7 +2,7 @@
 
 > **SUPERSEDED, 2026-10-22 11:20:00.** The body below is the historical record of the
 > projection made on 2026-10-21. Every figure in it is superseded. Read
-> `SEVEN_DATABASE_AREA_COMPARISON.md` for the current numbers.
+> `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` for the current numbers.
 >
 > The corrections are these.
 >
@@ -23,8 +23,8 @@
 > 5. **The build cost has a range.** The benchmark build is 51,100 ms and the forced
 >    full rebuild is 112,721 ms.
 >
-> See `ADVERSARIAL_ANALYSIS.md` section 6, `ARCHITECTURE_GAINS.md` and
-> `SEVEN_DATABASE_AREA_COMPARISON.md` for the corrected numbers.
+> See `docs/design/ADVERSARIAL_ANALYSIS.md` section 6, `docs/design/ARCHITECTURE_GAINS.md` and
+> `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` for the corrected numbers.
 
 **Report timestamp:** 2026-10-21 22:41:18 +05:30 (2026-10-21 17:11:18 UTC)
 **Basis commit:** `26e590f` (branch `fiber-bundle-replacement`)
@@ -115,7 +115,7 @@ The Q1 floor is the answer bytes at the measured bandwidth plus 10 name probes a
 
 ## 4. The projection against the seven compared databases
 
-The seven architecture categories, with the opponent timings from `RUNTIME_COMPARISON.md` (IMDb Q1, 2026-10-21 run).
+The seven architecture categories, with the opponent timings from `docs/reports/RUNTIME_COMPARISON.md` (IMDb Q1, 2026-10-21 run).
 
 ### Table 1: Q1, the filter plus aggregate query
 
@@ -160,7 +160,7 @@ A floor that requires a 51.1 s build is worthless if the query runs once. The bu
 | Q3 only | 1,472.1 | 35 | Pays off quickly |
 | All three together | 12,474.3 | **4** | Pays off almost immediately |
 
-The build cost is 51,100 ms, measured in the `imdb_fiber_bench` run and recorded in `CONVERSATION_LOG_2026-10-21.md` (event 10).
+The build cost is 51,100 ms, measured in the `imdb_fiber_bench` run and recorded in `docs/archive/CONVERSATION_LOG_2026-10-21.md` (event 10).
 
 **The complex queries are where the fiber pays for itself.** Q2 alone pays back the entire build in 5 queries. A 48 MB scan of 6,001,215 rows is the cheap case. A 4-table join over 40 million rows is the case the architecture exists for.
 
@@ -196,13 +196,13 @@ The build cost is 51,100 ms, measured in the `imdb_fiber_bench` run and recorded
 | Quantity | Where it is verified |
 |---|---|
 | Q1, Q2, Q3 measured times | `tests/e2e/realtime_bench/results/imdb_shelf_runs.json` |
-| The seven opponents' times | `RUNTIME_COMPARISON.md` section 1, IMDb Q1 rows |
+| The seven opponents' times | `docs/reports/RUNTIME_COMPARISON.md` section 1, IMDb Q1 rows |
 | Section row counts and byte widths | `crates/sheaf-engine/src/bin/imdb_fiber_bench.rs` |
 | Measured bus bandwidth 19.2 GB/s | `mt_scan_bench`, 48 MB in 2.5 ms at 4 threads |
 | DRAM latency 133.61 ns | `physical_limits_probe` section A, `A_latency_ns set_kb=131072` |
 | Hash build 1,821 to 2,154 ms and probes 253 to 313 ms | `tests/e2e/von_neumann/tools/cpu_floor.rs`, section 3.1 |
 | Fiber scan 3.47 ms and pre-sorted read 0.0001 ms | `tests/e2e/von_neumann/tools/q2_projection.rs`, section 3.2 |
-| Bundle build 51,100 ms and 112,721 ms | `CONVERSATION_LOG_2026-10-21.md` event 10, and the forced rebuild of 2026-10-22 |
+| Bundle build 51,100 ms and 112,721 ms | `docs/archive/CONVERSATION_LOG_2026-10-21.md` event 10, and the forced rebuild of 2026-10-22 |
 | Bundle open 0.0 ms | `imdb_shelf.json`, `bundle_open_ms` |
 | The 1.40x accumulator gain | `physical_limits_probe` section H |
 | Formula validation, 48 MB in 2.44 ms | `mt_scan_bench` cross-check |
