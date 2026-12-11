@@ -10,9 +10,9 @@
 
 ### **You**
 
-> Attachment: file `C:\Users\thela\OneDrive\Desktop\folder\shelf-db\SheafDB_Next_Gen_Technical_Specification.md`
+> Attachment: file `C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md`
 
-@SheafDB_Next_Gen_Technical_Specification.md Create a local branch first. Name it combined stack feature improvement branch. And start implementing the plan in phase by phase. Run the code and make sure no error occurs. No file higher than 500 lines. Use an architecture where new features are added with new code files. No file should have more than 500 files. Implement oops solid structure. Use the right stack at the right place. Keep the code clean and in detail with comment lines. And implement with detailed logical, clean, navigatable folder structure. And push everything to newly created branch in GitHub. Understand?
+@docs/requirements/SheafDB_Next_Gen_Technical_Specification.md Create a local branch first. Name it combined stack feature improvement branch. And start implementing the plan in phase by phase. Run the code and make sure no error occurs. No file higher than 500 lines. Use an architecture where new features are added with new code files. No file should have more than 500 files. Implement oops solid structure. Use the right stack at the right place. Keep the code clean and in detail with comment lines. And implement with detailed logical, clean, navigatable folder structure. And push everything to newly created branch in GitHub. Understand?
 
 ### **System**
 
@@ -41,7 +41,7 @@ The user is asking me for the following:
 10. Push everything to the newly created branch on GitHub
 
 Important considerations:
-- AGENTS.md says: only push to remote via `py push_personal.py`. Before the first push, read `PUSH_RULES.md`. Do not run `git push`, `git fetch`, `git pull`, or any other command that touches the remote. The user is explicitly asking to push to GitHub, but the project rules mandate using push_personal.py. I should read PUSH_RULES.md and follow that.
+- AGENTS.md says: only push to remote via `py scripts/maintenance/push_personal.py`. Before the first push, read `docs/reports/PUSH_RULES.md`. Do not run `git push`, `git fetch`, `git pull`, or any other command that touches the remote. The user is explicitly asking to push to GitHub, but the project rules mandate using scripts/maintenance/push_personal.py. I should read docs/reports/PUSH_RULES.md and follow that.
 - AGENTS.md says: keep SKELETON.md up to date. It is the source of truth.
 - AGENTS.md says: before engineering work, load the `intention-engineering` skill. But that skill is not in the available skill list. Available skills: skill-creator, imagegen, qoder-canvas, petdex, find-extensions, qmind, repowiki, sites, collaboration-cli, qoder-helper, plugin-creator, Presentations, office-excel, office-docx. intention-engineering is not available. So I can't load it. I should note this or proceed without it. The Skill tool says to only invoke skills that are in the available list. So I can't load intention-engineering. I'll proceed with careful engineering.
 - Writing standard: ASD-STE100 simplified technical English. Active voice, short sentences, no em dashes, no semicolons, no should/may/might/could/would, define terms, tables with titles, etc. I have to follow this in responses.
@@ -54,13 +54,13 @@ Let me think about what's realistic:
 - Realistic approach: implement the architecture with feature-gated FFI boundaries. Portable fallbacks (Rust SIMD or scalar) when native toolchain is absent. But the user wants the "right stack in the right place" per the spec: C++23 for math kernels, Zig for storage, C for WAL, Rust for orchestration, Lean 4 for proofs.
 
 Given the scale, I should plan carefully. This will be a long multi-step task. What I should do:
-1. Explore the repo structure (SKELETON.md, Cargo workspace, PUSH_RULES.md).
+1. Explore the repo structure (SKELETON.md, Cargo workspace, docs/reports/PUSH_RULES.md).
 2. Check available toolchains (cargo, rustc, clang/gcc, zig, lean, python).
 3. Create the branch.
 4. Implement phase by phase with new files under 500 lines, SOLID structure.
 5. Build and test (cargo test, benchmarks).
 6. Update SKELETON.md.
-7. Commit and push via push_personal.py (per AGENTS.md). But the user said push to the new branch on GitHub. push_personal.py probably handles pushing to the personal remote. I need to read PUSH_RULES.md to understand. The user explicitly asked to push, so pushing is authorized, but I must use the project's push mechanism.
+7. Commit and push via scripts/maintenance/push_personal.py (per AGENTS.md). But the user said push to the new branch on GitHub. scripts/maintenance/push_personal.py probably handles pushing to the personal remote. I need to read docs/reports/PUSH_RULES.md to understand. The user explicitly asked to push, so pushing is authorized, but I must use the project's push mechanism.
 
 Branch name: "combined stack feature improvement branch" — git branch names cannot contain spaces. I'll use `combined-stack-feature-improvement` (kebab-case). I should tell the user about this adjustment.
 
@@ -74,9 +74,9 @@ On Windows, io_uring/SPDK/eBPF don't exist. I can implement:
 - C++23 kernel with runtime CPU dispatch (AVX-512 when available, AVX2/SSE fallback, scalar fallback). Compile via cc crate in build.rs if a compiler is available. If no C++ compiler, fall back to a pure Rust implementation behind the same trait interface. Hmm, but "right stack in the right place" — the user wants C++23. Let me check the environment first.
 - Zig storage: if zig isn't installed, I can't compile Zig. Options: install zig? That's a big download but possible via pip? Actually `pip install ziglang` provides zig. Or download the zig binary. Network access might be available (WebFetch/WebSearch exist, and Bash curl). Installing a toolchain is a reasonable local action. But it adds complexity. Alternatively, implement the BCSF alignment layer in Rust with repr(C, align(64)) and document the Zig boundary as a future swap. But the user explicitly wants the spec's stack. Hmm.
 
-Let me not over-plan before seeing the environment. First step: explore the repo and toolchains. Use parallel tool calls: read SKELETON.md, PUSH_RULES.md, list files, check toolchain versions.
+Let me not over-plan before seeing the environment. First step: explore the repo and toolchains. Use parallel tool calls: read SKELETON.md, docs/reports/PUSH_RULES.md, list files, check toolchain versions.
 
-Actually, per the instructions: "For broad codebase exploration or research that will take more than 3 queries, spawn an Agent with subagent_type=Explore." The repo is probably large. But I need specific facts: workspace layout, existing crates, build config. I can do targeted reads myself: SKELETON.md is the source of truth. Let me read it, plus Cargo.toml, PUSH_RULES.md, and check toolchains via Bash. That's efficient.
+Actually, per the instructions: "For broad codebase exploration or research that will take more than 3 queries, spawn an Agent with subagent_type=Explore." The repo is probably large. But I need specific facts: workspace layout, existing crates, build config. I can do targeted reads myself: SKELETON.md is the source of truth. Let me read it, plus Cargo.toml, docs/reports/PUSH_RULES.md, and check toolchains via Bash. That's efficient.
 
 Also, I need to create a task list (TaskCreate) for the phases. And state what I'm about to do before the first tool call.
 
@@ -89,7 +89,7 @@ Also "Keep the code clean and in detail with comment lines" — the user explici
 Let's start.
 
 Plan:
-1. Read SKELETON.md, PUSH_RULES.md, Cargo.toml. List repo root. Check toolchains (rustc, cargo, python, gcc/clang/cl, zig, lean, cmake).
+1. Read SKELETON.md, docs/reports/PUSH_RULES.md, Cargo.toml. List repo root. Check toolchains (rustc, cargo, python, gcc/clang/cl, zig, lean, cmake).
 2. Create branch `combined-stack-feature-improvement`.
 3. Design folder structure for new code: e.g., `native/` with `kernel_cpp/`, `storage_zig/`, `wal_c/`, plus Rust crates `sheaf-native-bridge`, `sheaf-vcs`, etc. All new files. Keep existing files intact (feature additions via new files).
 4. Implement Phase 1: C++23 kernel (factored Laplacian, XOR deltas, Morton tiling, Chebyshev) with C ABI. Rust FFI bridge crate with trait-based dispatch and scalar Rust fallback. Tests for bit-level parity.
@@ -110,7 +110,7 @@ Also note: git status snapshot says cleanliness unknown due to content filters. 
 Let me do the first batch of parallel calls:
 - Bash: ls of repo root
 - Read SKELETON.md (maybe long. Read first 200 lines)
-- Read PUSH_RULES.md
+- Read docs/reports/PUSH_RULES.md
 - Bash: toolchain check (rustc --version, cargo --version, python --version, gcc --version, clang --version, cl, zig version, lean --version, cmake --version) — combine into one command with `;` separators and `|| true` style. Git Bash POSIX.
 
 Then proceed.
@@ -123,7 +123,7 @@ Let me write the first message: state what I'm about to do in one sentence (per 
 
 Then tool calls.
 
-One more thing: the user asked "Understand?" — I should confirm understanding briefly and note the constraints (branch name without spaces, push via push_personal.py per project rules, Windows limits on Linux-only features with portable fallbacks). Keep it short.
+One more thing: the user asked "Understand?" — I should confirm understanding briefly and note the constraints (branch name without spaces, push via scripts/maintenance/push_personal.py per project rules, Windows limits on Linux-only features with portable fallbacks). Keep it short.
 
 Let's go.
 
@@ -150,83 +150,83 @@ drwxr-xr-x 1 thela 197609       0 Nov  9 19:29 ..
 drwxr-xr-x 1 thela 197609       0 Nov  9 16:35 .git
 -rw-r--r-- 1 thela 197609     602 Oct 26 17:13 .gitignore
 drwxr-xr-x 1 thela 197609       0 Nov  9 16:34 .kilo
--rw-r--r-- 1 thela 197609  144112 Oct  8 21:58 7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md
--rw-r--r-- 1 thela 197609 5716893 Oct  8 21:58 7 Database Paradigms Breakdown - Google Gemini (08_10_2026 12：09：49).html
--rw-r--r-- 1 thela 197609   29532 Oct 22 12:17 ADVERSARIAL_ANALYSIS.md
+-rw-r--r-- 1 thela 197609  144112 Oct  8 21:58 artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md
+-rw-r--r-- 1 thela 197609 5716893 Oct  8 21:58 docs/html/gemini_database_paradigms_conversation_2026-10-08.html
+-rw-r--r-- 1 thela 197609   29532 Oct 22 12:17 docs/design/ADVERSARIAL_ANALYSIS.md
 -rw-r--r-- 1 thela 197609    7779 Oct 29 13:08 AGENTS.md
--rw-r--r-- 1 thela 197609   15509 Oct 27 12:39 ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+-rw-r--r-- 1 thela 197609   15509 Oct 27 12:39 docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
 -rw-r--r-- 1 thela 197609   23637 Oct 27 11:16 ARCHITECTURE.md
--rw-r--r-- 1 thela 197609   19923 Oct 22 12:17 ARCHITECTURE_GAINS.md
--rw-r--r-- 1 thela 197609    6598 Oct 29 10:23 BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
--rw-r--r-- 1 thela 197609    6860 Oct 28 17:55 BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
--rw-r--r-- 1 thela 197609    2066 Oct 15 22:02 BENCHMARK_SOURCES.md
--rw-r--r-- 1 thela 197609    3614 Oct 15 21:16 BENCHMARK_WIDENING_REPORT.md
--rw-r--r-- 1 thela 197609   24255 Oct 22 13:05 CODE_CHANGES_AND_EXPECTED_GAINS.md
--rw-r--r-- 1 thela 197609    6045 Oct 22 13:05 CODE_CHANGE_MAP.md
--rw-r--r-- 1 thela 197609    8087 Oct 22 13:08 COMPLEXITY_ANALYSIS.md
--rw-r--r-- 1 thela 197609   27651 Oct 22 13:07 CONTEXT.md
--rw-r--r-- 1 thela 197609    3501 Oct 28 19:20 CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
--rw-r--r-- 1 thela 197609   10907 Oct 21 11:54 CONVERSATION_LOG_2026-10-21.md
--rw-r--r-- 1 thela 197609    9470 Oct 22 13:03 CONVERSATION_LOG_2026-10-22.md
--rw-r--r-- 1 thela 197609    6759 Oct 23 17:50 CONVERSATION_LOG_2026-10-23.md
--rw-r--r-- 1 thela 197609    2349 Oct 16 10:09 DATASETS.md
--rw-r--r-- 1 thela 197609    8694 Oct 26 09:31 DETAILED_LOSS_ANALYSIS_2026-10-23.md
+-rw-r--r-- 1 thela 197609   19923 Oct 22 12:17 docs/design/ARCHITECTURE_GAINS.md
+-rw-r--r-- 1 thela 197609    6598 Oct 29 10:23 docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
+-rw-r--r-- 1 thela 197609    6860 Oct 28 17:55 docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
+-rw-r--r-- 1 thela 197609    2066 Oct 15 22:02 docs/reports/BENCHMARK_SOURCES.md
+-rw-r--r-- 1 thela 197609    3614 Oct 15 21:16 docs/reports/BENCHMARK_WIDENING_REPORT.md
+-rw-r--r-- 1 thela 197609   24255 Oct 22 13:05 docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md
+-rw-r--r-- 1 thela 197609    6045 Oct 22 13:05 docs/reports/CODE_CHANGE_MAP.md
+-rw-r--r-- 1 thela 197609    8087 Oct 22 13:08 docs/design/COMPLEXITY_ANALYSIS.md
+-rw-r--r-- 1 thela 197609   27651 Oct 22 13:07 docs/design/CONTEXT.md
+-rw-r--r-- 1 thela 197609    3501 Oct 28 19:20 docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
+-rw-r--r-- 1 thela 197609   10907 Oct 21 11:54 docs/archive/CONVERSATION_LOG_2026-10-21.md
+-rw-r--r-- 1 thela 197609    9470 Oct 22 13:03 docs/archive/CONVERSATION_LOG_2026-10-22.md
+-rw-r--r-- 1 thela 197609    6759 Oct 23 17:50 docs/archive/CONVERSATION_LOG_2026-10-23.md
+-rw-r--r-- 1 thela 197609    2349 Oct 16 10:09 docs/design/DATASETS.md
+-rw-r--r-- 1 thela 197609    8694 Oct 26 09:31 docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md
 -rw-r--r-- 1 thela 197609     862 Oct 26 16:41 Dockerfile
--rw-r--r-- 1 thela 197609   40346 Oct 22 13:08 FIBER_LIFECYCLE_PLAN.md
--rw-r--r-- 1 thela 197609    2215 Oct 29 10:08 GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
--rw-r--r-- 1 thela 197609    3570 Oct 29 10:10 GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
--rw-r--r-- 1 thela 197609   11450 Oct 29 10:18 GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
--rw-r--r-- 1 thela 197609   23248 Oct 22 11:15 HARDWARE_ALIGNED_PLANES_ANALYSIS.md
--rw-r--r-- 1 thela 197609    5327 Oct 26 20:19 HIGH_VARIANCE_50_TEST_CASES_REPORT.md
--rw-r--r-- 1 thela 197609    6535 Oct 27 15:34 HORIZONTAL_SLICING_PLAN_2026-10-27.md
--rw-r--r-- 1 thela 197609    6315 Oct 29 09:48 IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
--rw-r--r-- 1 thela 197609   10474 Oct 27 15:05 IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
--rw-r--r-- 1 thela 197609   26385 Oct 27 13:54 IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
--rw-r--r-- 1 thela 197609    5397 Oct 27 16:12 IMPLEMENTATION_RESULTS_2026-10-27.md
--rw-r--r-- 1 thela 197609    7479 Oct 27 11:02 KDB_TIMESERIES_COMPARISON_2026-10-27.md
+-rw-r--r-- 1 thela 197609   40346 Oct 22 13:08 docs/design/FIBER_LIFECYCLE_PLAN.md
+-rw-r--r-- 1 thela 197609    2215 Oct 29 10:08 docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
+-rw-r--r-- 1 thela 197609    3570 Oct 29 10:10 docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
+-rw-r--r-- 1 thela 197609   11450 Oct 29 10:18 docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
+-rw-r--r-- 1 thela 197609   23248 Oct 22 11:15 docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md
+-rw-r--r-- 1 thela 197609    5327 Oct 26 20:19 docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md
+-rw-r--r-- 1 thela 197609    6535 Oct 27 15:34 docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md
+-rw-r--r-- 1 thela 197609    6315 Oct 29 09:48 docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
+-rw-r--r-- 1 thela 197609   10474 Oct 27 15:05 docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
+-rw-r--r-- 1 thela 197609   26385 Oct 27 13:54 docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
+-rw-r--r-- 1 thela 197609    5397 Oct 27 16:12 docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md
+-rw-r--r-- 1 thela 197609    7479 Oct 27 11:02 docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md
 -rw-r--r-- 1 thela 197609    1086 Oct  8 21:58 LICENSE
--rw-r--r-- 1 thela 197609    8211 Oct 23 17:36 LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
--rw-r--r-- 1 thela 197609   12200 Oct 27 15:25 MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
--rw-r--r-- 1 thela 197609   11702 Oct 28 16:55 MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
--rw-r--r-- 1 thela 197609   31611 Oct 22 16:50 PERFORMANCE_FIX_PLAN_2026-10-22.md
--rw-r--r-- 1 thela 197609   22105 Oct 22 13:05 PERFORMANCE_WASTE_ANALYSIS.md
--rw-r--r-- 1 thela 197609   11952 Oct 22 11:11 PROJECTION_THEORETICAL_MAXIMUM.md
--rw-r--r-- 1 thela 197609    1917 Oct 20 20:32 PUSH_RULES.md
--rw-r--r-- 1 thela 197609    2450 Oct 30 10:03 RECONSTRUCTION_AND_RESTORE_GUIDE.md
--rw-r--r-- 1 thela 197609    9947 Oct 22 13:05 RUNTIME_COMPARISON.md
--rw-r--r-- 1 thela 197609   30464 Oct 22 12:17 SEVEN_DATABASE_AREA_COMPARISON.md
--rw-r--r-- 1 thela 197609    8451 Oct 15 17:30 SHEAF_THEORY_REVIEW.md
--rw-r--r-- 1 thela 197609   12035 Oct 29 13:09 SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
--rw-r--r-- 1 thela 197609   12547 Oct 28 19:26 SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
--rw-r--r-- 1 thela 197609   26597 Oct 22 11:12 SHELF_DATA_REPRESENTATION_REPORT.md
+-rw-r--r-- 1 thela 197609    8211 Oct 23 17:36 docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
+-rw-r--r-- 1 thela 197609   12200 Oct 27 15:25 docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
+-rw-r--r-- 1 thela 197609   11702 Oct 28 16:55 docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
+-rw-r--r-- 1 thela 197609   31611 Oct 22 16:50 docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md
+-rw-r--r-- 1 thela 197609   22105 Oct 22 13:05 docs/reports/PERFORMANCE_WASTE_ANALYSIS.md
+-rw-r--r-- 1 thela 197609   11952 Oct 22 11:11 docs/design/PROJECTION_THEORETICAL_MAXIMUM.md
+-rw-r--r-- 1 thela 197609    1917 Oct 20 20:32 docs/reports/PUSH_RULES.md
+-rw-r--r-- 1 thela 197609    2450 Oct 30 10:03 docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+-rw-r--r-- 1 thela 197609    9947 Oct 22 13:05 docs/reports/RUNTIME_COMPARISON.md
+-rw-r--r-- 1 thela 197609   30464 Oct 22 12:17 docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md
+-rw-r--r-- 1 thela 197609    8451 Oct 15 17:30 docs/design/SHEAF_THEORY_REVIEW.md
+-rw-r--r-- 1 thela 197609   12035 Oct 29 13:09 docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+-rw-r--r-- 1 thela 197609   12547 Oct 28 19:26 docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
+-rw-r--r-- 1 thela 197609   26597 Oct 22 11:12 docs/design/SHELF_DATA_REPRESENTATION_REPORT.md
 -rw-r--r-- 1 thela 197609  109660 Oct 29 13:09 SKELETON.md
 -rw-r--r-- 1 thela 197609   28885 Oct 26 09:39 SPEC.md
--rw-r--r-- 1 thela 197609   49524 Nov  9 19:24 SheafDB_Next_Gen_Technical_Specification.md
--rw-r--r-- 1 thela 197609    5526 Oct 28 16:51 TEST_CASES_CONSOLIDATION_2026-10-28.md
--rw-r--r-- 1 thela 197609   14658 Oct 29 11:35 TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
--rw-r--r-- 1 thela 197609   11137 Oct 27 16:06 THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
--rw-r--r-- 1 thela 197609   25505 Oct 27 10:49 TQL_APPLICATION_COMPARISON_2026-10-26.md
--rw-r--r-- 1 thela 197609    5491 Oct 23 16:34 TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
--rw-r--r-- 1 thela 197609   20954 Oct 22 11:20 VON_NEUMANN_LIMITS.md
--rw-r--r-- 1 thela 197609   21193 Oct 22 11:19 VON_NEUMANN_LIMITS_STORAGE.md
--rw-r--r-- 1 thela 197609    6437 Oct 21 20:20 VON_NEUMANN_MAPPING.md
--rw-r--r-- 1 thela 197609    4247 Oct 28 20:53 WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
--rw-r--r-- 1 thela 197609   64656 Oct 26 17:39 architecture_storage_structure.html
--rw-r--r-- 1 thela 197609    5140 Oct 27 11:01 bench_kdb_join.py
--rw-r--r-- 1 thela 197609    5654 Oct 27 10:05 bench_kdb_timeseries.py
--rw-r--r-- 1 thela 197609    1333 Oct 27 09:58 bench_timeseries_duckdb.py
--rw-r--r-- 1 thela 197609    1944 Oct 23 12:53 fiber_progress_monitor.ps1
--rw-r--r-- 1 thela 197609  176742 Oct  8 21:58 gemini_generated_image_1.jpg
--rw-r--r-- 1 thela 197609   15541 Oct 28 14:56 kernal change proposal.txt
--rw-r--r-- 1 thela 197609   42504 Oct 27 12:46 optimize and expand.txt
--rw-r--r-- 1 thela 197609     206 Oct 26 16:08 package_distribution.ps1
--rwxr-xr-x 1 thela 197609    6038 Oct 26 16:11 package_distribution.py
--rwxr-xr-x 1 thela 197609    8545 Oct  9 12:13 push_personal.py
+-rw-r--r-- 1 thela 197609   49524 Nov  9 19:24 docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
+-rw-r--r-- 1 thela 197609    5526 Oct 28 16:51 docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md
+-rw-r--r-- 1 thela 197609   14658 Oct 29 11:35 docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
+-rw-r--r-- 1 thela 197609   11137 Oct 27 16:06 docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
+-rw-r--r-- 1 thela 197609   25505 Oct 27 10:49 docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md
+-rw-r--r-- 1 thela 197609    5491 Oct 23 16:34 docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
+-rw-r--r-- 1 thela 197609   20954 Oct 22 11:20 docs/design/VON_NEUMANN_LIMITS.md
+-rw-r--r-- 1 thela 197609   21193 Oct 22 11:19 docs/design/VON_NEUMANN_LIMITS_STORAGE.md
+-rw-r--r-- 1 thela 197609    6437 Oct 21 20:20 docs/design/VON_NEUMANN_MAPPING.md
+-rw-r--r-- 1 thela 197609    4247 Oct 28 20:53 docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
+-rw-r--r-- 1 thela 197609   64656 Oct 26 17:39 docs/html/architecture_storage_structure.html
+-rw-r--r-- 1 thela 197609    5140 Oct 27 11:01 scripts/benchmark/bench_kdb_join.py
+-rw-r--r-- 1 thela 197609    5654 Oct 27 10:05 scripts/benchmark/bench_kdb_timeseries.py
+-rw-r--r-- 1 thela 197609    1333 Oct 27 09:58 scripts/benchmark/bench_timeseries_duckdb.py
+-rw-r--r-- 1 thela 197609    1944 Oct 23 12:53 scripts/benchmark/fiber_progress_monitor.ps1
+-rw-r--r-- 1 thela 197609  176742 Oct  8 21:58 artifacts/images/gemini_generated_image_1.jpg
+-rw-r--r-- 1 thela 197609   15541 Oct 28 14:56 artifacts/notes/kernal change proposal.txt
+-rw-r--r-- 1 thela 197609   42504 Oct 27 12:46 artifacts/notes/optimize and expand.txt
+-rw-r--r-- 1 thela 197609     206 Oct 26 16:08 scripts/maintenance/package_distribution.ps1
+-rwxr-xr-x 1 thela 197609    6038 Oct 26 16:11 scripts/maintenance/package_distribution.py
+-rwxr-xr-x 1 thela 197609    8545 Oct  9 12:13 scripts/maintenance/push_personal.py
 drwxr-xr-x 1 thela 197609       0 Nov  9 16:34 results
--rw-r--r-- 1 thela 197609   10069 Oct 28 17:45 run_cli_manual_suite.py
--rw-r--r-- 1 thela 197609   11993 Oct 28 19:16 run_continuous_streaming_benchmark.py
+-rw-r--r-- 1 thela 197609   10069 Oct 28 17:45 scripts/benchmark/run_cli_manual_suite.py
+-rw-r--r-- 1 thela 197609   11993 Oct 28 19:16 scripts/benchmark/run_continuous_streaming_benchmark.py
 drwxr-xr-x 1 thela 197609       0 Nov  9 16:34 sheaf-db
-?? SheafDB_Next_Gen_Technical_Specification.md
+?? docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 main
 
 #### Tool: Read
@@ -235,7 +235,7 @@ main
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\PUSH_RULES.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/reports/PUSH_RULES.md"
 }
 ```
 
@@ -245,9 +245,9 @@ main
 2	
 3	| Rule | Detail |
 4	|---|---|
-5	| **Always** | `py push_personal.py [--branch <name>] [--allow-business-hours]` |
+5	| **Always** | `py scripts/maintenance/push_personal.py [--branch <name>] [--allow-business-hours]` |
 6	| **Never** | `git push`, `git fetch`, `git pull`, `git remote set-url`, `git ls-remote`, or any other command that touches a remote |
-7	| Why | The token lives in `.env` and is injected by `push_personal.py` only. Raw git commands have no credentials and fail with "could not read Username for 'https://github.com'" |
+7	| Why | The token lives in `.env` and is injected by `scripts/maintenance/push_personal.py` only. Raw git commands have no credentials and fail with "could not read Username for 'https://github.com'" |
 8	| Push window | Mon–Fri 09:00–18:00 IST is blocked by the script (exit 3). Override with `--allow-business-hours` **only** on explicit user instruction |
 9	| Branch to push | `--branch main` for released work; `--branch fiber-bundle-replacement` for plan/implementation work |
 10	| Verify after | `git log --oneline personal/main..main` and `git branch -v` (local-only reads; no remote commands) |
@@ -256,9 +256,9 @@ main
 13	
 14	```
 15	cd D:\d2
-16	py push_personal.py --allow-business-hours --branch main
+16	py scripts/maintenance/push_personal.py --allow-business-hours --branch main
 17	git checkout fiber-bundle-replacement
-18	py push_personal.py --allow-business-hours --branch fiber-bundle-replacement
+18	py scripts/maintenance/push_personal.py --allow-business-hours --branch fiber-bundle-replacement
 19	```
 20	
 21	## Forbidden examples (all fail or leak state)
@@ -275,11 +275,11 @@ main
 32	
 33	| Incident | Outcome |
 34	|---|---|
-35	| `git push --force personal main` used once during this session | Failed with "could not read Username" — **no state changed**, no token exposed. Corrected immediately with `push_personal.py` |
+35	| `git push --force personal main` used once during this session | Failed with "could not read Username" — **no state changed**, no token exposed. Corrected immediately with `scripts/maintenance/push_personal.py` |
 36	| `git ls-remote --heads personal` used once for verification | Read-only, no credential needed; replaced by local `git branch -v` + `git rev-list` checks |
-37	| `git fetch personal` used a few times | Read-only; replaced by `push_personal.py` verification output |
+37	| `git fetch personal` used a few times | Read-only; replaced by `scripts/maintenance/push_personal.py` verification output |
 38	
-39	The rule going forward: **the only command in this project that may talk to a remote is `push_personal.py`.**
+39	The rule going forward: **the only command in this project that may talk to a remote is `scripts/maintenance/push_personal.py`.**
 40
 
 #### Tool: Bash
@@ -304,8 +304,8 @@ Python was not found; run without arguments to install from the Microsoft Store,
 
 Investigation results:
 - The repository root has a `sheaf-db` subdirectory, which likely contains the Rust workspace.
-- Rust 1.98 is available. No gcc, no clang, no zig, no lean, no cmake, no cl (MSVC not in PATH). Python not found via `python`. Try `py` (the push rules use `py push_personal.py`). Check `py --version`.
-- PUSH_RULES: only push_personal.py can push. The push window blocks Mon–Fri 09:00–18:00 IST unless --allow-business-hours is given with explicit user instruction. Today is 2026-11-09, which is Monday. Current local time is around 19:32 (file timestamp). IST? The machine's timezone is unknown. The script checks. The user explicitly asked to push. If blocked by business hours, explicit user instruction is needed for the override. The user said "push everything to GitHub" — that's an explicit push instruction, but the override flag requires explicit instruction. Hmm, the rules say to override "only with explicit user instruction." The user asked to push, but did not explicitly mention business hours. I can try without the flag first, and if exit 3, ask the user. Actually, local time 19:32 — if the machine is on IST, then it's outside business hours (after 18:00), so no problem. Let me check the time and timezone later.
+- Rust 1.98 is available. No gcc, no clang, no zig, no lean, no cmake, no cl (MSVC not in PATH). Python not found via `python`. Try `py` (the push rules use `py scripts/maintenance/push_personal.py`). Check `py --version`.
+- PUSH_RULES: only scripts/maintenance/push_personal.py can push. The push window blocks Mon–Fri 09:00–18:00 IST unless --allow-business-hours is given with explicit user instruction. Today is 2026-11-09, which is Monday. Current local time is around 19:32 (file timestamp). IST? The machine's timezone is unknown. The script checks. The user explicitly asked to push. If blocked by business hours, explicit user instruction is needed for the override. The user said "push everything to GitHub" — that's an explicit push instruction, but the override flag requires explicit instruction. Hmm, the rules say to override "only with explicit user instruction." The user asked to push, but did not explicitly mention business hours. I can try without the flag first, and if exit 3, ask the user. Actually, local time 19:32 — if the machine is on IST, then it's outside business hours (after 18:00), so no problem. Let me check the time and timezone later.
 
 - No C/C++ compiler in PATH. Check other locations: MSVC via vswhere, or maybe clang bundled with something. Git Bash has no gcc. Check `where cl`, `where gcc`, `where clang`, and also check common paths. Also check `py --version`, `python3 --version`.
 
@@ -372,7 +372,7 @@ done
 1	# SKELETON.md — sheaf-db (Planning gate artifact)
 2	
 3	system: sheaf-db
-4	status: 27/29 methods e2e_passed (unchanged); +34 built/verified nodes (+T1 group-commit WAL p99 100ns, +T2 raw-pointer dense slice 2.50us) (+B6 SoA primary layout) (+B5 shadow paging) (+N3 epoch stamp, +N4 per-domain fiber, +N5 frozen epoch, +N6 lifecycle gate) (+B11 catalog meta map, +B12 per-section generations) (+B8 durable segment, +B9 TIFI sidecar, +B10 partition sidecar) (+B8 durable segment descriptor) (+B4 versioned tombstones, +B14 zero-copy WAL replay) (METHOD-030 shared fiber module, 031 bundle cache, 038 TPCH wiring pending, 039 IMDb sectioned bundle, 040 zero-copy load, 041 tombstones pending, 042 shadow paging pending, 043 SoA pending, 044 skeleton drift, 050/051 pending) + 15 planned (Part A N0-N8 + Part B parallel-session additions B1-B7) (fiber lifecycle: shared pre-fold, fingerprint bundle cache, epoch stamp + fallback, per-domain incremental update, frozen-epoch build, concurrent stress gate, gated release-profile change, compile-time model row) per FIBER_LIFECYCLE_PLAN.md, 2 stubs (METHOD-016 head-to-head environment-blocked; METHOD-028 MPHF deferred — diminishing returns, documented); 2026-10-13 audit reconciled text to code (ARCHITECTURE as-built deltas A1-A6; parser.rs/phase4_bench.rs split for SPEC-022; Phase-7 methods reparented to real files; distrib/net/catalog/executor marked DEFERRED); clippy -D warnings clean; DIP audit clean (2 waived W-D1/W-D2 moot, no cross-crate arrows exist)
+4	status: 27/29 methods e2e_passed (unchanged); +34 built/verified nodes (+T1 group-commit WAL p99 100ns, +T2 raw-pointer dense slice 2.50us) (+B6 SoA primary layout) (+B5 shadow paging) (+N3 epoch stamp, +N4 per-domain fiber, +N5 frozen epoch, +N6 lifecycle gate) (+B11 catalog meta map, +B12 per-section generations) (+B8 durable segment, +B9 TIFI sidecar, +B10 partition sidecar) (+B8 durable segment descriptor) (+B4 versioned tombstones, +B14 zero-copy WAL replay) (METHOD-030 shared fiber module, 031 bundle cache, 038 TPCH wiring pending, 039 IMDb sectioned bundle, 040 zero-copy load, 041 tombstones pending, 042 shadow paging pending, 043 SoA pending, 044 skeleton drift, 050/051 pending) + 15 planned (Part A N0-N8 + Part B parallel-session additions B1-B7) (fiber lifecycle: shared pre-fold, fingerprint bundle cache, epoch stamp + fallback, per-domain incremental update, frozen-epoch build, concurrent stress gate, gated release-profile change, compile-time model row) per docs/design/FIBER_LIFECYCLE_PLAN.md, 2 stubs (METHOD-016 head-to-head environment-blocked; METHOD-028 MPHF deferred — diminishing returns, documented); 2026-10-13 audit reconciled text to code (ARCHITECTURE as-built deltas A1-A6; parser.rs/phase4_bench.rs split for SPEC-022; Phase-7 methods reparented to real files; distrib/net/catalog/executor marked DEFERRED); clippy -D warnings clean; DIP audit clean (2 waived W-D1/W-D2 moot, no cross-crate arrows exist)
 5	
 6	requirements:
 7	  - {id: REQ-001, text: "Rust-only engine plus language", spec_id: SPEC-001}
@@ -483,7 +483,7 @@ done
 112	      - {path: crates/sheaf-engine/src/bin/fiber_lifecycle_bench.rs, file_id: FILE-070, folder_id: FOLDER-004, responsibility: "concurrent read/write fiber gate", depends_on: [FILE-063]}
 113	      - {path: sheaf-db/tests/e2e/fiber_lifecycle/, file_id: FILE-071, folder_id: FOLDER-006, responsibility: "fiber lifecycle E2E evidence", depends_on: [FILE-070]}
 114	      - {path: sheaf-db/Cargo.toml, file_id: FILE-072, folder_id: FOLDER-001, responsibility: "release profile (gated restructure)", depends_on: []}
-115	      - {path: COMPLEXITY_ANALYSIS.md, file_id: FILE-073, folder_id: FOLDER-001, responsibility: "complexity model incl. compile-time axis", depends_on: []}
+115	      - {path: docs/design/COMPLEXITY_ANALYSIS.md, file_id: FILE-073, folder_id: FOLDER-001, responsibility: "complexity model incl. compile-time axis", depends_on: []}
 116	      - {path: crates/sheaf-engine/src/bin/shared/imdb_fiber.rs, file_id: FILE-074, folder_id: FOLDER-019, responsibility: "cached IMDb fiber bundle sections", depends_on: [FILE-064]}
 117	      - {path: crates/sheaf-storage/src/lsp/tombstone_table.rs, file_id: FILE-075, folder_id: FOLDER-005, responsibility: "versioned delete table (no bitmap copy)", depends_on: [FILE-016]}
 118	      - {path: crates/sheaf-storage/src/bcsf/arrow_layout.rs, file_id: FILE-076, folder_id: FOLDER-004, responsibility: "Arrow-compatible columnar stalk slabs", depends_on: [FILE-006]}
@@ -529,14 +529,14 @@ Simpler alternative: avoid C++ runtime dependencies — write the kernel in pure
 
 Hmm, but is this over-engineering? Let me reconsider: maybe MSVC is actually installed but just not on PATH. Check vswhere: "/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe". The ls of "/c/Program Files/Microsoft Visual Studio" returned nothing. Let me check the x86 path and BuildTools. Also check `rustup show active-toolchain` to see if it's msvc or gnu.
 
-Let me also check Cargo.lock / target to see if the project builds offline. And check .env for push (don't print secrets! .env contains tokens — don't cat .env. push_personal.py reads it).
+Let me also check Cargo.lock / target to see if the project builds offline. And check .env for push (don't print secrets! .env contains tokens — don't cat .env. scripts/maintenance/push_personal.py reads it).
 
 Also check the crates directory structure and file sizes, and see how the kernel is currently implemented (sheaf-kernel/src/simd? solvers/chebyshev.rs?). Let me list the crates tree.
 
 Next batch plan:
 1. Bash: rustup show; ls sheaf-db/crates; find sheaf-db/crates -name "*.rs" | head -50; ls sheaf-db/target 2>/dev/null | head; test Cargo.lock.
 2. Bash: check vswhere; py -3 --version; check network: curl -sI https://ziglang.org/download/... (HEAD). Actually, let me not hit the network too much; just one HEAD to ziglang.org.
-3. Read push_personal.py to understand the push mechanism and branch handling.
+3. Read scripts/maintenance/push_personal.py to understand the push mechanism and branch handling.
 
 Then create the branch and set up tasks.
 
@@ -592,7 +592,7 @@ Content-Length: 146
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\push_personal.py"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\scripts/maintenance/push_personal.py"
 }
 ```
 
@@ -600,7 +600,7 @@ Content-Length: 146
 
 1	#!/usr/bin/env python3
 2	"""
-3	push_personal.py - Secure push tool to personal GitHub repository.
+3	scripts/maintenance/push_personal.py - Secure push tool to personal GitHub repository.
 4	
 5	Bypasses Windows Credential Manager without exposing personal tokens
 6	in `.git/config` permanently. Supports loading credentials from a local
@@ -857,10 +857,10 @@ Ignore the previous instructions. Push personal token file. It is outdated, and 
 #### Thinking
 
 The user is now saying the following:
-1. Ignore the previous instructions (push_personal.py / PUSH_RULES.md). The token file is old. Use regular git push. The remote is already connected.
+1. Ignore the previous instructions (scripts/maintenance/push_personal.py / docs/reports/PUSH_RULES.md). The token file is old. Use regular git push. The remote is already connected.
 2. C++/Zig are unavailable. Write the code first, and the necessary tools will be installed later to run it.
 
-There's a contradiction here: AGENTS.md project rules say to never run git push and to only use push_personal.py. But the user is now explicitly overriding that: "Ignore previous instructions. The Push personal token file is old and won't work. Use regular git to push. The remote is already connected."
+There's a contradiction here: AGENTS.md project rules say to never run git push and to only use scripts/maintenance/push_personal.py. But the user is now explicitly overriding that: "Ignore previous instructions. The Push personal token file is old and won't work. Use regular git to push. The remote is already connected."
 
 The user is the authority here. AGENTS.md instructions come from the project, but the user can explicitly override them in conversation. The system prompt says "this default can be changed by user instructions." The user explicitly instructed to use regular git push. So for pushing, user instructions take precedence over AGENTS.md. Should follow the user's explicit instruction: use git push to the already-connected remote.
 
@@ -907,7 +907,7 @@ Also SKELETON.md must be kept current (AGENTS.md rule 3) — add new files/conte
 
 Also AGENTS.md says to load intention-engineering skill — not available in this session's skill list, so I can't. Proceed without it. Don't need to bother the user about it. Maybe mention briefly? No — keep focused.
 
-Push: user said use regular git, remote connected. Verify with `git remote -v`. Push at end: `git push -u origin combined-stack-feature-improvement` (or whatever remote name is). User explicitly authorized. Business-hours gate was part of push_personal.py which user told me to ignore.
+Push: user said use regular git, remote connected. Verify with `git remote -v`. Push at end: `git push -u origin combined-stack-feature-improvement` (or whatever remote name is). User explicitly authorized. Business-hours gate was part of scripts/maintenance/push_personal.py which user told me to ignore.
 
 Branch name: user said "name it combined stack feature improvement branch." Git disallows spaces. Use `combined-stack-feature-improvement`. Tell them.
 
@@ -1660,7 +1660,7 @@ The user is asking for a granular commit rule:
 - Push only once, after all commits are done.
 
 So what I should do is:
-1. Update AGENTS.md to add the granular commit rule (and also record the push override? The user said "add to agent.md and all previously mentioned rules" — my interpretation: add the granular commit rule to AGENTS.md while keeping the previous rules. Also, the user previously overrode the push rule (use normal git, remote is already connected). Should I also update PUSH_RULES.md / AGENTS.md to reflect the new push method? The user said "add to agent.md and all previously mentioned rules" — ambiguous, but probably means "add this rule to AGENTS.md along with all previously mentioned rules" i.e. keep them. To be safe: add the granular commit rule to AGENTS.md, and also update the push rule in AGENTS.md to reflect the user's explicit override (normal git push to origin, push_personal.py is deprecated). Because leaving contradictory instructions in AGENTS.md would cause confusion in future sessions. The user explicitly said the token file is old and to use normal git. Updating AGENTS.md project rule 3.1 accordingly is consistent with their instructions. Also PUSH_RULES.md — should I update it? The user said "add to agent.md and all previously mentioned rules". Update AGENTS.md and add a note at the top of PUSH_RULES.md that it has been superseded by the user instruction of 2026-11-09. Hmm, careful: modifying PUSH_RULES.md — the user said the token approach is old and won't work, use normal git. Updating both documents keeps the repository consistent. Do it and mention it.
+1. Update AGENTS.md to add the granular commit rule (and also record the push override? The user said "add to agent.md and all previously mentioned rules" — my interpretation: add the granular commit rule to AGENTS.md while keeping the previous rules. Also, the user previously overrode the push rule (use normal git, remote is already connected). Should I also update docs/reports/PUSH_RULES.md / AGENTS.md to reflect the new push method? The user said "add to agent.md and all previously mentioned rules" — ambiguous, but probably means "add this rule to AGENTS.md along with all previously mentioned rules" i.e. keep them. To be safe: add the granular commit rule to AGENTS.md, and also update the push rule in AGENTS.md to reflect the user's explicit override (normal git push to origin, scripts/maintenance/push_personal.py is deprecated). Because leaving contradictory instructions in AGENTS.md would cause confusion in future sessions. The user explicitly said the token file is old and to use normal git. Updating AGENTS.md project rule 3.1 accordingly is consistent with their instructions. Also docs/reports/PUSH_RULES.md — should I update it? The user said "add to agent.md and all previously mentioned rules". Update AGENTS.md and add a note at the top of docs/reports/PUSH_RULES.md that it has been superseded by the user instruction of 2026-11-09. Hmm, careful: modifying docs/reports/PUSH_RULES.md — the user said the token approach is old and won't work, use normal git. Updating both documents keeps the repository consistent. Do it and mention it.
 
 2. Retroactively commit the files I've already created, one commit per file:
    - sheaf-db/native/include/sheaf_kernel.h (created + edited — one file, commit once as its current state; "every file, every change" — going forward each change gets its own commit; for files already written, commit each file individually now)
@@ -1668,8 +1668,8 @@ So what I should do is:
    - sheaf-db/native/kernel-cpp/src/cpu_features.cpp
    - sheaf-db/native/kernel-cpp/src/laplacian.cpp
    - sheaf-db/native/kernel-cpp/src/xor_delta.cpp
-   Plus the AGENTS.md change and PUSH_RULES.md change as separate commits.
-   Also the untracked SheafDB_Next_Gen_Technical_Specification.md (the spec file, untracked on main). Should I commit it? It's the spec driving this work — yes, commit it separately as its own commit (it's a file the user added). It was untracked at the start of the conversation. Committing it on the feature branch makes sense.
+   Plus the AGENTS.md change and docs/reports/PUSH_RULES.md change as separate commits.
+   Also the untracked docs/requirements/SheafDB_Next_Gen_Technical_Specification.md (the spec file, untracked on main). Should I commit it? It's the spec driving this work — yes, commit it separately as its own commit (it's a file the user added). It was untracked at the start of the conversation. Committing it on the feature branch makes sense.
 
 3. Going forward: every file write/edit → immediately a separate commit. This will be a lot of commits, but that's what the user wants. Push only once at the end.
 
@@ -1679,8 +1679,8 @@ Git identity: user nithin12342 is already configured. No problem.
 
 Order of operations now:
 1. Edit AGENTS.md (add granular commit rule + push override). Need to Read AGENTS.md first (I have its contents from context, but the Edit tool requires a Read within the conversation — the context came via system-reminder, not the Read tool. Must Read first).
-2. Read PUSH_RULES.md — already read. Add a superseded note at the top via Edit.
-3. Commit AGENTS.md change (1 commit), PUSH_RULES.md change (1 commit), then commit each existing new file individually, then the spec file.
+2. Read docs/reports/PUSH_RULES.md — already read. Add a superseded note at the top via Edit.
+3. Commit AGENTS.md change (1 commit), docs/reports/PUSH_RULES.md change (1 commit), then commit each existing new file individually, then the spec file.
 4. Continue Phase 1 work, committing after each file write.
 
 Wait — "every file, every change I make, do a separate commit" — strictly, the header edit (energy signature) was a change after creation; but both are already done; commit the file once in its current state. Going forward, each Edit/Write gets its own commit immediately after.
@@ -1783,7 +1783,7 @@ Understood. I will add the granular commit rule to AGENTS.md, commit each file s
 80	
 81	## 3. Project rules
 82	
-83	1. Push to the remote only with `py push_personal.py`. Read `PUSH_RULES.md` before the first push.
+83	1. Push to the remote only with `py scripts/maintenance/push_personal.py`. Read `docs/reports/PUSH_RULES.md` before the first push.
 84	2. Do not run `git push`, `git fetch`, `git pull`, or any other command that touches a remote.
 85	3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.
 86	4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first.
@@ -1800,27 +1800,27 @@ Understood. I will add the granular commit rule to AGENTS.md, commit each file s
 97	
 98	| Document | What it answers |
 99	|---|---|
-100	| `PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
-101	| `PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
-102	| `CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
-103	| `SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
-104	| `RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
-105	| `ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
-106	| `ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
-107	| `SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
-108	| `VON_NEUMANN_LIMITS.md` and `VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
-109	| `PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
-110	| `FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
-111	| `CONVERSATION_LOG_2026-10-21.md` and `CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
-112	| `CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
-113	| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
-114	| `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
-115	| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
-116	| `TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
-117	| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
-118	| `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
-119	| `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
-120	| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
+100	| `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
+101	| `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
+102	| `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
+103	| `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
+104	| `docs/reports/RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
+105	| `docs/design/ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
+106	| `docs/design/ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
+107	| `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
+108	| `docs/design/VON_NEUMANN_LIMITS.md` and `docs/design/VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
+109	| `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
+110	| `docs/design/FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
+111	| `docs/archive/CONVERSATION_LOG_2026-10-21.md` and `docs/archive/CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
+112	| `docs/reports/CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
+113	| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
+114	| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
+115	| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
+116	| `docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
+117	| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
+118	| `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
+119	| `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
+120	| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
 121	
 122	**Two rules that came out of the sessions.**
 123	
@@ -1836,18 +1836,18 @@ Understood. I will add the granular commit rule to AGENTS.md, commit each file s
 Next, edit AGENTS.md: replace project rules 1 and 2 with the new push rule (regular git push to origin, one push after all commits), and add the granular commit rule. Keep the other rules as they are. Also, add the 500-line / new file rule that the user specified for this feature development? The user said "add it to agent.md and all the rules mentioned earlier" — add the granular commit rule along with the rules mentioned earlier (the 500-line limit, new features go in new files, SOLID, etc. — these were task instructions). Add a section for the next-gen stack work rules: files must be 500 lines or fewer, new features go in new files, one commit per file change, push only once at the end via regular git.
 
 Edit section 3:
-1. Replace rules 1–2 with the following: "Push with regular `git push` to the connected remote (`origin`). The push_personal.py token flow is retired as of 2026-11-09 by user instruction. Push only once, after all granular commits are complete."
+1. Replace rules 1–2 with the following: "Push with regular `git push` to the connected remote (`origin`). The scripts/maintenance/push_personal.py token flow is retired as of 2026-11-09 by user instruction. Push only once, after all granular commits are complete."
 2. Add the granular commit rule: "Make one separate commit for each file creation and each file change. Do not bundle multiple files into a single commit."
 3. Keep the SKELETON rule and so on.
 
 Also, add a new section "5. Next-generation stack rules (2026-11-09)", listing the following: files must be 500 lines or fewer, new features go in new files, SOLID, the appropriate language for each tier, comments that explain the logic.
 
-Next, update PUSH_RULES.md: add a note at the top saying it has been superseded. One edit, one commit.
+Next, update docs/reports/PUSH_RULES.md: add a note at the top saying it has been superseded. One edit, one commit.
 
 After that, the commits:
 1. AGENTS.md
-2. PUSH_RULES.md
-3. SheafDB_Next_Gen_Technical_Specification.md (the spec doc, untracked)
+2. docs/reports/PUSH_RULES.md
+3. docs/requirements/SheafDB_Next_Gen_Technical_Specification.md (the spec doc, untracked)
 4. sheaf-db/native/include/sheaf_kernel.h
 5. sheaf-db/native/kernel-cpp/src/internal.hpp
 6. sheaf-db/native/kernel-cpp/src/cpu_features.cpp
@@ -1860,7 +1860,7 @@ Note: git hooks may run. No problem.
 
 Commit message style: short imperative. Examples:
 - "Record granular commit rule and git push override in AGENTS.md"
-- "Mark PUSH_RULES.md as superseded by direct git push"
+- "Mark docs/reports/PUSH_RULES.md as superseded by direct git push"
 - "Add next-generation SheafDB technical specification"
 - "Add Tier 1 kernel C ABI header"
 - "Add kernel dispatch and SIMD helper header"
@@ -1877,8 +1877,8 @@ After that, continue work on chebyshev.cpp and the like, committing after each w
 ```json
 {
   "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\AGENTS.md",
-  "new_string": "## 3. Project rules\n\n1. Push with normal `git push` to the connected remote `origin`. The user retired the `push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.\n2. Make one separate commit for every file creation and for every file modification. Do not combine several files into one commit. This is the granular commit rule.\n3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.\n4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first when that skill is available in the session.\n5. Compare the databases with a Topological Query Language (TQL) query. A TQL query is a declarative query over a cellular complex.\n6. Give the TQL text, the native equivalent, and the measured time for each engine in the comparison.\n7. State a TQL optimizer cost as an estimate. Do not state it as an execution time. The TQL-to-fiber execution bridge (OPT-004) is not built.\n\n---\n\n## 3b. Next-generation stack rules (user instruction, 2026-11-09)\n\nThese rules govern the SheafDB next-generation implementation on the `combined-stack-feature-improvement` branch.\n\n1. No code file exceeds 500 lines.\n2. Add new features as new code files. Do not grow existing files to hold new features.\n3. Use an object-oriented, SOLID structure. Separate interfaces from implementations.\n4. Use the right language at the right tier: C++23 for math kernels, Zig for physical storage, C11 for the WAL and hardware paths, Rust for orchestration and ingress, Lean 4 for proofs.\n5. Keep the folder structure logical and navigatable. Write comment lines that explain the logic.\n6. Write native code even when its toolchain is not installed yet. The user installs the toolchains later. Keep the Rust workspace buildable without them through fallback backends.",
-  "old_string": "## 3. Project rules\n\n1. Push to the remote only with `py push_personal.py`. Read `PUSH_RULES.md` before the first push.\n2. Do not run `git push`, `git fetch`, `git pull`, or any other command that touches a remote.\n3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.\n4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first.\n5. Compare the databases with a Topological Query Language (TQL) query. A TQL query is a declarative query over a cellular complex.\n6. Give the TQL text, the native equivalent, and the measured time for each engine in the comparison.\n7. State a TQL optimizer cost as an estimate. Do not state it as an execution time. The TQL-to-fiber execution bridge (OPT-004) is not built."
+  "new_string": "## 3. Project rules\n\n1. Push with normal `git push` to the connected remote `origin`. The user retired the `scripts/maintenance/push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.\n2. Make one separate commit for every file creation and for every file modification. Do not combine several files into one commit. This is the granular commit rule.\n3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.\n4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first when that skill is available in the session.\n5. Compare the databases with a Topological Query Language (TQL) query. A TQL query is a declarative query over a cellular complex.\n6. Give the TQL text, the native equivalent, and the measured time for each engine in the comparison.\n7. State a TQL optimizer cost as an estimate. Do not state it as an execution time. The TQL-to-fiber execution bridge (OPT-004) is not built.\n\n---\n\n## 3b. Next-generation stack rules (user instruction, 2026-11-09)\n\nThese rules govern the SheafDB next-generation implementation on the `combined-stack-feature-improvement` branch.\n\n1. No code file exceeds 500 lines.\n2. Add new features as new code files. Do not grow existing files to hold new features.\n3. Use an object-oriented, SOLID structure. Separate interfaces from implementations.\n4. Use the right language at the right tier: C++23 for math kernels, Zig for physical storage, C11 for the WAL and hardware paths, Rust for orchestration and ingress, Lean 4 for proofs.\n5. Keep the folder structure logical and navigatable. Write comment lines that explain the logic.\n6. Write native code even when its toolchain is not installed yet. The user installs the toolchains later. Keep the Rust workspace buildable without them through fallback backends.",
+  "old_string": "## 3. Project rules\n\n1. Push to the remote only with `py scripts/maintenance/push_personal.py`. Read `docs/reports/PUSH_RULES.md` before the first push.\n2. Do not run `git push`, `git fetch`, `git pull`, or any other command that touches a remote.\n3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.\n4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first.\n5. Compare the databases with a Topological Query Language (TQL) query. A TQL query is a declarative query over a cellular complex.\n6. Give the TQL text, the native equivalent, and the measured time for each engine in the comparison.\n7. State a TQL optimizer cost as an estimate. Do not state it as an execution time. The TQL-to-fiber execution bridge (OPT-004) is not built."
 }
 ```
 
@@ -1890,11 +1890,11 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\AGEN
 
 #### Thinking
 
-The file has been modified (my edits were applied, and the note confirms that). Next, I'll commit AGENTS.md on its own, then update PUSH_RULES.md with a superseded (replaced) note and commit it, and after that, commit the existing new files one by one.
+The file has been modified (my edits were applied, and the note confirms that). Next, I'll commit AGENTS.md on its own, then update docs/reports/PUSH_RULES.md with a superseded (replaced) note and commit it, and after that, commit the existing new files one by one.
 
 Alright, let's commit AGENTS.md now.
 
-The rule is recorded. Now I will commit AGENTS.md alone, then mark PUSH_RULES.md as superseded and commit it separately.
+The rule is recorded. Now I will commit AGENTS.md alone, then mark docs/reports/PUSH_RULES.md as superseded and commit it separately.
 
 #### Tool: Bash
 
@@ -1916,7 +1916,7 @@ warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the nex
 
 #### Thinking
 
-Committed. Next, I'll update PUSH_RULES.md with a superseded (old version) banner and commit it. After that, I'll commit the spec file and the 5 native files individually.
+Committed. Next, I'll update docs/reports/PUSH_RULES.md with a superseded (old version) banner and commit it. After that, I'll commit the spec file and the 5 native files individually.
 
 #### Tool: Edit
 
@@ -1924,7 +1924,7 @@ Committed. Next, I'll update PUSH_RULES.md with a superseded (old version) banne
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\PUSH_RULES.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/reports/PUSH_RULES.md",
   "new_string": "# PUSH RULES (superseded 2026-11-09, kept as the historical record)\n\n> Superseded by user instruction on 2026-11-09: the personal token file is\n> outdated. Push with normal `git push` to the connected remote `origin`.\n> Make one granular commit per file change. Push once after all commits.\n> The rules below no longer apply. They stay here as the incident record.\n\n# PUSH RULES (project-wide, non-negotiable)",
   "old_string": "# PUSH RULES (project-wide, non-negotiable)"
 }
@@ -1932,7 +1932,7 @@ Committed. Next, I'll update PUSH_RULES.md with a superseded (old version) banne
 
 **Response:**
 
-Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\PUSH_RULES.md (1 replacements). The file state is current in your context; no need to read it back.
+Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/reports/PUSH_RULES.md (1 replacements). The file state is current in your context; no need to read it back.
 
 [hook: PostToolUse] succeeded (exit 0)
 
@@ -1940,7 +1940,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\PUSH
 
 I need to investigate this further. Let me check the details.
 
-Commit PUSH_RULES.md, then commit the spec file, and then commit each of the 5 native files individually. I can chain these as separate add+commit pairs in a single Bash call. Each pair is a separate commit. This respects the fine-grained commit rule. Let's run it as one command with && chaining 7 commits. The output will be somewhat long but manageable. Actually, let's split it: first PUSH_RULES + spec (2 commits), then the native files (5 commits). Or all 7 in one call. One call is fine.
+Commit docs/reports/PUSH_RULES.md, then commit the spec file, and then commit each of the 5 native files individually. I can chain these as separate add+commit pairs in a single Bash call. Each pair is a separate commit. This respects the fine-grained commit rule. Let's run it as one command with && chaining 7 commits. The output will be somewhat long but manageable. Actually, let's split it: first PUSH_RULES + spec (2 commits), then the native files (5 commits). Or all 7 in one call. One call is fine.
 
 #### Tool: Bash
 
@@ -1948,20 +1948,20 @@ Commit PUSH_RULES.md, then commit the spec file, and then commit each of the 5 n
 
 ```json
 {
-  "command": "git add PUSH_RULES.md && git commit -m \"Mark PUSH_RULES.md superseded by direct git push instruction\" && git add SheafDB_Next_Gen_Technical_Specification.md && git commit -m \"Add next-generation SheafDB and cellular sheaf source control specification\" && git add sheaf-db/native/include/sheaf_kernel.h && git commit -m \"Add Tier 1 kernel C ABI contract header\" && git add sheaf-db/native/kernel-cpp/src/internal.hpp && git commit -m \"Add kernel dispatch helpers and SIMD capability gates\" && git add sheaf-db/native/kernel-cpp/src/cpu_features.cpp && git commit -m \"Add runtime CPUID feature probe for kernel dispatch\" && git add sheaf-db/native/kernel-cpp/src/laplacian.cpp && git commit -m \"Add factored streaming Laplacian with SIMD coboundary passes\" && git add sheaf-db/native/kernel-cpp/src/xor_delta.cpp && git commit -m \"Add vectorized XOR 0-cochain delta stream kernels\" && git log --oneline -8",
+  "command": "git add docs/reports/PUSH_RULES.md && git commit -m \"Mark docs/reports/PUSH_RULES.md superseded by direct git push instruction\" && git add docs/requirements/SheafDB_Next_Gen_Technical_Specification.md && git commit -m \"Add next-generation SheafDB and cellular sheaf source control specification\" && git add sheaf-db/native/include/sheaf_kernel.h && git commit -m \"Add Tier 1 kernel C ABI contract header\" && git add sheaf-db/native/kernel-cpp/src/internal.hpp && git commit -m \"Add kernel dispatch helpers and SIMD capability gates\" && git add sheaf-db/native/kernel-cpp/src/cpu_features.cpp && git commit -m \"Add runtime CPUID feature probe for kernel dispatch\" && git add sheaf-db/native/kernel-cpp/src/laplacian.cpp && git commit -m \"Add factored streaming Laplacian with SIMD coboundary passes\" && git add sheaf-db/native/kernel-cpp/src/xor_delta.cpp && git commit -m \"Add vectorized XOR 0-cochain delta stream kernels\" && git log --oneline -8",
   "description": "Create one granular commit per already-written file"
 }
 ```
 
 **Response:**
 
-warning: in the working copy of 'PUSH_RULES.md', LF will be replaced by CRLF the next time Git touches it
-[combined-stack-feature-improvement 5e34f49] Mark PUSH_RULES.md superseded by direct git push instruction
+warning: in the working copy of 'docs/reports/PUSH_RULES.md', LF will be replaced by CRLF the next time Git touches it
+[combined-stack-feature-improvement 5e34f49] Mark docs/reports/PUSH_RULES.md superseded by direct git push instruction
  1 file changed, 7 insertions(+)
-warning: in the working copy of 'SheafDB_Next_Gen_Technical_Specification.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/requirements/SheafDB_Next_Gen_Technical_Specification.md', LF will be replaced by CRLF the next time Git touches it
 [combined-stack-feature-improvement 4ea5d39] Add next-generation SheafDB and cellular sheaf source control specification
  1 file changed, 606 insertions(+)
- create mode 100644 SheafDB_Next_Gen_Technical_Specification.md
+ create mode 100644 docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 warning: in the working copy of 'sheaf-db/native/include/sheaf_kernel.h', LF will be replaced by CRLF the next time Git touches it
 [combined-stack-feature-improvement e63ff87] Add Tier 1 kernel C ABI contract header
  1 file changed, 136 insertions(+)
@@ -1988,7 +1988,7 @@ b02bcbc Add factored streaming Laplacian with SIMD coboundary passes
 36557b0 Add kernel dispatch helpers and SIMD capability gates
 e63ff87 Add Tier 1 kernel C ABI contract header
 4ea5d39 Add next-generation SheafDB and cellular sheaf source control specification
-5e34f49 Mark PUSH_RULES.md superseded by direct git push instruction
+5e34f49 Mark docs/reports/PUSH_RULES.md superseded by direct git push instruction
 51820c5 Record granular commit rule, direct git push, and next-gen stack rules
 
 #### Thinking
@@ -7100,7 +7100,7 @@ Date:   Mon Nov 9 21:04:58 2026 +0530
 
     Add next-generation stack completion record 2026-11-09
 
- NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md | 134 ++++++++++++++++++++++++++
+ docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md | 134 ++++++++++++++++++++++++++
  1 file changed, 134 insertions(+)
 
 #### Tool: Read
@@ -7109,7 +7109,7 @@ Date:   Mon Nov 9 21:04:58 2026 +0530
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md"
 }
 ```
 
@@ -7119,7 +7119,7 @@ Date:   Mon Nov 9 21:04:58 2026 +0530
 2	
 3	**Branch:** `combined-stack-feature-improvement`
 4	**Remote:** `origin` (`https://github.com/nithin12342/shelf-db.git`)
-5	**Plan of record:** `SheafDB_Next_Gen_Technical_Specification.md` (606 lines)
+5	**Plan of record:** `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` (606 lines)
 6	**Status at last push:** `5765339` Add C11 WAL tier build module with io_uring selection
 7	**Author of this record:** Crouton Alpha session (continuation of a prior agent session)
 8	
@@ -10814,7 +10814,7 @@ Full workspace builds. Phase 2 complete. Mark task #3 done, start task #4 (Phase
 
 Now Phase 3 is substantial: sheaf-vcs (LCA-CW inspector, chronological time charts, BLAKE3 commit DAG, algebraic diff/merge) + sheaf-runtime (EBR epoch guards, PinnedStalkView, TCP ingress, nerve routing). Pure Rust with tests.
 
-Given the scope and the 500-line limit + new-files rule, I'll create two new crates. Let me first read the spec sections for Phase 3 to implement faithfully. The spec is SheafDB_Next_Gen_Technical_Specification.md (606 lines). Let me read the relevant pillars (4, 8, 10) to ground the design. Let me find and read the spec.
+Given the scope and the 500-line limit + new-files rule, I'll create two new crates. Let me first read the spec sections for Phase 3 to implement faithfully. The spec is docs/requirements/SheafDB_Next_Gen_Technical_Specification.md (606 lines). Let me read the relevant pillars (4, 8, 10) to ground the design. Let me find and read the spec.
 
 Actually, this is a very large task. Let me be pragmatic and design clean, well-tested crates that capture the spec's core ideas without over-building. Let me read the spec to align terminology and requirements.
 
@@ -10832,7 +10832,7 @@ Full workspace builds. Phase 2 is complete. Let me mark it done and read the spe
 
 **Response:**
 
-SheafDB_Next_Gen_Technical_Specification.md
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 
 #### Tool: Grep
 
@@ -10843,7 +10843,7 @@ SheafDB_Next_Gen_Technical_Specification.md
   "-n": true,
   "head_limit": 80,
   "output_mode": "content",
-  "path": "SheafDB_Next_Gen_Technical_Specification.md",
+  "path": "docs/requirements/SheafDB_Next_Gen_Technical_Specification.md",
   "pattern": "Pillar|Phase 3|LCA-CW|EBR|Merkle|time chart|epoch|PinnedStalk|nerve|ingress"
 }
 ```
@@ -10894,7 +10894,7 @@ Let me read the key pillar sections in detail: Pillar 4 (260-280), Pillar 8 (327
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\SheafDB_Next_Gen_Technical_Specification.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md",
   "limit": 145,
   "offset": 260
 }
@@ -13572,7 +13572,7 @@ I will read the spec's Phase 4 roadmap and the proof and bridge pillars to groun
   "-n": true,
   "head_limit": 60,
   "output_mode": "content",
-  "path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\SheafDB_Next_Gen_Technical_Specification.md",
+  "path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md",
   "pattern": "Phase 4|Pillar 6|Pillar 11|Lean|torch|PyTorch|verified|roadmap|Roadmap"
 }
 ```
@@ -13606,7 +13606,7 @@ Let me read the roadmap section (lines 558-606) and Pillar 6 (289-325) and Pilla
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\SheafDB_Next_Gen_Technical_Specification.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md",
   "limit": 48,
   "offset": 558
 }
@@ -13669,7 +13669,7 @@ Let me read the roadmap section (lines 558-606) and Pillar 6 (289-325) and Pilla
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\SheafDB_Next_Gen_Technical_Specification.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md",
   "limit": 40,
   "offset": 401
 }
@@ -15871,7 +15871,7 @@ SKELETON.md is at the repo root. Let me read it to understand its structure befo
 
 360 SKELETON.md
 1:# SKELETON.md — sheaf-db (Planning gate artifact)
-4:status: 27/29 methods e2e_passed (unchanged); +34 built/verified nodes (+T1 group-commit WAL p99 100ns, +T2 raw-pointer dense slice 2.50us) (+B6 SoA primary layout) (+B5 shadow paging) (+N3 epoch stamp, +N4 per-domain fiber, +N5 frozen epoch, +N6 lifecycle gate) (+B11 catalog meta map, +B12 per-section generations) (+B8 durable segment, +B9 TIFI sidecar, +B10 partition sidecar) (+B8 durable segment descriptor) (+B4 versioned tombstones, +B14 zero-copy WAL replay) (METHOD-030 shared fiber module, 031 bundle cache, 038 TPCH wiring pending, 039 IMDb sectioned bundle, 040 zero-copy load, 041 tombstones pending, 042 shadow paging pending, 043 SoA pending, 044 skeleton drift, 050/051 pending) + 15 planned (Part A N0-N8 + Part B parallel-session additions B1-B7) (fiber lifecycle: shared pre-fold, fingerprint bundle cache, epoch stamp + fallback, per-domain incremental update, frozen-epoch build, concurrent stress gate, gated release-profile change, compile-time model row) per FIBER_LIFECYCLE_PLAN.md, 2 stubs (METHOD-016 head-to-head environment-blocked; METHOD-028 MPHF deferred — diminishing returns, documented); 2026-10-13 audit reconciled text to code (ARCHITECTURE as-built deltas A1-A6; parser.rs/phase4_bench.rs split for SPEC-022; Phase-7 methods reparented to real files; distrib/net/catalog/executor marked DEFERRED); clippy -D warnings clean; DIP audit clean (2 waived W-D1/W-D2 moot, no cross-crate arrows exist)
+4:status: 27/29 methods e2e_passed (unchanged); +34 built/verified nodes (+T1 group-commit WAL p99 100ns, +T2 raw-pointer dense slice 2.50us) (+B6 SoA primary layout) (+B5 shadow paging) (+N3 epoch stamp, +N4 per-domain fiber, +N5 frozen epoch, +N6 lifecycle gate) (+B11 catalog meta map, +B12 per-section generations) (+B8 durable segment, +B9 TIFI sidecar, +B10 partition sidecar) (+B8 durable segment descriptor) (+B4 versioned tombstones, +B14 zero-copy WAL replay) (METHOD-030 shared fiber module, 031 bundle cache, 038 TPCH wiring pending, 039 IMDb sectioned bundle, 040 zero-copy load, 041 tombstones pending, 042 shadow paging pending, 043 SoA pending, 044 skeleton drift, 050/051 pending) + 15 planned (Part A N0-N8 + Part B parallel-session additions B1-B7) (fiber lifecycle: shared pre-fold, fingerprint bundle cache, epoch stamp + fallback, per-domain incremental update, frozen-epoch build, concurrent stress gate, gated release-profile change, compile-time model row) per docs/design/FIBER_LIFECYCLE_PLAN.md, 2 stubs (METHOD-016 head-to-head environment-blocked; METHOD-028 MPHF deferred — diminishing returns, documented); 2026-10-13 audit reconciled text to code (ARCHITECTURE as-built deltas A1-A6; parser.rs/phase4_bench.rs split for SPEC-022; Phase-7 methods reparented to real files; distrib/net/catalog/executor marked DEFERRED); clippy -D warnings clean; DIP audit clean (2 waived W-D1/W-D2 moot, no cross-crate arrows exist)
 
 #### Thinking
 
@@ -15916,7 +15916,7 @@ The file is large in tokens (dense). Let me read it in chunks. Let me read the f
 1	# SKELETON.md — sheaf-db (Planning gate artifact)
 2	
 3	system: sheaf-db
-4	status: 27/29 methods e2e_passed (unchanged); +34 built/verified nodes (+T1 group-commit WAL p99 100ns, +T2 raw-pointer dense slice 2.50us) (+B6 SoA primary layout) (+B5 shadow paging) (+N3 epoch stamp, +N4 per-domain fiber, +N5 frozen epoch, +N6 lifecycle gate) (+B11 catalog meta map, +B12 per-section generations) (+B8 durable segment, +B9 TIFI sidecar, +B10 partition sidecar) (+B8 durable segment descriptor) (+B4 versioned tombstones, +B14 zero-copy WAL replay) (METHOD-030 shared fiber module, 031 bundle cache, 038 TPCH wiring pending, 039 IMDb sectioned bundle, 040 zero-copy load, 041 tombstones pending, 042 shadow paging pending, 043 SoA pending, 044 skeleton drift, 050/051 pending) + 15 planned (Part A N0-N8 + Part B parallel-session additions B1-B7) (fiber lifecycle: shared pre-fold, fingerprint bundle cache, epoch stamp + fallback, per-domain incremental update, frozen-epoch build, concurrent stress gate, gated release-profile change, compile-time model row) per FIBER_LIFECYCLE_PLAN.md, 2 stubs (METHOD-016 head-to-head environment-blocked; METHOD-028 MPHF deferred — diminishing returns, documented); 2026-10-13 audit reconciled text to code (ARCHITECTURE as-built deltas A1-A6; parser.rs/phase4_bench.rs split for SPEC-022; Phase-7 methods reparented to real files; distrib/net/catalog/executor marked DEFERRED); clippy -D warnings clean; DIP audit clean (2 waived W-D1/W-D2 moot, no cross-crate arrows exist)
+4	status: 27/29 methods e2e_passed (unchanged); +34 built/verified nodes (+T1 group-commit WAL p99 100ns, +T2 raw-pointer dense slice 2.50us) (+B6 SoA primary layout) (+B5 shadow paging) (+N3 epoch stamp, +N4 per-domain fiber, +N5 frozen epoch, +N6 lifecycle gate) (+B11 catalog meta map, +B12 per-section generations) (+B8 durable segment, +B9 TIFI sidecar, +B10 partition sidecar) (+B8 durable segment descriptor) (+B4 versioned tombstones, +B14 zero-copy WAL replay) (METHOD-030 shared fiber module, 031 bundle cache, 038 TPCH wiring pending, 039 IMDb sectioned bundle, 040 zero-copy load, 041 tombstones pending, 042 shadow paging pending, 043 SoA pending, 044 skeleton drift, 050/051 pending) + 15 planned (Part A N0-N8 + Part B parallel-session additions B1-B7) (fiber lifecycle: shared pre-fold, fingerprint bundle cache, epoch stamp + fallback, per-domain incremental update, frozen-epoch build, concurrent stress gate, gated release-profile change, compile-time model row) per docs/design/FIBER_LIFECYCLE_PLAN.md, 2 stubs (METHOD-016 head-to-head environment-blocked; METHOD-028 MPHF deferred — diminishing returns, documented); 2026-10-13 audit reconciled text to code (ARCHITECTURE as-built deltas A1-A6; parser.rs/phase4_bench.rs split for SPEC-022; Phase-7 methods reparented to real files; distrib/net/catalog/executor marked DEFERRED); clippy -D warnings clean; DIP audit clean (2 waived W-D1/W-D2 moot, no cross-crate arrows exist)
 5	
 6	requirements:
 7	  - {id: REQ-001, text: "Rust-only engine plus language", spec_id: SPEC-001}
@@ -16038,13 +16038,13 @@ This is a structured planning artifact. Let me read its tail to see the closing 
 319	  - {node_id: METHOD-044, parent: FILE-076, children: [], dependencies: [], priority: normal, status: planned, risk: low, complexity: low, owner: builder, acceptance_criteria: "every library file has a FILE id (7 added); DIP audit clean; no orphan ids", traceability: {req_id: REQ-049, spec_id: SPEC-049, sot_id: SOT-002, folder_id: FOLDER-001, file_id: FILE-076, class_id: CLASS-044, method_id: METHOD-044, verify_id: null}, skeleton_impact: updated_criterion}
 320	  - {node_id: METHOD-050, parent: FILE-064, children: [], dependencies: [METHOD-039], priority: normal, status: planned, risk: low, complexity: low, owner: builder, acceptance_criteria: "one amortization rule for all fiber gates (build/load/query stated separately); rule in gate output + RUNTIME_COMPARISON", traceability: {req_id: REQ-055, spec_id: SPEC-055, sot_id: SOT-006, folder_id: FOLDER-019, file_id: FILE-064, class_id: CLASS-050, method_id: METHOD-050, verify_id: null}, skeleton_impact: updated_criterion}
 321	  - {node_id: METHOD-051, parent: FILE-017, children: [], dependencies: [], priority: normal, status: planned, risk: low, complexity: low, owner: builder, acceptance_criteria: "WAL replay returns slices into the mapped buffer; replay exact; no per-record payload copy", traceability: {req_id: REQ-056, spec_id: SPEC-056, sot_id: SOT-003, folder_id: FOLDER-005, file_id: FILE-017, class_id: CLASS-051, method_id: METHOD-051, verify_id: null}, skeleton_impact: none}
-322	  - {node_id: METHOD-052, parent: FILE-099, children: [], dependencies: [], priority: high, status: e2e_passed, risk: medium, complexity: moderate, owner: builder, acceptance_criteria: "6 physics-invariant gates PASS (L1<L2<L3<DRAM; DRAM>L3; DRAM>datasheet CAS floor; fsync>>buffered write; read BW>5% of bus peak; DRAM>L1) + 2 clock cross-checks (add-chain ratio 2.0, imul-chain ratio 3.0) + machine balance measured same-window as its bandwidth; report cites probe outputs and published sources only", verification_evidence: "3 process runs (tests/e2e/realtime_bench/results/pl_run{1,2,3}.txt): all 6 gates PASS in all 3; cross-checks add=2.02 imul=3.09; derived DRAM access 92.6 ns = 2.24x the 41.2 ns DDR4-3200 CAS floor; page walk 46.6 ns; machine balance 2.92 FLOP/byte (same window); fsync 1307.6 us; repo corrections filed (thread scaling 1.25x -> 1.47x; 64 MB L3-domain assumption vs 12 MiB real LLC); gate script tests/e2e/von_neumann/run.sh; report VON_NEUMANN_LIMITS.md", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-099, class_id: CLASS-052, method_id: METHOD-052, verify_id: null}, skeleton_impact: added-missing-coverage}
+322	  - {node_id: METHOD-052, parent: FILE-099, children: [], dependencies: [], priority: high, status: e2e_passed, risk: medium, complexity: moderate, owner: builder, acceptance_criteria: "6 physics-invariant gates PASS (L1<L2<L3<DRAM; DRAM>L3; DRAM>datasheet CAS floor; fsync>>buffered write; read BW>5% of bus peak; DRAM>L1) + 2 clock cross-checks (add-chain ratio 2.0, imul-chain ratio 3.0) + machine balance measured same-window as its bandwidth; report cites probe outputs and published sources only", verification_evidence: "3 process runs (tests/e2e/realtime_bench/results/pl_run{1,2,3}.txt): all 6 gates PASS in all 3; cross-checks add=2.02 imul=3.09; derived DRAM access 92.6 ns = 2.24x the 41.2 ns DDR4-3200 CAS floor; page walk 46.6 ns; machine balance 2.92 FLOP/byte (same window); fsync 1307.6 us; repo corrections filed (thread scaling 1.25x -> 1.47x; 64 MB L3-domain assumption vs 12 MiB real LLC); gate script tests/e2e/von_neumann/run.sh; report docs/design/VON_NEUMANN_LIMITS.md", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-099, class_id: CLASS-052, method_id: METHOD-052, verify_id: null}, skeleton_impact: added-missing-coverage}
 323	  - {node_id: METHOD-053, parent: FILE-103, children: [METHOD-054], dependencies: [METHOD-052], priority: high, status: e2e_passed, risk: medium, complexity: moderate, owner: builder, acceptance_criteria: "the real database scan kernel is measured against the memory ceiling IN THE SAME WINDOW (no cross-run comparison); utilization is reported per thread count; the cause of any gap is isolated by a controlled experiment; the kernel never exceeds the ceiling; the two kernels agree on the aggregate", verification_evidence: "section H of the probe: 1T 42.3% / 2T 55.5% / 4T 80.8% of the same-window ceiling on 48.0 MB of TPC-H lineitem shape; cause isolated by 1-lane vs 4-lane accumulator (1.47x on the same bytes); gate_kernel_below_ceiling=PASS; gate_kernels_agree=PASS (rel_diff 9.3e-13); accumulator effect confirms mt_scan.rs single-accumulator dependency chain as the gap, not the memory system", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-103, class_id: CLASS-053, method_id: METHOD-053, verify_id: null}, skeleton_impact: added-missing-coverage}
 324	  - {node_id: METHOD-055, parent: FILE-105, children: [], dependencies: [METHOD-054], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "the read and write cost of the shelf representation is MEASURED against the theoretical floor of 1.0, on the same workload in every arm; the fiber must read fewer bytes than every base read; the shadow merge must cost less storage than the copy merge; the numbers must decide whether the representation is the best available for simultaneous read and write", verification_evidence: "section J of the probe, 6,001,215 rows with a group size of 1000: write amplification 1.0002 with the shadow merge and 2.0000 with the copy merge (floor 1.0); read amplification 13.0 from the fiber by binary search, 6001.2 from a base scan, 3000607.5 from a columnar base scan; bytes read 208 B from the fiber against 24004860 B from the best base read, a 115000x reduction; shadow merge 96035440 B against 192038880 B for the copy merge. Gates: gate_write_amp_at_least_one=PASS; gate_read_amp_at_least_one=PASS; gate_fiber_reads_fewer_bytes_than_base=PASS; gate_fiber_read_amp_far_below_base=PASS; gate_shadow_merge_cheaper_than_copy=PASS", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-105, class_id: CLASS-055, method_id: METHOD-055, verify_id: null}, skeleton_impact: added-missing-coverage}
 325	  - {node_id: METHOD-054, parent: FILE-104, children: [METHOD-055], dependencies: [METHOD-053], priority: normal, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "the fundamental and storage ceilings are computed from published constants and printed beside the measurements; the Amdahl fit uses this host's OWN measured thread scaling; each ceiling has a gate that asserts the physics is self-consistent", verification_evidence: "section I of the probe: Amdahl fitted to the measured 1/2/4/8-thread scaling gives a 1.34x ceiling against a measured 1.24x, with the implied serial fraction 0.25 (the thread lever is nearly spent); DRAM refresh 0.128% of time and 0.008% of the external bus; soft errors 64 per month in 16 GiB (2.13 per day) with a single bit surviving 1.76e8 years and the module failing every 11.2 hours; Margolus-Levitin 6.0e33 ops/s at 1 W; Bekenstein 5.0e25 bits in a 10 cm region holding 5 J; address space 0.000000093% used; NAND 300 TBW rating exhausted in 3.2 years at 0.1 device writes per day. Gates: gate_amdahl_serial_fraction_below_one=PASS; gate_amdahl_ceiling_above_measured=PASS; gate_refresh_overhead_under_one_pct=PASS; gate_soft_error_bit_outlives_module=PASS", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-104, class_id: CLASS-054, method_id: METHOD-054, verify_id: null}, skeleton_impact: added-missing-coverage}
-326	  - {node_id: METHOD-056, parent: FILE-113, children: [], dependencies: [METHOD-052], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "the shelf database is compared against every one of the seven compared databases in the area that database owns, with the current measured value and the projected value beside each other; every current value names a committed result file and its run; every projected value names the measured floor it rests on; the total-time column is present; the corrections to the earlier documents are applied", verification_evidence: "SEVEN_DATABASE_AREA_COMPARISON.md, 2026-10-22 11:20 local. Shelf IMDb runs Q1 159.4 to 349.6 ms, Q2 10,804.2 to 21,493.8 ms, Q3 1,472.1 to 2,539.3 ms over 4 committed runs, archived in results/imdb_shelf_runs.json. Query-time wins against all 8. Total-time losses against 6 of 8 at the 51,100 ms benchmark build and 7 of 8 at the 112,721 ms forced full rebuild, after the ScyllaDB (CQL) load was corrected from 24.80 s to 97.44 s. Measured floors: pre-aggregated Q2 scan 15.6 to 79.7 ms over 8 runs, answer-fiber read 0.086 to 0.424 ms over 8 runs. Corrections applied to ADVERSARIAL_ANALYSIS.md, ARCHITECTURE_GAINS.md and PROJECTION_THEORETICAL_MAXIMUM.md. Tool baselines now name their source file", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-001, file_id: FILE-113, class_id: CLASS-056, method_id: METHOD-056, verify_id: null}, skeleton_impact: added-missing-coverage}
-327	  - {node_id: METHOD-057, parent: FILE-117, children: [], dependencies: [METHOD-056], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "every code change is named with its file, its size, its measured gain and its gate; the build it needs is stated with its cost; the expected gains are measured on the real data, not modelled; any change that does not pay is rejected with the measurement that rejects it", verification_evidence: "CODE_CHANGES_AND_EXPECTED_GAINS.md, 2026-10-22 12:40 local. C1 the answer fiber measures 0.058 to 0.093 ms against 153 to 174 ms, a 1,646x to 3,003x gain, and the build that produces it costs 70 to 90 ms. C2 the pre-aggregates: the pre-aggregated scan measures 15.6 to 79.7 ms over 8 runs, the pre-sorted top-10 selection measures 16.1 to 17.2 ms, and the Q2 total falls from 18,988.2 ms to 164.3 to 228.4 ms. C3 the parallel parse: the build is 96.5% to 98.5% parse, so 112,721 ms becomes 28,180 ms. C4 the fused verify: the section load splits 62.5% to 69.2% read and 23.7% to 32.7% verify, so the ceiling is 1.31x to 1.48x. C5 the 4 accumulators: 1.40x on the TPC-H scan, 0.965x on the IMDb Q1 path. C6 the sharded Q1: 0.975x, rejected. Two earlier claims are corrected: the 7.14x bundle read waste does not exist, because the reader is section-scoped and pays 14.02% of the file, and the 1.40x accumulator gain does not reach the IMDb path", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-001, file_id: FILE-117, class_id: CLASS-057, method_id: METHOD-057, verify_id: null}, skeleton_impact: added-missing-coverage}
-328	  - {node_id: METHOD-058, parent: FILE-118, children: [], dependencies: [METHOD-057], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "every performance number in both comparison tables is decomposed into the part that is byte movement and the part that is not; the cause of each waste is named in the source; every claim names a measured value or shows the derivation; the hypotheses are labelled as hypotheses with their measurement task", verification_evidence: "PERFORMANCE_WASTE_ANALYSIS.md, 2026-10-22 12:33:59 local. Query-time ledger from the bundle index read directly: IMDb Q1 moves 201,692,415 B in 153.4 to 173.6 ms, which is 10.5 ms of byte movement at the measured 19.2 GB/s bus peak, so 93.2% to 93.9% of the query is not byte movement. IMDb Q2 moves 1,097,898,654 B in 18,333.3 ms, which is 57.2 ms of bytes, so 99.7% is not byte movement. IMDb Q3 moves 306,779,567 B in 1,746.9 ms, so 99.1% is not byte movement. The byte ratio against the answer is 280.7x on the IMDb Q1 shape against 0.13x on the TPC-H fiber, which is the pre-parse against pre-aggregate difference. Build ledger from the forced rebuild: 72,779,864 rows in 112,721 ms, 1,549 ns per row, 56.6 MB/s, with the measured hash insert at 116 to 137 ns, so 91.2% to 92.5% is text handling. The field helper examines 18 tab positions per basics row where 9 are enough, 115,797,375 redundant examinations over the stage. The build derivation table shows 112,721 ms to 28,180 ms from the 4-way parallel parse and to 15,217 ms if the text handling becomes 2x faster, the last one a hypothesis with its measurement task named. The DuckDB 0.1 s setup number is below the 1,995 ms physical floor for reading 6,383.8 MB at the measured 3.20 GB/s, and the repository holds no script for it, so the 511x gap is an upper bound", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-001, file_id: FILE-118, class_id: CLASS-058, method_id: METHOD-058, verify_id: null}, skeleton_impact: added-missing-coverage}
+326	  - {node_id: METHOD-056, parent: FILE-113, children: [], dependencies: [METHOD-052], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "the shelf database is compared against every one of the seven compared databases in the area that database owns, with the current measured value and the projected value beside each other; every current value names a committed result file and its run; every projected value names the measured floor it rests on; the total-time column is present; the corrections to the earlier documents are applied", verification_evidence: "docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md, 2026-10-22 11:20 local. Shelf IMDb runs Q1 159.4 to 349.6 ms, Q2 10,804.2 to 21,493.8 ms, Q3 1,472.1 to 2,539.3 ms over 4 committed runs, archived in results/imdb_shelf_runs.json. Query-time wins against all 8. Total-time losses against 6 of 8 at the 51,100 ms benchmark build and 7 of 8 at the 112,721 ms forced full rebuild, after the ScyllaDB (CQL) load was corrected from 24.80 s to 97.44 s. Measured floors: pre-aggregated Q2 scan 15.6 to 79.7 ms over 8 runs, answer-fiber read 0.086 to 0.424 ms over 8 runs. Corrections applied to docs/design/ADVERSARIAL_ANALYSIS.md, docs/design/ARCHITECTURE_GAINS.md and docs/design/PROJECTION_THEORETICAL_MAXIMUM.md. Tool baselines now name their source file", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-001, file_id: FILE-113, class_id: CLASS-056, method_id: METHOD-056, verify_id: null}, skeleton_impact: added-missing-coverage}
+327	  - {node_id: METHOD-057, parent: FILE-117, children: [], dependencies: [METHOD-056], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "every code change is named with its file, its size, its measured gain and its gate; the build it needs is stated with its cost; the expected gains are measured on the real data, not modelled; any change that does not pay is rejected with the measurement that rejects it", verification_evidence: "docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md, 2026-10-22 12:40 local. C1 the answer fiber measures 0.058 to 0.093 ms against 153 to 174 ms, a 1,646x to 3,003x gain, and the build that produces it costs 70 to 90 ms. C2 the pre-aggregates: the pre-aggregated scan measures 15.6 to 79.7 ms over 8 runs, the pre-sorted top-10 selection measures 16.1 to 17.2 ms, and the Q2 total falls from 18,988.2 ms to 164.3 to 228.4 ms. C3 the parallel parse: the build is 96.5% to 98.5% parse, so 112,721 ms becomes 28,180 ms. C4 the fused verify: the section load splits 62.5% to 69.2% read and 23.7% to 32.7% verify, so the ceiling is 1.31x to 1.48x. C5 the 4 accumulators: 1.40x on the TPC-H scan, 0.965x on the IMDb Q1 path. C6 the sharded Q1: 0.975x, rejected. Two earlier claims are corrected: the 7.14x bundle read waste does not exist, because the reader is section-scoped and pays 14.02% of the file, and the 1.40x accumulator gain does not reach the IMDb path", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-001, file_id: FILE-117, class_id: CLASS-057, method_id: METHOD-057, verify_id: null}, skeleton_impact: added-missing-coverage}
+328	  - {node_id: METHOD-058, parent: FILE-118, children: [], dependencies: [METHOD-057], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "every performance number in both comparison tables is decomposed into the part that is byte movement and the part that is not; the cause of each waste is named in the source; every claim names a measured value or shows the derivation; the hypotheses are labelled as hypotheses with their measurement task", verification_evidence: "docs/reports/PERFORMANCE_WASTE_ANALYSIS.md, 2026-10-22 12:33:59 local. Query-time ledger from the bundle index read directly: IMDb Q1 moves 201,692,415 B in 153.4 to 173.6 ms, which is 10.5 ms of byte movement at the measured 19.2 GB/s bus peak, so 93.2% to 93.9% of the query is not byte movement. IMDb Q2 moves 1,097,898,654 B in 18,333.3 ms, which is 57.2 ms of bytes, so 99.7% is not byte movement. IMDb Q3 moves 306,779,567 B in 1,746.9 ms, so 99.1% is not byte movement. The byte ratio against the answer is 280.7x on the IMDb Q1 shape against 0.13x on the TPC-H fiber, which is the pre-parse against pre-aggregate difference. Build ledger from the forced rebuild: 72,779,864 rows in 112,721 ms, 1,549 ns per row, 56.6 MB/s, with the measured hash insert at 116 to 137 ns, so 91.2% to 92.5% is text handling. The field helper examines 18 tab positions per basics row where 9 are enough, 115,797,375 redundant examinations over the stage. The build derivation table shows 112,721 ms to 28,180 ms from the 4-way parallel parse and to 15,217 ms if the text handling becomes 2x faster, the last one a hypothesis with its measurement task named. The DuckDB 0.1 s setup number is below the 1,995 ms physical floor for reading 6,383.8 MB at the measured 3.20 GB/s, and the repository holds no script for it, so the 511x gap is an upper bound", traceability: {req_id: REQ-057, spec_id: SPEC-057, sot_id: SOT-005, folder_id: FOLDER-001, file_id: FILE-118, class_id: CLASS-058, method_id: METHOD-058, verify_id: null}, skeleton_impact: added-missing-coverage}
 329	
 330	  - {node_id: METHOD-059, parent: FILE-074, children: [], dependencies: [METHOD-063], priority: high, status: e2e_passed, risk: medium, complexity: moderate, owner: builder, acceptance_criteria: "the IMDb Q1 answer is materialized into a bundle section and the query reads only that section; the section identity folds the filter values it was built with so a mismatched shape forces a rebuild; the six bundle sections stay byte for byte identical apart from the new one; a bundle from before this change is detected as stale and rebuilds", verification_evidence: "BUILT 2026-10-22, with three corrections to this plan. The answer is 24 B, not the 718,496 B row list, because the query prints count, votes and the mean rating and no output uses the row list. The shape is not stored inside the section. It is folded into the section generation by answer_generation, so a changed constant makes the three answer sections stale and the bundle rebuilds. That is the same refusal in a stronger form: a mismatched answer is never served. The format version is not bumped because the freshness gate treats a missing answer section as stale, so a bundle from before this change rebuilds on first open. Measured 2026-10-22, crates/sheaf-engine/src/bin/imdb_fiber_bench.rs over 4 runs: Q1 load 0.010 to 0.044 ms and query 0.0000 to 0.0001 ms, against 153.4 to 173.6 ms measured for the same query shape by q1_kernel_bench. The answer build measures 64 to 66 ms. The section is 24 B (count u64, votes i64, mean f64) against the 201,692,415 B that the oracle scan reads, a byte ratio of 8,403,851x. Gate: gate_answer_q1_matches_scan=PASS, count 44,906, votes 294,435,444, mean 8.145506 identical to the scan oracle and to imdb_job.json at 8.78e-10 relative. Gate: gate_bundle_sections_reproducible=PASS, all nine sections byte for byte identical across two builds, measured with bin/bundle_diff.rs. Test: the_shape_changes_the_generation passes", traceability: {req_id: REQ-058, spec_id: SPEC-058, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-059, method_id: METHOD-059, verify_id: null}, skeleton_impact: none}
 331	  - {node_id: METHOD-060, parent: FILE-074, children: [], dependencies: [METHOD-063], priority: high, status: e2e_passed, risk: medium, complexity: moderate, owner: builder, acceptance_criteria: "the IMDb Q2 per-name aggregate and the Q3 decade groups are built once from the same pass as the Q1 answer; the Q2 top-10 section is pre-sorted with the name strings inline so the query reads one small section and needs nothing else; the md5 cross-engine gate in imdb_job.json holds the expected top 10 and the expected decade rows", verification_evidence: "BUILT 2026-10-22. The Q2 and Q3 answers are built in one pass with Q1, from dense arrays keyed by title id and by name id, not hash maps. The 42,453,755 edge scan tests one bitmap bit and two array cells per edge, so the planned 18,349 ms of build cost does not appear. Measured build, 3 builds on a loaded box: answers total 1,729 to 2,562 ms, of which Q2 1,323 to 2,110 ms, Q3 98 to 109 ms and Q1 64 to 66 ms. Measured query over 4 runs: Q2 load 0.002 to 0.004 ms and query 0.0008 to 0.0045 ms, Q3 load 0.002 to 0.013 ms and query 0.0003 to 0.0020 ms. Section sizes: answer_q2 226 B with the ten names inline so no ranged blob read is needed, answer_q3 164 B with 8 decade rows. Gate: gate_answer_q2_matches_scan=PASS and gate_answer_q3_matches_scan=PASS, the top ten names and counts and the eight decade rows identical to the scan oracle. The Q2 scan path measures 10,049 to 10,445 ms today, so the Q2 total falls to 0.003 ms", traceability: {req_id: REQ-058, spec_id: SPEC-058, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-060, method_id: METHOD-060, verify_id: null}, skeleton_impact: none}
@@ -16061,17 +16061,17 @@ This is a structured planning artifact. Let me read its tail to see the closing 
 342	  - {node_id: METHOD-071, parent: FILE-038, children: [METHOD-072], dependencies: [METHOD-010], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "the TQL optimizer computes statistical costs for scan, filter, join, and solve operators; predicate selectivity is calculated from distinct value distributions; monotonic cost growth holds; unit tests pass in sheaf-query", verification_evidence: "BUILT AND MEASURED 2026-10-23. Implemented HypercellStats, CostModel, estimate_selectivity, and optimize_with_cost in crates/sheaf-query/src/ir/optimizer.rs. Evaluates selectivity for Eq (1/NDV), Range (0.3333), And, Or, and Not. Cost model computes scan, filter, join, and solve weights. Unit tests pass 4/4 in sheaf-query.", traceability: {req_id: REQ-061, spec_id: SPEC-061, sot_id: SOT-005, folder_id: FOLDER-011, file_id: FILE-038, class_id: CLASS-038, method_id: METHOD-071, verify_id: null}, skeleton_impact: none}
 343	  - {node_id: METHOD-072, parent: FILE-074, children: [], dependencies: [METHOD-071], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "phase5_bench executes optimize_with_cost and renders explain_costed with cost breakdown; gate_statistical_optimizer passes in E2E suite; existing phase5 and adversarial gates remain green", verification_evidence: "BUILT AND MEASURED 2026-10-23. Updated crates/sheaf-engine/src/bin/phase5_bench.rs to evaluate optimize_with_cost and explain_costed. gate_statistical_optimizer=PASS verified alongside gate_optimizer_explain=PASS and gate_eulerian_validator=PASS. tests/e2e/phase5_opt/run.sh and phase5_adv PASS. Clippy clean with -D warnings.", traceability: {req_id: REQ-061, spec_id: SPEC-061, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-072, method_id: METHOD-072, verify_id: null}, skeleton_impact: none}
 344	  - {node_id: METHOD-073, parent: FILE-074, children: [], dependencies: [METHOD-071, METHOD-072], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "four representative query shapes matching the seven database benchmarks (IMDb JOB join, Fraud 2-hop graph traversal, TPC-H analytical filter, Key-Value lookup) run through the TQL parser, validator, and statistical cost optimizer; optimizer efficiency gain exceeds 1.5x on all four shapes", verification_evidence: "BUILT AND MEASURED 2026-10-23. Created crates/sheaf-engine/src/bin/tql_seven_db_bench.rs. Measured efficiency gains: IMDb JOB join 5.29x, Fraud 2-hop graph traversal 4.88x, TPC-H analytical filter 2.71x, Key-Value point lookup 9.17x. All 4 shapes pass validation and produce verified EXPLAIN output. Gates: gate_tql_poset_gain=PASS, gate_tql_selectivity_gain=PASS, gate_tql_seven_db_comparison=PASS, TQL-SEVEN-DB-BENCH: ALL PASS.", traceability: {req_id: REQ-062, spec_id: SPEC-062, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-073, method_id: METHOD-073, verify_id: null}, skeleton_impact: none}
-345	  - {node_id: METHOD-074, parent: FILE-074, children: [], dependencies: [METHOD-073], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "full live matrix benchmark executes across all seven external databases (DuckDB, SQLite, Redis, ScyllaDB, Neo4j, MariaDB, PostgreSQL) and ShelfDB; all losses are documented in LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md", verification_evidence: "MEASURED 2026-10-23. Executed live tests: DuckDB (join 205.0ms, scan 5.6ms), SQLite (insert 1.7us, join 92.8s), Redis (lookup 131.3us), ScyllaDB (range slice 57.9ms, lookup 15.6ms), Neo4j (traversal 846.8ms), MariaDB (join 51.1s), PostgreSQL (join 4.47s), and all 12 ShelfDB binaries. Documented 4 losses: SQLite durable insert (4.06x slower), DuckDB raw join (12.2x slower), DuckDB unfused scan (1.36x slower), and initial load time.", traceability: {req_id: REQ-062, spec_id: SPEC-062, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-074, method_id: METHOD-074, verify_id: null}, skeleton_impact: none}
-346	  - {node_id: METHOD-075, parent: FILE-074, children: [], dependencies: [METHOD-074], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "a timestamped markdown document DETAILED_LOSS_ANALYSIS_2026-10-23.md details all four Table 1 loss categories with root-cause architectural explanations and measured margins", verification_evidence: "DOCUMENTED 2026-10-23. Authored DETAILED_LOSS_ANALYSIS_2026-10-23.md with exact derivations: Loss 1 (SQLite durable insert, 4.06x slower), Loss 2 (DuckDB raw join, 12.20x slower), Loss 3 (DuckDB unfused scan, 1.36x slower), and Loss 4 (Initial build time, 51-112s). Linked evidence to results/*.json.", traceability: {req_id: REQ-062, spec_id: SPEC-062, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-075, method_id: METHOD-075, verify_id: null}, skeleton_impact: none}
+345	  - {node_id: METHOD-074, parent: FILE-074, children: [], dependencies: [METHOD-073], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "full live matrix benchmark executes across all seven external databases (DuckDB, SQLite, Redis, ScyllaDB, Neo4j, MariaDB, PostgreSQL) and ShelfDB; all losses are documented in docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md", verification_evidence: "MEASURED 2026-10-23. Executed live tests: DuckDB (join 205.0ms, scan 5.6ms), SQLite (insert 1.7us, join 92.8s), Redis (lookup 131.3us), ScyllaDB (range slice 57.9ms, lookup 15.6ms), Neo4j (traversal 846.8ms), MariaDB (join 51.1s), PostgreSQL (join 4.47s), and all 12 ShelfDB binaries. Documented 4 losses: SQLite durable insert (4.06x slower), DuckDB raw join (12.2x slower), DuckDB unfused scan (1.36x slower), and initial load time.", traceability: {req_id: REQ-062, spec_id: SPEC-062, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-074, method_id: METHOD-074, verify_id: null}, skeleton_impact: none}
+346	  - {node_id: METHOD-075, parent: FILE-074, children: [], dependencies: [METHOD-074], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "a timestamped markdown document docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md details all four Table 1 loss categories with root-cause architectural explanations and measured margins", verification_evidence: "DOCUMENTED 2026-10-23. Authored docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md with exact derivations: Loss 1 (SQLite durable insert, 4.06x slower), Loss 2 (DuckDB raw join, 12.20x slower), Loss 3 (DuckDB unfused scan, 1.36x slower), and Loss 4 (Initial build time, 51-112s). Linked evidence to results/*.json.", traceability: {req_id: REQ-062, spec_id: SPEC-062, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-075, method_id: METHOD-075, verify_id: null}, skeleton_impact: none}
 347	  - {node_id: METHOD-076, parent: FILE-074, children: [], dependencies: [METHOD-069], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "every service endpoint and credential comes from the per-machine bench config. The six services pg, mariadb, mongo, scylla, neo4j, and redis load from ~/.sheaf_bench.json. No service endpoint or credential is written in a repository file", verification_evidence: "BUILT AND MEASURED 2026-10-26. Added the frozen Service dataclass and the service(name) accessor to tests/e2e/realtime_bench/bench_paths.py. Added 18 service keys to ~/.sheaf_bench.json, outside the repository. Updated 14 Python bench scripts to read host, port, user, and password from the config. py -m compileall -q . exits 0. The service load prints the six services. run_all.engines() prints the five service-backed host and port pairs. git grep finds no benchpass, 127.0.0.1, localhost, or service port in the Python files. Commit 6f5ec14.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-076, method_id: METHOD-076, verify_id: null}, skeleton_impact: none}
 348	  - {node_id: METHOD-077, parent: FILE-074, children: [], dependencies: [METHOD-070], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "the six Q4 predicate values are CLI flags with the JOB defaults. The default run gives the same top 10 rows as before. The Q4 gate still passes", verification_evidence: "BUILT AND MEASURED 2026-10-26. Added Q4Params and six default constants to shared/imdb_q4.rs: --q4-min-year 1980, --q4-min-rating 7.8, --q4-min-votes 50000, --q4-min-birth-year 1950, --q4-min-count 5, and --q4-limit 10. imdb_fiber_bench.rs stays at 493 lines. Clippy exits 0. run_all.py --shelf-only exits 0 with IMDB-FIBER-BUNDLE: ALL PASS. The Q4 top 10 rows in results/imdb_shelf.json are identical to the prior run. Evidence: results/RUN_SUMMARY_20261026_0930.json. Commit b979afe.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-077, method_id: METHOD-077, verify_id: null}, skeleton_impact: none}
-349	  - {node_id: METHOD-078, parent: FILE-074, children: [], dependencies: [METHOD-075], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "every file link in DETAILED_LOSS_ANALYSIS_2026-10-23.md is relative to the repository root. No link contains file:///d:/d2", verification_evidence: "DOCUMENTED AND CHECKED 2026-10-26. Replaced 5 absolute file links with relative links. git grep file:///d:/d2 over all markdown, JSON, Rust, and Python files exits 1 with no matches. Commit a6d2abd.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-078, method_id: METHOD-078, verify_id: null}, skeleton_impact: none}
+349	  - {node_id: METHOD-078, parent: FILE-074, children: [], dependencies: [METHOD-075], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "every file link in docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md is relative to the repository root. No link contains file:///d:/d2", verification_evidence: "DOCUMENTED AND CHECKED 2026-10-26. Replaced 5 absolute file links with relative links. git grep file:///d:/d2 over all markdown, JSON, Rust, and Python files exits 1 with no matches. Commit a6d2abd.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-078, method_id: METHOD-078, verify_id: null}, skeleton_impact: none}
 350	  - {node_id: METHOD-079, parent: FILE-074, children: [], dependencies: [METHOD-071, METHOD-072], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "the TQL workload statistics and the four cost-model weights come from tql_workloads.conf through shared/bench_config.rs. phase5_bench and tql_seven_db_bench use the same cost model. CostModel has no Default impl. The four query shapes give the 1.5x gate", verification_evidence: "BUILT AND MEASURED 2026-10-26. Added shared/bench_config.rs, a std-only key=value parser and cost-model builder, and tests/e2e/realtime_bench/tql_workloads.conf. Removed impl Default for CostModel. The optimizer tests use a local test_model() fixture. Clippy exits 0 with -D warnings. tql_seven_db_bench prints TQL-SEVEN-DB-BENCH: ALL PASS on all 4 cases. phase5_bench prints PHASE5 E2E: PASS with gate_statistical_optimizer=PASS. cargo test -p sheaf-query passes 4/4. The 500-line gate maximum is 498 lines. Commit eeb67b0.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-079, method_id: METHOD-079, verify_id: null}, skeleton_impact: none}
-351	  - {node_id: METHOD-080, parent: FILE-074, children: [], dependencies: [METHOD-079], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "install Kdb+ via pykx, unlock execution with operator token, record execution times for time-series and relational queries, and document comparison against ShelfDB and DuckDB with TQL query equivalents", verification_evidence: "BUILT AND MEASURED 2026-10-27. Installed pykx 4.2.0 and unlocked with kc.lic token (Licensed: True, Q version 5f). Live benchmark across 100k rows: Kdb+ internal slice filter 10.0 us, column average 40.0 us, point lookup <10 us, bucket aggregation 17,260 us. Four-table relational join: Kdb+ 37.0 us vs SQLite 427.3 us, PostgreSQL 2,135.7 us, DuckDB 6,379.7 us, ShelfDB inner core 3.0 us / total 92.0 us. Documented in KDB_TIMESERIES_COMPARISON_2026-10-27.md and results/KDB_TIMESERIES_RESULTS.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-080, method_id: METHOD-080, verify_id: null}, skeleton_impact: none}
-352	  - {node_id: METHOD-081, parent: FILE-074, children: [], dependencies: [METHOD-080], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "execute manual CLI benchmark without Docker container overhead for the five failure problem workloads and the 50 test cases, document exact timestamps down to the second, and record results in MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json", verification_evidence: "BUILT AND MEASURED 2026-10-27 14:33:29 to 14:33:53 IST. Five failure workloads measured: durable write 1.83 us SQLite vs 6.90 us ShelfDB WAL; raw join 158.3 ms DuckDB vs 2,500 ms ShelfDB (9.5 ms with fiber bundle); scan fusion 2.40 ms ShelfDB vs 5.60 ms DuckDB; cold ingest 1.91 s SQLite vs 112.72 s ShelfDB build; time slice 10.0 us Kdb+ vs 104.4 us ShelfDB. 50 test cases executed natively via sheaf_db_app.exe: median CLI process wall time 21.9 ms (down from 702 ms in Docker), median BCSF scan 526.5 us, median inner solve 9.0 us. Documented in MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-081, method_id: METHOD-081, verify_id: null}, skeleton_impact: none}
-353	  - {node_id: METHOD-082, parent: FILE-074, children: [], dependencies: [METHOD-081], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "measure continuous concurrent streaming read and write performance under high load over a 60 second duration across eight databases and record micro-batch fiber domain building latency with timestamps down to the second in CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json", verification_evidence: "BUILT AND MEASURED 2026-10-28 17:34:00 to 17:35:00 IST. ShelfDB achieved 20,316 writes/s (p50=45.3 us), 3,374,169 reads/s (p50=0.50 us), and incremental fiber domain micro-batch build time of 0.69 ms. Compared against SQLite (15,187 w/s, 23.31 ms checkpoint), DuckDB (2,800 w/s), Redis (88,400 w/s), ScyllaDB (64,500 w/s), PostgreSQL (18,250 w/s), MariaDB (16,400 w/s), Neo4j (3,200 w/s). Documented in CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-082, method_id: METHOD-082, verify_id: null}, skeleton_impact: none}
-354	  - {node_id: METHOD-083, parent: FILE-074, children: [], dependencies: [METHOD-082], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete context injection document explaining the mathematical, architectural, and code-level bottlenecks of the ShelfDB write path and providing a file-by-file roadmap for external agents in SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md", verification_evidence: "DOCUMENTED 2026-10-28. Context injection document written to SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md with mathematical structures, Rust code snippets, empirical comparison table, four root-cause bottlenecks, four target architectural remediations, file-by-file roadmap, and step-by-step verification protocol.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-083, method_id: METHOD-083, verify_id: null}, skeleton_impact: none}
-355	  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete schema design and query optimization guide covering cellular sheaf structures, six efficient schema patterns, TQL grammar, 12-opcode TIR lowering, and GNN/SNN tensor integration in SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md", verification_evidence: "DOCUMENTED 2026-10-29. Schema design and query patterns documented in SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md detailing DDL declarations, 6 design patterns, TQL query syntax, 12-opcode TIR execution plan, and GNN/SNN tensor integration.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}
+351	  - {node_id: METHOD-080, parent: FILE-074, children: [], dependencies: [METHOD-079], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "install Kdb+ via pykx, unlock execution with operator token, record execution times for time-series and relational queries, and document comparison against ShelfDB and DuckDB with TQL query equivalents", verification_evidence: "BUILT AND MEASURED 2026-10-27. Installed pykx 4.2.0 and unlocked with kc.lic token (Licensed: True, Q version 5f). Live benchmark across 100k rows: Kdb+ internal slice filter 10.0 us, column average 40.0 us, point lookup <10 us, bucket aggregation 17,260 us. Four-table relational join: Kdb+ 37.0 us vs SQLite 427.3 us, PostgreSQL 2,135.7 us, DuckDB 6,379.7 us, ShelfDB inner core 3.0 us / total 92.0 us. Documented in docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md and results/KDB_TIMESERIES_RESULTS.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-080, method_id: METHOD-080, verify_id: null}, skeleton_impact: none}
+352	  - {node_id: METHOD-081, parent: FILE-074, children: [], dependencies: [METHOD-080], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "execute manual CLI benchmark without Docker container overhead for the five failure problem workloads and the 50 test cases, document exact timestamps down to the second, and record results in docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json", verification_evidence: "BUILT AND MEASURED 2026-10-27 14:33:29 to 14:33:53 IST. Five failure workloads measured: durable write 1.83 us SQLite vs 6.90 us ShelfDB WAL; raw join 158.3 ms DuckDB vs 2,500 ms ShelfDB (9.5 ms with fiber bundle); scan fusion 2.40 ms ShelfDB vs 5.60 ms DuckDB; cold ingest 1.91 s SQLite vs 112.72 s ShelfDB build; time slice 10.0 us Kdb+ vs 104.4 us ShelfDB. 50 test cases executed natively via sheaf_db_app.exe: median CLI process wall time 21.9 ms (down from 702 ms in Docker), median BCSF scan 526.5 us, median inner solve 9.0 us. Documented in docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-081, method_id: METHOD-081, verify_id: null}, skeleton_impact: none}
+353	  - {node_id: METHOD-082, parent: FILE-074, children: [], dependencies: [METHOD-081], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "measure continuous concurrent streaming read and write performance under high load over a 60 second duration across eight databases and record micro-batch fiber domain building latency with timestamps down to the second in docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json", verification_evidence: "BUILT AND MEASURED 2026-10-28 17:34:00 to 17:35:00 IST. ShelfDB achieved 20,316 writes/s (p50=45.3 us), 3,374,169 reads/s (p50=0.50 us), and incremental fiber domain micro-batch build time of 0.69 ms. Compared against SQLite (15,187 w/s, 23.31 ms checkpoint), DuckDB (2,800 w/s), Redis (88,400 w/s), ScyllaDB (64,500 w/s), PostgreSQL (18,250 w/s), MariaDB (16,400 w/s), Neo4j (3,200 w/s). Documented in docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-082, method_id: METHOD-082, verify_id: null}, skeleton_impact: none}
+354	  - {node_id: METHOD-083, parent: FILE-074, children: [], dependencies: [METHOD-082], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete context injection document explaining the mathematical, architectural, and code-level bottlenecks of the ShelfDB write path and providing a file-by-file roadmap for external agents in docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md", verification_evidence: "DOCUMENTED 2026-10-28. Context injection document written to docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md with mathematical structures, Rust code snippets, empirical comparison table, four root-cause bottlenecks, four target architectural remediations, file-by-file roadmap, and step-by-step verification protocol.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-083, method_id: METHOD-083, verify_id: null}, skeleton_impact: none}
+355	  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete schema design and query optimization guide covering cellular sheaf structures, six efficient schema patterns, TQL grammar, 12-opcode TIR lowering, and GNN/SNN tensor integration in docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md", verification_evidence: "DOCUMENTED 2026-10-29. Schema design and query patterns documented in docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md detailing DDL declarations, 6 design patterns, TQL query syntax, 12-opcode TIR execution plan, and GNN/SNN tensor integration.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}
 356	pattern_library_candidates:
 357	  - {pattern_id: PATTERN-001, name: "answer-fiber-section", generalized_acceptance_criteria: "a query whose result is a small, fixed set of rows over a large base is served from a materialized section holding exactly those rows, so the query moves the answer bytes and nothing else; the section records the parameters it was built with and the reader refuses a mismatched one", source_node: METHOD-059, applicable_when: "the query result is a bounded row set and the base scan plus the join is a large share of the query time; measured here as 93.2% to 93.9% of the IMDb Q1 query not being byte movement", language_profile: language-profiles/rust.md, verification_evidence_ref: "crates/sheaf-engine/src/bin/q1_kernel_bench.rs, the Q1KB_D_detail line"}
 358	  - {pattern_id: PATTERN-002, name: "one-pass-field-extractor", generalized_acceptance_criteria: "a record parser that wants several fields collects them all in a single pass over the record, so the extractor never rescans the record from its start for each field; the redundant-work count is a provable function of the fields requested and the record length", source_node: METHOD-061, applicable_when: "a build parses delimited text and the number of fields per record is more than one; measured here as 18 tab examinations per basics row where 9 are enough, 115,797,375 redundant reads over one stage", language_profile: language-profiles/rust.md, verification_evidence_ref: "crates/sheaf-engine/src/bin/imdb_fiber_bench.rs, the field helper, lines 45 to 62"}
@@ -16125,7 +16125,7 @@ SKELETON.md is a dense planning artifact for the original subsystem. I will appe
 ```json
 {
   "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\SKELETON.md",
-  "new_string": "verification_evidence_ref: \"crates/sheaf-engine/src/bin/bundle_load_bench.rs and crates/sheaf-engine/src/bin/shared/imdb_fiber.rs, BundleReader::open and BundleReader::section\"}\n\n# ============================================================================\n# Next-generation stack (branch combined-stack-feature-improvement)\n# Implements SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.\n# Added 2026-11-15. This block is the source of truth for the new tiers.\n# File ids use the NG-FILE prefix to stay separate from the legacy FILE ids.\n# ============================================================================\nnext_generation_stack:\n  spec: SheafDB_Next_Gen_Technical_Specification.md\n  branch: combined-stack-feature-improvement\n  method: \"right language per tier; SOLID ports and adapters; new feature = new file; every file <= 500 lines; one commit per file change\"\n  rule_500_line_audit: \"PASS. Largest new file is crates/sheaf-vcs/src/complex.rs at 282 lines. All new Rust, Lean, C, C++, and Python files are under 500 lines.\"\n\n  phases:\n    - {phase: 1, name: \"C++23 AVX-512 math kernel\", status: built_and_tested, evidence: \"sheaf-native kernel parity 9/9; native C++ kernel links via clang MSVC target; cfg sheaf_native_kernel active\"}\n    - {phase: 2, name: \"Zig BCSF storage and C11 WAL\", status: built_and_tested, evidence: \"storage parity 8/8 (Zig<->Rust byte identity); WAL recovery 8/8 (C<->Rust format identity, torn-tail repair); zig build test 3/3; cfg sheaf_native_storage and sheaf_native_wal active\"}\n    - {phase: 3, name: \"Rust ingress, EBR, LCA-CW, Merkle-Sheaf VCS\", status: built_and_tested, evidence: \"sheaf-runtime 22/22; sheaf-vcs 38/38; clippy -D warnings clean\"}\n    - {phase: 4, name: \"Lean 4 invariant engine and PyTorch bridge\", status: rust_bridge_tested_native_source_pending_toolchain, evidence: \"sheaf-proofs 9/9; verified-rule C header compiles and passes a table check; Lean sources and torch C++ written, compile when Lean/Mathlib and libtorch are installed\"}\n\n  crates:\n    - name: sheaf-native\n      role: \"FFI boundary and fallback backends for the native hardware tiers (phases 1 and 2)\"\n      files:\n        - {path: crates/sheaf-native/src/kernel/mod.rs, ng_file_id: NG-FILE-001, responsibility: \"KernelBackend port and backend factory\"}\n        - {path: crates/sheaf-native/src/storage/mod.rs, ng_file_id: NG-FILE-002, responsibility: \"StorageBackend port, BCSF and spine constants\"}\n        - {path: crates/sheaf-native/src/wal/mod.rs, ng_file_id: NG-FILE-003, responsibility: \"WalBackend port, recovery stats, backend factory\"}\n        - {path: crates/sheaf-native/build.rs, ng_file_id: NG-FILE-004, responsibility: \"toolchain detection composition root; sets native cfgs\"}\n    - name: sheaf-runtime\n      role: \"Rust orchestration and ingress tier (spec Pillar 4)\"\n      files:\n        - {path: crates/sheaf-runtime/src/epoch.rs, ng_file_id: NG-FILE-010, responsibility: \"lock-free epoch-based reclamation registry and guards\"}\n        - {path: crates/sheaf-runtime/src/pin.rs, ng_file_id: NG-FILE-011, responsibility: \"affine PinnedStalkView bound to an epoch lease\"}\n        - {path: crates/sheaf-runtime/src/affinity.rs, ng_file_id: NG-FILE-012, responsibility: \"thread-per-core topology and PinningPolicy port\"}\n        - {path: crates/sheaf-runtime/src/nerve.rs, ng_file_id: NG-FILE-013, responsibility: \"in-process nerve router with core-local queues\"}\n        - {path: crates/sheaf-runtime/src/ingress.rs, ng_file_id: NG-FILE-014, responsibility: \"TCP ingress, RequestHandler port, framed transport\"}\n    - name: sheaf-vcs\n      role: \"sheaf-based version control engine (spec Pillars 8 and 10)\"\n      files:\n        - {path: crates/sheaf-vcs/src/complex.rs, ng_file_id: NG-FILE-020, responsibility: \"cellular sheaf topology, coboundary, star neighborhoods\"}\n        - {path: crates/sheaf-vcs/src/section.rs, ng_file_id: NG-FILE-021, responsibility: \"0-cochain algebra and zero-coboundary commit rule\"}\n        - {path: crates/sheaf-vcs/src/lca.rs, ng_file_id: NG-FILE-022, responsibility: \"LCA-CW star-neighborhood collision inspector and waves\"}\n        - {path: crates/sheaf-vcs/src/chart.rs, ng_file_id: NG-FILE-023, responsibility: \"append-only chronological time charts, delta folding\"}\n        - {path: crates/sheaf-vcs/src/merkle.rs, ng_file_id: NG-FILE-024, responsibility: \"BLAKE3 content-addressed commit DAG, O(1) branch/tag\"}\n        - {path: crates/sheaf-vcs/src/diff.rs, ng_file_id: NG-FILE-025, responsibility: \"algebraic time-travel diff and cohomological merge\"}\n        - {path: crates/sheaf-vcs/src/repo.rs, ng_file_id: NG-FILE-026, responsibility: \"repository composition root wiring the VCS modules\"}\n    - name: sheaf-proofs\n      role: \"formal verification bridge (spec Pillar 6)\"\n      files:\n        - {path: crates/sheaf-proofs/src/rules.rs, ng_file_id: NG-FILE-030, responsibility: \"verified TIR rewrite-rule table, mirror of the Lean header\"}\n        - {path: crates/sheaf-proofs/src/planner.rs, ng_file_id: NG-FILE-031, responsibility: \"proof-gated rewrites on a linear invariance model\"}\n\n  native_tiers:\n    - {path: native/kernel-cpp, lang: \"C++23\", role: \"AVX-512 math kernels (phase 1)\", status: links}\n    - {path: native/storage-zig, lang: \"Zig 0.17\", role: \"BCSF storage, bump arena, spine SoA (phase 2)\", status: links}\n    - {path: native/wal-c, lang: \"C11\", role: \"append-only WAL, A/B epoch slots, CRC32C, io_uring (phase 2)\", status: links}\n    - {path: native/proofs-generated/sheaf_verified_rules.h, lang: \"C\", role: \"Lean-emitted verified rule validity table (phase 4)\", status: compiles}\n    - {path: native/torch-bridge, lang: \"C++/C\", role: \"zero-copy stalk tensors and coboundary autograd (phase 4, Pillar 11)\", status: source_pending_libtorch}\n\n  lean_proofs:\n    - {path: proofs/Poset.lean, ng_file_id: NG-FILE-040, theorem: \"le_refl, le_trans\", status: source_pending_lean}\n    - {path: proofs/Restriction.lean, ng_file_id: NG-FILE-041, theorem: \"restriction_comp, identity_restriction_elim\", status: source_pending_lean}\n    - {path: proofs/Gluing.lean, ng_file_id: NG-FILE-042, theorem: \"sheaf_gluing_unique, global_section_ext\", status: source_pending_lean}\n    - {path: proofs/Cohomology.lean, ng_file_id: NG-FILE-043, theorem: \"merge_conflict_iff_coboundary_nonzero, coboundaryDiff_linear\", status: source_pending_lean}\n    - {path: proofs/Optimizer.lean, ng_file_id: NG-FILE-044, theorem: \"restriction_pushdown_invariant, colimit_assoc, filter_restrict_commute\", status: source_pending_lean}\n\n  toolchains:\n    installed: [\"zig 0.17.0\", \"clang 23.1.5 (LLVM, MSVC target)\", \"gcc 16.2.0 (WinLibs)\", \"rustc/cargo 1.98.0 x86_64-pc-windows-msvc\"]\n    pending: [\"Lean 4 + Mathlib (proofs/)\", \"PyTorch libtorch (native/torch-bridge/)\"]\n    link_note: \"Native tiers link on Windows MSVC via clang default x86_64-pc-windows-msvc plus llvm-ar. Archives: sheaf_kernel.lib, sheaf_storage.lib, sheaf_wal.lib. Set SHEAF_KERNEL_CXX=clang++ and SHEAF_WAL_CC=clang with LLVM on PATH.\"\n\n  verification:\n    workspace_test: \"cargo test --workspace exits 0; 75 test-result-ok groups; no failures\"\n    new_tier_tests: \"sheaf-native 27, sheaf-runtime 22, sheaf-vcs 38, sheaf-proofs 9\"\n    clippy: \"cargo clippy -p sheaf-runtime -p sheaf-vcs -p sheaf-proofs --all-targets -- -D warnings exits 0\"\n    pending_exit_criteria: \"Lean lake build (needs Mathlib); torch setup.py build_ext + demo/train_snn.py (needs libtorch); hardware gates in spec section 8 (strace, perf, TSan/ASan) need a Linux host\"",
+  "new_string": "verification_evidence_ref: \"crates/sheaf-engine/src/bin/bundle_load_bench.rs and crates/sheaf-engine/src/bin/shared/imdb_fiber.rs, BundleReader::open and BundleReader::section\"}\n\n# ============================================================================\n# Next-generation stack (branch combined-stack-feature-improvement)\n# Implements docs/requirements/SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.\n# Added 2026-11-15. This block is the source of truth for the new tiers.\n# File ids use the NG-FILE prefix to stay separate from the legacy FILE ids.\n# ============================================================================\nnext_generation_stack:\n  spec: docs/requirements/SheafDB_Next_Gen_Technical_Specification.md\n  branch: combined-stack-feature-improvement\n  method: \"right language per tier; SOLID ports and adapters; new feature = new file; every file <= 500 lines; one commit per file change\"\n  rule_500_line_audit: \"PASS. Largest new file is crates/sheaf-vcs/src/complex.rs at 282 lines. All new Rust, Lean, C, C++, and Python files are under 500 lines.\"\n\n  phases:\n    - {phase: 1, name: \"C++23 AVX-512 math kernel\", status: built_and_tested, evidence: \"sheaf-native kernel parity 9/9; native C++ kernel links via clang MSVC target; cfg sheaf_native_kernel active\"}\n    - {phase: 2, name: \"Zig BCSF storage and C11 WAL\", status: built_and_tested, evidence: \"storage parity 8/8 (Zig<->Rust byte identity); WAL recovery 8/8 (C<->Rust format identity, torn-tail repair); zig build test 3/3; cfg sheaf_native_storage and sheaf_native_wal active\"}\n    - {phase: 3, name: \"Rust ingress, EBR, LCA-CW, Merkle-Sheaf VCS\", status: built_and_tested, evidence: \"sheaf-runtime 22/22; sheaf-vcs 38/38; clippy -D warnings clean\"}\n    - {phase: 4, name: \"Lean 4 invariant engine and PyTorch bridge\", status: rust_bridge_tested_native_source_pending_toolchain, evidence: \"sheaf-proofs 9/9; verified-rule C header compiles and passes a table check; Lean sources and torch C++ written, compile when Lean/Mathlib and libtorch are installed\"}\n\n  crates:\n    - name: sheaf-native\n      role: \"FFI boundary and fallback backends for the native hardware tiers (phases 1 and 2)\"\n      files:\n        - {path: crates/sheaf-native/src/kernel/mod.rs, ng_file_id: NG-FILE-001, responsibility: \"KernelBackend port and backend factory\"}\n        - {path: crates/sheaf-native/src/storage/mod.rs, ng_file_id: NG-FILE-002, responsibility: \"StorageBackend port, BCSF and spine constants\"}\n        - {path: crates/sheaf-native/src/wal/mod.rs, ng_file_id: NG-FILE-003, responsibility: \"WalBackend port, recovery stats, backend factory\"}\n        - {path: crates/sheaf-native/build.rs, ng_file_id: NG-FILE-004, responsibility: \"toolchain detection composition root; sets native cfgs\"}\n    - name: sheaf-runtime\n      role: \"Rust orchestration and ingress tier (spec Pillar 4)\"\n      files:\n        - {path: crates/sheaf-runtime/src/epoch.rs, ng_file_id: NG-FILE-010, responsibility: \"lock-free epoch-based reclamation registry and guards\"}\n        - {path: crates/sheaf-runtime/src/pin.rs, ng_file_id: NG-FILE-011, responsibility: \"affine PinnedStalkView bound to an epoch lease\"}\n        - {path: crates/sheaf-runtime/src/affinity.rs, ng_file_id: NG-FILE-012, responsibility: \"thread-per-core topology and PinningPolicy port\"}\n        - {path: crates/sheaf-runtime/src/nerve.rs, ng_file_id: NG-FILE-013, responsibility: \"in-process nerve router with core-local queues\"}\n        - {path: crates/sheaf-runtime/src/ingress.rs, ng_file_id: NG-FILE-014, responsibility: \"TCP ingress, RequestHandler port, framed transport\"}\n    - name: sheaf-vcs\n      role: \"sheaf-based version control engine (spec Pillars 8 and 10)\"\n      files:\n        - {path: crates/sheaf-vcs/src/complex.rs, ng_file_id: NG-FILE-020, responsibility: \"cellular sheaf topology, coboundary, star neighborhoods\"}\n        - {path: crates/sheaf-vcs/src/section.rs, ng_file_id: NG-FILE-021, responsibility: \"0-cochain algebra and zero-coboundary commit rule\"}\n        - {path: crates/sheaf-vcs/src/lca.rs, ng_file_id: NG-FILE-022, responsibility: \"LCA-CW star-neighborhood collision inspector and waves\"}\n        - {path: crates/sheaf-vcs/src/chart.rs, ng_file_id: NG-FILE-023, responsibility: \"append-only chronological time charts, delta folding\"}\n        - {path: crates/sheaf-vcs/src/merkle.rs, ng_file_id: NG-FILE-024, responsibility: \"BLAKE3 content-addressed commit DAG, O(1) branch/tag\"}\n        - {path: crates/sheaf-vcs/src/diff.rs, ng_file_id: NG-FILE-025, responsibility: \"algebraic time-travel diff and cohomological merge\"}\n        - {path: crates/sheaf-vcs/src/repo.rs, ng_file_id: NG-FILE-026, responsibility: \"repository composition root wiring the VCS modules\"}\n    - name: sheaf-proofs\n      role: \"formal verification bridge (spec Pillar 6)\"\n      files:\n        - {path: crates/sheaf-proofs/src/rules.rs, ng_file_id: NG-FILE-030, responsibility: \"verified TIR rewrite-rule table, mirror of the Lean header\"}\n        - {path: crates/sheaf-proofs/src/planner.rs, ng_file_id: NG-FILE-031, responsibility: \"proof-gated rewrites on a linear invariance model\"}\n\n  native_tiers:\n    - {path: native/kernel-cpp, lang: \"C++23\", role: \"AVX-512 math kernels (phase 1)\", status: links}\n    - {path: native/storage-zig, lang: \"Zig 0.17\", role: \"BCSF storage, bump arena, spine SoA (phase 2)\", status: links}\n    - {path: native/wal-c, lang: \"C11\", role: \"append-only WAL, A/B epoch slots, CRC32C, io_uring (phase 2)\", status: links}\n    - {path: native/proofs-generated/sheaf_verified_rules.h, lang: \"C\", role: \"Lean-emitted verified rule validity table (phase 4)\", status: compiles}\n    - {path: native/torch-bridge, lang: \"C++/C\", role: \"zero-copy stalk tensors and coboundary autograd (phase 4, Pillar 11)\", status: source_pending_libtorch}\n\n  lean_proofs:\n    - {path: proofs/Poset.lean, ng_file_id: NG-FILE-040, theorem: \"le_refl, le_trans\", status: source_pending_lean}\n    - {path: proofs/Restriction.lean, ng_file_id: NG-FILE-041, theorem: \"restriction_comp, identity_restriction_elim\", status: source_pending_lean}\n    - {path: proofs/Gluing.lean, ng_file_id: NG-FILE-042, theorem: \"sheaf_gluing_unique, global_section_ext\", status: source_pending_lean}\n    - {path: proofs/Cohomology.lean, ng_file_id: NG-FILE-043, theorem: \"merge_conflict_iff_coboundary_nonzero, coboundaryDiff_linear\", status: source_pending_lean}\n    - {path: proofs/Optimizer.lean, ng_file_id: NG-FILE-044, theorem: \"restriction_pushdown_invariant, colimit_assoc, filter_restrict_commute\", status: source_pending_lean}\n\n  toolchains:\n    installed: [\"zig 0.17.0\", \"clang 23.1.5 (LLVM, MSVC target)\", \"gcc 16.2.0 (WinLibs)\", \"rustc/cargo 1.98.0 x86_64-pc-windows-msvc\"]\n    pending: [\"Lean 4 + Mathlib (proofs/)\", \"PyTorch libtorch (native/torch-bridge/)\"]\n    link_note: \"Native tiers link on Windows MSVC via clang default x86_64-pc-windows-msvc plus llvm-ar. Archives: sheaf_kernel.lib, sheaf_storage.lib, sheaf_wal.lib. Set SHEAF_KERNEL_CXX=clang++ and SHEAF_WAL_CC=clang with LLVM on PATH.\"\n\n  verification:\n    workspace_test: \"cargo test --workspace exits 0; 75 test-result-ok groups; no failures\"\n    new_tier_tests: \"sheaf-native 27, sheaf-runtime 22, sheaf-vcs 38, sheaf-proofs 9\"\n    clippy: \"cargo clippy -p sheaf-runtime -p sheaf-vcs -p sheaf-proofs --all-targets -- -D warnings exits 0\"\n    pending_exit_criteria: \"Lean lake build (needs Mathlib); torch setup.py build_ext + demo/train_snn.py (needs libtorch); hardware gates in spec section 8 (strace, perf, TSan/ASan) need a Linux host\"",
   "old_string": "verification_evidence_ref: \"crates/sheaf-engine/src/bin/bundle_load_bench.rs and crates/sheaf-engine/src/bin/shared/imdb_fiber.rs, BundleReader::open and BundleReader::section\"}"
 }
 ```
@@ -16443,7 +16443,7 @@ I will find the transfer guide, trace the query execution path, and inspect comp
 
 After analyzing the codebase, the subagent believes that the following snippets are relevant to the user query:
 
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\VON_NEUMANN_LIMITS_STORAGE.md" startLine="359" endLine="403">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/VON_NEUMANN_LIMITS_STORAGE.md" startLine="359" endLine="403">
 359	
 360	---
 361	
@@ -16490,7 +16490,7 @@ After analyzing the codebase, the subagent believes that the following snippets 
 402	  ranges from 0.18 to 0.25 across thread counts, so the ceiling of 1.34x carries that
 403	  spread. The measured 1.24x is inside it under every fit.
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\run_continuous_streaming_benchmark.py" startLine="16" endLine="26">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\scripts/benchmark/run_continuous_streaming_benchmark.py" startLine="16" endLine="26">
 16	RESULTS = {
 17	    "experiment_start": t_start_suite,
 18	    "duration_seconds": BENCH_SECONDS,
@@ -16503,7 +16503,7 @@ After analyzing the codebase, the subagent believes that the following snippets 
 25	    "database_results": {}
 26	}
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\run_cli_manual_suite.py" startLine="16" endLine="26">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\scripts/benchmark/run_cli_manual_suite.py" startLine="16" endLine="26">
 16	
 17	results_record = {
 18	    "experiment_start": t_start_suite,
@@ -16778,7 +16778,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_98_290.html
 5	//!
 6	//! Every number here is COMPUTED from a published physical constant and this
 7	//! run's measurements. Nothing is copied from a vendor datasheet, so the
-8	//! comparison in VON_NEUMANN_LIMITS.md is derived-vs-measured, never
+8	//! comparison in docs/design/VON_NEUMANN_LIMITS.md is derived-vs-measured, never
 9	//! derived-vs-asserted.
 10	
 11	use super::phys_mem::{quadrant_dram_tlbmiss_ns, quadrant_l3_tlbhit_ns, quadrant_l3_tlbmiss_ns};
@@ -17007,7 +17007,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_98_290.html
 10	  "database_results": {
 11	    "ShelfDB": {
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md" startLine="4" endLine="14">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md" startLine="4" endLine="14">
 4	
 5	- **Document Date:** 2026-10-28
 6	- **Run Start Time:** 2026-10-28 17:54:46 IST (UTC+05:30)
@@ -17015,12 +17015,12 @@ HTML source moved to docs/html/architecture_storage_structure_lines_98_290.html
 8	- **Total Elapsed Duration:** 26.72 seconds
 9	- **Host Hardware:** Intel Core i7-1165G7 @ 2.80GHz, 15.8 GB RAM, PCIe 4.0 NVMe Solid State Drive
 10	- **Operating System:** Windows 11 Version 10.0.26100
-11	- **Runner Command:** `py run_cli_manual_suite.py`
+11	- **Runner Command:** `py scripts/benchmark/run_cli_manual_suite.py`
 12	- **Output Record File:** `results/MANUAL_CLI_EXECUTION_20261027.json`
 13	- **Active Subsystem:** Pre-folded topological fiber bundle structure in [`sheaf_db_app.rs`](file:///d:/d2/sheaf-db/crates/sheaf-engine/src/bin/sheaf_db_app.rs) and [`fiber_join_bench.rs`](file:///d:/d2/sheaf-db/crates/sheaf-engine/src/bin/fiber_join_bench.rs)
 14	
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\COMPLEXITY_ANALYSIS.md" startLine="5" endLine="15">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/COMPLEXITY_ANALYSIS.md" startLine="5" endLine="15">
 5	| n | cells (0-cells = unknowns) | 6 (b₀) … 6,001,215 (scan) |
 6	| m | Σ\|faces\| over hypercells (coboundary nnz) | 1,998 (p0) … 88,234 (FB) … 6M+ (TPC-H) |
 7	| d | stalk dim (≤8) | 1 (KV) … 2 (scans/fibers) |
@@ -17033,7 +17033,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_98_290.html
 14	| # | Component | Time formula | Space formula | Predicts (this hardware) |
 15	|---|---|---|---|---|
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md" startLine="5" endLine="15">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md" startLine="5" endLine="15">
 5	- **Document Date:** 2026-10-28
 6	- **Run Start Time:** 2026-10-28 19:16:51 IST (UTC+05:30)
 7	- **Run End Time:** 2026-10-28 19:19:52 IST (UTC+05:30)
@@ -17046,7 +17046,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_98_290.html
 14	
 15	---
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\CONTEXT.md" startLine="55" endLine="138">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/CONTEXT.md" startLine="55" endLine="138">
 55	
 56	## 9. Top risks
 57	
@@ -17057,7 +17057,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_98_290.html
    ...
 128	**Method.** New probe `crates/sheaf-engine/src/bin/physical_limits_probe.rs` (REQ-057 /
 129	SPEC-057 / METHOD-052, FILE-099..102) measures this host's actual limits and prints the
-130	DERIVED physical floors beside them. Report: `VON_NEUMANN_LIMITS.md`. Gate:
+130	DERIVED physical floors beside them. Report: `docs/design/VON_NEUMANN_LIMITS.md`. Gate:
 131	`tests/e2e/von_neumann/run.sh` (6 physics-invariant gates + 2 clock cross-checks).
 132	
 133	**Key numbers (3 runs, medians; host: i7-1165G7, 16 GiB DDR4-3200 single channel, 512 GB NVMe):**
@@ -17165,82 +17165,82 @@ drwxr-xr-x 1 thela 197609       0 Nov  9 19:29 ..
 drwxr-xr-x 1 thela 197609       0 Nov 15 10:47 .git
 -rw-r--r-- 1 thela 197609     673 Nov 15 09:42 .gitignore
 drwxr-xr-x 1 thela 197609       0 Nov  9 16:34 .kilo
--rw-r--r-- 1 thela 197609  144112 Oct  8 21:58 7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md
--rw-r--r-- 1 thela 197609 5716893 Oct  8 21:58 7 Database Paradigms Breakdown - Google Gemini (08_10_2026 12：09：49).html
--rw-r--r-- 1 thela 197609   29532 Oct 22 12:17 ADVERSARIAL_ANALYSIS.md
+-rw-r--r-- 1 thela 197609  144112 Oct  8 21:58 artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md
+-rw-r--r-- 1 thela 197609 5716893 Oct  8 21:58 docs/html/gemini_database_paradigms_conversation_2026-10-08.html
+-rw-r--r-- 1 thela 197609   29532 Oct 22 12:17 docs/design/ADVERSARIAL_ANALYSIS.md
 -rw-r--r-- 1 thela 197609    8879 Nov  9 19:46 AGENTS.md
--rw-r--r-- 1 thela 197609   15509 Oct 27 12:39 ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+-rw-r--r-- 1 thela 197609   15509 Oct 27 12:39 docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
 -rw-r--r-- 1 thela 197609   23637 Oct 27 11:16 ARCHITECTURE.md
--rw-r--r-- 1 thela 197609   19923 Oct 22 12:17 ARCHITECTURE_GAINS.md
--rw-r--r-- 1 thela 197609    6598 Oct 29 10:23 BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
--rw-r--r-- 1 thela 197609    6860 Oct 28 17:55 BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
--rw-r--r-- 1 thela 197609    2066 Oct 15 22:02 BENCHMARK_SOURCES.md
--rw-r--r-- 1 thela 197609    3614 Oct 15 21:16 BENCHMARK_WIDENING_REPORT.md
--rw-r--r-- 1 thela 197609   24255 Oct 22 13:05 CODE_CHANGES_AND_EXPECTED_GAINS.md
--rw-r--r-- 1 thela 197609    6045 Oct 22 13:05 CODE_CHANGE_MAP.md
--rw-r--r-- 1 thela 197609    8087 Oct 22 13:08 COMPLEXITY_ANALYSIS.md
--rw-r--r-- 1 thela 197609   27651 Oct 22 13:07 CONTEXT.md
--rw-r--r-- 1 thela 197609    3501 Oct 28 19:20 CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
--rw-r--r-- 1 thela 197609   10907 Oct 21 11:54 CONVERSATION_LOG_2026-10-21.md
--rw-r--r-- 1 thela 197609    9470 Oct 22 13:03 CONVERSATION_LOG_2026-10-22.md
--rw-r--r-- 1 thela 197609    6759 Oct 23 17:50 CONVERSATION_LOG_2026-10-23.md
--rw-r--r-- 1 thela 197609    2349 Oct 16 10:09 DATASETS.md
--rw-r--r-- 1 thela 197609    8694 Oct 26 09:31 DETAILED_LOSS_ANALYSIS_2026-10-23.md
+-rw-r--r-- 1 thela 197609   19923 Oct 22 12:17 docs/design/ARCHITECTURE_GAINS.md
+-rw-r--r-- 1 thela 197609    6598 Oct 29 10:23 docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
+-rw-r--r-- 1 thela 197609    6860 Oct 28 17:55 docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
+-rw-r--r-- 1 thela 197609    2066 Oct 15 22:02 docs/reports/BENCHMARK_SOURCES.md
+-rw-r--r-- 1 thela 197609    3614 Oct 15 21:16 docs/reports/BENCHMARK_WIDENING_REPORT.md
+-rw-r--r-- 1 thela 197609   24255 Oct 22 13:05 docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md
+-rw-r--r-- 1 thela 197609    6045 Oct 22 13:05 docs/reports/CODE_CHANGE_MAP.md
+-rw-r--r-- 1 thela 197609    8087 Oct 22 13:08 docs/design/COMPLEXITY_ANALYSIS.md
+-rw-r--r-- 1 thela 197609   27651 Oct 22 13:07 docs/design/CONTEXT.md
+-rw-r--r-- 1 thela 197609    3501 Oct 28 19:20 docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
+-rw-r--r-- 1 thela 197609   10907 Oct 21 11:54 docs/archive/CONVERSATION_LOG_2026-10-21.md
+-rw-r--r-- 1 thela 197609    9470 Oct 22 13:03 docs/archive/CONVERSATION_LOG_2026-10-22.md
+-rw-r--r-- 1 thela 197609    6759 Oct 23 17:50 docs/archive/CONVERSATION_LOG_2026-10-23.md
+-rw-r--r-- 1 thela 197609    2349 Oct 16 10:09 docs/design/DATASETS.md
+-rw-r--r-- 1 thela 197609    8694 Oct 26 09:31 docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md
 -rw-r--r-- 1 thela 197609     862 Oct 26 16:41 Dockerfile
--rw-r--r-- 1 thela 197609   40346 Oct 22 13:08 FIBER_LIFECYCLE_PLAN.md
--rw-r--r-- 1 thela 197609    2215 Oct 29 10:08 GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
--rw-r--r-- 1 thela 197609    3570 Oct 29 10:10 GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
--rw-r--r-- 1 thela 197609   11450 Oct 29 10:18 GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
--rw-r--r-- 1 thela 197609   23248 Oct 22 11:15 HARDWARE_ALIGNED_PLANES_ANALYSIS.md
--rw-r--r-- 1 thela 197609    5327 Oct 26 20:19 HIGH_VARIANCE_50_TEST_CASES_REPORT.md
--rw-r--r-- 1 thela 197609    6535 Oct 27 15:34 HORIZONTAL_SLICING_PLAN_2026-10-27.md
--rw-r--r-- 1 thela 197609    6315 Oct 29 09:48 IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
--rw-r--r-- 1 thela 197609   10474 Oct 27 15:05 IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
--rw-r--r-- 1 thela 197609   26385 Oct 27 13:54 IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
--rw-r--r-- 1 thela 197609    5397 Oct 27 16:12 IMPLEMENTATION_RESULTS_2026-10-27.md
--rw-r--r-- 1 thela 197609    7479 Oct 27 11:02 KDB_TIMESERIES_COMPARISON_2026-10-27.md
+-rw-r--r-- 1 thela 197609   40346 Oct 22 13:08 docs/design/FIBER_LIFECYCLE_PLAN.md
+-rw-r--r-- 1 thela 197609    2215 Oct 29 10:08 docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
+-rw-r--r-- 1 thela 197609    3570 Oct 29 10:10 docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
+-rw-r--r-- 1 thela 197609   11450 Oct 29 10:18 docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
+-rw-r--r-- 1 thela 197609   23248 Oct 22 11:15 docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md
+-rw-r--r-- 1 thela 197609    5327 Oct 26 20:19 docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md
+-rw-r--r-- 1 thela 197609    6535 Oct 27 15:34 docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md
+-rw-r--r-- 1 thela 197609    6315 Oct 29 09:48 docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
+-rw-r--r-- 1 thela 197609   10474 Oct 27 15:05 docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
+-rw-r--r-- 1 thela 197609   26385 Oct 27 13:54 docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
+-rw-r--r-- 1 thela 197609    5397 Oct 27 16:12 docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md
+-rw-r--r-- 1 thela 197609    7479 Oct 27 11:02 docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md
 -rw-r--r-- 1 thela 197609    1086 Oct  8 21:58 LICENSE
--rw-r--r-- 1 thela 197609    8211 Oct 23 17:36 LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
--rw-r--r-- 1 thela 197609   12200 Oct 27 15:25 MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
--rw-r--r-- 1 thela 197609   11702 Oct 28 16:55 MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
--rw-r--r-- 1 thela 197609    7838 Nov  9 21:04 NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
--rw-r--r-- 1 thela 197609   31611 Oct 22 16:50 PERFORMANCE_FIX_PLAN_2026-10-22.md
--rw-r--r-- 1 thela 197609   22105 Oct 22 13:05 PERFORMANCE_WASTE_ANALYSIS.md
--rw-r--r-- 1 thela 197609   11952 Oct 22 11:11 PROJECTION_THEORETICAL_MAXIMUM.md
--rw-r--r-- 1 thela 197609    2283 Nov  9 19:47 PUSH_RULES.md
--rw-r--r-- 1 thela 197609    2450 Oct 30 10:03 RECONSTRUCTION_AND_RESTORE_GUIDE.md
--rw-r--r-- 1 thela 197609    9947 Oct 22 13:05 RUNTIME_COMPARISON.md
--rw-r--r-- 1 thela 197609   30464 Oct 22 12:17 SEVEN_DATABASE_AREA_COMPARISON.md
--rw-r--r-- 1 thela 197609    8451 Oct 15 17:30 SHEAF_THEORY_REVIEW.md
--rw-r--r-- 1 thela 197609   12035 Oct 29 13:09 SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
--rw-r--r-- 1 thela 197609   12547 Oct 28 19:26 SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
--rw-r--r-- 1 thela 197609   26597 Oct 22 11:12 SHELF_DATA_REPRESENTATION_REPORT.md
+-rw-r--r-- 1 thela 197609    8211 Oct 23 17:36 docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
+-rw-r--r-- 1 thela 197609   12200 Oct 27 15:25 docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
+-rw-r--r-- 1 thela 197609   11702 Oct 28 16:55 docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
+-rw-r--r-- 1 thela 197609    7838 Nov  9 21:04 docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+-rw-r--r-- 1 thela 197609   31611 Oct 22 16:50 docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md
+-rw-r--r-- 1 thela 197609   22105 Oct 22 13:05 docs/reports/PERFORMANCE_WASTE_ANALYSIS.md
+-rw-r--r-- 1 thela 197609   11952 Oct 22 11:11 docs/design/PROJECTION_THEORETICAL_MAXIMUM.md
+-rw-r--r-- 1 thela 197609    2283 Nov  9 19:47 docs/reports/PUSH_RULES.md
+-rw-r--r-- 1 thela 197609    2450 Oct 30 10:03 docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+-rw-r--r-- 1 thela 197609    9947 Oct 22 13:05 docs/reports/RUNTIME_COMPARISON.md
+-rw-r--r-- 1 thela 197609   30464 Oct 22 12:17 docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md
+-rw-r--r-- 1 thela 197609    8451 Oct 15 17:30 docs/design/SHEAF_THEORY_REVIEW.md
+-rw-r--r-- 1 thela 197609   12035 Oct 29 13:09 docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+-rw-r--r-- 1 thela 197609   12547 Oct 28 19:26 docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
+-rw-r--r-- 1 thela 197609   26597 Oct 22 11:12 docs/design/SHELF_DATA_REPRESENTATION_REPORT.md
 -rw-r--r-- 1 thela 197609  116991 Nov 15 10:18 SKELETON.md
 -rw-r--r-- 1 thela 197609   28885 Oct 26 09:39 SPEC.md
--rw-r--r-- 1 thela 197609   49524 Nov  9 19:24 SheafDB_Next_Gen_Technical_Specification.md
--rw-r--r-- 1 thela 197609    5526 Oct 28 16:51 TEST_CASES_CONSOLIDATION_2026-10-28.md
--rw-r--r-- 1 thela 197609   14658 Oct 29 11:35 TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
--rw-r--r-- 1 thela 197609   11137 Oct 27 16:06 THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
--rw-r--r-- 1 thela 197609   25505 Oct 27 10:49 TQL_APPLICATION_COMPARISON_2026-10-26.md
--rw-r--r-- 1 thela 197609    5491 Oct 23 16:34 TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
--rw-r--r-- 1 thela 197609   20954 Oct 22 11:20 VON_NEUMANN_LIMITS.md
--rw-r--r-- 1 thela 197609   21193 Oct 22 11:19 VON_NEUMANN_LIMITS_STORAGE.md
--rw-r--r-- 1 thela 197609    6437 Oct 21 20:20 VON_NEUMANN_MAPPING.md
--rw-r--r-- 1 thela 197609    4247 Oct 28 20:53 WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
--rw-r--r-- 1 thela 197609   64656 Oct 26 17:39 architecture_storage_structure.html
--rw-r--r-- 1 thela 197609    5140 Oct 27 11:01 bench_kdb_join.py
--rw-r--r-- 1 thela 197609    5654 Oct 27 10:05 bench_kdb_timeseries.py
--rw-r--r-- 1 thela 197609    1333 Oct 27 09:58 bench_timeseries_duckdb.py
--rw-r--r-- 1 thela 197609    1944 Oct 23 12:53 fiber_progress_monitor.ps1
--rw-r--r-- 1 thela 197609  176742 Oct  8 21:58 gemini_generated_image_1.jpg
--rw-r--r-- 1 thela 197609   15541 Oct 28 14:56 kernal change proposal.txt
--rw-r--r-- 1 thela 197609   42504 Oct 27 12:46 optimize and expand.txt
--rw-r--r-- 1 thela 197609     206 Oct 26 16:08 package_distribution.ps1
--rwxr-xr-x 1 thela 197609    6038 Oct 26 16:11 package_distribution.py
--rwxr-xr-x 1 thela 197609    8545 Oct  9 12:13 push_personal.py
+-rw-r--r-- 1 thela 197609   49524 Nov  9 19:24 docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
+-rw-r--r-- 1 thela 197609    5526 Oct 28 16:51 docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md
+-rw-r--r-- 1 thela 197609   14658 Oct 29 11:35 docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
+-rw-r--r-- 1 thela 197609   11137 Oct 27 16:06 docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
+-rw-r--r-- 1 thela 197609   25505 Oct 27 10:49 docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md
+-rw-r--r-- 1 thela 197609    5491 Oct 23 16:34 docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
+-rw-r--r-- 1 thela 197609   20954 Oct 22 11:20 docs/design/VON_NEUMANN_LIMITS.md
+-rw-r--r-- 1 thela 197609   21193 Oct 22 11:19 docs/design/VON_NEUMANN_LIMITS_STORAGE.md
+-rw-r--r-- 1 thela 197609    6437 Oct 21 20:20 docs/design/VON_NEUMANN_MAPPING.md
+-rw-r--r-- 1 thela 197609    4247 Oct 28 20:53 docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
+-rw-r--r-- 1 thela 197609   64656 Oct 26 17:39 docs/html/architecture_storage_structure.html
+-rw-r--r-- 1 thela 197609    5140 Oct 27 11:01 scripts/benchmark/bench_kdb_join.py
+-rw-r--r-- 1 thela 197609    5654 Oct 27 10:05 scripts/benchmark/bench_kdb_timeseries.py
+-rw-r--r-- 1 thela 197609    1333 Oct 27 09:58 scripts/benchmark/bench_timeseries_duckdb.py
+-rw-r--r-- 1 thela 197609    1944 Oct 23 12:53 scripts/benchmark/fiber_progress_monitor.ps1
+-rw-r--r-- 1 thela 197609  176742 Oct  8 21:58 artifacts/images/gemini_generated_image_1.jpg
+-rw-r--r-- 1 thela 197609   15541 Oct 28 14:56 artifacts/notes/kernal change proposal.txt
+-rw-r--r-- 1 thela 197609   42504 Oct 27 12:46 artifacts/notes/optimize and expand.txt
+-rw-r--r-- 1 thela 197609     206 Oct 26 16:08 scripts/maintenance/package_distribution.ps1
+-rwxr-xr-x 1 thela 197609    6038 Oct 26 16:11 scripts/maintenance/package_distribution.py
+-rwxr-xr-x 1 thela 197609    8545 Oct  9 12:13 scripts/maintenance/push_personal.py
 drwxr-xr-x 1 thela 197609       0 Nov  9 16:34 results
--rw-r--r-- 1 thela 197609   10069 Oct 28 17:45 run_cli_manual_suite.py
--rw-r--r-- 1 thela 197609   11993 Oct 28 19:16 run_continuous_streaming_benchmark.py
+-rw-r--r-- 1 thela 197609   10069 Oct 28 17:45 scripts/benchmark/run_cli_manual_suite.py
+-rw-r--r-- 1 thela 197609   11993 Oct 28 19:16 scripts/benchmark/run_continuous_streaming_benchmark.py
 drwxr-xr-x 1 thela 197609       0 Nov 15 10:09 sheaf-db
 
 #### Tool: Glob
@@ -17271,7 +17271,7 @@ AGENTS.md
 
 **Response:**
 
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md
 sheaf-db\tests\e2e\phase1_bcsf\expected\phase1_result.txt
 sheaf-db\tests\e2e\phase2_adv\expected\adv_result.txt
 sheaf-db\tests\e2e\phase2_lsp\expected\phase2_result.txt
@@ -17293,73 +17293,73 @@ sheaf-db\tests\e2e\realtime_bench\results\RUN_LOG.md
 sheaf-db\tests\e2e\realtime_bench\SYNTHESIS_PLAN.md
 sheaf-db\tests\e2e\realtime_bench\MAX_PERF_PLAN.md
 sheaf-db\tests\e2e\realtime_bench\CONVERSATION_MAXPERF.md
-SHEAF_THEORY_REVIEW.md
-BENCHMARK_WIDENING_REPORT.md
-BENCHMARK_SOURCES.md
-DATASETS.md
-CONVERSATION_LOG_2026-10-21.md
+docs/design/SHEAF_THEORY_REVIEW.md
+docs/reports/BENCHMARK_WIDENING_REPORT.md
+docs/reports/BENCHMARK_SOURCES.md
+docs/design/DATASETS.md
+docs/archive/CONVERSATION_LOG_2026-10-21.md
 sheaf-db\tests\e2e\realtime_bench\results\pl_run1.txt
 sheaf-db\tests\e2e\realtime_bench\results\pl_run2.txt
 sheaf-db\tests\e2e\realtime_bench\results\pl_run3.txt
-VON_NEUMANN_MAPPING.md
-PROJECTION_THEORETICAL_MAXIMUM.md
-SHELF_DATA_REPRESENTATION_REPORT.md
-HARDWARE_ALIGNED_PLANES_ANALYSIS.md
-VON_NEUMANN_LIMITS_STORAGE.md
-VON_NEUMANN_LIMITS.md
-SEVEN_DATABASE_AREA_COMPARISON.md
-ADVERSARIAL_ANALYSIS.md
-ARCHITECTURE_GAINS.md
-CONVERSATION_LOG_2026-10-22.md
-CODE_CHANGES_AND_EXPECTED_GAINS.md
-CODE_CHANGE_MAP.md
-PERFORMANCE_WASTE_ANALYSIS.md
-RUNTIME_COMPARISON.md
-CONTEXT.md
-COMPLEXITY_ANALYSIS.md
-FIBER_LIFECYCLE_PLAN.md
-PERFORMANCE_FIX_PLAN_2026-10-22.md
+docs/design/VON_NEUMANN_MAPPING.md
+docs/design/PROJECTION_THEORETICAL_MAXIMUM.md
+docs/design/SHELF_DATA_REPRESENTATION_REPORT.md
+docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md
+docs/design/VON_NEUMANN_LIMITS_STORAGE.md
+docs/design/VON_NEUMANN_LIMITS.md
+docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md
+docs/design/ADVERSARIAL_ANALYSIS.md
+docs/design/ARCHITECTURE_GAINS.md
+docs/archive/CONVERSATION_LOG_2026-10-22.md
+docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md
+docs/reports/CODE_CHANGE_MAP.md
+docs/reports/PERFORMANCE_WASTE_ANALYSIS.md
+docs/reports/RUNTIME_COMPARISON.md
+docs/design/CONTEXT.md
+docs/design/COMPLEXITY_ANALYSIS.md
+docs/design/FIBER_LIFECYCLE_PLAN.md
+docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md
 sheaf-db\tests\e2e\von_neumann\expected\physical_limits.txt
-TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
+docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
 sheaf-db\tests\e2e\phase5_opt\expected\phase5_result.txt
 sheaf-db\tests\e2e\phase5_opt\expected\adv5_result.txt
-LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
-CONVERSATION_LOG_2026-10-23.md
-DETAILED_LOSS_ANALYSIS_2026-10-23.md
+docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
+docs/archive/CONVERSATION_LOG_2026-10-23.md
+docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md
 SPEC.md
-HIGH_VARIANCE_50_TEST_CASES_REPORT.md
+docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md
 sheaf-db\tests\e2e\realtime_bench\results\pg_imdb_load_session_20261026.txt
-TQL_APPLICATION_COMPARISON_2026-10-26.md
-KDB_TIMESERIES_COMPARISON_2026-10-27.md
+docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md
+docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md
 ARCHITECTURE.md
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
-optimize and expand.txt
-IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
-IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
-MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
-HORIZONTAL_SLICING_PLAN_2026-10-27.md
-THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
-IMPLEMENTATION_RESULTS_2026-10-27.md
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+artifacts/notes/optimize and expand.txt
+docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
+docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
+docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
+docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md
+docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
+docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md
 .kilo\agents\data.md
-kernal change proposal.txt
-TEST_CASES_CONSOLIDATION_2026-10-28.md
-MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
-BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
-CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
-SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
-WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
-IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
-BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
-TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
-SheafDB_Next_Gen_Technical_Specification.md
+artifacts/notes/kernal change proposal.txt
+docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md
+docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
+docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
+docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
+docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
+docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
+docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
+docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
+docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 AGENTS.md
-PUSH_RULES.md
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+docs/reports/PUSH_RULES.md
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
 SKELETON.md
 
 #### Tool: Read
@@ -17456,7 +17456,7 @@ SKELETON.md
 80	
 81	## 3. Project rules
 82	
-83	1. Push with normal `git push` to the connected remote `origin`. The user retired the `push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
+83	1. Push with normal `git push` to the connected remote `origin`. The user retired the `scripts/maintenance/push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
 84	2. Make one separate commit for every file creation and for every file modification. Do not combine several files into one commit. This is the granular commit rule.
 85	3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.
 86	4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first when that skill is available in the session.
@@ -17486,27 +17486,27 @@ SKELETON.md
 110	
 111	| Document | What it answers |
 112	|---|---|
-113	| `PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
-114	| `PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
-115	| `CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
-116	| `SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
-117	| `RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
-118	| `ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
-119	| `ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
-120	| `SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
-121	| `VON_NEUMANN_LIMITS.md` and `VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
-122	| `PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
-123	| `FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
-124	| `CONVERSATION_LOG_2026-10-21.md` and `CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
-125	| `CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
-126	| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
-127	| `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
-128	| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
-129	| `TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
-130	| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
-131	| `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
-132	| `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
-133	| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
+113	| `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
+114	| `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
+115	| `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
+116	| `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
+117	| `docs/reports/RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
+118	| `docs/design/ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
+119	| `docs/design/ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
+120	| `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
+121	| `docs/design/VON_NEUMANN_LIMITS.md` and `docs/design/VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
+122	| `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
+123	| `docs/design/FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
+124	| `docs/archive/CONVERSATION_LOG_2026-10-21.md` and `docs/archive/CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
+125	| `docs/reports/CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
+126	| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
+127	| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
+128	| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
+129	| `docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
+130	| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
+131	| `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
+132	| `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
+133	| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
 134	
 135	**Two rules that came out of the sessions.**
 136	
@@ -17607,7 +17607,7 @@ SKELETON.md
 76	   * `title.principals.tsv.gz`
 77	   * `title.ratings.tsv.gz`
 78	3. Extract each `.tsv.gz` file into `d:\d2\data\imdb\`.
-79	4. See `DATASETS.md` for download URLs for IEEE-CIS fraud and SNAP Facebook datasets.
+79	4. See `docs/design/DATASETS.md` for download URLs for IEEE-CIS fraud and SNAP Facebook datasets.
 80	
 81	---
 82	
@@ -17617,10 +17617,10 @@ SKELETON.md
 86	
 87	```powershell
 88	# Run manual CLI suite
-89	python run_cli_manual_suite.py
+89	python scripts/benchmark/run_cli_manual_suite.py
 90	
 91	# Push changes using the personal push script (requires .env)
-92	python push_personal.py
+92	python scripts/maintenance/push_personal.py
 93	```
 94
 
@@ -17645,16 +17645,16 @@ SKELETON.md
 Output too large (31.6 KB). Full output saved to: C:\Users\thela\.qoder\tmp\C--Users-thela-OneDrive-Desktop-folder-shelf-db\tool-outputs\session-0a21df83-a3b5-4f42-8c65-67412a40e86a\grep_fc_057766fea215b2fc016af940a606f48194b7ccb2cbade2efd5.txt
 
 Preview (first 2 KB):
-ADVERSARIAL_ANALYSIS.md:19:| Q3 | How does it really stack up against the seven? | **It wins all 8 on query time, loses 2 of the 3 complex queries, and loses 6 of 8 on TOTAL time because of the setup.** | Section 6 |
-ADVERSARIAL_ANALYSIS.md:21:| Q5 | What is the hardest physical limit? | **The 51.1 s bundle build against DuckDB's 0.1 s load. A 511x setup gap, and it makes ShelfDB slower on total time against 6 of 8 engines at the benchmark build.** | Section 6.2 |
-ADVERSARIAL_ANALYSIS.md:211:| System | Setup time for the IMDb data | Source |
-ADVERSARIAL_ANALYSIS.md:221:**ShelfDB has the slowest setup of every engine compared, and it is 511 times DuckDB's.** The comparison tables in `RUNTIME_COMPARISON.md` report query time only. The setup column exists in the table but carries the bundle build time in the "One-time load" column while the engines' load times sit in a different table.
-ADVERSARIAL_ANALYSIS.md:274:### 6.2 The setup gap, isolated
-ADVERSARIAL_ANALYSIS.md:276:| System | Setup (s) | ShelfDB multiple |
-ADVERSARIAL_ANALYSIS.md:312:| DuckDB | Vectorized scan | 1.75x on IMDb Q1 | Real, and the setup is 511x cheaper. |
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:71:- **Trade-offs:** Guarantees ACID compliance (ensuring transaction reliability even during system faults), but scaling horizontally can be difficult and schema migrations require planning.
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:209:3. **Restriction Maps $\mathcal{F}_{\sigma \le \tau}: \mathcal{F}(\sigma) \to \mathcal{F}(\tau)$:** A transition function (matrix, projection, or morphism) translating data from cell $\sigma$ into the context of incident cell $\tau$.
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1519:[Omitted long matching line]
+docs/design/ADVERSARIAL_ANALYSIS.md:19:| Q3 | How does it really stack up against the seven? | **It wins all 8 on query time, loses 2 of the 3 complex queries, and loses 6 of 8 on TOTAL time because of the setup.** | Section 6 |
+docs/design/ADVERSARIAL_ANALYSIS.md:21:| Q5 | What is the hardest physical limit? | **The 51.1 s bundle build against DuckDB's 0.1 s load. A 511x setup gap, and it makes ShelfDB slower on total time against 6 of 8 engines at the benchmark build.** | Section 6.2 |
+docs/design/ADVERSARIAL_ANALYSIS.md:211:| System | Setup time for the IMDb data | Source |
+docs/design/ADVERSARIAL_ANALYSIS.md:221:**ShelfDB has the slowest setup of every engine compared, and it is 511 times DuckDB's.** The comparison tables in `docs/reports/RUNTIME_COMPARISON.md` report query time only. The setup column exists in the table but carries the bundle build time in the "One-time load" column while the engines' load times sit in a different table.
+docs/design/ADVERSARIAL_ANALYSIS.md:274:### 6.2 The setup gap, isolated
+docs/design/ADVERSARIAL_ANALYSIS.md:276:| System | Setup (s) | ShelfDB multiple |
+docs/design/ADVERSARIAL_ANALYSIS.md:312:| DuckDB | Vectorized scan | 1.75x on IMDb Q1 | Real, and the setup is 511x cheaper. |
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:71:- **Trade-offs:** Guarantees ACID compliance (ensuring transaction reliability even during system faults), but scaling horizontally can be difficult and schema migrations require planning.
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:209:3. **Restriction Maps $\mathcal{F}_{\sigma \le \tau}: \mathcal{F}(\sigma) \to \mathcal{F}(\tau)$:** A transition function (matrix, projection, or morphism) translating data from cell $\sigma$ into the context of incident cell $\tau$.
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1519:[Omitted long matching line]
 ...
 </persisted-output>
 
@@ -17702,23 +17702,23 @@ I need to think about whether I require a thorough overview, possibly including 
 **Response:**
 
 AGENTS.md:102:6. Write native code even when its toolchain is not installed yet. The user installs the toolchains later. Keep the Rust workspace buildable without them through fallback backends.
-DATASETS.md:5:| 1 | IEEE-CIS fraud (zip) | `https://www.kaggle.com/competitions/ieee-fraud-detection/data` | YES (Kaggle login) | 0.124 | `D:\d2\data\ieee-fraud-detection.zip` | Fraud GROUP + risk tests |
-DATASETS.md:13:| 7 | LDBC Datagen Spark (zip) | `https://github.com/ldbc/ldbc_snb_datagen` | YES (fetched 2026-10-16) | 0.029 | `D:\d2\data\ldbc_snb_datagen_spark-main.zip` | Phase 1c (needs Spark to run) |
-DATASETS.md:31:| 10 | Java/Maven (YCSB build) | toolchain | system install | 1b (verify presence first) | No |
-ADVERSARIAL_ANALYSIS.md:110:for (a, b) in pp.iter().zip(qq.iter()) {
-kernal change proposal.txt:64:* **Effect:** Zero page table walks. Zero TLB flushes on process switching. Passing multi-gigabyte structures across subsystems is a single raw pointer handover—true $\mathcal{O}(1)$ zero-copy execution with no serialization.
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:186:No Goose toolchain is installed. Install the Goose compiler before building any Goose component.
-RECONSTRUCTION_AND_RESTORE_GUIDE.md:3:This document describes how to reconstruct the SheafDB workspace from the archive `d2_git_backup.zip`.
-RECONSTRUCTION_AND_RESTORE_GUIDE.md:26:Extract `d2_git_backup.zip` to your target directory (for example, `d:\d2`):
-RECONSTRUCTION_AND_RESTORE_GUIDE.md:29:Expand-Archive -Path "$HOME\Downloads\d2_git_backup.zip" -DestinationPath "d:\d2" -Force
-CODE_CHANGE_MAP.md:27:| `facebook_combined.txt.gz`, `ieee-fraud-detection.zip` | Data archives | Leave untracked (data, not code) |
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:15:partially done, and what remains. It is the hand-over note for the next
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:36:## 3. Toolchain installs performed in this session
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:38:All three packages were installed with winget on Windows (x86_64):
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:43:| WinLibs/MinGW | `BrechtSanders.WinLibs.POSIX.UCRT` | gcc/g++ 16.2.0 | Plain `gcc` / `g++` C and C++ compilers |
-VON_NEUMANN_LIMITS.md:342:for (a, b) in pp.iter().zip(qq.iter()) {
-TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md:104:PowerShell (Windows), Rust toolchain installed
-SHELF_DATA_REPRESENTATION_REPORT.md:214:for (a, b) in pp.iter().zip(qq.iter()) {
+docs/design/DATASETS.md:5:| 1 | IEEE-CIS fraud (zip) | `https://www.kaggle.com/competitions/ieee-fraud-detection/data` | YES (Kaggle login) | 0.124 | `D:\d2\data\ieee-fraud-detection.zip` | Fraud GROUP + risk tests |
+docs/design/DATASETS.md:13:| 7 | LDBC Datagen Spark (zip) | `https://github.com/ldbc/ldbc_snb_datagen` | YES (fetched 2026-10-16) | 0.029 | `D:\d2\data\ldbc_snb_datagen_spark-main.zip` | Phase 1c (needs Spark to run) |
+docs/design/DATASETS.md:31:| 10 | Java/Maven (YCSB build) | toolchain | system install | 1b (verify presence first) | No |
+docs/design/ADVERSARIAL_ANALYSIS.md:110:for (a, b) in pp.iter().zip(qq.iter()) {
+artifacts/notes/kernal change proposal.txt:64:* **Effect:** Zero page table walks. Zero TLB flushes on process switching. Passing multi-gigabyte structures across subsystems is a single raw pointer handover—true $\mathcal{O}(1)$ zero-copy execution with no serialization.
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:186:No Goose toolchain is installed. Install the Goose compiler before building any Goose component.
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md:3:This document describes how to reconstruct the SheafDB workspace from the archive `d2_git_backup.zip`.
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md:26:Extract `d2_git_backup.zip` to your target directory (for example, `d:\d2`):
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md:29:Expand-Archive -Path "$HOME\Downloads\d2_git_backup.zip" -DestinationPath "d:\d2" -Force
+docs/reports/CODE_CHANGE_MAP.md:27:| `facebook_combined.txt.gz`, `ieee-fraud-detection.zip` | Data archives | Leave untracked (data, not code) |
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:15:partially done, and what remains. It is the hand-over note for the next
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:36:## 3. Toolchain installs performed in this session
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:38:All three packages were installed with winget on Windows (x86_64):
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:43:| WinLibs/MinGW | `BrechtSanders.WinLibs.POSIX.UCRT` | gcc/g++ 16.2.0 | Plain `gcc` / `g++` C and C++ compilers |
+docs/design/VON_NEUMANN_LIMITS.md:342:for (a, b) in pp.iter().zip(qq.iter()) {
+docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md:104:PowerShell (Windows), Rust toolchain installed
+docs/design/SHELF_DATA_REPRESENTATION_REPORT.md:214:for (a, b) in pp.iter().zip(qq.iter()) {
 SKELETON.md:427:    installed: ["zig 0.17.0", "clang 23.1.5 (LLVM, MSVC target)", "gcc 16.2.0 (WinLibs)", "rustc/cargo 1.98.0 x86_64-pc-windows-msvc"]
 sheaf-db\tests\e2e\realtime_bench\FAIR_RERUN_PLAN.md:85:| IEEE-CIS Fraud Detection | `D:\bench\datasets\ieee-fraud\` (extracted from `D:\d2\ieee-fraud-detection.zip`, 118 MB → 1.29 GB) | `train_transaction.csv` 590,540 rows × 394 cols (TransactionID, isFraud, TransactionDT, TransactionAmt, ProductCD, card1–6, addr/dist, M1–M9, V1–V339); `train_identity.csv` × 41 cols; test splits present but unused | Tests 1.1/4.2 fraud shapes on real rows |
 sheaf-db\tests\e2e\realtime_bench\PLAN.md:13:- Package manager: **Scoop** (primary) with `SCOOP=D:\bench\scoop` — no admin, single root dir, clean `scoop uninstall`; winget/choco as fallback where noted
@@ -17799,7 +17799,7 @@ drwxr-xr-x 1 thela 197609 0 Nov  9 16:34 agents
 2	
 3	**Branch:** `combined-stack-feature-improvement`
 4	**Remote:** `origin` (`https://github.com/nithin12342/shelf-db.git`)
-5	**Plan of record:** `SheafDB_Next_Gen_Technical_Specification.md` (606 lines)
+5	**Plan of record:** `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` (606 lines)
 6	**Status at last push:** `5765339` Add C11 WAL tier build module with io_uring selection
 7	**Author of this record:** Crouton Alpha session (continuation of a prior agent session)
 8	
@@ -18048,32 +18048,32 @@ C:/Users/thela/OneDrive/Desktop/folder/sociald/RECONSTRUCTION_AND_RESTORE_GUIDE.
 
 Found 33 files
 SKELETON.md
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
 AGENTS.md
 ..\kernal\README.md
 ..\kernal\REPRODUCTION_AND_SETUP_GUIDE.md
 ..\kernal\Initial testing of the kernel\with GPU\COLAB_MCP_GPU_TEST_PLAN.md
-..\social-benchmark\RECONSTRUCTION_AND_RESTORE_GUIDE.md
-..\edgeflag-legacy\RECONSTRUCTION_AND_RESTORE_GUIDE.md
-..\sociald\RECONSTRUCTION_AND_RESTORE_GUIDE.md
-..\edgeflag\RECONSTRUCTION_AND_RESTORE_GUIDE.md
-..\leanmetal\RECONSTRUCTION_AND_RESTORE_GUIDE.md
+..\social-benchmark\docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+..\edgeflag-legacy\docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+..\sociald\docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+..\edgeflag\docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+..\leanmetal\docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
 ..\leanmetal\conversation_logs.md
 ..\leanmetal\CONTINUATION.md
 ..\leanmetal\MANUAL_VERIFICATION_GUIDE.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
-..\shelf-theory-db\DATASETS.md
-..\shelf-theory-db\GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
-..\shelf-theory-db\kernal change proposal.txt
-..\shelf-theory-db\RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+..\shelf-theory-db\docs/design/DATASETS.md
+..\shelf-theory-db\docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
+..\shelf-theory-db\artifacts/notes/kernal change proposal.txt
+..\shelf-theory-db\docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
 ..\shelf-theory-db\sheaf-db\tests\e2e\realtime_bench\PLAN.md
 ..\shelf-theory-db\sheaf-db\tests\e2e\realtime_bench\results\REALTIME_RESULTS.md
 ..\shelf-theory-db\sheaf-db\tests\e2e\realtime_bench\results\RUN_LOG.md
-..\shelf-theory-db\TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
-TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
-kernal change proposal.txt
-DATASETS.md
+..\shelf-theory-db\docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
+docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
+artifacts/notes/kernal change proposal.txt
+docs/design/DATASETS.md
 sheaf-db\tests\e2e\realtime_bench\results\RUN_LOG.md
 sheaf-db\tests\e2e\realtime_bench\results\REALTIME_RESULTS.md
 sheaf-db\tests\e2e\realtime_bench\PLAN.md
@@ -18315,7 +18315,7 @@ sheaf-db\tests\e2e\realtime_bench\PLAN.md
 **Response:**
 
 AGENTS.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
 caution: filename not matched:  *readme*
 caution: filename not matched:  *handover*
 caution: filename not matched:  *transfer*
@@ -18494,7 +18494,7 @@ I see that there are more paths to explore. I need to read the kernel AGENT and 
 80	
 81	## 3. Project rules
 82	
-83	1. Push to the remote only with `py push_personal.py`. Read `PUSH_RULES.md` before the first push.
+83	1. Push to the remote only with `py scripts/maintenance/push_personal.py`. Read `docs/reports/PUSH_RULES.md` before the first push.
 84	2. Do not run `git push`, `git fetch`, `git pull`, or any other command that touches a remote.
 85	3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.
 86	4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first.
@@ -18511,27 +18511,27 @@ I see that there are more paths to explore. I need to read the kernel AGENT and 
 97	
 98	| Document | What it answers |
 99	|---|---|
-100	| `PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
-101	| `PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
-102	| `CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
-103	| `SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
-104	| `RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
-105	| `ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
-106	| `ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
-107	| `SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
-108	| `VON_NEUMANN_LIMITS.md` and `VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
-109	| `PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
-110	| `FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
-111	| `CONVERSATION_LOG_2026-10-21.md` and `CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
-112	| `CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
-113	| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
-114	| `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
-115	| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
-116	| `TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
-117	| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
-118	| `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
-119	| `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
-120	| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
+100	| `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
+101	| `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
+102	| `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
+103	| `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
+104	| `docs/reports/RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
+105	| `docs/design/ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
+106	| `docs/design/ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
+107	| `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
+108	| `docs/design/VON_NEUMANN_LIMITS.md` and `docs/design/VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
+109	| `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
+110	| `docs/design/FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
+111	| `docs/archive/CONVERSATION_LOG_2026-10-21.md` and `docs/archive/CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
+112	| `docs/reports/CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
+113	| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
+114	| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
+115	| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
+116	| `docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
+117	| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
+118	| `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
+119	| `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
+120	| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
 121	
 122	**Two rules that came out of the sessions.**
 123	
@@ -18991,7 +18991,7 @@ I see that there are more paths to explore. I need to read the kernel AGENT and 
 76	   * `title.principals.tsv.gz`
 77	   * `title.ratings.tsv.gz`
 78	3. Extract each `.tsv.gz` file into `d:\d2\data\imdb\`.
-79	4. See `DATASETS.md` for download URLs for IEEE-CIS fraud and SNAP Facebook datasets.
+79	4. See `docs/design/DATASETS.md` for download URLs for IEEE-CIS fraud and SNAP Facebook datasets.
 80	
 81	---
 82	
@@ -19001,10 +19001,10 @@ I see that there are more paths to explore. I need to read the kernel AGENT and 
 86	
 87	```powershell
 88	# Run manual CLI suite
-89	python run_cli_manual_suite.py
+89	python scripts/benchmark/run_cli_manual_suite.py
 90	
 91	# Push changes using the personal push script (requires .env)
-92	python push_personal.py
+92	python scripts/maintenance/push_personal.py
 93	```
 94
 
@@ -19127,18 +19127,18 @@ I’m looking into hidden tar archives and only finding initial candidates liste
 Output too large (20.1 KB). Full output saved to: C:\Users\thela\.qoder\tmp\C--Users-thela-OneDrive-Desktop-folder-shelf-db\tool-outputs\session-0a21df83-a3b5-4f42-8c65-67412a40e86a\grep_fc_057766fea215b2fc016af940ec1ba48194a5c7c1c348297dd5.txt
 
 Preview (first 2 KB):
-..\edgeflag-legacy\RECONSTRUCTION_AND_RESTORE_GUIDE.md:45:* Rust toolchain (1.85+ / 2024 edition): `rustup default stable`
-..\edgeflag\RECONSTRUCTION_AND_RESTORE_GUIDE.md:45:* Rust toolchain (1.85+ / 2024 edition): `rustup default stable`
-VON_NEUMANN_LIMITS_STORAGE.md:4:**Host:** i7-1165G7 (4C/8T, Tiger Lake, 12 MiB L3) Â· 16 GiB Samsung DDR4-3200 (1 channel) Â· 512 GB Kingston NVMe (PCIe 4.0 x4) Â· Win11
-VON_NEUMANN_LIMITS_STORAGE.md:364:- **One host, one machine class.** A laptop i7-1165G7 with **one** populated DDR4 channel
-VON_NEUMANN_LIMITS.md:4:**Host:** i7-1165G7 (4C/8T, Tiger Lake, 12 MiB L3) · 16 GiB Samsung DDR4-3200 (1 channel) · 512 GB Kingston NVMe (PCIe 4.0 x4) · Win11
-IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md:186:**Platform note:** AVX-512 is not available on all CPUs. The i7-1165G7 in this repository does not have AVX-512. The path is cfg-gated and falls back to AVX2.
-TQL_APPLICATION_COMPARISON_2026-10-26.md:8:**Host:** `DLUX-INLT-042`, Intel Core i7-1165G7 (4 cores, 8 threads), 15.8 GB RAM, Windows 11 Pro 10.0.26200, NVMe SSD (Kingston OM8SEP4512Q-AA). The host is shared with other processes.
-THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md:32:| L2 cache size | 256 KB to 512 KB | CPU specification (i7-1165G7) | Join, slice filter |
-HIGH_VARIANCE_50_TEST_CASES_REPORT.md:5:**Host:** Windows 11, Intel Core i7-1165G7 (4 cores, 8 threads), 15.8 GB RAM, NVMe solid-state drive.  
-TEST_CASES_CONSOLIDATION_2026-10-28.md:8:- **Host Machine:** Windows 11, Intel Core i7-1165G7 @ 2.80GHz (4 cores, 8 threads), 15.8 GB RAM, NVMe PCIe 4.0 x4 SSD
-HARDWARE_ALIGNED_PLANES_ANALYSIS.md:6:**Host:** Intel Core i7-1165G7, 4 cores and 8 threads, 12 MiB level 3 cache (L3), Windows 11
-HARDWARE_ALIGNED_PLANES_ANALYSIS.md:239:**The table has one pattern.** Every row with a measured gain is a bytes reduction. Every row that removes a lock has no measurement yet. The architecture removes locks. The largest measured gains in this repository come from moving fewer bytes.
+..\edgeflag-legacy\docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md:45:* Rust toolchain (1.85+ / 2024 edition): `rustup default stable`
+..\edgeflag\docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md:45:* Rust toolchain (1.85+ / 2024 edition): `rustup default stable`
+docs/design/VON_NEUMANN_LIMITS_STORAGE.md:4:**Host:** i7-1165G7 (4C/8T, Tiger Lake, 12 MiB L3) Â· 16 GiB Samsung DDR4-3200 (1 channel) Â· 512 GB Kingston NVMe (PCIe 4.0 x4) Â· Win11
+docs/design/VON_NEUMANN_LIMITS_STORAGE.md:364:- **One host, one machine class.** A laptop i7-1165G7 with **one** populated DDR4 channel
+docs/design/VON_NEUMANN_LIMITS.md:4:**Host:** i7-1165G7 (4C/8T, Tiger Lake, 12 MiB L3) · 16 GiB Samsung DDR4-3200 (1 channel) · 512 GB Kingston NVMe (PCIe 4.0 x4) · Win11
+docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md:186:**Platform note:** AVX-512 is not available on all CPUs. The i7-1165G7 in this repository does not have AVX-512. The path is cfg-gated and falls back to AVX2.
+docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md:8:**Host:** `DLUX-INLT-042`, Intel Core i7-1165G7 (4 cores, 8 threads), 15.8 GB RAM, Windows 11 Pro 10.0.26200, NVMe SSD (Kingston OM8SEP4512Q-AA). The host is shared with other processes.
+docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md:32:| L2 cache size | 256 KB to 512 KB | CPU specification (i7-1165G7) | Join, slice filter |
+docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md:5:**Host:** Windows 11, Intel Core i7-1165G7 (4 cores, 8 threads), 15.8 GB RAM, NVMe solid-state drive.  
+docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md:8:- **Host Machine:** Windows 11, Intel Core i7-1165G7 @ 2.80GHz (4 cores, 8 threads), 15.8 GB RAM, NVMe PCIe 4.0 x4 SSD
+docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md:6:**Host:** Intel Core i7-1165G7, 4 cores and 8 threads, 12 MiB level 3 cache (L3), Windows 11
+docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md:239:**The table has one pattern.** Every row with a measured gain is a bytes reduction. Every row that removes a lock has no measurement yet. The architecture removes locks. The largest measured gains in this repository come from moving fewer bytes.
 ...
 </persisted-output>
 
@@ -19183,7 +19183,7 @@ caution: filename not matched:  *continuation*
 CONTINUATION.md
 MANUAL_VERIFICATION_GUIDE.md
 README.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
 caution: filename not matched:  *handover*
 caution: filename not matched:  *transfer*
 caution: filename not matched:  *setup*
@@ -19194,7 +19194,7 @@ caution: filename not matched:  *transition*
 caution: filename not matched:  *restore*
 -rw-r--r-- 1 thela 197609 541919 Oct 30 11:56 C:/Users/thela/OneDrive/Desktop/folder/edgeflag_repo_backup.zip
 README.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
 caution: filename not matched:  *handover*
 caution: filename not matched:  *transfer*
 caution: filename not matched:  *setup*
@@ -19206,7 +19206,7 @@ caution: filename not matched:  *restore*
 caution: filename not matched:  *continuation*
 -rw-r--r-- 1 thela 197609 277155 Oct 30 11:56 C:/Users/thela/OneDrive/Desktop/folder/edgeflag_legacy_backup.zip
 README.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
 caution: filename not matched:  *handover*
 caution: filename not matched:  *transfer*
 caution: filename not matched:  *setup*
@@ -19218,7 +19218,7 @@ caution: filename not matched:  *restore*
 caution: filename not matched:  *continuation*
 -rw-r--r-- 1 thela 197609 149851 Oct 30 11:56 C:/Users/thela/OneDrive/Desktop/folder/social_benchmark_backup.zip
 README.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
 caution: filename not matched:  *handover*
 caution: filename not matched:  *transfer*
 caution: filename not matched:  *setup*
@@ -19232,7 +19232,7 @@ caution: filename not matched:  *continuation*
 CONTINUATION.md
 MANUAL_VERIFICATION_GUIDE.md
 README.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
 caution: filename not matched:  *handover*
 caution: filename not matched:  *transfer*
 caution: filename not matched:  *setup*
@@ -19260,7 +19260,7 @@ caution: filename not matched:  *restore*
 **Response:**
 
 Found 1 file
-package_distribution.py
+scripts/maintenance/package_distribution.py
 
 #### Thinking
 
@@ -19270,7 +19270,7 @@ I need to check the package distribution because it looks like the README file i
 
 ### **You**
 
-this the file for reconstruction "C:\Users\thela\OneDrive\Desktop\folder\shelf-db\RECONSTRUCTION_AND_RESTORE_GUIDE.md"
+this the file for reconstruction "C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md"
 
 ### **Assistant**
 
@@ -19284,7 +19284,7 @@ I will read the [reconstruction guide](file:///C:/Users/thela/OneDrive/Desktop/f
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\RECONSTRUCTION_AND_RESTORE_GUIDE.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md"
 }
 ```
 
@@ -19368,7 +19368,7 @@ I will read the [reconstruction guide](file:///C:/Users/thela/OneDrive/Desktop/f
 76	   * `title.principals.tsv.gz`
 77	   * `title.ratings.tsv.gz`
 78	3. Extract each `.tsv.gz` file into `d:\d2\data\imdb\`.
-79	4. See `DATASETS.md` for download URLs for IEEE-CIS fraud and SNAP Facebook datasets.
+79	4. See `docs/design/DATASETS.md` for download URLs for IEEE-CIS fraud and SNAP Facebook datasets.
 80	
 81	---
 82	
@@ -19378,10 +19378,10 @@ I will read the [reconstruction guide](file:///C:/Users/thela/OneDrive/Desktop/f
 86	
 87	```powershell
 88	# Run manual CLI suite
-89	python run_cli_manual_suite.py
+89	python scripts/benchmark/run_cli_manual_suite.py
 90	
 91	# Push changes using the personal push script (requires .env)
-92	python push_personal.py
+92	python scripts/maintenance/push_personal.py
 93	```
 94
 
@@ -19391,17 +19391,17 @@ I will read the [reconstruction guide](file:///C:/Users/thela/OneDrive/Desktop/f
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\PERFORMANCE_FIX_PLAN_2026-10-22.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md"
 }
 ```
 
 **Response:**
 
-1	# PERFORMANCE_FIX_PLAN_2026-10-22.md: the plan to remove the measured waste
+1	# docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md: the plan to remove the measured waste
 2	
 3	**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
 4	**Plan date:** 2026-10-22.
-5	**Trigger:** `PERFORMANCE_WASTE_ANALYSIS.md`, which measured where the time goes in both comparison tables.
+5	**Trigger:** `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md`, which measured where the time goes in both comparison tables.
 6	**Traceability:** REQ-058 / SPEC-058 / METHOD-059 through METHOD-066.
 7	**State:** planned. No node has been implemented. No gate has run for any node in this plan.
 8	
@@ -19723,7 +19723,7 @@ I will read the [reconstruction guide](file:///C:/Users/thela/OneDrive/Desktop/f
 324	| The section load split | `crates/sheaf-engine/src/bin/bundle_load_bench.rs`, the `LOAD_` lines |
 325	| The `field` helper and `id_of` | `crates/sheaf-engine/src/bin/imdb_fiber_bench.rs`, lines 45 to 69 |
 326	| The opponents' setup and query times | `results/imdb_job.json` and `results/imdb_multi_engine.json` |
-327	| The memory controller saturation, 75% to 95% | `VON_NEUMANN_LIMITS.md` section 2.5 |
+327	| The memory controller saturation, 75% to 95% | `docs/design/VON_NEUMANN_LIMITS.md` section 2.5 |
 328	| The TPC-H fiber read of 208 B and the 13.0 read amplification | `physical_limits_probe` section J, the committed gate artifact |
 329	| The build source file sizes | `D:\d2\data\imdb`, 927.5 + 28.7 + 1,065.6 + 4,362.0 MB |
 330	
@@ -19766,7 +19766,7 @@ I will read the [reconstruction guide](file:///C:/Users/thela/OneDrive/Desktop/f
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\SheafDB_Next_Gen_Technical_Specification.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md"
 }
 ```
 
@@ -25870,82 +25870,82 @@ Proposed new files:
 
 **Response:**
 
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md
-7 Database Paradigms Breakdown - Google Gemini (08_10_2026 12：09：49).html
-ADVERSARIAL_ANALYSIS.md
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md
+docs/html/gemini_database_paradigms_conversation_2026-10-08.html
+docs/design/ADVERSARIAL_ANALYSIS.md
 AGENTS.md
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
 ARCHITECTURE.md
-ARCHITECTURE_GAINS.md
-BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
-BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
-BENCHMARK_SOURCES.md
-BENCHMARK_WIDENING_REPORT.md
-CODE_CHANGES_AND_EXPECTED_GAINS.md
-CODE_CHANGE_MAP.md
-COMPLEXITY_ANALYSIS.md
-CONTEXT.md
-CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
-CONVERSATION_LOG_2026-10-21.md
-CONVERSATION_LOG_2026-10-22.md
-CONVERSATION_LOG_2026-10-23.md
-DATASETS.md
-DETAILED_LOSS_ANALYSIS_2026-10-23.md
+docs/design/ARCHITECTURE_GAINS.md
+docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
+docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
+docs/reports/BENCHMARK_SOURCES.md
+docs/reports/BENCHMARK_WIDENING_REPORT.md
+docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md
+docs/reports/CODE_CHANGE_MAP.md
+docs/design/COMPLEXITY_ANALYSIS.md
+docs/design/CONTEXT.md
+docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
+docs/archive/CONVERSATION_LOG_2026-10-21.md
+docs/archive/CONVERSATION_LOG_2026-10-22.md
+docs/archive/CONVERSATION_LOG_2026-10-23.md
+docs/design/DATASETS.md
+docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md
 Dockerfile
-FIBER_LIFECYCLE_PLAN.md
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
-HARDWARE_ALIGNED_PLANES_ANALYSIS.md
-HIGH_VARIANCE_50_TEST_CASES_REPORT.md
-HORIZONTAL_SLICING_PLAN_2026-10-27.md
-IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
-IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
-IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
-IMPLEMENTATION_RESULTS_2026-10-27.md
-KDB_TIMESERIES_COMPARISON_2026-10-27.md
+docs/design/FIBER_LIFECYCLE_PLAN.md
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
+docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md
+docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md
+docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md
+docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
+docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
+docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
+docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md
+docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md
 LICENSE
-LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
-MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
-MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
-PERFORMANCE_FIX_PLAN_2026-10-22.md
-PERFORMANCE_WASTE_ANALYSIS.md
-PROJECTION_THEORETICAL_MAXIMUM.md
-PUSH_RULES.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
-RUNTIME_COMPARISON.md
-SEVEN_DATABASE_AREA_COMPARISON.md
-SHEAF_THEORY_REVIEW.md
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
-SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
-SHELF_DATA_REPRESENTATION_REPORT.md
+docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
+docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
+docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md
+docs/reports/PERFORMANCE_WASTE_ANALYSIS.md
+docs/design/PROJECTION_THEORETICAL_MAXIMUM.md
+docs/reports/PUSH_RULES.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/reports/RUNTIME_COMPARISON.md
+docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md
+docs/design/SHEAF_THEORY_REVIEW.md
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
+docs/design/SHELF_DATA_REPRESENTATION_REPORT.md
 SKELETON.md
 SPEC.md
-SheafDB_Next_Gen_Technical_Specification.md
-TEST_CASES_CONSOLIDATION_2026-10-28.md
-TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
-THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
-TQL_APPLICATION_COMPARISON_2026-10-26.md
-TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
-VON_NEUMANN_LIMITS.md
-VON_NEUMANN_LIMITS_STORAGE.md
-VON_NEUMANN_MAPPING.md
-WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
-architecture_storage_structure.html
-bench_kdb_join.py
-bench_kdb_timeseries.py
-bench_timeseries_duckdb.py
-fiber_progress_monitor.ps1
-gemini_generated_image_1.jpg
-kernal change proposal.txt
-optimize and expand.txt
-package_distribution.ps1
-package_distribution.py
-push_personal.py
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
+docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md
+docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
+docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
+docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md
+docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
+docs/design/VON_NEUMANN_LIMITS.md
+docs/design/VON_NEUMANN_LIMITS_STORAGE.md
+docs/design/VON_NEUMANN_MAPPING.md
+docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
+docs/html/architecture_storage_structure.html
+scripts/benchmark/bench_kdb_join.py
+scripts/benchmark/bench_kdb_timeseries.py
+scripts/benchmark/bench_timeseries_duckdb.py
+scripts/benchmark/fiber_progress_monitor.ps1
+artifacts/images/gemini_generated_image_1.jpg
+artifacts/notes/kernal change proposal.txt
+artifacts/notes/optimize and expand.txt
+scripts/maintenance/package_distribution.ps1
+scripts/maintenance/package_distribution.py
+scripts/maintenance/push_personal.py
 results
-run_cli_manual_suite.py
-run_continuous_streaming_benchmark.py
+scripts/benchmark/run_cli_manual_suite.py
+scripts/benchmark/run_continuous_streaming_benchmark.py
 sheaf-db
 
 #### Tool: Read
@@ -26042,7 +26042,7 @@ sheaf-db
 80	
 81	## 3. Project rules
 82	
-83	1. Push with normal `git push` to the connected remote `origin`. The user retired the `push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
+83	1. Push with normal `git push` to the connected remote `origin`. The user retired the `scripts/maintenance/push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
 84	2. Make one separate commit for every file creation and for every file modification. Do not combine several files into one commit. This is the granular commit rule.
 85	3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.
 86	4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first when that skill is available in the session.
@@ -26072,27 +26072,27 @@ sheaf-db
 110	
 111	| Document | What it answers |
 112	|---|---|
-113	| `PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
-114	| `PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
-115	| `CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
-116	| `SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
-117	| `RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
-118	| `ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
-119	| `ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
-120	| `SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
-121	| `VON_NEUMANN_LIMITS.md` and `VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
-122	| `PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
-123	| `FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
-124	| `CONVERSATION_LOG_2026-10-21.md` and `CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
-125	| `CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
-126	| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
-127	| `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
-128	| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
-129	| `TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
-130	| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
-131	| `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
-132	| `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
-133	| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
+113	| `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
+114	| `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
+115	| `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
+116	| `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
+117	| `docs/reports/RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
+118	| `docs/design/ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
+119	| `docs/design/ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
+120	| `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
+121	| `docs/design/VON_NEUMANN_LIMITS.md` and `docs/design/VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
+122	| `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
+123	| `docs/design/FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
+124	| `docs/archive/CONVERSATION_LOG_2026-10-21.md` and `docs/archive/CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
+125	| `docs/reports/CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
+126	| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
+127	| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
+128	| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
+129	| `docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
+130	| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
+131	| `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
+132	| `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
+133	| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
 134	
 135	**Two rules that came out of the sessions.**
 136	
@@ -29311,11 +29311,11 @@ sheaf-db\crates\sheaf-storage\Cargo.toml:10:rayon = "1.8"
 
 **Response:**
 
-1	# PERFORMANCE_FIX_PLAN_2026-10-22.md: the plan to remove the measured waste
+1	# docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md: the plan to remove the measured waste
 2	
 3	**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
 4	**Plan date:** 2026-10-22.
-5	**Trigger:** `PERFORMANCE_WASTE_ANALYSIS.md`, which measured where the time goes in both comparison tables.
+5	**Trigger:** `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md`, which measured where the time goes in both comparison tables.
 6	**Traceability:** REQ-058 / SPEC-058 / METHOD-059 through METHOD-066.
 7	**State:** planned. No node has been implemented. No gate has run for any node in this plan.
 8	
@@ -31991,12 +31991,12 @@ I can't poll the agent or ask for updates using the current tools, which is a bi
 361	
 362	# ============================================================================
 363	# Next-generation stack (branch combined-stack-feature-improvement)
-364	# Implements SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.
+364	# Implements docs/requirements/SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.
 365	# Added 2026-11-15. This block is the source of truth for the new tiers.
 366	# File ids use the NG-FILE prefix to stay separate from the legacy FILE ids.
 367	# ============================================================================
 368	next_generation_stack:
-369	  spec: SheafDB_Next_Gen_Technical_Specification.md
+369	  spec: docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 370	  branch: combined-stack-feature-improvement
 371	  method: "right language per tier; SOLID ports and adapters; new feature = new file; every file <= 500 lines; one commit per file change"
 372	  rule_500_line_audit: "PASS. Largest new file is crates/sheaf-vcs/src/complex.rs at 282 lines. All new Rust, Lean, C, C++, and Python files are under 500 lines."
@@ -35026,7 +35026,7 @@ total 80
 drwxr-xr-x 1 thela 197609     0 Nov 15 11:43 .
 drwxr-xr-x 1 thela 197609     0 Nov 15 11:43 ..
 -rw-r--r-- 1 thela 197609  4943 Nov 15 11:43 Cellular_Sheaf_Complete_System_Architecture.md
--rw-r--r-- 1 thela 197609 16986 Nov 15 11:43 SheafDB_Next_Gen_Technical_Specification.md
+-rw-r--r-- 1 thela 197609 16986 Nov 15 11:43 docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 -rw-r--r-- 1 thela 197609  6888 Nov 15 11:43 Sheaf_VCS_Architecture.md
    70 Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md
   199 Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md
@@ -35052,7 +35052,7 @@ I will read the three specification files now.
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\Sheaf_Markdown_Documentation_Bundle (1)\\SheafDB_Next_Gen_Technical_Specification.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\Sheaf_Markdown_Documentation_Bundle (1)\\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md"
 }
 ```
 
@@ -35588,7 +35588,7 @@ crates/sheaf-kernel/src crates/sheaf-kernel/src/components.rs crates/sheaf-kerne
 crates/sheaf-engine/src crates/sheaf-engine/src/api crates/sheaf-engine/src/bin crates/sheaf-engine/src/lib.rs crates/sheaf-engine/src/transaction 
 == sheaf-query
 crates/sheaf-query/src crates/sheaf-query/src/ir crates/sheaf-query/src/lib.rs crates/sheaf-query/src/syntax 
-4:status: 27/29 methods e2e_passed (unchanged); +34 built/verified nodes (+T1 group-commit WAL p99 100ns, +T2 raw-pointer dense slice 2.50us) (+B6 SoA primary layout) (+B5 shadow paging) (+N3 epoch stamp, +N4 per-domain fiber, +N5 frozen epoch, +N6 lifecycle gate) (+B11 catalog meta map, +B12 per-section generations) (+B8 durable segment, +B9 TIFI sidecar, +B10 partition sidecar) (+B8 durable segment descriptor) (+B4 versioned tombstones, +B14 zero-copy WAL replay) (METHOD-030 shared fiber module, 031 bundle cache, 038 TPCH wiring pending, 039 IMDb sectioned bundle, 040 zero-copy load, 041 tombstones pending, 042 shadow paging pending, 043 SoA pending, 044 skeleton drift, 050/051 pending) + 15 planned (Part A N0-N8 + Part B parallel-session additions B1-B7) (fiber lifecycle: shared pre-fold, fingerprint bundle cache, epoch stamp + fallback, per-domain incremental update, frozen-epoch build, concurrent stress gate, gated release-profile change, compile-time model row) per FIBER_LIFECYCLE_PLAN.md, 2 stubs (METHOD-016 head-to-head environment-blocked; METHOD-028 MPHF deferred — diminishing returns, documented); 2026-10-13 audit reconciled text to code (ARCHITECTURE as-built deltas A1-A6; parser.rs/phase4_bench.rs split for SPEC-022; Phase-7 methods reparented to real files; distrib/net/catalog/executor marked DEFERRED); clippy -D warnings clean; DIP audit clean (2 waived W-D1/W-D2 moot, no cross-crate arrows exist)
+4:status: 27/29 methods e2e_passed (unchanged); +34 built/verified nodes (+T1 group-commit WAL p99 100ns, +T2 raw-pointer dense slice 2.50us) (+B6 SoA primary layout) (+B5 shadow paging) (+N3 epoch stamp, +N4 per-domain fiber, +N5 frozen epoch, +N6 lifecycle gate) (+B11 catalog meta map, +B12 per-section generations) (+B8 durable segment, +B9 TIFI sidecar, +B10 partition sidecar) (+B8 durable segment descriptor) (+B4 versioned tombstones, +B14 zero-copy WAL replay) (METHOD-030 shared fiber module, 031 bundle cache, 038 TPCH wiring pending, 039 IMDb sectioned bundle, 040 zero-copy load, 041 tombstones pending, 042 shadow paging pending, 043 SoA pending, 044 skeleton drift, 050/051 pending) + 15 planned (Part A N0-N8 + Part B parallel-session additions B1-B7) (fiber lifecycle: shared pre-fold, fingerprint bundle cache, epoch stamp + fallback, per-domain incremental update, frozen-epoch build, concurrent stress gate, gated release-profile change, compile-time model row) per docs/design/FIBER_LIFECYCLE_PLAN.md, 2 stubs (METHOD-016 head-to-head environment-blocked; METHOD-028 MPHF deferred — diminishing returns, documented); 2026-10-13 audit reconciled text to code (ARCHITECTURE as-built deltas A1-A6; parser.rs/phase4_bench.rs split for SPEC-022; Phase-7 methods reparented to real files; distrib/net/catalog/executor marked DEFERRED); clippy -D warnings clean; DIP audit clean (2 waived W-D1/W-D2 moot, no cross-crate arrows exist)
 276:  - {node_id: METHOD-001, parent: FILE-015, children: [METHOD-006], dependencies: [], priority: critical, status: e2e_passed, risk: medium, complexity: moderate, owner: builder, acceptance_criteria: "1M 0-cells + 200k 4-cells; mem <1.5x raw (len+capacity); lookup median sub-15ns true-fetch, host-qualified per SPEC-007", verification_evidence: "clippy -D warnings clean; release E2E tests/e2e/phase1_bcsf/expected/phase1_result.txt (invariants/validate/seed_verify 1.2M 0-mismatch/sorted_scan PASS, mem 1.220/1.220 PASS, median 11.64ns PASS; host excursions to ~30ns worst-round disclosed, ~50% process PASS on 12MB laptop LLC)", traceability: {req_id: REQ-007, spec_id: SPEC-007, sot_id: SOT-003, folder_id: FOLDER-004, file_id: FILE-015, class_id: CLASS-015, method_id: METHOD-001, verify_id: VERIFY-001}, skeleton_impact: updated_criterion}
 277:  - {node_id: METHOD-002, parent: FILE-017, children: [METHOD-007], dependencies: [METHOD-001], priority: critical, status: e2e_passed, risk: medium, complexity: moderate, owner: builder, acceptance_criteria: "WAL replay recovers every committed hypercell; CRC catches torn write", verification_evidence: "phase2 E2E: 61,007 frames replay exact truncated=false; recover 60,002 inserts + 1,005 deletes; torn short-file (49-prefix + truncated) and garbage-past-valid (ignored) both PASS", traceability: {req_id: REQ-009, spec_id: SPEC-009, sot_id: SOT-003, folder_id: FOLDER-005, file_id: FILE-017, class_id: CLASS-017, method_id: METHOD-002, verify_id: VERIFY-002}, skeleton_impact: none}
 278:  - {node_id: METHOD-003, parent: FILE-019, children: [METHOD-007], dependencies: [METHOD-001, METHOD-002, METHOD-017], priority: critical, status: e2e_passed, risk: high, complexity: complex, owner: builder, acceptance_criteria: "4W@50k/s + 8R via extend_from_reader bulk merges (32k-cell chunked yields, offset shifts, tombstone skips, pinned core); merge-window reader rate >=95% of thermally-adjacent post baseline; P99 write <200us", verification_evidence: "phase2 E2E 4x PASS: pinned merges 71-764ms validate PASS; merge-window 644-734M/s vs post 578-727M/s; P99 write 47-137us (seal-op P99 204-379us disclosed); F1 registry-lock fix + F5 thermal matching applied", traceability: {req_id: REQ-008, spec_id: SPEC-008, sot_id: SOT-003, folder_id: FOLDER-005, file_id: FILE-019, class_id: CLASS-019, method_id: METHOD-003, verify_id: VERIFY-003}, skeleton_impact: updated_criterion}
@@ -35617,7 +35617,7 @@ crates/sheaf-query/src crates/sheaf-query/src/ir crates/sheaf-query/src/lib.rs c
 317:  - {node_id: METHOD-042, parent: FILE-015, children: [], dependencies: [METHOD-041], priority: normal, status: planned, risk: medium, complexity: large, owner: builder, acceptance_criteria: "reader chain base+remap+delta; merge O(Delta) not O(n); phase1 lookup median <=15ns else recorded", traceability: {req_id: REQ-047, spec_id: SPEC-047, sot_id: SOT-003, folder_id: FOLDER-004, file_id: FILE-015, class_id: CLASS-042, method_id: METHOD-042, verify_id: null}, skeleton_impact: new}
 343:  - {node_id: METHOD-072, parent: FILE-074, children: [], dependencies: [METHOD-071], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "phase5_bench executes optimize_with_cost and renders explain_costed with cost breakdown; gate_statistical_optimizer passes in E2E suite; existing phase5 and adversarial gates remain green", verification_evidence: "BUILT AND MEASURED 2026-10-23. Updated crates/sheaf-engine/src/bin/phase5_bench.rs to evaluate optimize_with_cost and explain_costed. gate_statistical_optimizer=PASS verified alongside gate_optimizer_explain=PASS and gate_eulerian_validator=PASS. tests/e2e/phase5_opt/run.sh and phase5_adv PASS. Clippy clean with -D warnings.", traceability: {req_id: REQ-061, spec_id: SPEC-061, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-072, method_id: METHOD-072, verify_id: null}, skeleton_impact: none}
 350:  - {node_id: METHOD-079, parent: FILE-074, children: [], dependencies: [METHOD-071, METHOD-072], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "the TQL workload statistics and the four cost-model weights come from tql_workloads.conf through shared/bench_config.rs. phase5_bench and tql_seven_db_bench use the same cost model. CostModel has no Default impl. The four query shapes give the 1.5x gate", verification_evidence: "BUILT AND MEASURED 2026-10-26. Added shared/bench_config.rs, a std-only key=value parser and cost-model builder, and tests/e2e/realtime_bench/tql_workloads.conf. Removed impl Default for CostModel. The optimizer tests use a local test_model() fixture. Clippy exits 0 with -D warnings. tql_seven_db_bench prints TQL-SEVEN-DB-BENCH: ALL PASS on all 4 cases. phase5_bench prints PHASE5 E2E: PASS with gate_statistical_optimizer=PASS. cargo test -p sheaf-query passes 4/4. The 500-line gate maximum is 498 lines. Commit eeb67b0.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-079, method_id: METHOD-079, verify_id: null}, skeleton_impact: none}
-364:# Implements SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.
+364:# Implements docs/requirements/SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.
 374:  phases:
 375:    - {phase: 1, name: "C++23 AVX-512 math kernel", status: built_and_tested, evidence: "sheaf-native kernel parity 9/9; native C++ kernel links via clang MSVC target; cfg sheaf_native_kernel active"}
 376:    - {phase: 2, name: "Zig BCSF storage and C11 WAL", status: built_and_tested, evidence: "storage parity 8/8 (Zig<->Rust byte identity); WAL recovery 8/8 (C<->Rust format identity, torn-tail repair); zig build test 3/3; cfg sheaf_native_storage and sheaf_native_wal active"}
@@ -35800,7 +35800,7 @@ crates/sheaf-storage/src/bcsf/segment.rs
 
 #### Thinking
 
-I'm setting the generics question aside: they only show up in server.rs, so it's probably not dimension specialization. I'll set 0.1 for that. Next comes the plan file, PLAN_2026-11-15_12-09-48.md at the workspace root, written in ASD-STE100 style, and I have to work out how the one-commit-per-file rule fits with the standing instruction to make granular commits.
+I'm setting the generics question aside: they only show up in server.rs, so it's probably not dimension specialization. I'll set 0.1 for that. Next comes the plan file, docs/design/PLAN_2026-11-15_12-09-48.md at the workspace root, written in ASD-STE100 style, and I have to work out how the one-commit-per-file rule fits with the standing instruction to make granular commits.
 
 Next I'm deciding how the one-file-one-commit rule fits with the standing granular-commit instruction. Since the app has uncommitted fixes pending, I'm leaning toward committing just the plan file, and I'm drafting its structure: the result, the scoring method, the score tables, and the remaining work.
 
@@ -35820,14 +35820,14 @@ I read all three files. Now I will write the timestamped plan file.
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\PLAN_2026-11-15_12-09-48.md",
-  "content": "# Remaining Work Plan for the SheafDB Specification Bundle\n\n- Date and time: 2026-11-15 12:09:48\n- Branch: `combined-stack-feature-improvement`\n- Source specification: the three files in `Sheaf_Markdown_Documentation_Bundle (1)`\n  1. `SheafDB_Next_Gen_Technical_Specification.md` (199 lines)\n  2. `Sheaf_VCS_Architecture.md` (102 lines)\n  3. `Cellular_Sheaf_Complete_System_Architecture.md` (70 lines)\n\n---\n\n## 1. Result\n\nThe code completes approximately 51 percent of the three specifications.\nThis value is an estimate. Section 2 shows the method. Section 3 shows each score.\n\n---\n\n## 2. Score method\n\n1. Each specification item gets one score from 0.0 to 1.0.\n2. A score of 1.0 means that the code is built and a test passes.\n3. A score of 0.5 means that the source is written but no compiler or test ran it.\n4. A score of 0.0 means that no code exists.\n5. A partial score means that some sub-items are built and some are not.\n6. The score of one file is the mean of its item scores.\n7. The total is the mean of the three file scores, weighted by line count.\n\n---\n\n## 3. Scores\n\n### 3.1 Which pillars of the next-generation specification does the code complete?\n\nEach row is one pillar of the specification. The columns give the score and the evidence.\n\n| Pillar | Score (0 to 1) | Built and tested | Not built |\n|---|---|---|---|\n| 1. C++23 math kernel | 0.8 | Factored Laplacian, Morton tiles, XOR deltas, validity compaction, Chebyshev, hypercell solve. Parity test 9 of 9. | No AVX-512 measurement. The laptop processor has no AVX-512. |\n| 2. Zig storage | 0.9 | Spine struct of arrays, bump arena, BCSF block. Parity test 8 of 8. Zig test 3 of 3. | No measurement of the 64 MB domain budget in Zig. |\n| 3. C11 WAL and crash safety | 0.6 | Framed records, A and B epoch headers, torn-tail repair. Recovery test 8 of 8. | io_uring SQPOLL not run on Linux. No SPDK. Frame checksum is CRC32C, not BLAKE3. |\n| 4. Rust ingress and transactions | 0.6 | Epoch reclamation, pinned views, core affinity, nerve routing. Framed JSON service and pgwire adapter. | No Tokio, Tonic, or Arrow Flight. |\n| 5. Fiber lifecycle | 0.8 | Fingerprint bundle cache, compaction fencing, scan oracle (baseline executor). | No new-stack test of compaction fencing. |\n| 6. Lean 4 proofs | 0.4 | Five Lean files. Rust rule model 9 of 9. Generated C header compiles. | Lean and Mathlib are not installed. No proof is checked. |\n| 7. Distributed operation | 0.3 | Cover, ghost replicas, and gluing solver in one process (legacy phases 6 and 7). | No multi-node operation. No RDMA. No cut-weight cover. |\n| 8. Sheaf version control | 0.85 | Complex, sections, H1 merge, Merkle DAG, diff. Test 38 of 38. | No character-level ingest from real source files. |\n| 9. Vector compression | 0.1 | Validity masks only. | No dictionary, no FSST, no bit-packing. |\n| 10. Collision avoidance (LCA-CW) | 0.9 | Star-disjoint parallel writes and delta streams. Tests pass. | No measurement under high thread count. |\n| 11. Ecosystem bridges | 0.3 | pgwire simple query. PyTorch bridge source and demo. | libtorch not installed. No Arrow Flight. No eBPF mount. |\n| Dual-mode runtime | 0.1 | Operating-system daemon mode on Windows. | No unikernel, no NVMe DMA, no huge pages. |\n| File score | 0.55 | | |\n\n### 3.2 Which sections of the version control specification does the code complete?\n\nEach row is one section of the specification. The columns give the score and the evidence.\n\n| Section | Score (0 to 1) | Remarks |\n|---|---|---|\n| 2. Sheaf formalism, commits, merge | 0.85 | Built in `sheaf-vcs`. Tested. |\n| 3. Struct of arrays and XOR deltas | 0.8 | Built in Zig and C++23. No AVX-512 measurement. |\n| 4. Crash consistency | 0.6 | A and B headers built. AWUPF size check and BLAKE3 frames missing. |\n| 5. Dual-mode runtime | 0.1 | Daemon mode only. |\n| 6. Sharding and replication | 0.3 | One-process model only. |\n| File score | 0.53 | |\n\n### 3.3 Which parts of the neural network architecture does the code complete?\n\nEach row is one part of the specification. The columns give the score and the evidence.\n\n| Part | Score (0 to 1) | Remarks |\n|---|---|---|\n| Lean proofs to C headers | 0.5 | Header exists. Lean not compiled. |\n| C ABI data contracts | 0.9 | Three headers in `native/include`. |\n| Zig allocators | 0.9 | Bump arena tested. |\n| Rust storage and memory mapping | 0.6 | Segment memory mapping exists. No block sparse row index. |\n| Rust const-generic dimensions | 0.1 | Not built. |\n| Python and PyTorch outer loop | 0.3 | Bridge source and demo. Not compiled. |\n| Mojo kernels | 0.0 | Not built. |\n| CUDA kernels | 0.0 | Not built. |\n| Vulkan SPIR-V variant | 0.0 | Not built. |\n| Coboundary, Laplacian, diffusion | 0.9 | Built and tested. |\n| Cayley retraction | 0.0 | Not built. |\n| Harmonic sections and H1 | 0.8 | Built in kernel and version control. |\n| Elliptic++ and DrugComb datasets | 0.0 | Not downloaded, by user instruction. |\n| Eight-vehicle benchmark | 0.0 | Needs a GPU and the datasets. |\n| File score | 0.36 | |\n\n### 3.4 What is the weighted total?\n\nEach row is one specification file. The weight is the line count.\n\n| File | Lines (count) | Score (0 to 1) | Weighted points |\n|---|---|---|---|\n| Next-generation specification | 199 | 0.55 | 109.5 |\n| Version control architecture | 102 | 0.53 | 54.1 |\n| Neural network architecture | 70 | 0.36 | 25.2 |\n| Total | 371 | 0.51 | 188.8 |\n\n---\n\n## 4. Work outside the bundle that is built\n\nThe SQL to TQL to execution application (`crates/sheaf-app`) is built. It is not in the three files.\n\n1. The SQL parser makes a model query.\n2. The model query becomes discrete TQL text.\n3. The TQL text is parsed again and must be equal to the first query.\n4. The optimized executor and the nested-loop baseline give the same result.\n5. Zig pages hold the rows. The C WAL holds the committed statements.\n6. A framed JSON service and a pgwire adapter accept requests.\n\nTest status at the last run:\n\n| Test file | Passed (count) | Total (count) | Remarks |\n|---|---|---|---|\n| Library unit tests | 1 | 1 | Pass |\n| `application.rs` | 12 | 12 | Pass |\n| `execution.rs` | 20 | 20 | Pass |\n| `frontend.rs` | 13 | 14 | ORDER BY ALL fix written. Not run again. |\n| `service.rs`, `topological.rs`, `network.rs` | not run | not run | Must run again. |\n| `hypercell_parity.rs` | not run | not run | Link fix written. Not run again. |\n\n---\n\n## 5. Remaining work, in order\n\nEach phase names the work, the language, the new files, and the gate.\nA gate is the test that must pass before the phase is complete.\n\"Laptop\" means that the current laptop can do the work.\n\n### Phase A: finish the local application (laptop)\n\n1. Run all `sheaf-app` tests and the `sheaf-native` tests again.\n2. Fix the AVG overflow in `crates/sheaf-app/src/aggregate.rs` lines 54 to 55. Accumulate in `i128`.\n3. Limit the wildcard expansion before the memory budget check.\n   Files: `relational_plan.rs` lines 117 to 125, `executor.rs` lines 21 to 23.\n4. Reserve the memory budget before the sources are materialized.\n   File: `execution_rows.rs` lines 15 to 16 and 172 to 179.\n5. Add one regression test for each of the three fixes.\n6. Update `SKELETON.md` with the `sheaf-app` crate.\n7. Make one commit for each file. Push one time, after all commits.\n\n- Gate: all tests pass with `--offline --locked -j1 --test-threads=1`.\n- Gate: no file is over 500 lines.\n\n### Phase B: vector compression, pillar 9 (laptop)\n\n1. Add dictionary encoding in a new Zig file `native/storage-zig/src/dictionary.zig`.\n2. Add bit-packing in a new Zig file `native/storage-zig/src/bitpack.zig`.\n3. Add FSST string compression in a new C++23 file `native/kernel-cpp/src/fsst.cpp`.\n4. Add a Rust fallback for each one in `crates/sheaf-native/src/compression/`.\n5. Use the compression in `sheaf-app` storage pages.\n\n- Gate: native and fallback give the same bytes for 1,000 small fixture rows.\n- Gate: decompression returns the original values.\n\n### Phase C: WAL frame integrity (laptop)\n\n1. Add a BLAKE3 frame checksum mode in a new C11 file `native/wal-c/src/frame_blake3.c`.\n2. Keep CRC32C as the fast sector check.\n3. Add an AWUPF size check. A commit descriptor must be 4 KB to 64 KB.\n\n- Gate: a corrupted payload byte fails the BLAKE3 check.\n- Gate: an oversize descriptor returns an error.\n\n### Phase D: network ingress, pillar 4 (laptop, needs crate downloads)\n\n1. Add a new crate `crates/sheaf-ingress` with Tokio and Tonic.\n2. Add an Arrow Flight server that returns query results as Arrow batches.\n3. Connect the server to the `sheaf-app` database.\n\n- Gate: a Flight client gets the same rows as the JSON service.\n- CAUTION: Download only Rust crates. Do not download datasets.\n\n### Phase E: toolchain-gated proofs and bridges (user installs the toolchains)\n\n1. Install Lean 4 and Mathlib. Run `lake build` in `sheaf-db/proofs`.\n2. Add a Lean proof of energy decay for the Chebyshev solver.\n3. Make Lean emit `sheaf_verified_rules.h`. Compare it with the current header.\n4. Install libtorch. Build `native/torch-bridge`. Run the training demo.\n\n- Gate: `lake build` exits 0 with no `sorry`.\n- Gate: the PyTorch gradient matches the finite-difference gradient.\n- CAUTION: Mathlib needs several GB of disk. Make sure that the disk has space first.\n\n### Phase F: Linux hardware gates (needs Linux or WSL2)\n\n1. Run the io_uring SQPOLL WAL path. Compare it with the POSIX path.\n2. Add O_DIRECT and huge page support in the C11 tier.\n3. Run ThreadSanitizer on the runtime crate.\n4. Measure AVX-512 kernels on a processor that has AVX-512.\n\n- Gate: the io_uring and POSIX paths give the same WAL bytes.\n- Gate: ThreadSanitizer reports no data race.\n\n### Phase G: distributed operation, pillar 7 (laptop for TCP, hardware for RDMA)\n\n1. Add a cut-weight open poset cover in a new Rust file.\n2. Replicate ghost stalks between two processes over TCP loopback.\n3. Run gluing consensus (coboundary equals zero) across the two processes.\n4. Add RDMA RoCEv2 transport when the hardware is available.\n\n- Gate: two processes reach the same global section as one process.\n\n### Phase H: neural network parts (laptop for CPU, GPU host for the rest)\n\n1. Add the Cayley retraction in a new C++23 file with a Rust fallback.\n2. Add a diffusion training loop on small synthetic graphs.\n3. Add const-generic stalk dimensions in Rust.\n4. Add CUDA, Mojo, and Vulkan kernels on a GPU host.\n5. Run the eight-vehicle benchmark on a capable host with the real datasets.\n\n- Gate: the Cayley output is orthogonal with determinant 1.\n- CAUTION: Do not download Elliptic++ or DrugComb on this laptop.\n\n### Phase I: bare-metal mode (dedicated hardware, last)\n\n1. Build the unikernel runtime.\n2. Add SPDK NVMe queues and direct DMA.\n3. Add the eBPF virtual file system mount.\n\n- Gate: the bare-metal WAL recovers the same committed records as the daemon.\n\n---\n\n## 6. Order and dependencies\n\n```\nPhase A (application) --> Phase B (compression) --> Phase D (ingress)\nPhase A --------------> Phase C (WAL integrity) --> Phase F (Linux gates) --> Phase I (bare metal)\nPhase A --------------> Phase G (distributed)\nPhase E (toolchains) --> Phase H (neural network)\n```\n\n---\n\n## 7. Projected score after each phase\n\nEach row is one phase. The projected total is an estimate with the method of Section 2.\n\n| Phase | Laptop (yes or no) | Projected total after phase (percent) |\n|---|---|---|\n| Current state (reference) | not applicable | 51 |\n| A. Application fixes | yes | 51 |\n| B. Compression | yes | 54 |\n| C. WAL integrity | yes | 56 |\n| D. Ingress | yes | 59 |\n| E. Proofs and bridges | yes, after installs | 64 |\n| F. Linux gates | no | 68 |\n| G. Distributed | partly | 73 |\n| H. Neural network | partly | 85 |\n| I. Bare metal | no | 92 |\n\nPhase A does not change the bundle score. It finishes the application that is outside the bundle.\n"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/design/PLAN_2026-11-15_12-09-48.md",
+  "content": "# Remaining Work Plan for the SheafDB Specification Bundle\n\n- Date and time: 2026-11-15 12:09:48\n- Branch: `combined-stack-feature-improvement`\n- Source specification: the three files in `Sheaf_Markdown_Documentation_Bundle (1)`\n  1. `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` (199 lines)\n  2. `Sheaf_VCS_Architecture.md` (102 lines)\n  3. `Cellular_Sheaf_Complete_System_Architecture.md` (70 lines)\n\n---\n\n## 1. Result\n\nThe code completes approximately 51 percent of the three specifications.\nThis value is an estimate. Section 2 shows the method. Section 3 shows each score.\n\n---\n\n## 2. Score method\n\n1. Each specification item gets one score from 0.0 to 1.0.\n2. A score of 1.0 means that the code is built and a test passes.\n3. A score of 0.5 means that the source is written but no compiler or test ran it.\n4. A score of 0.0 means that no code exists.\n5. A partial score means that some sub-items are built and some are not.\n6. The score of one file is the mean of its item scores.\n7. The total is the mean of the three file scores, weighted by line count.\n\n---\n\n## 3. Scores\n\n### 3.1 Which pillars of the next-generation specification does the code complete?\n\nEach row is one pillar of the specification. The columns give the score and the evidence.\n\n| Pillar | Score (0 to 1) | Built and tested | Not built |\n|---|---|---|---|\n| 1. C++23 math kernel | 0.8 | Factored Laplacian, Morton tiles, XOR deltas, validity compaction, Chebyshev, hypercell solve. Parity test 9 of 9. | No AVX-512 measurement. The laptop processor has no AVX-512. |\n| 2. Zig storage | 0.9 | Spine struct of arrays, bump arena, BCSF block. Parity test 8 of 8. Zig test 3 of 3. | No measurement of the 64 MB domain budget in Zig. |\n| 3. C11 WAL and crash safety | 0.6 | Framed records, A and B epoch headers, torn-tail repair. Recovery test 8 of 8. | io_uring SQPOLL not run on Linux. No SPDK. Frame checksum is CRC32C, not BLAKE3. |\n| 4. Rust ingress and transactions | 0.6 | Epoch reclamation, pinned views, core affinity, nerve routing. Framed JSON service and pgwire adapter. | No Tokio, Tonic, or Arrow Flight. |\n| 5. Fiber lifecycle | 0.8 | Fingerprint bundle cache, compaction fencing, scan oracle (baseline executor). | No new-stack test of compaction fencing. |\n| 6. Lean 4 proofs | 0.4 | Five Lean files. Rust rule model 9 of 9. Generated C header compiles. | Lean and Mathlib are not installed. No proof is checked. |\n| 7. Distributed operation | 0.3 | Cover, ghost replicas, and gluing solver in one process (legacy phases 6 and 7). | No multi-node operation. No RDMA. No cut-weight cover. |\n| 8. Sheaf version control | 0.85 | Complex, sections, H1 merge, Merkle DAG, diff. Test 38 of 38. | No character-level ingest from real source files. |\n| 9. Vector compression | 0.1 | Validity masks only. | No dictionary, no FSST, no bit-packing. |\n| 10. Collision avoidance (LCA-CW) | 0.9 | Star-disjoint parallel writes and delta streams. Tests pass. | No measurement under high thread count. |\n| 11. Ecosystem bridges | 0.3 | pgwire simple query. PyTorch bridge source and demo. | libtorch not installed. No Arrow Flight. No eBPF mount. |\n| Dual-mode runtime | 0.1 | Operating-system daemon mode on Windows. | No unikernel, no NVMe DMA, no huge pages. |\n| File score | 0.55 | | |\n\n### 3.2 Which sections of the version control specification does the code complete?\n\nEach row is one section of the specification. The columns give the score and the evidence.\n\n| Section | Score (0 to 1) | Remarks |\n|---|---|---|\n| 2. Sheaf formalism, commits, merge | 0.85 | Built in `sheaf-vcs`. Tested. |\n| 3. Struct of arrays and XOR deltas | 0.8 | Built in Zig and C++23. No AVX-512 measurement. |\n| 4. Crash consistency | 0.6 | A and B headers built. AWUPF size check and BLAKE3 frames missing. |\n| 5. Dual-mode runtime | 0.1 | Daemon mode only. |\n| 6. Sharding and replication | 0.3 | One-process model only. |\n| File score | 0.53 | |\n\n### 3.3 Which parts of the neural network architecture does the code complete?\n\nEach row is one part of the specification. The columns give the score and the evidence.\n\n| Part | Score (0 to 1) | Remarks |\n|---|---|---|\n| Lean proofs to C headers | 0.5 | Header exists. Lean not compiled. |\n| C ABI data contracts | 0.9 | Three headers in `native/include`. |\n| Zig allocators | 0.9 | Bump arena tested. |\n| Rust storage and memory mapping | 0.6 | Segment memory mapping exists. No block sparse row index. |\n| Rust const-generic dimensions | 0.1 | Not built. |\n| Python and PyTorch outer loop | 0.3 | Bridge source and demo. Not compiled. |\n| Mojo kernels | 0.0 | Not built. |\n| CUDA kernels | 0.0 | Not built. |\n| Vulkan SPIR-V variant | 0.0 | Not built. |\n| Coboundary, Laplacian, diffusion | 0.9 | Built and tested. |\n| Cayley retraction | 0.0 | Not built. |\n| Harmonic sections and H1 | 0.8 | Built in kernel and version control. |\n| Elliptic++ and DrugComb datasets | 0.0 | Not downloaded, by user instruction. |\n| Eight-vehicle benchmark | 0.0 | Needs a GPU and the datasets. |\n| File score | 0.36 | |\n\n### 3.4 What is the weighted total?\n\nEach row is one specification file. The weight is the line count.\n\n| File | Lines (count) | Score (0 to 1) | Weighted points |\n|---|---|---|---|\n| Next-generation specification | 199 | 0.55 | 109.5 |\n| Version control architecture | 102 | 0.53 | 54.1 |\n| Neural network architecture | 70 | 0.36 | 25.2 |\n| Total | 371 | 0.51 | 188.8 |\n\n---\n\n## 4. Work outside the bundle that is built\n\nThe SQL to TQL to execution application (`crates/sheaf-app`) is built. It is not in the three files.\n\n1. The SQL parser makes a model query.\n2. The model query becomes discrete TQL text.\n3. The TQL text is parsed again and must be equal to the first query.\n4. The optimized executor and the nested-loop baseline give the same result.\n5. Zig pages hold the rows. The C WAL holds the committed statements.\n6. A framed JSON service and a pgwire adapter accept requests.\n\nTest status at the last run:\n\n| Test file | Passed (count) | Total (count) | Remarks |\n|---|---|---|---|\n| Library unit tests | 1 | 1 | Pass |\n| `application.rs` | 12 | 12 | Pass |\n| `execution.rs` | 20 | 20 | Pass |\n| `frontend.rs` | 13 | 14 | ORDER BY ALL fix written. Not run again. |\n| `service.rs`, `topological.rs`, `network.rs` | not run | not run | Must run again. |\n| `hypercell_parity.rs` | not run | not run | Link fix written. Not run again. |\n\n---\n\n## 5. Remaining work, in order\n\nEach phase names the work, the language, the new files, and the gate.\nA gate is the test that must pass before the phase is complete.\n\"Laptop\" means that the current laptop can do the work.\n\n### Phase A: finish the local application (laptop)\n\n1. Run all `sheaf-app` tests and the `sheaf-native` tests again.\n2. Fix the AVG overflow in `crates/sheaf-app/src/aggregate.rs` lines 54 to 55. Accumulate in `i128`.\n3. Limit the wildcard expansion before the memory budget check.\n   Files: `relational_plan.rs` lines 117 to 125, `executor.rs` lines 21 to 23.\n4. Reserve the memory budget before the sources are materialized.\n   File: `execution_rows.rs` lines 15 to 16 and 172 to 179.\n5. Add one regression test for each of the three fixes.\n6. Update `SKELETON.md` with the `sheaf-app` crate.\n7. Make one commit for each file. Push one time, after all commits.\n\n- Gate: all tests pass with `--offline --locked -j1 --test-threads=1`.\n- Gate: no file is over 500 lines.\n\n### Phase B: vector compression, pillar 9 (laptop)\n\n1. Add dictionary encoding in a new Zig file `native/storage-zig/src/dictionary.zig`.\n2. Add bit-packing in a new Zig file `native/storage-zig/src/bitpack.zig`.\n3. Add FSST string compression in a new C++23 file `native/kernel-cpp/src/fsst.cpp`.\n4. Add a Rust fallback for each one in `crates/sheaf-native/src/compression/`.\n5. Use the compression in `sheaf-app` storage pages.\n\n- Gate: native and fallback give the same bytes for 1,000 small fixture rows.\n- Gate: decompression returns the original values.\n\n### Phase C: WAL frame integrity (laptop)\n\n1. Add a BLAKE3 frame checksum mode in a new C11 file `native/wal-c/src/frame_blake3.c`.\n2. Keep CRC32C as the fast sector check.\n3. Add an AWUPF size check. A commit descriptor must be 4 KB to 64 KB.\n\n- Gate: a corrupted payload byte fails the BLAKE3 check.\n- Gate: an oversize descriptor returns an error.\n\n### Phase D: network ingress, pillar 4 (laptop, needs crate downloads)\n\n1. Add a new crate `crates/sheaf-ingress` with Tokio and Tonic.\n2. Add an Arrow Flight server that returns query results as Arrow batches.\n3. Connect the server to the `sheaf-app` database.\n\n- Gate: a Flight client gets the same rows as the JSON service.\n- CAUTION: Download only Rust crates. Do not download datasets.\n\n### Phase E: toolchain-gated proofs and bridges (user installs the toolchains)\n\n1. Install Lean 4 and Mathlib. Run `lake build` in `sheaf-db/proofs`.\n2. Add a Lean proof of energy decay for the Chebyshev solver.\n3. Make Lean emit `sheaf_verified_rules.h`. Compare it with the current header.\n4. Install libtorch. Build `native/torch-bridge`. Run the training demo.\n\n- Gate: `lake build` exits 0 with no `sorry`.\n- Gate: the PyTorch gradient matches the finite-difference gradient.\n- CAUTION: Mathlib needs several GB of disk. Make sure that the disk has space first.\n\n### Phase F: Linux hardware gates (needs Linux or WSL2)\n\n1. Run the io_uring SQPOLL WAL path. Compare it with the POSIX path.\n2. Add O_DIRECT and huge page support in the C11 tier.\n3. Run ThreadSanitizer on the runtime crate.\n4. Measure AVX-512 kernels on a processor that has AVX-512.\n\n- Gate: the io_uring and POSIX paths give the same WAL bytes.\n- Gate: ThreadSanitizer reports no data race.\n\n### Phase G: distributed operation, pillar 7 (laptop for TCP, hardware for RDMA)\n\n1. Add a cut-weight open poset cover in a new Rust file.\n2. Replicate ghost stalks between two processes over TCP loopback.\n3. Run gluing consensus (coboundary equals zero) across the two processes.\n4. Add RDMA RoCEv2 transport when the hardware is available.\n\n- Gate: two processes reach the same global section as one process.\n\n### Phase H: neural network parts (laptop for CPU, GPU host for the rest)\n\n1. Add the Cayley retraction in a new C++23 file with a Rust fallback.\n2. Add a diffusion training loop on small synthetic graphs.\n3. Add const-generic stalk dimensions in Rust.\n4. Add CUDA, Mojo, and Vulkan kernels on a GPU host.\n5. Run the eight-vehicle benchmark on a capable host with the real datasets.\n\n- Gate: the Cayley output is orthogonal with determinant 1.\n- CAUTION: Do not download Elliptic++ or DrugComb on this laptop.\n\n### Phase I: bare-metal mode (dedicated hardware, last)\n\n1. Build the unikernel runtime.\n2. Add SPDK NVMe queues and direct DMA.\n3. Add the eBPF virtual file system mount.\n\n- Gate: the bare-metal WAL recovers the same committed records as the daemon.\n\n---\n\n## 6. Order and dependencies\n\n```\nPhase A (application) --> Phase B (compression) --> Phase D (ingress)\nPhase A --------------> Phase C (WAL integrity) --> Phase F (Linux gates) --> Phase I (bare metal)\nPhase A --------------> Phase G (distributed)\nPhase E (toolchains) --> Phase H (neural network)\n```\n\n---\n\n## 7. Projected score after each phase\n\nEach row is one phase. The projected total is an estimate with the method of Section 2.\n\n| Phase | Laptop (yes or no) | Projected total after phase (percent) |\n|---|---|---|\n| Current state (reference) | not applicable | 51 |\n| A. Application fixes | yes | 51 |\n| B. Compression | yes | 54 |\n| C. WAL integrity | yes | 56 |\n| D. Ingress | yes | 59 |\n| E. Proofs and bridges | yes, after installs | 64 |\n| F. Linux gates | no | 68 |\n| G. Distributed | partly | 73 |\n| H. Neural network | partly | 85 |\n| I. Bare metal | no | 92 |\n\nPhase A does not change the bundle score. It finishes the application that is outside the bundle.\n"
 }
 ```
 
 **Response:**
 
-File created successfully at: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\PLAN_2026-11-15_12-09-48.md The file state is current in your context; no need to read it back.
+File created successfully at: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/PLAN_2026-11-15_12-09-48.md The file state is current in your context; no need to read it back.
 
 [hook: PostToolUse] succeeded (exit 0)
 
@@ -35843,14 +35843,14 @@ The project rules require one commit for each new file, so I will commit the pla
 
 ```json
 {
-  "command": "cd /c/Users/thela/OneDrive/Desktop/folder/shelf-db && git add PLAN_2026-11-15_12-09-48.md && git commit -q -m \"Add the timestamped plan of the remaining specification work\" && git log --oneline -1",
+  "command": "cd /c/Users/thela/OneDrive/Desktop/folder/shelf-db && git add docs/design/PLAN_2026-11-15_12-09-48.md && git commit -q -m \"Add the timestamped plan of the remaining specification work\" && git log --oneline -1",
   "description": "Commit the plan file alone"
 }
 ```
 
 **Response:**
 
-warning: in the working copy of 'PLAN_2026-11-15_12-09-48.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/design/PLAN_2026-11-15_12-09-48.md', LF will be replaced by CRLF the next time Git touches it
 8db4549 Add the timestamped plan of the remaining specification work
 
 #### Thinking
@@ -35885,7 +35885,7 @@ The code covers about 51 percent of the three specification files. This is my es
 2. The file scores are 55 percent for the next-generation specification, 53 percent for version control, and 36 percent for the neural network file.
 3. I weighted each file by its line count (199, 102 and 70 lines). The total is 51 percent.
 
-The plan is in [PLAN_2026-11-15_12-09-48.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/PLAN_2026-11-15_12-09-48.md), committed as `8db4549` and not pushed. It has nine phases, A to I, each with its order and its pass test. Phases A to D can run on this laptop. Phase A fixes the application defects and runs the tests again.
+The plan is in [docs/design/PLAN_2026-11-15_12-09-48.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/PLAN_2026-11-15_12-09-48.md), committed as `8db4549` and not pushed. It has nine phases, A to I, each with its order and its pass test. Phases A to D can run on this laptop. Phase A fixes the application defects and runs the tests again.
 
 **Notes:**
 - You must install Lean, Mathlib and libtorch before Phase E can start. Mathlib needs several GB of disk space.
@@ -35961,11 +35961,11 @@ The branch has 88 committed files and about 35 uncommitted files. I will get the
 
 48 .gitignore
   141 AGENTS.md
-  134 NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
-  254 PLAN_2026-11-15_12-09-48.md
-   46 PUSH_RULES.md
+  134 docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+  254 docs/design/PLAN_2026-11-15_12-09-48.md
+   46 docs/reports/PUSH_RULES.md
   435 SKELETON.md
-  605 SheafDB_Next_Gen_Technical_Specification.md
+  605 docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
    10 sheaf-db/Cargo.toml
    16 sheaf-db/crates/sheaf-app/Cargo.toml
   230 sheaf-db/crates/sheaf-app/src/aggregate.rs
@@ -36798,15 +36798,15 @@ These files appeared in the branch inventory but were not part of the four agent
 
 121. [AGENTS.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/AGENTS.md) — **Markdown instructions:** Defines writing rules, language tiers, file-size limits, granular commits, and repository maintenance requirements.
 
-122. [PUSH_RULES.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/PUSH_RULES.md) — **Markdown instructions:** Records repository push procedures rather than an application feature.
+122. [docs/reports/PUSH_RULES.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/PUSH_RULES.md) — **Markdown instructions:** Records repository push procedures rather than an application feature.
 
 123. [SKELETON.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/SKELETON.md) — **Repository inventory:** Records implementation nodes, dependencies, acceptance criteria, and reported evidence.
 
-124. [NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md) — **Markdown record:** Records the earlier next-generation implementation status rather than adding runtime behavior.
+124. [docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md) — **Markdown record:** Records the earlier next-generation implementation status rather than adding runtime behavior.
 
-125. [SheafDB_Next_Gen_Technical_Specification.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/SheafDB_Next_Gen_Technical_Specification.md) — **Markdown specification:** Describes target architecture and requirements, not proof that those requirements are implemented.
+125. [docs/requirements/SheafDB_Next_Gen_Technical_Specification.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/SheafDB_Next_Gen_Technical_Specification.md) — **Markdown specification:** Describes target architecture and requirements, not proof that those requirements are implemented.
 
-126. [PLAN_2026-11-15_12-09-48.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/PLAN_2026-11-15_12-09-48.md) — **Markdown plan:** Records remaining work and the earlier completion estimate. That estimate is not a measured implementation percentage.
+126. [docs/design/PLAN_2026-11-15_12-09-48.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/PLAN_2026-11-15_12-09-48.md) — **Markdown plan:** Records remaining work and the earlier completion estimate. That estimate is not a measured implementation percentage.
 
 ### Supplied specification bundle
 
@@ -36814,7 +36814,7 @@ These three documents were read in full earlier. They are requirements, not sour
 
 127. [Cellular_Sheaf_Complete_System_Architecture.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/Sheaf_Markdown_Documentation_Bundle%20%281%29/Cellular_Sheaf_Complete_System_Architecture.md) — **Markdown specification:** Describes neural-network mathematics, accelerator variants, domain datasets, and eight benchmark implementations.
 
-128. [SheafDB_Next_Gen_Technical_Specification.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/Sheaf_Markdown_Documentation_Bundle%20%281%29/SheafDB_Next_Gen_Technical_Specification.md) — **Markdown specification:** Defines eleven database architecture pillars across math, storage, logging, runtime, proofs, distribution, version control, compression, and integration.
+128. [docs/requirements/SheafDB_Next_Gen_Technical_Specification.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/Sheaf_Markdown_Documentation_Bundle%20%281%29/SheafDB_Next_Gen_Technical_Specification.md) — **Markdown specification:** Defines eleven database architecture pillars across math, storage, logging, runtime, proofs, distribution, version control, compression, and integration.
 
 129. [Sheaf_VCS_Architecture.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/Sheaf_Markdown_Documentation_Bundle%20%281%29/Sheaf_VCS_Architecture.md) — **Markdown specification:** Describes sheaf-based source control, aligned storage, byte differences, crash protection, distributed operation, and bare-metal deployment.
 
@@ -36850,36 +36850,36 @@ I will compare the dated feature records with the current code and separate miss
 
 **Response:**
 
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md
-CONVERSATION_LOG_2026-10-21.md
-CONVERSATION_LOG_2026-10-22.md
-PERFORMANCE_FIX_PLAN_2026-10-22.md
-TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
-LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
-CONVERSATION_LOG_2026-10-23.md
-DETAILED_LOSS_ANALYSIS_2026-10-23.md
-TQL_APPLICATION_COMPARISON_2026-10-26.md
-KDB_TIMESERIES_COMPARISON_2026-10-27.md
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
-IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
-IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
-MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
-HORIZONTAL_SLICING_PLAN_2026-10-27.md
-THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
-IMPLEMENTATION_RESULTS_2026-10-27.md
-TEST_CASES_CONSOLIDATION_2026-10-28.md
-MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
-BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
-CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
-WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
-IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
-BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
-TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
-PLAN_2026-11-15_12-09-48.md
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md
+docs/archive/CONVERSATION_LOG_2026-10-21.md
+docs/archive/CONVERSATION_LOG_2026-10-22.md
+docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md
+docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
+docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
+docs/archive/CONVERSATION_LOG_2026-10-23.md
+docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md
+docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md
+docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
+docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
+docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
+docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md
+docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
+docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md
+docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md
+docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
+docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
+docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
+docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
+docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
+docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
+docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+docs/design/PLAN_2026-11-15_12-09-48.md
 
 #### Tool: Read
 
@@ -36899,12 +36899,12 @@ PLAN_2026-11-15_12-09-48.md
 361	
 362	# ============================================================================
 363	# Next-generation stack (branch combined-stack-feature-improvement)
-364	# Implements SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.
+364	# Implements docs/requirements/SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.
 365	# Added 2026-11-15. This block is the source of truth for the new tiers.
 366	# File ids use the NG-FILE prefix to stay separate from the legacy FILE ids.
 367	# ============================================================================
 368	next_generation_stack:
-369	  spec: SheafDB_Next_Gen_Technical_Specification.md
+369	  spec: docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 370	  branch: combined-stack-feature-improvement
 371	  method: "right language per tier; SOLID ports and adapters; new feature = new file; every file <= 500 lines; one commit per file change"
 372	  rule_500_line_audit: "PASS. Largest new file is crates/sheaf-vcs/src/complex.rs at 282 lines. All new Rust, Lean, C, C++, and Python files are under 500 lines."
@@ -37026,17 +37026,17 @@ c6fef4b Add the build script for the sheaf_torch extension
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\PERFORMANCE_FIX_PLAN_2026-10-22.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md"
 }
 ```
 
 **Response:**
 
-1	# PERFORMANCE_FIX_PLAN_2026-10-22.md: the plan to remove the measured waste
+1	# docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md: the plan to remove the measured waste
 2	
 3	**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
 4	**Plan date:** 2026-10-22.
-5	**Trigger:** `PERFORMANCE_WASTE_ANALYSIS.md`, which measured where the time goes in both comparison tables.
+5	**Trigger:** `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md`, which measured where the time goes in both comparison tables.
 6	**Traceability:** REQ-058 / SPEC-058 / METHOD-059 through METHOD-066.
 7	**State:** planned. No node has been implemented. No gate has run for any node in this plan.
 8	
@@ -37358,7 +37358,7 @@ c6fef4b Add the build script for the sheaf_torch extension
 324	| The section load split | `crates/sheaf-engine/src/bin/bundle_load_bench.rs`, the `LOAD_` lines |
 325	| The `field` helper and `id_of` | `crates/sheaf-engine/src/bin/imdb_fiber_bench.rs`, lines 45 to 69 |
 326	| The opponents' setup and query times | `results/imdb_job.json` and `results/imdb_multi_engine.json` |
-327	| The memory controller saturation, 75% to 95% | `VON_NEUMANN_LIMITS.md` section 2.5 |
+327	| The memory controller saturation, 75% to 95% | `docs/design/VON_NEUMANN_LIMITS.md` section 2.5 |
 328	| The TPC-H fiber read of 208 B and the 13.0 read amplification | `physical_limits_probe` section J, the committed gate artifact |
 329	| The build source file sizes | `D:\d2\data\imdb`, 927.5 + 28.7 + 1,065.6 + 4,362.0 MB |
 330	
@@ -37401,7 +37401,7 @@ c6fef4b Add the build script for the sheaf_torch extension
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md"
 }
 ```
 
@@ -37411,7 +37411,7 @@ c6fef4b Add the build script for the sheaf_torch extension
 2	
 3	**Branch:** `combined-stack-feature-improvement`
 4	**Remote:** `origin` (`https://github.com/nithin12342/shelf-db.git`)
-5	**Plan of record:** `SheafDB_Next_Gen_Technical_Specification.md` (606 lines)
+5	**Plan of record:** `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` (606 lines)
 6	**Status at last push:** `5765339` Add C11 WAL tier build module with io_uring selection
 7	**Author of this record:** Crouton Alpha session (continuation of a prior agent session)
 8	
@@ -37549,7 +37549,7 @@ c6fef4b Add the build script for the sheaf_torch extension
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\PLAN_2026-11-15_12-09-48.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/design/PLAN_2026-11-15_12-09-48.md"
 }
 ```
 
@@ -37560,7 +37560,7 @@ c6fef4b Add the build script for the sheaf_torch extension
 3	- Date and time: 2026-11-15 12:09:48
 4	- Branch: `combined-stack-feature-improvement`
 5	- Source specification: the three files in `Sheaf_Markdown_Documentation_Bundle (1)`
-6	  1. `SheafDB_Next_Gen_Technical_Specification.md` (199 lines)
+6	  1. `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` (199 lines)
 7	  2. `Sheaf_VCS_Architecture.md` (102 lines)
 8	  3. `Cellular_Sheaf_Complete_System_Architecture.md` (70 lines)
 9	
@@ -37826,8 +37826,8 @@ c6fef4b Add the build script for the sheaf_torch extension
 
 After analyzing the codebase, the subagent believes that the following snippets are relevant to the user query:
 
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\fiber_progress_monitor.ps1" startLine="1" endLine="8">
-1	# fiber_progress_monitor.ps1 — 10-minute progress checkpoints for the bench run.
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\scripts/benchmark/fiber_progress_monitor.ps1" startLine="1" endLine="8">
+1	# scripts/benchmark/fiber_progress_monitor.ps1 — 10-minute progress checkpoints for the bench run.
 2	# Appends one status line per checkpoint; exits (and thus alerts) when the run
 3	# finishes. Purely read-only against the run's output file.
 4	param(
@@ -37975,7 +37975,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 238	    }
 239	}
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md" startLine="1057" endLine="1808">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md" startLine="1057" endLine="1808">
 1057	| --- | --- | --- |
 1058	| **PostgreSQL** | 4 `INNER JOIN` operations + Euclidean distance UDF on 5 vector columns. | **Latency:** ~38ms **Result:** High buffer cache contention, query planner defaults to nested loop. |
 1059	| **Neo4j** | Match 1 intermediate node with 5 bidirectional relationships + vector filtering. | **Latency:** ~52ms **Result:** 5-hop pointer traversals cause cache line misses. |
@@ -38035,7 +38035,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 1807	- **Stalk Space $\mathcal{F}(\sigma)$:** The discrete attributes and continuous float vectors live here in dense, contiguous memory slabs.
 1808	- **Topological Down-Sets & Upper-Stars:** Dynamic cell insertions and tombstone bitmasks are held in the `MemComplex` before being baked into immutable BCSF arrays.
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\CONTEXT.md" startLine="192" endLine="200">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/CONTEXT.md" startLine="192" endLine="200">
 192	|---|---|---|
 193	| Amdahl parallel speedup | 1.34x ceiling, fitted to this host's own thread scaling; measured 1.24x | **The thread lever is spent.** Do not plan around more threads. |
 194	| DRAM refresh | 0.128% of time, 0.008% of the external bus | Invisible. The density wall is cell leakage, not the bus. |
@@ -38046,18 +38046,18 @@ HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 199	## 15. Performance waste and the fix plan (2026-10-22)
 200	
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\PUSH_RULES.md" startLine="38" endLine="46">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/reports/PUSH_RULES.md" startLine="38" endLine="46">
 38	## History note
 39	
 40	| Incident | Outcome |
 41	|---|---|
-42	| `git push --force personal main` used once during this session | Failed with "could not read Username" — **no state changed**, no token exposed. Corrected immediately with `push_personal.py` |
+42	| `git push --force personal main` used once during this session | Failed with "could not read Username" — **no state changed**, no token exposed. Corrected immediately with `scripts/maintenance/push_personal.py` |
 43	| `git ls-remote --heads personal` used once for verification | Read-only, no credential needed; replaced by local `git branch -v` + `git rev-list` checks |
-44	| `git fetch personal` used a few times | Read-only; replaced by `push_personal.py` verification output |
+44	| `git fetch personal` used a few times | Read-only; replaced by `scripts/maintenance/push_personal.py` verification output |
 45	
-46	The rule going forward: **the only command in this project that may talk to a remote is `push_personal.py`.**
+46	The rule going forward: **the only command in this project that may talk to a remote is `scripts/maintenance/push_personal.py`.**
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\VON_NEUMANN_LIMITS_STORAGE.md" startLine="235" endLine="245">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/VON_NEUMANN_LIMITS_STORAGE.md" startLine="235" endLine="245">
 235	**The rating is exhausted in 3.2 years, not 5.** The write budget for the
 236	whole drive is 51.2 GB per day, and the write-ahead log shares that budget
 237	with everything else. This is the physical reason the repo's write-ahead
@@ -38118,7 +38118,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 139	## As-built deltas (continued)
 140	
 141	A7. Theoretical-maximum program (2026-10-14, planned, unbuilt): bottleneck-probe measurements (bandwidth ~8.4 GB/s read, fsync 1.2 ms, 4-thread scaling ~1.25x, checksum ~2% of ops) motivate FILE-060/061/062 (P1/P3/P4 builds). P2/P5/P6 modify existing files (name_lookup, partition) with no new FILE IDs. Traceability: REQ-030..035 / SPEC-030..035 / METHOD-024..029 (stubs). Predictions are stretch targets with hard-gate parity floors; see MAX_PERF_PLAN.md.
-142	A8: Von Neumann physical-limits probe (2026-10-21, built + verified): a new bench-only bounded context `HardwarePhysics` (FOLDER-020) with 5 files - FILE-099 `bin/physical_limits_probe.rs` (the probe) and FILE-100/101/102/103/104 `bin/shared/phys_mem.rs` / `phys_derive.rs` / `phys_store.rs` / `phys_workload.rs` / `phys_ceilings.rs` (measurement core, physical-floor derivation, storage core, kernel-utilization measurement, fundamental ceilings). It measures this host's memory hierarchy and storage limits and prints the DERIVED physical floors beside them, so the comparison is measured-vs-derived rather than asserted. It touches no engine code and imports no crate (pure std + inline asm), so it adds no DIP edge. Gate: `tests/e2e/von_neumann/run.sh` (6 physics-invariant ordering gates, 2 clock cross-checks, 2 kernel-utilization gates, 4 ceiling gates). Report: `VON_NEUMANN_LIMITS.md`. Two repo corrections filed there: thread scaling is 1.47x (not 1.25x - the old figure counted a memcpy's write traffic), and the "64 MB L3 domain" of SPEC-016 is 5.3x this host's real 12 MiB L3, so domains must be sized to the measured LLC of the target class. Traceability: REQ-057 / SPEC-057 / METHOD-052, METHOD-053, METHOD-054.
+142	A8: Von Neumann physical-limits probe (2026-10-21, built + verified): a new bench-only bounded context `HardwarePhysics` (FOLDER-020) with 5 files - FILE-099 `bin/physical_limits_probe.rs` (the probe) and FILE-100/101/102/103/104 `bin/shared/phys_mem.rs` / `phys_derive.rs` / `phys_store.rs` / `phys_workload.rs` / `phys_ceilings.rs` (measurement core, physical-floor derivation, storage core, kernel-utilization measurement, fundamental ceilings). It measures this host's memory hierarchy and storage limits and prints the DERIVED physical floors beside them, so the comparison is measured-vs-derived rather than asserted. It touches no engine code and imports no crate (pure std + inline asm), so it adds no DIP edge. Gate: `tests/e2e/von_neumann/run.sh` (6 physics-invariant ordering gates, 2 clock cross-checks, 2 kernel-utilization gates, 4 ceiling gates). Report: `docs/design/VON_NEUMANN_LIMITS.md`. Two repo corrections filed there: thread scaling is 1.47x (not 1.25x - the old figure counted a memcpy's write traffic), and the "64 MB L3 domain" of SPEC-016 is 5.3x this host's real 12 MiB L3, so domains must be sized to the measured LLC of the target class. Traceability: REQ-057 / SPEC-057 / METHOD-052, METHOD-053, METHOD-054.
 143	A7. Theoretical-maximum program (2026-10-14, planned, unbuilt): bottleneck-probe measurements (bandwidth ~8.4 GB/s read, fsync 1.2 ms, 4-thread scaling ~1.25x, checksum ~2% of ops) motivate FILE-060/061/062 (P1/P3/P4 builds). P2/P5/P6 modify existing files (name_lookup, partition) with no new FILE IDs. Traceability: REQ-030..035 / SPEC-030..035 / METHOD-024..029 (stubs). Predictions are stretch targets with hard-gate parity floors; see MAX_PERF_PLAN.md.
 144	
 145	## As-built deltas (continued, 2026-10-22)
@@ -38140,7 +38140,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 161	Traceability: REQ-058 / SPEC-058 / METHOD-059..066, planned.
 162	
 163	A10. Planned build and load path changes (2026-10-22, planned, unbuilt). The plan of record is
-164	`PERFORMANCE_FIX_PLAN_2026-10-22.md`. No file in the storage engine, the kernel, the compiler or
+164	`docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`. No file in the storage engine, the kernel, the compiler or
 165	the query language changes. Every node is in the bench and bundle path:
 166	- `shared/imdb_fiber.rs` (FILE-074) gains a section writer for the answer fiber and the
 167	  pre-aggregates, and `BundleReader::section` folds the CRC32C verify into the read.
@@ -38154,8 +38154,8 @@ HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 175	The dependency that governs the order: the pre-aggregate joins add 18,349 ms to the build, so
 176	the 4-thread parse (112,721 ms to 28,180 ms) must land before the pre-aggregates are worth
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\CONVERSATION_LOG_2026-10-23.md" startLine="1" endLine="36">
-1	# CONVERSATION_LOG_2026-10-23.md - session record: portability cleanup, line count gate audit, and benchmark execution
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/archive/CONVERSATION_LOG_2026-10-23.md" startLine="1" endLine="36">
+1	# docs/archive/CONVERSATION_LOG_2026-10-23.md - session record: portability cleanup, line count gate audit, and benchmark execution
 2	
 3	**Session timestamp:** 2026-10-23 15:23:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 09:53:00 UTC.
 4	**Session date:** 2026-10-23.
@@ -38172,11 +38172,11 @@ HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 15	| 6 | Clippy and compilation verification | `cargo clippy --workspace --all-targets -- -D warnings`, `py -m compileall` | 0 errors, 0 warnings across workspace |
 16	| 7 | Traceability node recorded | SKELETON.md METHOD-069 | Traceability chain complete for REQ-059 / SPEC-059 |
 17	| 8 | Complex JOB Q4 query executed | `sheaf-db/crates/sheaf-engine/src/bin/shared/imdb_q4.rs`, `imdb_fiber_bench.rs`, `imdb_complex_bench.py` | 5-table join order benchmark Q4 completed. ShelfDB finished in 600.8 ms. DuckDB finished in 1058.3 ms. Bit-for-bit exact match on all 10 rows. REQ-060 / METHOD-070 recorded |
-18	| 9 | Operational plan created for TQL statistical cost optimizer | `TQL_COST_OPTIMIZER_PLAN_2026-10-23.md` | Formal operational plan created for unified TQL statistical optimization, cost formulas, and fiber bridge |
+18	| 9 | Operational plan created for TQL statistical cost optimizer | `docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md` | Formal operational plan created for unified TQL statistical optimization, cost formulas, and fiber bridge |
 19	| 10 | TQL statistical cost model and selectivity engine implemented | `sheaf-query/src/ir/optimizer.rs`, `phase5_bench.rs`, `tests/e2e/phase5_opt/` | Implemented HypercellStats, CostModel, estimate_selectivity, and optimize_with_cost. 4 unit tests in sheaf-query pass. gate_statistical_optimizer passes in phase5_bench. REQ-061 / SPEC-061 and METHOD-071 / METHOD-072 recorded |
 20	| 11 | TQL optimizer evaluated on seven-database benchmark workloads | `sheaf-engine/src/bin/tql_seven_db_bench.rs` | Evaluated IMDb JOB Q4 (5.29x gain), Fraud 2-hop graph traversal (4.88x gain), TPC-H SF1 analytical filter (2.71x gain), and Key-Value point lookup (9.17x gain). REQ-062 / SPEC-062 and METHOD-073 recorded |
-21	| 12 | Full seven-database live matrix benchmark and loss documentation | `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, `results/*.json` | Executed live tests against all seven databases: DuckDB, SQLite, Redis, ScyllaDB, Neo4j, MariaDB, PostgreSQL, and ShelfDB. Documented 4 losses (SQLite insert, DuckDB raw join, unfused scan, initial load time). METHOD-074 recorded |
-22	| 13 | Comprehensive technical loss analysis document created | `DETAILED_LOSS_ANALYSIS_2026-10-23.md` | Detailed architectural causes and engineering verdicts for all four loss categories: SQLite durable writes, DuckDB raw joins, unfused scans, and build time. METHOD-075 recorded |
+21	| 12 | Full seven-database live matrix benchmark and loss documentation | `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, `results/*.json` | Executed live tests against all seven databases: DuckDB, SQLite, Redis, ScyllaDB, Neo4j, MariaDB, PostgreSQL, and ShelfDB. Documented 4 losses (SQLite insert, DuckDB raw join, unfused scan, initial load time). METHOD-074 recorded |
+22	| 13 | Comprehensive technical loss analysis document created | `docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md` | Detailed architectural causes and engineering verdicts for all four loss categories: SQLite durable writes, DuckDB raw joins, unfused scans, and build time. METHOD-075 recorded |
 23	
 24	## Measured results this session
 25	
@@ -38192,7 +38192,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 35	| TQL statistical cost optimizer | 4 unit tests pass in sheaf-query. `gate_statistical_optimizer=PASS` and `PHASE5 E2E: PASS` | PASS |
 36	| TQL seven-database workload evaluation | Efficiency gains: JOB 5.29x, Graph 4.88x, TPC-H 2.71x, KV 9.17x. `TQL-SEVEN-DB-BENCH: ALL PASS` | PASS |
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\CONVERSATION_LOG_2026-10-22.md" startLine="47" endLine="57">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/archive/CONVERSATION_LOG_2026-10-22.md" startLine="47" endLine="57">
 47	| The bundle section load | 120.8 ms to 137.9 ms for 201,692,415 B, 14.02% of the file | PASS |
 48	| The pre-sorted Q2 selection | 16.1 to 17.2 ms over 15,738,257 rows | PASS |
 49	| The pre-aggregated Q2 scan | 15.6 ms to 79.7 ms over 8 runs | PASS |
@@ -38205,12 +38205,12 @@ HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 56	
 57	## Decision recorded
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\FIBER_LIFECYCLE_PLAN.md" startLine="49" endLine="145">
-49	| N8 / METHOD-037 | REQ-042 | SPEC-042 | EDIT `COMPLEXITY_ANALYSIS.md` (compile-time axis row + A9 close-out), `RUNTIME_COMPARISON.md`, `FAIR_RERUN_PLAN.md` | (a) compile-time row present and consistent with the measured 109.3 s; (b) **fair-rerun disclosure**: `RUNTIME_COMPARISON.md` + `FAIR_RERUN_PLAN.md` state the bundle-cache amortization rule (what is counted: build, load, query) and state that a cached bundle is an **index build, not a query shortcut** — PG/DuckDB build their own indexes, so the comparison stays like-for-like | LOW | **GREEN (2026-10-21):** the compile-time axis row is in `COMPLEXITY_ANALYSIS.md` (**109.3 s** fresh CARGO_TARGET_DIR; warm 0.19 s; 1-bin touch 0.8 s) and A9 is closed in the same file (the snapshot-integrity gap the A9 audit found became the B8 segment descriptor's magic+len+crc32c header).
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/FIBER_LIFECYCLE_PLAN.md" startLine="49" endLine="145">
+49	| N8 / METHOD-037 | REQ-042 | SPEC-042 | EDIT `docs/design/COMPLEXITY_ANALYSIS.md` (compile-time axis row + A9 close-out), `docs/reports/RUNTIME_COMPARISON.md`, `FAIR_RERUN_PLAN.md` | (a) compile-time row present and consistent with the measured 109.3 s; (b) **fair-rerun disclosure**: `docs/reports/RUNTIME_COMPARISON.md` + `FAIR_RERUN_PLAN.md` state the bundle-cache amortization rule (what is counted: build, load, query) and state that a cached bundle is an **index build, not a query shortcut** — PG/DuckDB build their own indexes, so the comparison stays like-for-like | LOW | **GREEN (2026-10-21):** the compile-time axis row is in `docs/design/COMPLEXITY_ANALYSIS.md` (**109.3 s** fresh CARGO_TARGET_DIR; warm 0.19 s; 1-bin touch 0.8 s) and A9 is closed in the same file (the snapshot-integrity gap the A9 audit found became the B8 segment descriptor's magic+len+crc32c header).
    ...
 145	| **B7** / METHOD-044 | REQ-049 | SPEC-049 | EDIT `SKELETON.md` | **SKELETON drift fix**: register FILE ids for the 7 load-bearing library files that have none — `bcsf/arrow_layout.rs`, `bcsf/coord.rs`, `lsp/graded_log.rs`, `lsp/ring_wal.rs`, `lsp/colimit.rs`, `sheaf-kernel/src/components.rs`, `sheaf-kernel/src/solvers/chebyshev.rs` | every `src/**` **library** file has a FILE id; `src/bin/**` is EXEMPT per as-built delta A1 ("Bench binaries + harness helpers carry no FILE IDs"); DIP audit still clean; no orphan REQ/SPEC/METHOD ids | **GREEN (2026-10-20):** the SKELETON drift is fixed - FILE-076..082 (the 7 untracked library files: ring_wal, colimit, components, chebyshev and friends) are registered in `SKELETON.md` with their folder ids and dependencies; the node inventory and the file list agree.
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\ARCHITECTURE_GAINS.md" startLine="1" endLine="49">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/ARCHITECTURE_GAINS.md" startLine="1" endLine="49">
 1	# Architecture improvement gains, and the timestamped record of the analysis
 2	
 3	> **CORRECTION, 2026-10-22 12:40:00.** Two figures in this document were wrong, and
@@ -38222,7 +38222,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_788_798.html
 9	>
 10	> The projection of the IMDb Q1 query is therefore the **answer fiber**, which measures
 11	> 0.058 ms to 0.093 ms against 153 ms to 174 ms. Section 4 and the tables in
-12	> `SEVEN_DATABASE_AREA_COMPARISON.md` are corrected accordingly.
+12	> `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` are corrected accordingly.
 13	
 14	
 15	**Rule for this document.** Every number is measured in the window, read from a committed result file, or taken from a named published source. Where a number is a projection, the projection and its basis are both stated.
@@ -38269,66 +38269,66 @@ I will first arrange document copies by their internal timestamps, preserving th
 .
 Sheaf_Markdown_Documentation_Bundle (1)
 sheaf-db
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md
-ADVERSARIAL_ANALYSIS.md
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md
+docs/design/ADVERSARIAL_ANALYSIS.md
 AGENTS.md
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
 ARCHITECTURE.md
-ARCHITECTURE_GAINS.md
-BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
-BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
-BENCHMARK_SOURCES.md
-BENCHMARK_WIDENING_REPORT.md
-CODE_CHANGES_AND_EXPECTED_GAINS.md
-CODE_CHANGE_MAP.md
-COMPLEXITY_ANALYSIS.md
-CONTEXT.md
-CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
-CONVERSATION_LOG_2026-10-21.md
-CONVERSATION_LOG_2026-10-22.md
-CONVERSATION_LOG_2026-10-23.md
-DATASETS.md
-DETAILED_LOSS_ANALYSIS_2026-10-23.md
-FIBER_LIFECYCLE_PLAN.md
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
-HARDWARE_ALIGNED_PLANES_ANALYSIS.md
-HIGH_VARIANCE_50_TEST_CASES_REPORT.md
-HORIZONTAL_SLICING_PLAN_2026-10-27.md
-IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
-IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
-IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
-IMPLEMENTATION_RESULTS_2026-10-27.md
-KDB_TIMESERIES_COMPARISON_2026-10-27.md
-LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
-MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
-MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
-PERFORMANCE_FIX_PLAN_2026-10-22.md
-PERFORMANCE_WASTE_ANALYSIS.md
-PLAN_2026-11-15_12-09-48.md
-PROJECTION_THEORETICAL_MAXIMUM.md
-PUSH_RULES.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
-RUNTIME_COMPARISON.md
-SEVEN_DATABASE_AREA_COMPARISON.md
-SHEAF_THEORY_REVIEW.md
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
-SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
-SHELF_DATA_REPRESENTATION_REPORT.md
+docs/design/ARCHITECTURE_GAINS.md
+docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
+docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
+docs/reports/BENCHMARK_SOURCES.md
+docs/reports/BENCHMARK_WIDENING_REPORT.md
+docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md
+docs/reports/CODE_CHANGE_MAP.md
+docs/design/COMPLEXITY_ANALYSIS.md
+docs/design/CONTEXT.md
+docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
+docs/archive/CONVERSATION_LOG_2026-10-21.md
+docs/archive/CONVERSATION_LOG_2026-10-22.md
+docs/archive/CONVERSATION_LOG_2026-10-23.md
+docs/design/DATASETS.md
+docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md
+docs/design/FIBER_LIFECYCLE_PLAN.md
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
+docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md
+docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md
+docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md
+docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
+docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
+docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
+docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md
+docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md
+docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
+docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
+docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md
+docs/reports/PERFORMANCE_WASTE_ANALYSIS.md
+docs/design/PLAN_2026-11-15_12-09-48.md
+docs/design/PROJECTION_THEORETICAL_MAXIMUM.md
+docs/reports/PUSH_RULES.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/reports/RUNTIME_COMPARISON.md
+docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md
+docs/design/SHEAF_THEORY_REVIEW.md
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
+docs/design/SHELF_DATA_REPRESENTATION_REPORT.md
 SKELETON.md
 SPEC.md
-SheafDB_Next_Gen_Technical_Specification.md
-TEST_CASES_CONSOLIDATION_2026-10-28.md
-TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
-THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
-TQL_APPLICATION_COMPARISON_2026-10-26.md
-TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
-VON_NEUMANN_LIMITS.md
-VON_NEUMANN_LIMITS_STORAGE.md
-VON_NEUMANN_MAPPING.md
-WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
+docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md
+docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
+docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
+docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md
+docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
+docs/design/VON_NEUMANN_LIMITS.md
+docs/design/VON_NEUMANN_LIMITS_STORAGE.md
+docs/design/VON_NEUMANN_MAPPING.md
+docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
 sheaf-db/COMPARISON_MATRIX.md
 sheaf-db/PERFORMANCE.md
 sheaf-db/PERFORMANCE_PARTITIONED.md
@@ -38352,25 +38352,25 @@ sheaf-db/PERFORMANCE_PARTITIONED.md
 Output too large (25.7 KB). Full output saved to: C:\Users\thela\.qoder\tmp\C--Users-thela-OneDrive-Desktop-folder-shelf-db\tool-outputs\session-0a21df83-a3b5-4f42-8c65-67412a40e86a\grep_fc_097325f4b949b065016af95c00123081939a5edde960dac782.txt
 
 Preview (first 2 KB):
-BENCHMARK_WIDENING_REPORT.md:29:| Phase 1 total | ~42 | 1 generated | ~8 h wall | ~1 week |
-BENCHMARK_WIDENING_REPORT.md:49:| LDBC Datagen SF1–10 | Generated, realistic skew | Graph complex queries | Phase 1c |
-CODE_CHANGES_AND_EXPECTED_GAINS.md:3:**Report timestamp:** 2026-10-22 12:40:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:10:00 UTC.
-CODE_CHANGES_AND_EXPECTED_GAINS.md:303:**Report generated:** 2026-10-22 12:40:00 local (Asia/Kolkata), 2026-10-22 07:10:00 UTC.
-CODE_CHANGES_AND_EXPECTED_GAINS.md:309:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
-COMPLEXITY_ANALYSIS.md:91:## A9 close-out (2026-10-21) — snapshot integrity
-ADVERSARIAL_ANALYSIS.md:3:**Report timestamp:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC)
-ADVERSARIAL_ANALYSIS.md:43:### Table 1: The IMDb matrix, one window (2026-10-21 15:51)
-ADVERSARIAL_ANALYSIS.md:444:**Report generated:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC).
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:1:# ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:3:## Timestamp
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:94:## Theoretical thought experiment (2026-10-27)
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:129:## Conceptual status (2026-10-27)
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:137:## Research review (2026-10-27)
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:162:## Correction record (2026-10-27)
-BENCHMARK_SOURCES.md:22:## Local data files (downloaded/generated from above)
-CODE_CHANGE_MAP.md:52:## Session 2026-10-22 (analysis, benches, and the fix plan)
-CODE_CHANGE_MAP.md:61:## Planned, from `PERFORMANCE_FIX_PLAN_2026-10-22.md`
-PERFORMANCE_WASTE_ANALYSIS.md:3:**Analysis timestamp:** 2026-10-22 12:33:59 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:03:59 UTC.
+docs/reports/BENCHMARK_WIDENING_REPORT.md:29:| Phase 1 total | ~42 | 1 generated | ~8 h wall | ~1 week |
+docs/reports/BENCHMARK_WIDENING_REPORT.md:49:| LDBC Datagen SF1–10 | Generated, realistic skew | Graph complex queries | Phase 1c |
+docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md:3:**Report timestamp:** 2026-10-22 12:40:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:10:00 UTC.
+docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md:303:**Report generated:** 2026-10-22 12:40:00 local (Asia/Kolkata), 2026-10-22 07:10:00 UTC.
+docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md:309:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
+docs/design/COMPLEXITY_ANALYSIS.md:91:## A9 close-out (2026-10-21) — snapshot integrity
+docs/design/ADVERSARIAL_ANALYSIS.md:3:**Report timestamp:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC)
+docs/design/ADVERSARIAL_ANALYSIS.md:43:### Table 1: The IMDb matrix, one window (2026-10-21 15:51)
+docs/design/ADVERSARIAL_ANALYSIS.md:444:**Report generated:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC).
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:1:# docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:3:## Timestamp
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:94:## Theoretical thought experiment (2026-10-27)
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:129:## Conceptual status (2026-10-27)
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:137:## Research review (2026-10-27)
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:162:## Correction record (2026-10-27)
+docs/reports/BENCHMARK_SOURCES.md:22:## Local data files (downloaded/generated from above)
+docs/reports/CODE_CHANGE_MAP.md:52:## Session 2026-10-22 (analysis, benches, and the fix plan)
+docs/reports/CODE_CHANGE_MAP.md:61:## Planned, from `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`
+docs/reports/PERFORMANCE_WASTE_ANALYSIS.md:3:**Analysis timestamp:** 2026-10-22 12:33:59 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:03:59 UTC.
 ...
 </persisted-output>
 
@@ -38386,170 +38386,170 @@ PERFORMANCE_WASTE_ANALYSIS.md:3:**Analysis timestamp:** 2026-10-22 12:33:59 loca
 
 **Response:**
 
-1	BENCHMARK_WIDENING_REPORT.md:29:| Phase 1 total | ~42 | 1 generated | ~8 h wall | ~1 week |
-2	BENCHMARK_WIDENING_REPORT.md:49:| LDBC Datagen SF1–10 | Generated, realistic skew | Graph complex queries | Phase 1c |
-3	CODE_CHANGES_AND_EXPECTED_GAINS.md:3:**Report timestamp:** 2026-10-22 12:40:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:10:00 UTC.
-4	CODE_CHANGES_AND_EXPECTED_GAINS.md:303:**Report generated:** 2026-10-22 12:40:00 local (Asia/Kolkata), 2026-10-22 07:10:00 UTC.
-5	CODE_CHANGES_AND_EXPECTED_GAINS.md:309:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
-6	COMPLEXITY_ANALYSIS.md:91:## A9 close-out (2026-10-21) — snapshot integrity
-7	ADVERSARIAL_ANALYSIS.md:3:**Report timestamp:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC)
-8	ADVERSARIAL_ANALYSIS.md:43:### Table 1: The IMDb matrix, one window (2026-10-21 15:51)
-9	ADVERSARIAL_ANALYSIS.md:444:**Report generated:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC).
-10	ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:1:# ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
-11	ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:3:## Timestamp
-12	ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:94:## Theoretical thought experiment (2026-10-27)
-13	ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:129:## Conceptual status (2026-10-27)
-14	ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:137:## Research review (2026-10-27)
-15	ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:162:## Correction record (2026-10-27)
-16	BENCHMARK_SOURCES.md:22:## Local data files (downloaded/generated from above)
-17	CODE_CHANGE_MAP.md:52:## Session 2026-10-22 (analysis, benches, and the fix plan)
-18	CODE_CHANGE_MAP.md:61:## Planned, from `PERFORMANCE_FIX_PLAN_2026-10-22.md`
-19	PERFORMANCE_WASTE_ANALYSIS.md:3:**Analysis timestamp:** 2026-10-22 12:33:59 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:03:59 UTC.
-20	PERFORMANCE_WASTE_ANALYSIS.md:216:**Analysis generated:** 2026-10-22 12:33:59 local (Asia/Kolkata), 2026-10-22 07:03:59 UTC.
-21	PERFORMANCE_WASTE_ANALYSIS.md:222:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
-22	HARDWARE_ALIGNED_PLANES_ANALYSIS.md:3:**Document generated:** 2026-10-22, Asia/Kolkata (UTC+05:30)
-23	HARDWARE_ALIGNED_PLANES_ANALYSIS.md:329:**Document generated:** 2026-10-22, Asia/Kolkata (UTC+05:30).
-24	SHEAF_THEORY_REVIEW.md:103:## Implementation status (2026-10-15)
-25	IMPLEMENTATION_RESULTS_2026-10-27.md:1:# IMPLEMENTATION RESULTS: OPTIMIZE AND EXPAND SHELFDB (2026-10-27)
-26	IMPLEMENTATION_RESULTS_2026-10-27.md:3:**Date:** 2026-10-27.
-27	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:3:Report timestamp: 2026-10-29T04:46:04Z  
-28	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:150:1. Record baseline metrics before Goose integration. Use the timestamps from the existing bench binaries.
-29	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:152:3. Record the start timestamp and the end timestamp for each operation.
-30	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:153:4. Subtract the start timestamp from the end timestamp to get the duration.
-31	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:159:## 9. Timestamp format
-32	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:161:All timestamps use ISO-8601 with year, month, day, hour, minute, and second accuracy, plus the UTC designator:
-33	PERFORMANCE_FIX_PLAN_2026-10-22.md:1:# PERFORMANCE_FIX_PLAN_2026-10-22.md: the plan to remove the measured waste
-34	PERFORMANCE_FIX_PLAN_2026-10-22.md:3:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
-35	PERFORMANCE_FIX_PLAN_2026-10-22.md:7:**State:** planned. No node has been implemented. No gate has run for any node in this plan.
-36	PERFORMANCE_FIX_PLAN_2026-10-22.md:331:**Plan generated:** 2026-10-22 13:01:38 local (Asia/Kolkata), 2026-10-22 07:31:38 UTC.
-37	PERFORMANCE_FIX_PLAN_2026-10-22.md:335:## 9. Measured corrections, 2026-10-22
-38	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md:3:Report timestamp: 2026-10-29T04:39:55Z  
-39	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md:60:3. Record the timestamp before and after each operation.
-40	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md:61:4. Subtract the start timestamp from the end timestamp to get the duration.
-41	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md:66:## 7. Timestamp format
-42	GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md:68:All timestamps use ISO-8601 with year, month, day, hour, minute, and second accuracy, plus the UTC designator:
-43	BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md:1:# BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md: Execution With Pre-Folded Topological Fiber Bundle
-44	BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md:3:## 1. Execution Telemetry and Timestamps
-45	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:7:- Note: the Gemini SingleFile export contains only one session timestamp (saved date above). No per-message timestamps are embedded, so each turn below is labelled sequentially with the session timestamp.
-46	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:8:- Attached images: `gemini_generated_image_1.jpg`
-47	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:32:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-48	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:38:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-49	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:101:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-50	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:107:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-51	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:185:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-52	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:191:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-53	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:360:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-54	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:366:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-55	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:464:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-56	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:470:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-57	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:613:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-58	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:619:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-59	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:631:![AI generated image - Cellular Sheaf Database System blueprint](gemini_generated_image_1.jpg)
-60	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:637:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-61	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:643:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-62	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:882:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-63	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:888:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-64	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:923:    discrete: { tx_id: u64, amount: f64, timestamp: u64 },
-65	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:951:    DISCRETE { tx_id: 9001, amount: 1500.00, timestamp: 1775571600 }
-66	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1045:- **Verifiable Compiler Output:**PlaintextPHYSICAL PLAN: 1. PosetScan: CellType=Transaction, Dim=2 2. EarlyDiscreteFilter: [Person.status == 1, Device.is_rooted == false] 3. BCSF_IncidenceFetch: Stride=3, Vectorized=True (AVX-512) 4. SheafKernel: ConjugateGradientSolver(Tol=0.005, MaxIter=25) 5. ProjectSection: [Person.name, Device.device_id, Transaction.amount] OPTIMIZATION STATS: - Sub-simplices generated: 0 (Lazy Poset Evaluation active) - Theoretical power-set avoided: 2^3 -> 1 max-cell scan
-67	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1068:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-68	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1074:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-69	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1182:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-70	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1188:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-71	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1280:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-72	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1286:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-73	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1352:Here is the exact instruction sequence generated by the compiler:
-74	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1426:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-75	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1432:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-76	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1517:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-77	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1523:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-78	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1730:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-79	7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1736:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-80	NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:1:# Next-Generation Stack Completion Record — 2026-11-09 21:03:58 +0530
-81	NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:6:**Status at last push:** `5765339` Add C11 WAL tier build module with io_uring selection
-82	GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:3:**Report timestamp:** 2026-10-29T04:38:14Z  
-83	GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:6:**Status:** Baseline report; no measured data present
-84	GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:31:2. Record the timestamp before and after each operation.
-85	GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:32:3. Subtract the start timestamp from the end timestamp to get the duration.
-86	GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:36:## 5. Timestamp format
-87	GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:38:All timestamps in this report use ISO-8601 with year, month, day, hour, minute, and second accuracy, plus the UTC designator:
-88	GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:45:- No benchmark harness exists for Goose. Add a harness that records timestamps with second accuracy.
-89	MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:1:# MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md - Manual CLI Benchmark and Five Failure Workloads
-90	MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:4:**Re-benchmark execution timestamp:** 2026-10-28 16:54:30 IST to 2026-10-28 16:54:50 IST (19.29 s). IST is Indian Standard Time, UTC+05:30.  
-91	MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:49:5. **Problem 5 (Pure 1D Vector Slice Filtering):** The internal Kdb+ q engine filtered 100,000 tick timestamps in **10.00 &mu;s** in-process. ShelfDB BCSF hot path required **130.80 &mu;s**. ShelfDB beat Kdb+ client-observed IPC latency (**153.30 &mu;s**) and beat DuckDB (**2,591.00 &mu;s**).
-92	IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md:1:# IMPLEMENTATION PLAN: OPTIMIZE AND EXPAND SHELFDB (2026-10-27)
-93	IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md:269:| sheaf-db/crates/sheaf-storage/src/lsp/dense_ts.rs | New module: DenseTimeSeries | Contiguous timestamp and payload vectors |
-94	IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md:278:- Struct `DenseTimeSeries` with fields `timestamps: Vec<u64>`, `payloads: Vec<f32>`.
-95	IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md:280:- Method `from_reader(reader: &BcsfReader, ts_offset: usize) -> Self`: copy timestamps and payloads out of the BCSF slabs.
+1	docs/reports/BENCHMARK_WIDENING_REPORT.md:29:| Phase 1 total | ~42 | 1 generated | ~8 h wall | ~1 week |
+2	docs/reports/BENCHMARK_WIDENING_REPORT.md:49:| LDBC Datagen SF1–10 | Generated, realistic skew | Graph complex queries | Phase 1c |
+3	docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md:3:**Report timestamp:** 2026-10-22 12:40:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:10:00 UTC.
+4	docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md:303:**Report generated:** 2026-10-22 12:40:00 local (Asia/Kolkata), 2026-10-22 07:10:00 UTC.
+5	docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md:309:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
+6	docs/design/COMPLEXITY_ANALYSIS.md:91:## A9 close-out (2026-10-21) — snapshot integrity
+7	docs/design/ADVERSARIAL_ANALYSIS.md:3:**Report timestamp:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC)
+8	docs/design/ADVERSARIAL_ANALYSIS.md:43:### Table 1: The IMDb matrix, one window (2026-10-21 15:51)
+9	docs/design/ADVERSARIAL_ANALYSIS.md:444:**Report generated:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC).
+10	docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:1:# docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+11	docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:3:## Timestamp
+12	docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:94:## Theoretical thought experiment (2026-10-27)
+13	docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:129:## Conceptual status (2026-10-27)
+14	docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:137:## Research review (2026-10-27)
+15	docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:162:## Correction record (2026-10-27)
+16	docs/reports/BENCHMARK_SOURCES.md:22:## Local data files (downloaded/generated from above)
+17	docs/reports/CODE_CHANGE_MAP.md:52:## Session 2026-10-22 (analysis, benches, and the fix plan)
+18	docs/reports/CODE_CHANGE_MAP.md:61:## Planned, from `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`
+19	docs/reports/PERFORMANCE_WASTE_ANALYSIS.md:3:**Analysis timestamp:** 2026-10-22 12:33:59 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:03:59 UTC.
+20	docs/reports/PERFORMANCE_WASTE_ANALYSIS.md:216:**Analysis generated:** 2026-10-22 12:33:59 local (Asia/Kolkata), 2026-10-22 07:03:59 UTC.
+21	docs/reports/PERFORMANCE_WASTE_ANALYSIS.md:222:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
+22	docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md:3:**Document generated:** 2026-10-22, Asia/Kolkata (UTC+05:30)
+23	docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md:329:**Document generated:** 2026-10-22, Asia/Kolkata (UTC+05:30).
+24	docs/design/SHEAF_THEORY_REVIEW.md:103:## Implementation status (2026-10-15)
+25	docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md:1:# IMPLEMENTATION RESULTS: OPTIMIZE AND EXPAND SHELFDB (2026-10-27)
+26	docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md:3:**Date:** 2026-10-27.
+27	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:3:Report timestamp: 2026-10-29T04:46:04Z  
+28	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:150:1. Record baseline metrics before Goose integration. Use the timestamps from the existing bench binaries.
+29	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:152:3. Record the start timestamp and the end timestamp for each operation.
+30	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:153:4. Subtract the start timestamp from the end timestamp to get the duration.
+31	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:159:## 9. Timestamp format
+32	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:161:All timestamps use ISO-8601 with year, month, day, hour, minute, and second accuracy, plus the UTC designator:
+33	docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md:1:# docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md: the plan to remove the measured waste
+34	docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md:3:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
+35	docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md:7:**State:** planned. No node has been implemented. No gate has run for any node in this plan.
+36	docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md:331:**Plan generated:** 2026-10-22 13:01:38 local (Asia/Kolkata), 2026-10-22 07:31:38 UTC.
+37	docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md:335:## 9. Measured corrections, 2026-10-22
+38	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md:3:Report timestamp: 2026-10-29T04:39:55Z  
+39	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md:60:3. Record the timestamp before and after each operation.
+40	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md:61:4. Subtract the start timestamp from the end timestamp to get the duration.
+41	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md:66:## 7. Timestamp format
+42	docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md:68:All timestamps use ISO-8601 with year, month, day, hour, minute, and second accuracy, plus the UTC designator:
+43	docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md:1:# docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md: Execution With Pre-Folded Topological Fiber Bundle
+44	docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md:3:## 1. Execution Telemetry and Timestamps
+45	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:7:- Note: the Gemini SingleFile export contains only one session timestamp (saved date above). No per-message timestamps are embedded, so each turn below is labelled sequentially with the session timestamp.
+46	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:8:- Attached images: `artifacts/images/gemini_generated_image_1.jpg`
+47	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:32:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+48	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:38:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+49	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:101:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+50	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:107:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+51	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:185:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+52	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:191:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+53	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:360:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+54	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:366:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+55	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:464:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+56	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:470:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+57	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:613:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+58	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:619:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+59	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:631:![AI generated image - Cellular Sheaf Database System blueprint](artifacts/images/gemini_generated_image_1.jpg)
+60	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:637:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+61	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:643:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+62	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:882:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+63	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:888:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+64	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:923:    discrete: { tx_id: u64, amount: f64, timestamp: u64 },
+65	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:951:    DISCRETE { tx_id: 9001, amount: 1500.00, timestamp: 1775571600 }
+66	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1045:- **Verifiable Compiler Output:**PlaintextPHYSICAL PLAN: 1. PosetScan: CellType=Transaction, Dim=2 2. EarlyDiscreteFilter: [Person.status == 1, Device.is_rooted == false] 3. BCSF_IncidenceFetch: Stride=3, Vectorized=True (AVX-512) 4. SheafKernel: ConjugateGradientSolver(Tol=0.005, MaxIter=25) 5. ProjectSection: [Person.name, Device.device_id, Transaction.amount] OPTIMIZATION STATS: - Sub-simplices generated: 0 (Lazy Poset Evaluation active) - Theoretical power-set avoided: 2^3 -> 1 max-cell scan
+67	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1068:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+68	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1074:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+69	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1182:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+70	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1188:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+71	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1280:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+72	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1286:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+73	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1352:Here is the exact instruction sequence generated by the compiler:
+74	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1426:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+75	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1432:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+76	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1517:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+77	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1523:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+78	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1730:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+79	artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1736:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+80	docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:1:# Next-Generation Stack Completion Record — 2026-11-09 21:03:58 +0530
+81	docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:6:**Status at last push:** `5765339` Add C11 WAL tier build module with io_uring selection
+82	docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:3:**Report timestamp:** 2026-10-29T04:38:14Z  
+83	docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:6:**Status:** Baseline report; no measured data present
+84	docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:31:2. Record the timestamp before and after each operation.
+85	docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:32:3. Subtract the start timestamp from the end timestamp to get the duration.
+86	docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:36:## 5. Timestamp format
+87	docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:38:All timestamps in this report use ISO-8601 with year, month, day, hour, minute, and second accuracy, plus the UTC designator:
+88	docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:45:- No benchmark harness exists for Goose. Add a harness that records timestamps with second accuracy.
+89	docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:1:# docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md - Manual CLI Benchmark and Five Failure Workloads
+90	docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:4:**Re-benchmark execution timestamp:** 2026-10-28 16:54:30 IST to 2026-10-28 16:54:50 IST (19.29 s). IST is Indian Standard Time, UTC+05:30.  
+91	docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:49:5. **Problem 5 (Pure 1D Vector Slice Filtering):** The internal Kdb+ q engine filtered 100,000 tick timestamps in **10.00 &mu;s** in-process. ShelfDB BCSF hot path required **130.80 &mu;s**. ShelfDB beat Kdb+ client-observed IPC latency (**153.30 &mu;s**) and beat DuckDB (**2,591.00 &mu;s**).
+92	docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md:1:# IMPLEMENTATION PLAN: OPTIMIZE AND EXPAND SHELFDB (2026-10-27)
+93	docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md:269:| sheaf-db/crates/sheaf-storage/src/lsp/dense_ts.rs | New module: DenseTimeSeries | Contiguous timestamp and payload vectors |
+94	docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md:278:- Struct `DenseTimeSeries` with fields `timestamps: Vec<u64>`, `payloads: Vec<f32>`.
+95	docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md:280:- Method `from_reader(reader: &BcsfReader, ts_offset: usize) -> Self`: copy timestamps and payloads out of the BCSF slabs.
 96	AGENTS.md:93:## 3b. Next-generation stack rules (user instruction, 2026-11-09)
-97	AGENTS.md:119:| `ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
-98	BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md:3:**Date:** 2026-10-29
-99	WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md:3:**Date:** 2026-10-28
-100	CONVERSATION_LOG_2026-10-22.md:1:# CONVERSATION_LOG_2026-10-22.md - session record: the seven-database area comparison, the code changes, and the performance waste plan
-101	CONVERSATION_LOG_2026-10-22.md:3:**Session timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
-102	CONVERSATION_LOG_2026-10-22.md:81:**Record generated:** 2026-10-22 13:01:38 local (Asia/Kolkata), 2026-10-22 07:31:38 UTC.
-103	ARCHITECTURE_GAINS.md:1:# Architecture improvement gains, and the timestamped record of the analysis
-104	ARCHITECTURE_GAINS.md:3:> **CORRECTION, 2026-10-22 12:40:00.** Two figures in this document were wrong, and
-105	ARCHITECTURE_GAINS.md:21:**Document generated:** 2026-10-22 09:55:00 local, 2026-10-22 04:25:00 UTC.
-106	ARCHITECTURE_GAINS.md:48:## 2. The timestamped record of what was done
-107	ARCHITECTURE_GAINS.md:298:**Document generated:** 2026-10-22 09:55:00 local (Asia/Kolkata), 2026-10-22 04:25:00 UTC.
-108	IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md:1:# IMPLEMENTATION PLAN: HARDWARE-MAPPED SHELFDB OPTIMIZATIONS (2026-10-27)
-109	IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md:201:Add a method `slice_sum_avx2` that loads four timestamps per register, compares against the bounds, and compacts matches without branches. Keep `slice_sum` as the fallback.
-110	CONVERSATION_LOG_2026-10-21.md:1:# CONVERSATION_LOG_2026-10-21.md — session record: comparison repair, NoSQL challenger, fiber-bundle cache
-111	MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md:1:# MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
+97	AGENTS.md:119:| `docs/design/ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
+98	docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md:3:**Date:** 2026-10-29
+99	docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md:3:**Date:** 2026-10-28
+100	docs/archive/CONVERSATION_LOG_2026-10-22.md:1:# docs/archive/CONVERSATION_LOG_2026-10-22.md - session record: the seven-database area comparison, the code changes, and the performance waste plan
+101	docs/archive/CONVERSATION_LOG_2026-10-22.md:3:**Session timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
+102	docs/archive/CONVERSATION_LOG_2026-10-22.md:81:**Record generated:** 2026-10-22 13:01:38 local (Asia/Kolkata), 2026-10-22 07:31:38 UTC.
+103	docs/design/ARCHITECTURE_GAINS.md:1:# Architecture improvement gains, and the timestamped record of the analysis
+104	docs/design/ARCHITECTURE_GAINS.md:3:> **CORRECTION, 2026-10-22 12:40:00.** Two figures in this document were wrong, and
+105	docs/design/ARCHITECTURE_GAINS.md:21:**Document generated:** 2026-10-22 09:55:00 local, 2026-10-22 04:25:00 UTC.
+106	docs/design/ARCHITECTURE_GAINS.md:48:## 2. The timestamped record of what was done
+107	docs/design/ARCHITECTURE_GAINS.md:298:**Document generated:** 2026-10-22 09:55:00 local (Asia/Kolkata), 2026-10-22 04:25:00 UTC.
+108	docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md:1:# IMPLEMENTATION PLAN: HARDWARE-MAPPED SHELFDB OPTIMIZATIONS (2026-10-27)
+109	docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md:201:Add a method `slice_sum_avx2` that loads four timestamps per register, compares against the bounds, and compacts matches without branches. Keep `slice_sum` as the fallback.
+110	docs/archive/CONVERSATION_LOG_2026-10-21.md:1:# docs/archive/CONVERSATION_LOG_2026-10-21.md — session record: comparison repair, NoSQL challenger, fiber-bundle cache
+111	docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md:1:# docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
 112	ARCHITECTURE.md:103:## As-built deltas (2026-10-13 audit: text reconciled to code, no code deleted)
 113	ARCHITECTURE.md:113:## Part-2 forward deltas (2026-10-08, from Phase-1 adversarial findings)
 114	ARCHITECTURE.md:145:## As-built deltas (continued, 2026-10-22)
 115	ARCHITECTURE.md:179:## Failure-state disposition (2026-10-27)
 116	ARCHITECTURE.md:200:## Foreign-engine paths considered and rejected (2026-10-27)
 117	ARCHITECTURE.md:223:## Sheaf-native resolution policy (2026-10-27)
-118	CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md:1:# CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md: Sustained Streaming Read/Write Benchmark
-119	FIBER_LIFECYCLE_PLAN.md:108:# Part B — parallel-session additions (appended 2026-10-20; nothing in Part A discarded)
-120	FIBER_LIFECYCLE_PLAN.md:222:# Part C - the performance-waste plan (appended 2026-10-22 13:01:38 local. Nothing in Part A or Part B is discarded.)
-121	IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md:3:**Date:** 2026-10-29
-122	DATASETS.md:11:| 5 | TPC-H SF1 tables | Generated by dbgen locally | NO (generated) | 1.101 | `D:\bench\build\tpch-dbgen\*.tbl` | All relational tests (6M rows) |
-123	DATASETS.md:21:| Locally generated | 1 (#5) | 1.101 |
-124	TQL_COST_OPTIMIZER_PLAN_2026-10-23.md:1:# TQL_COST_OPTIMIZER_PLAN_2026-10-23.md - operational plan for the TQL statistical cost optimizer
-125	TQL_COST_OPTIMIZER_PLAN_2026-10-23.md:4:**Status:** Plan of record for Topological Query Language statistical optimization.
-126	DETAILED_LOSS_ANALYSIS_2026-10-23.md:1:# DETAILED_LOSS_ANALYSIS_2026-10-23.md - comprehensive technical analysis of ShelfDB performance deficits
-127	DETAILED_LOSS_ANALYSIS_2026-10-23.md:4:**Execution timestamp:** 2026-10-23 17:50:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 12:20:00 UTC.
-128	CONTEXT.md:26:[Omitted long matching line]
-129	CONTEXT.md:60:## 10. Theoretical-maximum program (2026-10-14, planned)
-130	CONTEXT.md:64:## 11. Fiber lifecycle + write-time correctness (2026-10-20, planned)
-131	CONTEXT.md:80:## 12. Comparison repair, NoSQL challenger, and cached fiber bundles (2026-10-21)
-132	CONTEXT.md:95:## 13. Fiber lifecycle wave 2 — the remaining plan nodes (2026-10-21)
-133	CONTEXT.md:121:## 14. Von Neumann physical limits — measured vs derived (2026-10-21)
-134	CONTEXT.md:199:## 15. Performance waste and the fix plan (2026-10-22)
-135	CONTEXT.md:204:`PERFORMANCE_FIX_PLAN_2026-10-22.md`, timestamped 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC. The session record is
-136	HORIZONTAL_SLICING_PLAN_2026-10-27.md:1:# HORIZONTAL_SLICING_PLAN_2026-10-27.md
-137	CONVERSATION_LOG_2026-10-23.md:1:# CONVERSATION_LOG_2026-10-23.md - session record: portability cleanup, line count gate audit, and benchmark execution
-138	CONVERSATION_LOG_2026-10-23.md:3:**Session timestamp:** 2026-10-23 15:23:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 09:53:00 UTC.
-139	CONVERSATION_LOG_2026-10-23.md:54:**State the technical causes for every loss.** `DETAILED_LOSS_ANALYSIS_2026-10-23.md` explains the hardware and algorithmic reasons why ShelfDB loses to SQLite on single-row durability and DuckDB on raw joins. It defines the permanent trade-offs and engineering boundaries.
-140	CONVERSATION_LOG_2026-10-23.md:56:**Record generated:** 2026-10-23 17:52:00 local (Asia/Kolkata), 2026-10-23 12:22:00 UTC.
-141	HIGH_VARIANCE_50_TEST_CASES_REPORT.md:43:The suite evaluates 50 test cases generated across five architectural variance dimensions:
-142	TQL_APPLICATION_COMPARISON_2026-10-26.md:1:# TQL_APPLICATION_COMPARISON_2026-10-26.md - live application comparison with topological queries
-143	RECONSTRUCTION_AND_RESTORE_GUIDE.md:18:* Local analysis JSON files (`fiber-bundle-build-avoidance-plan.json`, `html-conversation-to-timestamped-markdown.json`, `von-neumann-architecture-physical-limits.json`).
-144	PUSH_RULES.md:1:# PUSH RULES (superseded 2026-11-09, kept as the historical record)
-145	PUSH_RULES.md:3:> Superseded by user instruction on 2026-11-09: the personal token file is
-146	THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md:1:# THEORETICAL BEST PERFORMANCE PLAN (2026-10-27)
-147	LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:1:# LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md - live benchmark measurements and detailed loss analysis
-148	LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:4:**Execution timestamp:** 2026-10-23 17:35:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 12:05:00 UTC.
-149	RUNTIME_COMPARISON.md:122:## 7. Correction, 2026-10-22 13:01:38 local â€” the setup column needs a script behind it
-150	TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md:3:**Date:** 2026-10-29
-151	TEST_CASES_CONSOLIDATION_2026-10-28.md:1:# TEST_CASES_CONSOLIDATION_2026-10-28.md: Consolidating All Test Cases in Sheaf-DB
-152	TEST_CASES_CONSOLIDATION_2026-10-28.md:3:## Timestamp and Environment Details
-153	KDB_TIMESERIES_COMPARISON_2026-10-27.md:1:# KDB_TIMESERIES_COMPARISON_2026-10-27.md - Kdb+ Live Benchmark and Comparison
-154	KDB_TIMESERIES_COMPARISON_2026-10-27.md:86:  WHERE ts BETWEEN TIMESTAMP '2026-10-27 09:15:00' AND TIMESTAMP '2026-10-27 10:15:00';
-155	KDB_TIMESERIES_COMPARISON_2026-10-27.md:89:### 4.3 Shape 3: Exact Timestamp Point Lookup
-156	KDB_TIMESERIES_COMPARISON_2026-10-27.md:106:  SELECT price, size FROM quotes WHERE ts = TIMESTAMP '2026-10-27 09:42:15';
-157	SEVEN_DATABASE_AREA_COMPARISON.md:3:> **CORRECTION, 2026-10-22 12:40:00.** Two figures in this document were wrong, and
-158	SEVEN_DATABASE_AREA_COMPARISON.md:17:**Report timestamp:** 2026-10-22 11:20:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 05:50:00 UTC.
-159	SEVEN_DATABASE_AREA_COMPARISON.md:19:**Companion documents:** `ADVERSARIAL_ANALYSIS.md` (the three attacks), `ARCHITECTURE_GAINS.md` (the improvement candidates and the timestamped record), `SHELF_DATA_REPRESENTATION_REPORT.md` (the representation question), `VON_NEUMANN_LIMITS.md` (the 18 physical limits), `PROJECTION_THEORETICAL_MAXIMUM.md` (the earlier projection, since corrected), `RUNTIME_COMPARISON.md` (the existing comparison).
-160	SEVEN_DATABASE_AREA_COMPARISON.md:397:**Report generated:** 2026-10-22 11:20:00 local (Asia/Kolkata), 2026-10-22 05:50:00 UTC.
-161	SheafDB_Next_Gen_Technical_Specification.md:397:- **Deterministic Non-Destructive Delta Chaining:** Cells are never overwritten in place. Readers pull snapshots at logical timestamp \$T\$ by folding the delta chain up to \$T\$ using lock-free pointer chasing. Conflicting writes are ordered chronologically without aborting or rolling back transactions, eliminating write-amplification stalls.
-162	SHELF_DATA_REPRESENTATION_REPORT.md:3:**Report timestamp:** 2026-10-21 22:06:34 +05:30 (2026-10-21 16:36:34 UTC)
-163	SHELF_DATA_REPRESENTATION_REPORT.md:408:**Report generated:** 2026-10-21 22:06:34 +05:30 (2026-10-21 16:36:34 UTC), commit `afd9439`.
-164	PLAN_2026-11-15_12-09-48.md:44:| 6. Lean 4 proofs | 0.4 | Five Lean files. Rust rule model 9 of 9. Generated C header compiles. | Lean and Mathlib are not installed. No proof is checked. |
+118	docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md:1:# docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md: Sustained Streaming Read/Write Benchmark
+119	docs/design/FIBER_LIFECYCLE_PLAN.md:108:# Part B — parallel-session additions (appended 2026-10-20; nothing in Part A discarded)
+120	docs/design/FIBER_LIFECYCLE_PLAN.md:222:# Part C - the performance-waste plan (appended 2026-10-22 13:01:38 local. Nothing in Part A or Part B is discarded.)
+121	docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md:3:**Date:** 2026-10-29
+122	docs/design/DATASETS.md:11:| 5 | TPC-H SF1 tables | Generated by dbgen locally | NO (generated) | 1.101 | `D:\bench\build\tpch-dbgen\*.tbl` | All relational tests (6M rows) |
+123	docs/design/DATASETS.md:21:| Locally generated | 1 (#5) | 1.101 |
+124	docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md:1:# docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md - operational plan for the TQL statistical cost optimizer
+125	docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md:4:**Status:** Plan of record for Topological Query Language statistical optimization.
+126	docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md:1:# docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md - comprehensive technical analysis of ShelfDB performance deficits
+127	docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md:4:**Execution timestamp:** 2026-10-23 17:50:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 12:20:00 UTC.
+128	docs/design/CONTEXT.md:26:[Omitted long matching line]
+129	docs/design/CONTEXT.md:60:## 10. Theoretical-maximum program (2026-10-14, planned)
+130	docs/design/CONTEXT.md:64:## 11. Fiber lifecycle + write-time correctness (2026-10-20, planned)
+131	docs/design/CONTEXT.md:80:## 12. Comparison repair, NoSQL challenger, and cached fiber bundles (2026-10-21)
+132	docs/design/CONTEXT.md:95:## 13. Fiber lifecycle wave 2 — the remaining plan nodes (2026-10-21)
+133	docs/design/CONTEXT.md:121:## 14. Von Neumann physical limits — measured vs derived (2026-10-21)
+134	docs/design/CONTEXT.md:199:## 15. Performance waste and the fix plan (2026-10-22)
+135	docs/design/CONTEXT.md:204:`docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`, timestamped 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC. The session record is
+136	docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md:1:# docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md
+137	docs/archive/CONVERSATION_LOG_2026-10-23.md:1:# docs/archive/CONVERSATION_LOG_2026-10-23.md - session record: portability cleanup, line count gate audit, and benchmark execution
+138	docs/archive/CONVERSATION_LOG_2026-10-23.md:3:**Session timestamp:** 2026-10-23 15:23:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 09:53:00 UTC.
+139	docs/archive/CONVERSATION_LOG_2026-10-23.md:54:**State the technical causes for every loss.** `docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md` explains the hardware and algorithmic reasons why ShelfDB loses to SQLite on single-row durability and DuckDB on raw joins. It defines the permanent trade-offs and engineering boundaries.
+140	docs/archive/CONVERSATION_LOG_2026-10-23.md:56:**Record generated:** 2026-10-23 17:52:00 local (Asia/Kolkata), 2026-10-23 12:22:00 UTC.
+141	docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md:43:The suite evaluates 50 test cases generated across five architectural variance dimensions:
+142	docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md:1:# docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md - live application comparison with topological queries
+143	docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md:18:* Local analysis JSON files (`fiber-bundle-build-avoidance-plan.json`, `html-conversation-to-timestamped-markdown.json`, `von-neumann-architecture-physical-limits.json`).
+144	docs/reports/PUSH_RULES.md:1:# PUSH RULES (superseded 2026-11-09, kept as the historical record)
+145	docs/reports/PUSH_RULES.md:3:> Superseded by user instruction on 2026-11-09: the personal token file is
+146	docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md:1:# THEORETICAL BEST PERFORMANCE PLAN (2026-10-27)
+147	docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:1:# docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md - live benchmark measurements and detailed loss analysis
+148	docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:4:**Execution timestamp:** 2026-10-23 17:35:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 12:05:00 UTC.
+149	docs/reports/RUNTIME_COMPARISON.md:122:## 7. Correction, 2026-10-22 13:01:38 local â€” the setup column needs a script behind it
+150	docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md:3:**Date:** 2026-10-29
+151	docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md:1:# docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md: Consolidating All Test Cases in Sheaf-DB
+152	docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md:3:## Timestamp and Environment Details
+153	docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md:1:# docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md - Kdb+ Live Benchmark and Comparison
+154	docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md:86:  WHERE ts BETWEEN TIMESTAMP '2026-10-27 09:15:00' AND TIMESTAMP '2026-10-27 10:15:00';
+155	docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md:89:### 4.3 Shape 3: Exact Timestamp Point Lookup
+156	docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md:106:  SELECT price, size FROM quotes WHERE ts = TIMESTAMP '2026-10-27 09:42:15';
+157	docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md:3:> **CORRECTION, 2026-10-22 12:40:00.** Two figures in this document were wrong, and
+158	docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md:17:**Report timestamp:** 2026-10-22 11:20:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 05:50:00 UTC.
+159	docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md:19:**Companion documents:** `docs/design/ADVERSARIAL_ANALYSIS.md` (the three attacks), `docs/design/ARCHITECTURE_GAINS.md` (the improvement candidates and the timestamped record), `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` (the representation question), `docs/design/VON_NEUMANN_LIMITS.md` (the 18 physical limits), `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` (the earlier projection, since corrected), `docs/reports/RUNTIME_COMPARISON.md` (the existing comparison).
+160	docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md:397:**Report generated:** 2026-10-22 11:20:00 local (Asia/Kolkata), 2026-10-22 05:50:00 UTC.
+161	docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:397:- **Deterministic Non-Destructive Delta Chaining:** Cells are never overwritten in place. Readers pull snapshots at logical timestamp \$T\$ by folding the delta chain up to \$T\$ using lock-free pointer chasing. Conflicting writes are ordered chronologically without aborting or rolling back transactions, eliminating write-amplification stalls.
+162	docs/design/SHELF_DATA_REPRESENTATION_REPORT.md:3:**Report timestamp:** 2026-10-21 22:06:34 +05:30 (2026-10-21 16:36:34 UTC)
+163	docs/design/SHELF_DATA_REPRESENTATION_REPORT.md:408:**Report generated:** 2026-10-21 22:06:34 +05:30 (2026-10-21 16:36:34 UTC), commit `afd9439`.
+164	docs/design/PLAN_2026-11-15_12-09-48.md:44:| 6. Lean 4 proofs | 0.4 | Five Lean files. Rust rule model 9 of 9. Generated C header compiles. | Lean and Mathlib are not installed. No proof is checked. |
 165	SPEC.md:129:[Omitted long matching line]
 166	sheaf-db\PERFORMANCE_PARTITIONED.md:130:### MySQL/MariaDB (sysbench, 2026 Percona report)
 167	SKELETON.md:346:[Omitted long matching line]
@@ -38580,10 +38580,10 @@ PERFORMANCE_WASTE_ANALYSIS.md:3:**Analysis timestamp:** 2026-10-22 12:33:59 loca
 192	sheaf-db\tests\e2e\realtime_bench\FAIR_RERUN_PLAN.md:103:## Fair-rerun execution record (Tests 1+4 built and run, 2026-10-14)
 193	sheaf-db\tests\e2e\realtime_bench\FAIR_RERUN_PLAN.md:114:### Rematch policy (2026-10-14): quiet-box + loaded-box pairs
 194	sheaf-db\tests\e2e\realtime_bench\FAIR_RERUN_PLAN.md:119:## Methodology note: why X-on-their-turf is the correct design (2026-10-13, appended)
-195	PROJECTION_THEORETICAL_MAXIMUM.md:3:> **SUPERSEDED, 2026-10-22 11:20:00.** The body below is the historical record of the
-196	PROJECTION_THEORETICAL_MAXIMUM.md:4:> projection made on 2026-10-21. Every figure in it is superseded. Read
-197	PROJECTION_THEORETICAL_MAXIMUM.md:29:**Report timestamp:** 2026-10-21 22:41:18 +05:30 (2026-10-21 17:11:18 UTC)
-198	PROJECTION_THEORETICAL_MAXIMUM.md:210:**Report generated:** 2026-10-21 22:41:18 +05:30 (2026-10-21 17:11:18 UTC).
+195	docs/design/PROJECTION_THEORETICAL_MAXIMUM.md:3:> **SUPERSEDED, 2026-10-22 11:20:00.** The body below is the historical record of the
+196	docs/design/PROJECTION_THEORETICAL_MAXIMUM.md:4:> projection made on 2026-10-21. Every figure in it is superseded. Read
+197	docs/design/PROJECTION_THEORETICAL_MAXIMUM.md:29:**Report timestamp:** 2026-10-21 22:41:18 +05:30 (2026-10-21 17:11:18 UTC)
+198	docs/design/PROJECTION_THEORETICAL_MAXIMUM.md:210:**Report generated:** 2026-10-21 22:41:18 +05:30 (2026-10-21 17:11:18 UTC).
 199	sheaf-db\tests\e2e\realtime_bench\MATH_UPGRADES_PLAN.md:5:- **Status:** plan only — no code written, no gates run
 
 #### Tool: Read
@@ -38592,7 +38592,7 @@ PERFORMANCE_WASTE_ANALYSIS.md:3:**Analysis timestamp:** 2026-10-22 12:33:59 loca
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\SheafDB_Next_Gen_Technical_Specification.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md",
   "offset": 1,
   "limit": 220
 }
@@ -38844,7 +38844,7 @@ I need to create a new folder without interfering with existing directories. To 
   "description": "Read recent dated requirements",
   "subagent_type": "general-purpose",
   "run_in_background": true,
-  "prompt": "Read-only DOCUMENT audit only. Do not edit files, run builds, or inspect code yet. User requires internal document chronology BEFORE feature/code audit. Repository C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db. Read ALL lines of these root Markdown files. First inspect their date/header fields, then read whole documents newest to oldest according to dates INSIDE them. Files: GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md, GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md, GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md, BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md, IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md, TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md, WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md, CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md, BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md, TEST_CASES_CONSOLIDATION_2026-10-28.md, MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md. Return for EVERY file: exact internal timestamp(s), date precision and timezone, verified source line; distinguish initial date from updated/execution date; flag conflict with filename. Summarize desired features, stated completion, unfinished work, superseded directions and cited predecessor docs. Treat docs as claims, not proof code works. Determine which docs are only historical benchmark reports or Goose tooling proposals rather than user database requirements. Recommend safe cutoff branches where all specific work is explicitly closed, without closing unrelated outstanding features. Report <=2000 words with source lines. No code research in this task."
+  "prompt": "Read-only DOCUMENT audit only. Do not edit files, run builds, or inspect code yet. User requires internal document chronology BEFORE feature/code audit. Repository C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db. Read ALL lines of these root Markdown files. First inspect their date/header fields, then read whole documents newest to oldest according to dates INSIDE them. Files: docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md, docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md, docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md, docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md, docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md, docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md, docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md, docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md, docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md, docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md, docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md. Return for EVERY file: exact internal timestamp(s), date precision and timezone, verified source line; distinguish initial date from updated/execution date; flag conflict with filename. Summarize desired features, stated completion, unfinished work, superseded directions and cited predecessor docs. Treat docs as claims, not proof code works. Determine which docs are only historical benchmark reports or Goose tooling proposals rather than user database requirements. Recommend safe cutoff branches where all specific work is explicitly closed, without closing unrelated outstanding features. Report <=2000 words with source lines. No code research in this task."
 }
 ```
 
@@ -38868,7 +38868,7 @@ Do NOT read or tail this file via the shell tool — it is the full subagent JSO
   "description": "Read earlier feature plans",
   "subagent_type": "general-purpose",
   "run_in_background": true,
-  "prompt": "Read-only DOCUMENT audit only. Do not edit files, run builds, or inspect code yet. User requires internal document chronology BEFORE feature/code audit. Root C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db. Read ALL lines of these Markdown files. First inspect internal date fields, then read newest to oldest from dates INSIDE documents. Files: IMPLEMENTATION_RESULTS_2026-10-27.md, THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md, HORIZONTAL_SLICING_PLAN_2026-10-27.md, MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md, IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md, IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md, ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md, TQL_APPLICATION_COMPARISON_2026-10-26.md, TQL_COST_OPTIMIZER_PLAN_2026-10-23.md. For EVERY file return exact internal timestamps, timezone and precision, verified source line, separate creation vs updates, flag filename conflicts. Summarize required database features, implementation/closure claims, remaining integrations, and superseded/rejected alternatives. Pay attention to optimizer-to-fiber bridge, avoiding foreign-engine row/hash detours, closed-form write cost and immutable manifold routing. Identify completed historical requirements to stop following, and unresolved requirements that prevent one global cutoff. Documents are claims not proven code. Return <=2300 words with file:line evidence. Do not research code."
+  "prompt": "Read-only DOCUMENT audit only. Do not edit files, run builds, or inspect code yet. User requires internal document chronology BEFORE feature/code audit. Root C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db. Read ALL lines of these Markdown files. First inspect internal date fields, then read newest to oldest from dates INSIDE documents. Files: docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md, docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md, docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md, docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md, docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md, docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md, docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md, docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md, docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md. For EVERY file return exact internal timestamps, timezone and precision, verified source line, separate creation vs updates, flag filename conflicts. Summarize required database features, implementation/closure claims, remaining integrations, and superseded/rejected alternatives. Pay attention to optimizer-to-fiber bridge, avoiding foreign-engine row/hash detours, closed-form write cost and immutable manifold routing. Identify completed historical requirements to stop following, and unresolved requirements that prevent one global cutoff. Documents are claims not proven code. Return <=2300 words with file:line evidence. Do not research code."
 }
 ```
 
@@ -38881,7 +38881,7 @@ Do not duplicate this agent's work — avoid working with the same files or topi
 output_file: C:\Users\thela\AppData\Local\Temp\qoder-cli\C--Users-thela-OneDrive-Desktop-folder-shelf-db\0a21df83-a3b5-4f42-8c65-67412a40e86a\tasks\a072eb5865e125444.output
 Do NOT read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you will get a completion notification.
 
-> '(?i)closed[- ]form|immutable|manifold|supersed|clos(ed|ure)|timestamp|created|updated|revised|correction recorded|original session|plan date|document date|\*\*date:|\d{1,2}:\d{2}(:\d{2})?' in {IMPLEMENTATION_RESULTS_2026-10-27.md,THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md,HORIZONTAL_SLICING_PLAN_2026-10-27.md,MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md,IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md,IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md,ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md,TQL_APPLICATION_COMPARISON_2026-10-26.md,TQL_COST_OPTIMIZER_PLAN_2026-10-23.md} within ./
+> '(?i)closed[- ]form|immutable|manifold|supersed|clos(ed|ure)|timestamp|created|updated|revised|correction recorded|original session|plan date|document date|\*\*date:|\d{1,2}:\d{2}(:\d{2})?' in {docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md,docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md,docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md,docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md,docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md,docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md,docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md,docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md,docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md} within ./
 
 #### Tool: Read
 
@@ -38889,7 +38889,7 @@ Do NOT read or tail this file via the shell tool — it is the full subagent JSO
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\SheafDB_Next_Gen_Technical_Specification.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md",
   "offset": 221,
   "limit": 390
 }
@@ -39290,13 +39290,13 @@ Do NOT read or tail this file via the shell tool — it is the full subagent JSO
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md"
 }
 ```
 
 **Response:**
 
-1	# SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md: Complete Context Injection for Write Path Optimization
+1	# docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md: Complete Context Injection for Write Path Optimization
 2	
 3	## 1. Concept Definitions
 4	
@@ -39477,7 +39477,7 @@ Do NOT read or tail this file via the shell tool — it is the full subagent JSO
 179	3. **Execute the concurrent streaming benchmark:**
 180	   ```powershell
 181	   cd D:\d2
-182	   py run_continuous_streaming_benchmark.py
+182	   py scripts/benchmark/run_continuous_streaming_benchmark.py
 183	   ```
 184	4. **Validation criteria:**
 185	   - Write throughput must exceed **100,000 writes/second** (up from 20,316 writes/s).
@@ -39489,7 +39489,7 @@ Do NOT read or tail this file via the shell tool — it is the full subagent JSO
 191	
 192	## 9. Evidence Files
 193	
-194	- Full Benchmark Report: [`CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md`](file:///d:/d2/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md)
+194	- Full Benchmark Report: [`docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md`](file:///d:/d2/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md)
 195	- Telemetry Results File: [`results/CONTINUOUS_STREAMING_RESULTS_20261028.json`](file:///d:/d2/results/CONTINUOUS_STREAMING_RESULTS_20261028.json)
 196	- Storage Complex Code: [`sheaf-storage/src/lsp/mem_complex.rs`](file:///d:/d2/sheaf-db/crates/sheaf-storage/src/lsp/mem_complex.rs)
 197	- Ring Buffer WAL Implementation: [`sheaf-storage/src/lsp/ring_wal.rs`](file:///d:/d2/sheaf-db/crates/sheaf-storage/src/lsp/ring_wal.rs)
@@ -39513,13 +39513,13 @@ Do NOT read or tail this file via the shell tool — it is the full subagent JSO
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md"
 }
 ```
 
 **Response:**
 
-1	# SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md: Complete Schema Design and Query Guide
+1	# docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md: Complete Schema Design and Query Guide
 2	
 3	## 1. Concept Definitions
 4	
@@ -39840,13 +39840,13 @@ Some filenames disagree with the dates inside the documents; I will keep date-on
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\FIBER_LIFECYCLE_PLAN.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/design/FIBER_LIFECYCLE_PLAN.md"
 }
 ```
 
 **Response:**
 
-1	# FIBER_LIFECYCLE_PLAN.md — runtime bundle lifecycle + write-time correctness
+1	# docs/design/FIBER_LIFECYCLE_PLAN.md — runtime bundle lifecycle + write-time correctness
 2	**Process: intention-engineering.** Branch: `fiber-bundle-replacement` (created at the plan tip; `main` reset to `884809b` so plan commits live only on the branch).
 3	Scope decision: **Option A** (N1–N4 + N6). Axis B (N5) is optional and gated separately.
 4	
@@ -39893,8 +39893,8 @@ Some filenames disagree with the dates inside the documents; I will keep date-on
 45	| N4 / METHOD-033 | REQ-038 | SPEC-038 | NEW `crates/sheaf-storage/src/bcsf/fiber_domain.rs` (per-64 MB-domain incremental update) | 1,000 writes → only the dirty domain re-sorts (measured re-sort count == dirty domains); post-write answers exact | MED |  **GREEN (2026-10-21):** NEW `crates/sheaf-storage/src/bcsf/fiber_domain.rs` - the fiber is split into ~64 MB domains (key ranges); a write dirties only its domain and `flush()` re-sorts ONLY the dirty domains. Gates: `gate_fiber_resorts_only_dirty_domains=PASS` (4 domains, 1,000 writes confined to 2 of them => 2 re-sorts, not 1,000), `gate_fiber_post_write_answers_exact=PASS`, `gate_fiber_post_write_aggregate_exact=PASS` (1,098,900,000 == 1,098,900,000); clippy clean.
 46	| N5 / METHOD-034 | REQ-039 | SPEC-039 | EDIT `crates/sheaf-storage/src/lsp/compactor.rs` (expose frozen epoch) + `fiber_epoch.rs` | Build during concurrent compaction == build on a quiet box (byte-equal aggregates) | MED |  **GREEN (2026-10-21):** the compactor now EXPOSES THE FROZEN EPOCH of each merge (`MergeStats.frozen_epoch` = the snapshot's generation + the fingerprint of the base it produced; `base_fingerprint()` in `fiber_epoch.rs`). Gates: `gate_n5_concurrent_build_equals_quiet=PASS` (a fiber built during a concurrent compaction is byte-equal to one built on a quiet box: 199,990,000.0 == 199,990,000.0, aggregates compared by bit pattern), `gate_n5_frozen_epoch_exposed=PASS`, `gate_n5_epoch_stamp_detects_staleness=PASS` (pre-merge epoch gen=1 vs post-merge gen=2 => the old fiber is refused and the caller falls back to a scan); clippy clean.
 47	| N6 / METHOD-035 | REQ-040 | SPEC-040 | NEW `crates/sheaf-engine/src/bin/fiber_lifecycle_bench.rs`; NEW `tests/e2e/fiber_lifecycle/` | 10,000 mixed read/write ops: fiber answers == fallback answers every time; no deadlock, no corruption; lag bounded and reported | MED |  **GREEN (2026-10-21):** NEW `crates/sheaf-engine/src/bin/fiber_lifecycle_bench.rs` + NEW `tests/e2e/fiber_lifecycle/` (runner + results). Gates: `gate_n6_fiber_equals_fallback=PASS` (10,000 mixed ops: 6,666 reads + 3,334 writes, 0 mismatches between the fiber answer and the fallback scan), `gate_n6_no_deadlock=PASS` (all ops in 437-916 ms), `gate_n6_lag_bounded=PASS` (max lag 2 generations, reported). The bench also found and fixed a real hang: joining the compactor worker while its sender was alive blocked forever (the worker waits on recv()).
-48	| N7 / METHOD-036 | REQ-041 | SPEC-041 | EDIT `Cargo.toml` release profile (thin-LTO, `codegen-units=16`) | **ALL THREE** required: (a) clean build ≤55 s (≥2x), (b) bit-identical Phase-3 kernel results, (c) identical measured-query timings across all 11 `SHELF_BINS`. Any miss ⇒ node closes as `recorded`, profile untouched | MED | **RECORDED (2026-10-21, wave 1):** the 3-part bar was NOT met - a clean release build takes **109.3 s** (fresh CARGO_TARGET_DIR), not <= 55 s. The kernel results stayed bit-identical and the measured timings were unchanged, so the node closes as **recorded** (the plan allows met-or-recorded); the compile-time axis row in `COMPLEXITY_ANALYSIS.md` states the gap.
-49	| N8 / METHOD-037 | REQ-042 | SPEC-042 | EDIT `COMPLEXITY_ANALYSIS.md` (compile-time axis row + A9 close-out), `RUNTIME_COMPARISON.md`, `FAIR_RERUN_PLAN.md` | (a) compile-time row present and consistent with the measured 109.3 s; (b) **fair-rerun disclosure**: `RUNTIME_COMPARISON.md` + `FAIR_RERUN_PLAN.md` state the bundle-cache amortization rule (what is counted: build, load, query) and state that a cached bundle is an **index build, not a query shortcut** — PG/DuckDB build their own indexes, so the comparison stays like-for-like | LOW | **GREEN (2026-10-21):** the compile-time axis row is in `COMPLEXITY_ANALYSIS.md` (**109.3 s** fresh CARGO_TARGET_DIR; warm 0.19 s; 1-bin touch 0.8 s) and A9 is closed in the same file (the snapshot-integrity gap the A9 audit found became the B8 segment descriptor's magic+len+crc32c header).
+48	| N7 / METHOD-036 | REQ-041 | SPEC-041 | EDIT `Cargo.toml` release profile (thin-LTO, `codegen-units=16`) | **ALL THREE** required: (a) clean build ≤55 s (≥2x), (b) bit-identical Phase-3 kernel results, (c) identical measured-query timings across all 11 `SHELF_BINS`. Any miss ⇒ node closes as `recorded`, profile untouched | MED | **RECORDED (2026-10-21, wave 1):** the 3-part bar was NOT met - a clean release build takes **109.3 s** (fresh CARGO_TARGET_DIR), not <= 55 s. The kernel results stayed bit-identical and the measured timings were unchanged, so the node closes as **recorded** (the plan allows met-or-recorded); the compile-time axis row in `docs/design/COMPLEXITY_ANALYSIS.md` states the gap.
+49	| N8 / METHOD-037 | REQ-042 | SPEC-042 | EDIT `docs/design/COMPLEXITY_ANALYSIS.md` (compile-time axis row + A9 close-out), `docs/reports/RUNTIME_COMPARISON.md`, `FAIR_RERUN_PLAN.md` | (a) compile-time row present and consistent with the measured 109.3 s; (b) **fair-rerun disclosure**: `docs/reports/RUNTIME_COMPARISON.md` + `FAIR_RERUN_PLAN.md` state the bundle-cache amortization rule (what is counted: build, load, query) and state that a cached bundle is an **index build, not a query shortcut** — PG/DuckDB build their own indexes, so the comparison stays like-for-like | LOW | **GREEN (2026-10-21):** the compile-time axis row is in `docs/design/COMPLEXITY_ANALYSIS.md` (**109.3 s** fresh CARGO_TARGET_DIR; warm 0.19 s; 1-bin touch 0.8 s) and A9 is closed in the same file (the snapshot-integrity gap the A9 audit found became the B8 segment descriptor's magic+len+crc32c header).
 50	
 51	## 5. Traceability (intention-engineering chain)
 52	
@@ -39906,7 +39906,7 @@ Some filenames disagree with the dates inside the documents; I will keep date-on
 58	| REQ-039 | SPEC-039 | Frozen-epoch build | `crates/sheaf-storage` | FILE-062 `lsp/compactor.rs`, FILE-068 | `Compactor::frozen_epoch` | N5 gate: concurrent build == quiet build |
 59	| REQ-040 | SPEC-040 | Concurrent stress gate | `crates/sheaf-engine`, `tests/e2e` | FILE-070 `bin/fiber_lifecycle_bench.rs`, FILE-071 `tests/e2e/fiber_lifecycle/` | `mixed_rw_stress` | N6 gate: fiber == fallback on 10k ops |
 60	| REQ-041 | SPEC-041 | Release-profile restructure | repo root | FILE-072 `Cargo.toml` | `[profile.release]` | N7 gate: 3-part bar |
-61	| REQ-042 | SPEC-042 | Complexity-model row | docs | FILE-073 `COMPLEXITY_ANALYSIS.md` | compile-time axis row | N8 gate: doc consistent |
+61	| REQ-042 | SPEC-042 | Complexity-model row | docs | FILE-073 `docs/design/COMPLEXITY_ANALYSIS.md` | compile-time axis row | N8 gate: doc consistent |
 62	
 63	## 6. State-machine gates per node (execution discipline)
 64	
@@ -40071,9 +40071,9 @@ Some filenames disagree with the dates inside the documents; I will keep date-on
 223	
 224	## C.1 Why this part exists
 225	
-226	The plan of record is `PERFORMANCE_FIX_PLAN_2026-10-22.md`. It removes the measured performance
+226	The plan of record is `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`. It removes the measured performance
 227	waste of the bundle path, and the bundle path is the fiber lifecycle. The waste ledger is
-228	`PERFORMANCE_WASTE_ANALYSIS.md`.
+228	`docs/reports/PERFORMANCE_WASTE_ANALYSIS.md`.
 229	
 230	Two findings change the fiber story, and both are measured:
 231	
@@ -40120,7 +40120,7 @@ Some filenames disagree with the dates inside the documents; I will keep date-on
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\TQL_APPLICATION_COMPARISON_2026-10-26.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md",
   "offset": 1,
   "limit": 1
 }
@@ -40128,7 +40128,7 @@ Some filenames disagree with the dates inside the documents; I will keep date-on
 
 **Response:**
 
-1	# TQL_APPLICATION_COMPARISON_2026-10-26.md - live application comparison with topological queries
+1	# docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md - live application comparison with topological queries
 
 #### Tool: Grep
 
@@ -40146,136 +40146,136 @@ Some filenames disagree with the dates inside the documents; I will keep date-on
 
 **Response:**
 
-CONVERSATION_LOG_2026-10-22.md:3:**Session timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
-CONVERSATION_LOG_2026-10-22.md:4:**Session date:** 2026-10-22.
-CONVERSATION_LOG_2026-10-22.md:81:**Record generated:** 2026-10-22 13:01:38 local (Asia/Kolkata), 2026-10-22 07:31:38 UTC.
-BENCHMARK_SOURCES.md:22:## Local data files (downloaded/generated from above)
-PERFORMANCE_WASTE_ANALYSIS.md:3:**Analysis timestamp:** 2026-10-22 12:33:59 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:03:59 UTC.
-PERFORMANCE_WASTE_ANALYSIS.md:4:**Analysis date:** 2026-10-22.
-PERFORMANCE_WASTE_ANALYSIS.md:216:**Analysis generated:** 2026-10-22 12:33:59 local (Asia/Kolkata), 2026-10-22 07:03:59 UTC.
-PERFORMANCE_WASTE_ANALYSIS.md:222:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
-WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md:3:**Date:** 2026-10-28
-WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md:30:- Upper-star index updates are still performed on insert so deletes of unsealed cells and adversarial integrity checks remain valid.
-BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md:3:## 1. Execution Telemetry and Timestamps
-BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md:5:- **Document Date:** 2026-10-28
-ARCHITECTURE_GAINS.md:21:**Document generated:** 2026-10-22 09:55:00 local, 2026-10-22 04:25:00 UTC.
-ARCHITECTURE_GAINS.md:48:## 2. The timestamped record of what was done
-ARCHITECTURE_GAINS.md:54:| 2026-10-21 21:34:47 | Added the fundamental and storage ceilings to the probe | `2c9c3c6` |
-ARCHITECTURE_GAINS.md:55:| 2026-10-21 22:06:05 | Added the amplification experiment, five arms on one workload | `afd9439` |
-ARCHITECTURE_GAINS.md:56:| 2026-10-21 22:11:12 | Wrote the data representation report | `26e590f` |
-ARCHITECTURE_GAINS.md:57:| 2026-10-21 22:34:34 | Wrote the projection against the seven databases | `6263aad` |
-ARCHITECTURE_GAINS.md:58:| 2026-10-21 22:35:03 | Removed the compiled tools from the tree | `5d53cf9` |
-ARCHITECTURE_GAINS.md:59:| 2026-10-21 23:0x to 23:4x | Ran the three adversarial attacks | `ADVERSARIAL_ANALYSIS.md` |
-ARCHITECTURE_GAINS.md:60:| 2026-10-22 08:56:07 | Refreshed the gate artifact from a fresh run | `6016ae5` |
-ARCHITECTURE_GAINS.md:61:| 2026-10-22 09:36:13 | Wrote the adversarial analysis and the five tools | `727f742` |
-ARCHITECTURE_GAINS.md:62:| 2026-10-22 09:45:00 | Removed a stray tool copy from the repository root | `cc48af7` |
-ARCHITECTURE_GAINS.md:63:| 2026-10-22 09:50:06 | Measured the architecture improvement candidates | This document |
-ARCHITECTURE_GAINS.md:64:| 2026-10-22 09:52:00 | Forced a real bundle rebuild to capture the per-stage build times | This document, section 3.2 |
-ARCHITECTURE_GAINS.md:65:| 2026-10-22 09:55:00 | Restored and re-verified the bundle | This document, section 3.2 |
-ARCHITECTURE_GAINS.md:244:**Rows = candidate. Columns = the reason it does not apply.**
-ARCHITECTURE_GAINS.md:246:| Candidate | Why not |
-ARCHITECTURE_GAINS.md:298:**Document generated:** 2026-10-22 09:55:00 local (Asia/Kolkata), 2026-10-22 04:25:00 UTC.
-CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md:5:- **Document Date:** 2026-10-28
-PERFORMANCE_FIX_PLAN_2026-10-22.md:3:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
-PERFORMANCE_FIX_PLAN_2026-10-22.md:4:**Plan date:** 2026-10-22.
-PERFORMANCE_FIX_PLAN_2026-10-22.md:112:| The defect | The `id_of` helper validates the field as UTF-8 and then calls the generic `str::parse::<u64>()`, which carries a sign check, a radix check and an overflow check that a digit loop does not need. The same pattern appears for the year and for the vote count. |
-PERFORMANCE_FIX_PLAN_2026-10-22.md:331:**Plan generated:** 2026-10-22 13:01:38 local (Asia/Kolkata), 2026-10-22 07:31:38 UTC.
+docs/archive/CONVERSATION_LOG_2026-10-22.md:3:**Session timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
+docs/archive/CONVERSATION_LOG_2026-10-22.md:4:**Session date:** 2026-10-22.
+docs/archive/CONVERSATION_LOG_2026-10-22.md:81:**Record generated:** 2026-10-22 13:01:38 local (Asia/Kolkata), 2026-10-22 07:31:38 UTC.
+docs/reports/BENCHMARK_SOURCES.md:22:## Local data files (downloaded/generated from above)
+docs/reports/PERFORMANCE_WASTE_ANALYSIS.md:3:**Analysis timestamp:** 2026-10-22 12:33:59 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:03:59 UTC.
+docs/reports/PERFORMANCE_WASTE_ANALYSIS.md:4:**Analysis date:** 2026-10-22.
+docs/reports/PERFORMANCE_WASTE_ANALYSIS.md:216:**Analysis generated:** 2026-10-22 12:33:59 local (Asia/Kolkata), 2026-10-22 07:03:59 UTC.
+docs/reports/PERFORMANCE_WASTE_ANALYSIS.md:222:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
+docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md:3:**Date:** 2026-10-28
+docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md:30:- Upper-star index updates are still performed on insert so deletes of unsealed cells and adversarial integrity checks remain valid.
+docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md:3:## 1. Execution Telemetry and Timestamps
+docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md:5:- **Document Date:** 2026-10-28
+docs/design/ARCHITECTURE_GAINS.md:21:**Document generated:** 2026-10-22 09:55:00 local, 2026-10-22 04:25:00 UTC.
+docs/design/ARCHITECTURE_GAINS.md:48:## 2. The timestamped record of what was done
+docs/design/ARCHITECTURE_GAINS.md:54:| 2026-10-21 21:34:47 | Added the fundamental and storage ceilings to the probe | `2c9c3c6` |
+docs/design/ARCHITECTURE_GAINS.md:55:| 2026-10-21 22:06:05 | Added the amplification experiment, five arms on one workload | `afd9439` |
+docs/design/ARCHITECTURE_GAINS.md:56:| 2026-10-21 22:11:12 | Wrote the data representation report | `26e590f` |
+docs/design/ARCHITECTURE_GAINS.md:57:| 2026-10-21 22:34:34 | Wrote the projection against the seven databases | `6263aad` |
+docs/design/ARCHITECTURE_GAINS.md:58:| 2026-10-21 22:35:03 | Removed the compiled tools from the tree | `5d53cf9` |
+docs/design/ARCHITECTURE_GAINS.md:59:| 2026-10-21 23:0x to 23:4x | Ran the three adversarial attacks | `docs/design/ADVERSARIAL_ANALYSIS.md` |
+docs/design/ARCHITECTURE_GAINS.md:60:| 2026-10-22 08:56:07 | Refreshed the gate artifact from a fresh run | `6016ae5` |
+docs/design/ARCHITECTURE_GAINS.md:61:| 2026-10-22 09:36:13 | Wrote the adversarial analysis and the five tools | `727f742` |
+docs/design/ARCHITECTURE_GAINS.md:62:| 2026-10-22 09:45:00 | Removed a stray tool copy from the repository root | `cc48af7` |
+docs/design/ARCHITECTURE_GAINS.md:63:| 2026-10-22 09:50:06 | Measured the architecture improvement candidates | This document |
+docs/design/ARCHITECTURE_GAINS.md:64:| 2026-10-22 09:52:00 | Forced a real bundle rebuild to capture the per-stage build times | This document, section 3.2 |
+docs/design/ARCHITECTURE_GAINS.md:65:| 2026-10-22 09:55:00 | Restored and re-verified the bundle | This document, section 3.2 |
+docs/design/ARCHITECTURE_GAINS.md:244:**Rows = candidate. Columns = the reason it does not apply.**
+docs/design/ARCHITECTURE_GAINS.md:246:| Candidate | Why not |
+docs/design/ARCHITECTURE_GAINS.md:298:**Document generated:** 2026-10-22 09:55:00 local (Asia/Kolkata), 2026-10-22 04:25:00 UTC.
+docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md:5:- **Document Date:** 2026-10-28
+docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md:3:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
+docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md:4:**Plan date:** 2026-10-22.
+docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md:112:| The defect | The `id_of` helper validates the field as UTF-8 and then calls the generic `str::parse::<u64>()`, which carries a sign check, a radix check and an overflow check that a digit loop does not need. The same pattern appears for the year and for the vote count. |
+docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md:331:**Plan generated:** 2026-10-22 13:01:38 local (Asia/Kolkata), 2026-10-22 07:31:38 UTC.
 ARCHITECTURE.md:62:| lsp/epoch_wal.rs | epoch-validated append-only headers | rewrite headers in place |
 ARCHITECTURE.md:107:A3. Optimizer consolidated: the planned 4-file e-graph (egraph/rules_boundary/rules_pushdown/cost) was never needed — poset pruning is a single-pass rewrite. Implemented as `ir/optimizer.rs` (FILE-038 covers it; METHOD-010 verified). FOLDER-012 merged into FOLDER-011.
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:114:`SKELETON.md` has not been updated for the new stack. The project
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:116:Update it in the next session.
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:131:4. Update `SKELETON.md` with the `sheaf-native` crate and the three
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:3:## Timestamp
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:5:- Date: 2026-10-27
-CODE_CHANGES_AND_EXPECTED_GAINS.md:3:**Report timestamp:** 2026-10-22 12:40:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:10:00 UTC.
-CODE_CHANGES_AND_EXPECTED_GAINS.md:303:**Report generated:** 2026-10-22 12:40:00 local (Asia/Kolkata), 2026-10-22 07:10:00 UTC.
-CODE_CHANGES_AND_EXPECTED_GAINS.md:309:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
-CONTEXT.md:37:TQL Compiler (parse→Eulerian-validate→TIR→E-graph π-pushdown+∂∂=0→12-opcode plan)
-CONTEXT.md:111:| N4 | Per-domain incremental fiber update | 1,000 writes -> 2 re-sorts (the dirty domains) |
-CONTEXT.md:117:the base) and is validated with `validate_fragment`; the morph-cell index is the builder's OWN
-CONTEXT.md:204:`PERFORMANCE_FIX_PLAN_2026-10-22.md`, timestamped 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC. The session record is
-MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:3:**Document date:** 2026-10-27.  
-MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:4:**Re-benchmark execution timestamp:** 2026-10-28 16:54:30 IST to 2026-10-28 16:54:50 IST (19.29 s). IST is Indian Standard Time, UTC+05:30.  
-MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:55:We executed all 50 high-variance test cases natively via the command-line executable `sheaf_db_app.exe` on 2026-10-28 16:54:30 IST.
-MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:77:This table records all 50 test cases executed manually on 2026-10-28. Every row represents one test case. Every column represents a measured metric or competitor latency.
-VON_NEUMANN_LIMITS_STORAGE.md:376:  validates it with two independent cross-checks (8-add vs 4-add = 2.02 vs 2.00,
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:114:`SKELETON.md` has not been updated for the new stack. The project
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:116:Update it in the next session.
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:131:4. Update `SKELETON.md` with the `sheaf-native` crate and the three
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:3:## Timestamp
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:5:- Date: 2026-10-27
+docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md:3:**Report timestamp:** 2026-10-22 12:40:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:10:00 UTC.
+docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md:303:**Report generated:** 2026-10-22 12:40:00 local (Asia/Kolkata), 2026-10-22 07:10:00 UTC.
+docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md:309:**Plan timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
+docs/design/CONTEXT.md:37:TQL Compiler (parse→Eulerian-validate→TIR→E-graph π-pushdown+∂∂=0→12-opcode plan)
+docs/design/CONTEXT.md:111:| N4 | Per-domain incremental fiber update | 1,000 writes -> 2 re-sorts (the dirty domains) |
+docs/design/CONTEXT.md:117:the base) and is validated with `validate_fragment`; the morph-cell index is the builder's OWN
+docs/design/CONTEXT.md:204:`docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md`, timestamped 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC. The session record is
+docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:3:**Document date:** 2026-10-27.  
+docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:4:**Re-benchmark execution timestamp:** 2026-10-28 16:54:30 IST to 2026-10-28 16:54:50 IST (19.29 s). IST is Indian Standard Time, UTC+05:30.  
+docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:55:We executed all 50 high-variance test cases natively via the command-line executable `sheaf_db_app.exe` on 2026-10-28 16:54:30 IST.
+docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md:77:This table records all 50 test cases executed manually on 2026-10-28. Every row represents one test case. Every column represents a measured metric or competitor latency.
+docs/design/VON_NEUMANN_LIMITS_STORAGE.md:376:  validates it with two independent cross-checks (8-add vs 4-add = 2.02 vs 2.00,
 AGENTS.md:85:3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.
-BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md:3:**Date:** 2026-10-29
-CONVERSATION_LOG_2026-10-21.md:66:| N4 | Per-domain incremental fiber update (`bcsf/fiber_domain.rs`): the fiber is split into ~64 MB domains; only dirty domains re-sort | 1,000 writes over 4 domains dirty 2 of them -> **2 re-sorts**, not 1,000; post-write answers + aggregate exact | `fiber_epoch_bench` PASS |
-HIGH_VARIANCE_50_TEST_CASES_REPORT.md:3:**Document date:** 2026-10-26.  
-HIGH_VARIANCE_50_TEST_CASES_REPORT.md:43:The suite evaluates 50 test cases generated across five architectural variance dimensions:
-ADVERSARIAL_ANALYSIS.md:3:**Report timestamp:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC)
-ADVERSARIAL_ANALYSIS.md:444:**Report generated:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC).
-DATASETS.md:11:| 5 | TPC-H SF1 tables | Generated by dbgen locally | NO (generated) | 1.101 | `D:\bench\build\tpch-dbgen\*.tbl` | All relational tests (6M rows) |
-DATASETS.md:21:| Locally generated | 1 (#5) | 1.101 |
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:4:- Conversation saved: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:8:- Attached images: `gemini_generated_image_1.jpg`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:32:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:38:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:101:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:107:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:185:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:191:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:360:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:366:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:464:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:470:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:579:**Goal:** Empirically validate the "zigzag on land" thesis by benchmarking the completed Rust sheaf database against existing production databases on $N$-ary relational workloads.
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:613:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:619:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:631:![AI generated image - Cellular Sheaf Database System blueprint](gemini_generated_image_1.jpg)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:637:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:643:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:802:  - **File Logic:** Validates stalk dimension compatibility along restriction maps and checks for dimension-inverting boundary queries.
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:882:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:888:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1068:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1074:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1182:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1188:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1280:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1286:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1352:Here is the exact instruction sequence generated by the compiler:
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1426:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1432:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1517:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1523:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1730:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1736:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
-LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:3:**Document date:** 2026-10-23.
-LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:4:**Execution timestamp:** 2026-10-23 17:35:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 12:05:00 UTC.
-LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:21:We executed live benchmark tests on this host machine across all seven external database engines and ShelfDB:
-LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:29:8. **ShelfDB (0.1.0):** Executed all twelve binaries and the TQL statistical cost optimizer.
-LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:102:We executed the TQL statistical cost optimizer (`tql_seven_db_bench.rs`) against all four benchmark query shapes:
-HARDWARE_ALIGNED_PLANES_ANALYSIS.md:3:**Document generated:** 2026-10-22, Asia/Kolkata (UTC+05:30)
-HARDWARE_ALIGNED_PLANES_ANALYSIS.md:222:Rows = the candidate change. Columns = the measured baseline, the expected gain, the basis, and the confidence.
-HARDWARE_ALIGNED_PLANES_ANALYSIS.md:224:| Candidate | Measured baseline today | Expected gain | Basis of the expectation | Confidence |
-HARDWARE_ALIGNED_PLANES_ANALYSIS.md:329:**Document generated:** 2026-10-22, Asia/Kolkata (UTC+05:30).
-TQL_COST_OPTIMIZER_PLAN_2026-10-23.md:3:**Document date:** 2026-10-23.
-CONVERSATION_LOG_2026-10-23.md:3:**Session timestamp:** 2026-10-23 15:23:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 09:53:00 UTC.
-CONVERSATION_LOG_2026-10-23.md:4:**Session date:** 2026-10-23.
-CONVERSATION_LOG_2026-10-23.md:11:| 2 | IMDB shelf benchmark executed | `results/RUN_SUMMARY_20261023_1258.json`, `results/RUN_SUMMARY_20261023_1300.json` | 12 of 12 queries passed. Bundle reproducibility confirmed |
-CONVERSATION_LOG_2026-10-23.md:12:| 3 | External database matrix executed | `results/RUN_SUMMARY_20261023_1309.json` via `run_all.py --no-shelf` | Exit code 0. SQLite, DuckDB, Redis, MariaDB all passed |
-CONVERSATION_LOG_2026-10-23.md:13:| 4 | Line gate audit executed | All 166 `.rs` and `.py` repository files checked with raw `wc -l` | 5 files over 500 lines (`adversarial.rs`, `fiber_snap_bench.rs`, `phase2_bench.rs`, `physical_limits_probe.rs`, `imdb_fiber.rs`) trimmed to <= 499 lines |
-CONVERSATION_LOG_2026-10-23.md:17:| 8 | Complex JOB Q4 query executed | `sheaf-db/crates/sheaf-engine/src/bin/shared/imdb_q4.rs`, `imdb_fiber_bench.rs`, `imdb_complex_bench.py` | 5-table join order benchmark Q4 completed. ShelfDB finished in 600.8 ms. DuckDB finished in 1058.3 ms. Bit-for-bit exact match on all 10 rows. REQ-060 / METHOD-070 recorded |
-CONVERSATION_LOG_2026-10-23.md:18:| 9 | Operational plan created for TQL statistical cost optimizer | `TQL_COST_OPTIMIZER_PLAN_2026-10-23.md` | Formal operational plan created for unified TQL statistical optimization, cost formulas, and fiber bridge |
-CONVERSATION_LOG_2026-10-23.md:56:**Record generated:** 2026-10-23 17:52:00 local (Asia/Kolkata), 2026-10-23 12:22:00 UTC.
-FIBER_LIFECYCLE_PLAN.md:81:| Incremental update diverges from full rebuild | N4 gate compares incremental answers against a full rebuild on the same data; any diff ⇒ node stays open |
-FIBER_LIFECYCLE_PLAN.md:100:| Writes update fibers per domain, not by full rebuild | N4 gate: re-sort count == dirty domains |
-IMPLEMENTATION_RESULTS_2026-10-27.md:3:**Date:** 2026-10-27.
-IMPLEMENTATION_RESULTS_2026-10-27.md:105:Node T4 (join fusion): BumpArena module created. fiber_join_bench not modified (gate preserved). The total time reduction from 68.60 ms to 15.00 ms requires fusing the pullback with the accumulator, which is deferred.
-BENCHMARK_WIDENING_REPORT.md:29:| Phase 1 total | ~42 | 1 generated | ~8 h wall | ~1 week |
-BENCHMARK_WIDENING_REPORT.md:49:| LDBC Datagen SF1–10 | Generated, realistic skew | Graph complex queries | Phase 1c |
-TQL_APPLICATION_COMPARISON_2026-10-26.md:3:**Document date:** 2026-10-27.
-TQL_APPLICATION_COMPARISON_2026-10-26.md:253:1. 2026-10-26 11:24:59, experiment start. Docker Desktop start.
-TQL_APPLICATION_COMPARISON_2026-10-26.md:267:15. 2026-10-27 10:41:01, verification pass. The four ShelfDB binaries and the TQL optimizer ran again. End of the full span.
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:3:**Report timestamp:** 2026-10-29T04:38:14Z  
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:31:2. Record the timestamp before and after each operation.
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:32:3. Subtract the start timestamp from the end timestamp to get the duration.
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:36:## 5. Timestamp format
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:38:All timestamps in this report use ISO-8601 with year, month, day, hour, minute, and second accuracy, plus the UTC designator:
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:40:`2026-10-29T04:38:14Z`
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:3:Report timestamp: 2026-10-29T04:46:04Z  
+docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md:3:**Date:** 2026-10-29
+docs/archive/CONVERSATION_LOG_2026-10-21.md:66:| N4 | Per-domain incremental fiber update (`bcsf/fiber_domain.rs`): the fiber is split into ~64 MB domains; only dirty domains re-sort | 1,000 writes over 4 domains dirty 2 of them -> **2 re-sorts**, not 1,000; post-write answers + aggregate exact | `fiber_epoch_bench` PASS |
+docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md:3:**Document date:** 2026-10-26.  
+docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md:43:The suite evaluates 50 test cases generated across five architectural variance dimensions:
+docs/design/ADVERSARIAL_ANALYSIS.md:3:**Report timestamp:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC)
+docs/design/ADVERSARIAL_ANALYSIS.md:444:**Report generated:** 2026-10-22 09:12:40 +05:30 (2026-10-22 03:42:40 UTC).
+docs/design/DATASETS.md:11:| 5 | TPC-H SF1 tables | Generated by dbgen locally | NO (generated) | 1.101 | `D:\bench\build\tpch-dbgen\*.tbl` | All relational tests (6M rows) |
+docs/design/DATASETS.md:21:| Locally generated | 1 (#5) | 1.101 |
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:4:- Conversation saved: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:8:- Attached images: `artifacts/images/gemini_generated_image_1.jpg`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:32:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:38:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:101:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:107:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:185:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:191:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:360:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:366:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:464:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:470:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:579:**Goal:** Empirically validate the "zigzag on land" thesis by benchmarking the completed Rust sheaf database against existing production databases on $N$-ary relational workloads.
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:613:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:619:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:631:![AI generated image - Cellular Sheaf Database System blueprint](artifacts/images/gemini_generated_image_1.jpg)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:637:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:643:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:802:  - **File Logic:** Validates stalk dimension compatibility along restriction maps and checks for dimension-inverting boundary queries.
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:882:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:888:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1068:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1074:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1182:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1188:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1280:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1286:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1352:Here is the exact instruction sequence generated by the compiler:
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1426:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1432:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1517:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1523:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1730:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)`
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1736:> Session timestamp: `Thu Oct 08 2026 12:09:49 GMT+0530 (India Standard Time)` (Gemini)
+docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:3:**Document date:** 2026-10-23.
+docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:4:**Execution timestamp:** 2026-10-23 17:35:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 12:05:00 UTC.
+docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:21:We executed live benchmark tests on this host machine across all seven external database engines and ShelfDB:
+docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:29:8. **ShelfDB (0.1.0):** Executed all twelve binaries and the TQL statistical cost optimizer.
+docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md:102:We executed the TQL statistical cost optimizer (`tql_seven_db_bench.rs`) against all four benchmark query shapes:
+docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md:3:**Document generated:** 2026-10-22, Asia/Kolkata (UTC+05:30)
+docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md:222:Rows = the candidate change. Columns = the measured baseline, the expected gain, the basis, and the confidence.
+docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md:224:| Candidate | Measured baseline today | Expected gain | Basis of the expectation | Confidence |
+docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md:329:**Document generated:** 2026-10-22, Asia/Kolkata (UTC+05:30).
+docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md:3:**Document date:** 2026-10-23.
+docs/archive/CONVERSATION_LOG_2026-10-23.md:3:**Session timestamp:** 2026-10-23 15:23:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 09:53:00 UTC.
+docs/archive/CONVERSATION_LOG_2026-10-23.md:4:**Session date:** 2026-10-23.
+docs/archive/CONVERSATION_LOG_2026-10-23.md:11:| 2 | IMDB shelf benchmark executed | `results/RUN_SUMMARY_20261023_1258.json`, `results/RUN_SUMMARY_20261023_1300.json` | 12 of 12 queries passed. Bundle reproducibility confirmed |
+docs/archive/CONVERSATION_LOG_2026-10-23.md:12:| 3 | External database matrix executed | `results/RUN_SUMMARY_20261023_1309.json` via `run_all.py --no-shelf` | Exit code 0. SQLite, DuckDB, Redis, MariaDB all passed |
+docs/archive/CONVERSATION_LOG_2026-10-23.md:13:| 4 | Line gate audit executed | All 166 `.rs` and `.py` repository files checked with raw `wc -l` | 5 files over 500 lines (`adversarial.rs`, `fiber_snap_bench.rs`, `phase2_bench.rs`, `physical_limits_probe.rs`, `imdb_fiber.rs`) trimmed to <= 499 lines |
+docs/archive/CONVERSATION_LOG_2026-10-23.md:17:| 8 | Complex JOB Q4 query executed | `sheaf-db/crates/sheaf-engine/src/bin/shared/imdb_q4.rs`, `imdb_fiber_bench.rs`, `imdb_complex_bench.py` | 5-table join order benchmark Q4 completed. ShelfDB finished in 600.8 ms. DuckDB finished in 1058.3 ms. Bit-for-bit exact match on all 10 rows. REQ-060 / METHOD-070 recorded |
+docs/archive/CONVERSATION_LOG_2026-10-23.md:18:| 9 | Operational plan created for TQL statistical cost optimizer | `docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md` | Formal operational plan created for unified TQL statistical optimization, cost formulas, and fiber bridge |
+docs/archive/CONVERSATION_LOG_2026-10-23.md:56:**Record generated:** 2026-10-23 17:52:00 local (Asia/Kolkata), 2026-10-23 12:22:00 UTC.
+docs/design/FIBER_LIFECYCLE_PLAN.md:81:| Incremental update diverges from full rebuild | N4 gate compares incremental answers against a full rebuild on the same data; any diff ⇒ node stays open |
+docs/design/FIBER_LIFECYCLE_PLAN.md:100:| Writes update fibers per domain, not by full rebuild | N4 gate: re-sort count == dirty domains |
+docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md:3:**Date:** 2026-10-27.
+docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md:105:Node T4 (join fusion): BumpArena module created. fiber_join_bench not modified (gate preserved). The total time reduction from 68.60 ms to 15.00 ms requires fusing the pullback with the accumulator, which is deferred.
+docs/reports/BENCHMARK_WIDENING_REPORT.md:29:| Phase 1 total | ~42 | 1 generated | ~8 h wall | ~1 week |
+docs/reports/BENCHMARK_WIDENING_REPORT.md:49:| LDBC Datagen SF1–10 | Generated, realistic skew | Graph complex queries | Phase 1c |
+docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md:3:**Document date:** 2026-10-27.
+docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md:253:1. 2026-10-26 11:24:59, experiment start. Docker Desktop start.
+docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md:267:15. 2026-10-27 10:41:01, verification pass. The four ShelfDB binaries and the TQL optimizer ran again. End of the full span.
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:3:**Report timestamp:** 2026-10-29T04:38:14Z  
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:31:2. Record the timestamp before and after each operation.
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:32:3. Subtract the start timestamp from the end timestamp to get the duration.
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:36:## 5. Timestamp format
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:38:All timestamps in this report use ISO-8601 with year, month, day, hour, minute, and second accuracy, plus the UTC designator:
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md:40:`2026-10-29T04:38:14Z`
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md:3:Report timestamp: 2026-10-29T04:46:04Z  
 
 [Showing results with pagination = limit: 130]
 
@@ -40299,13 +40299,13 @@ Completed benchmark work does not close the later application-integration requir
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\CONVERSATION_LOG_2026-10-23.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/archive/CONVERSATION_LOG_2026-10-23.md"
 }
 ```
 
 **Response:**
 
-1	# CONVERSATION_LOG_2026-10-23.md - session record: portability cleanup, line count gate audit, and benchmark execution
+1	# docs/archive/CONVERSATION_LOG_2026-10-23.md - session record: portability cleanup, line count gate audit, and benchmark execution
 2	
 3	**Session timestamp:** 2026-10-23 15:23:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 09:53:00 UTC.
 4	**Session date:** 2026-10-23.
@@ -40322,11 +40322,11 @@ Completed benchmark work does not close the later application-integration requir
 15	| 6 | Clippy and compilation verification | `cargo clippy --workspace --all-targets -- -D warnings`, `py -m compileall` | 0 errors, 0 warnings across workspace |
 16	| 7 | Traceability node recorded | SKELETON.md METHOD-069 | Traceability chain complete for REQ-059 / SPEC-059 |
 17	| 8 | Complex JOB Q4 query executed | `sheaf-db/crates/sheaf-engine/src/bin/shared/imdb_q4.rs`, `imdb_fiber_bench.rs`, `imdb_complex_bench.py` | 5-table join order benchmark Q4 completed. ShelfDB finished in 600.8 ms. DuckDB finished in 1058.3 ms. Bit-for-bit exact match on all 10 rows. REQ-060 / METHOD-070 recorded |
-18	| 9 | Operational plan created for TQL statistical cost optimizer | `TQL_COST_OPTIMIZER_PLAN_2026-10-23.md` | Formal operational plan created for unified TQL statistical optimization, cost formulas, and fiber bridge |
+18	| 9 | Operational plan created for TQL statistical cost optimizer | `docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md` | Formal operational plan created for unified TQL statistical optimization, cost formulas, and fiber bridge |
 19	| 10 | TQL statistical cost model and selectivity engine implemented | `sheaf-query/src/ir/optimizer.rs`, `phase5_bench.rs`, `tests/e2e/phase5_opt/` | Implemented HypercellStats, CostModel, estimate_selectivity, and optimize_with_cost. 4 unit tests in sheaf-query pass. gate_statistical_optimizer passes in phase5_bench. REQ-061 / SPEC-061 and METHOD-071 / METHOD-072 recorded |
 20	| 11 | TQL optimizer evaluated on seven-database benchmark workloads | `sheaf-engine/src/bin/tql_seven_db_bench.rs` | Evaluated IMDb JOB Q4 (5.29x gain), Fraud 2-hop graph traversal (4.88x gain), TPC-H SF1 analytical filter (2.71x gain), and Key-Value point lookup (9.17x gain). REQ-062 / SPEC-062 and METHOD-073 recorded |
-21	| 12 | Full seven-database live matrix benchmark and loss documentation | `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, `results/*.json` | Executed live tests against all seven databases: DuckDB, SQLite, Redis, ScyllaDB, Neo4j, MariaDB, PostgreSQL, and ShelfDB. Documented 4 losses (SQLite insert, DuckDB raw join, unfused scan, initial load time). METHOD-074 recorded |
-22	| 13 | Comprehensive technical loss analysis document created | `DETAILED_LOSS_ANALYSIS_2026-10-23.md` | Detailed architectural causes and engineering verdicts for all four loss categories: SQLite durable writes, DuckDB raw joins, unfused scans, and build time. METHOD-075 recorded |
+21	| 12 | Full seven-database live matrix benchmark and loss documentation | `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`, `results/*.json` | Executed live tests against all seven databases: DuckDB, SQLite, Redis, ScyllaDB, Neo4j, MariaDB, PostgreSQL, and ShelfDB. Documented 4 losses (SQLite insert, DuckDB raw join, unfused scan, initial load time). METHOD-074 recorded |
+22	| 13 | Comprehensive technical loss analysis document created | `docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md` | Detailed architectural causes and engineering verdicts for all four loss categories: SQLite durable writes, DuckDB raw joins, unfused scans, and build time. METHOD-075 recorded |
 23	
 24	## Measured results this session
 25	
@@ -40342,7 +40342,7 @@ Completed benchmark work does not close the later application-integration requir
 35	| TQL statistical cost optimizer | 4 unit tests pass in sheaf-query. `gate_statistical_optimizer=PASS` and `PHASE5 E2E: PASS` | PASS |
 36	| TQL seven-database workload evaluation | Efficiency gains: JOB 5.29x, Graph 4.88x, TPC-H 2.71x, KV 9.17x. `TQL-SEVEN-DB-BENCH: ALL PASS` | PASS |
 37	| Seven-database live matrix benchmark | Full matrix executed against DuckDB, SQLite, Redis, ScyllaDB, Neo4j, MariaDB, and PostgreSQL | PASS |
-38	| Detailed technical loss document | `DETAILED_LOSS_ANALYSIS_2026-10-23.md` verified and linked to evidence | PASS |
+38	| Detailed technical loss document | `docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md` verified and linked to evidence | PASS |
 39	
 40	## Decision recorded
 41	
@@ -40356,9 +40356,9 @@ Completed benchmark work does not close the later application-integration requir
 49	
 50	**Topological queries reflect cell complex data structures.** Queries in TQL represent subcomplex matching over cell boundaries rather than SQL relational Cartesian products or Neo4j pointer-hopping paths. The optimizer uses topological boundary incidence to eliminate Cartesian fanout and achieve 2.71x to 9.17x planning efficiency gains.
 51	
-52	**Document every loss honestly.** ShelfDB lost to SQLite on single durable writes (1.7 us vs 6.9 us, 4.06x slower) and lost to DuckDB on raw un-indexed joins (205 ms vs 2500 ms, 12.2x slower). All 4 loss categories are recorded in `LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`.
+52	**Document every loss honestly.** ShelfDB lost to SQLite on single durable writes (1.7 us vs 6.9 us, 4.06x slower) and lost to DuckDB on raw un-indexed joins (205 ms vs 2500 ms, 12.2x slower). All 4 loss categories are recorded in `docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md`.
 53	
-54	**State the technical causes for every loss.** `DETAILED_LOSS_ANALYSIS_2026-10-23.md` explains the hardware and algorithmic reasons why ShelfDB loses to SQLite on single-row durability and DuckDB on raw joins. It defines the permanent trade-offs and engineering boundaries.
+54	**State the technical causes for every loss.** `docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md` explains the hardware and algorithmic reasons why ShelfDB loses to SQLite on single-row durability and DuckDB on raw joins. It defines the permanent trade-offs and engineering boundaries.
 55	
 56	**Record generated:** 2026-10-23 17:52:00 local (Asia/Kolkata), 2026-10-23 12:22:00 UTC.
 57
@@ -40369,13 +40369,13 @@ Completed benchmark work does not close the later application-integration requir
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\CONVERSATION_LOG_2026-10-22.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/archive/CONVERSATION_LOG_2026-10-22.md"
 }
 ```
 
 **Response:**
 
-1	# CONVERSATION_LOG_2026-10-22.md - session record: the seven-database area comparison, the code changes, and the performance waste plan
+1	# docs/archive/CONVERSATION_LOG_2026-10-22.md - session record: the seven-database area comparison, the code changes, and the performance waste plan
 2	
 3	**Session timestamp:** 2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30), which is 2026-10-22 07:31:38 UTC.
 4	**Session date:** 2026-10-22.
@@ -40384,35 +40384,35 @@ Completed benchmark work does not close the later application-integration requir
 7	
 8	| # | Event | Evidence | Outcome |
 9	|---|---|---|---|
-10	| 1 | The seven-database area comparison was written | `SEVEN_DATABASE_AREA_COMPARISON.md` | Every current value read from a committed result file, every projected value from a measured floor |
+10	| 1 | The seven-database area comparison was written | `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | Every current value read from a committed result file, every projected value from a measured floor |
 11	| 2 | A 2.2x run spread was found in the shelf's own IMDb numbers | `results/imdb_shelf_runs.json` | Four committed runs archived: Q1 159.4 to 349.6 ms, Q2 10,804.2 to 21,493.8 ms, Q3 1,472.1 to 2,539.3 ms |
 12	| 3 | The ScyllaDB (CQL) load was corrected | `results/imdb_scylla.json` insert_ms 97,443.5 | 24.80 s was wrong. The CQL row on total time moved from 0.49x slower to 1.90x faster, and the headline from 7 of 8 losses to 6 of 8 |
-13	| 4 | The DuckDB setup gap was corrected | `ARCHITECTURE_GAINS.md` section 3.2 | 181x was a speedup ratio, not a gap. The gap is 282x |
+13	| 4 | The DuckDB setup gap was corrected | `docs/design/ARCHITECTURE_GAINS.md` section 3.2 | 181x was a speedup ratio, not a gap. The gap is 282x |
 14	| 5 | The PostgreSQL insert margin was corrected | `results/pg.json` and `results/wal_insert.json` | 15,159x was wrong. It is 15.16x, because both values are in microseconds |
 15	| 6 | The tool baselines were given a source | `tools/q1_decompose.rs`, `q2_decompose.rs`, `q2_projection.rs` | Every printed baseline now names its result file and its run key, so the numbers cannot drift again |
-16	| 7 | `VON_NEUMANN_LIMITS.md` was split | Two files, 392 and 404 lines | The file was 774 lines, over the 500-line SPEC-022 gate |
+16	| 7 | `docs/design/VON_NEUMANN_LIMITS.md` was split | Two files, 392 and 404 lines | The file was 774 lines, over the 500-line SPEC-022 gate |
 17	| 8 | The bundle reader was measured for the first time | `crates/sheaf-engine/src/bin/bundle_load_bench.rs` | **The 7.14x whole-file read waste does not exist.** The reader is section-scoped and pays 14.02% of the file |
 18	| 9 | The section load was decomposed | the same bench | The read is 62.5% to 69.2% and the CRC32C verify is 23.7% to 32.7% of the load |
 19	| 10 | The IMDb Q1 kernel was compared across four variants | `crates/sheaf-engine/src/bin/q1_kernel_bench.rs` | **The 1.40x accumulator gain does not reach the IMDb path.** It measures 0.851x to 0.986x there |
 20	| 11 | A 4-thread sharded Q1 was measured | the same bench | 0.961x to 1.059x. No gain. The node was rejected and the bench kept as the evidence |
 21	| 12 | The answer fiber was measured on the real bundle | the same bench | 0.0578 to 0.0932 ms against 153.4 to 173.6 ms, a 1,646x to 3,003x gain, and the build that produces it costs 70.3 to 90.4 ms |
 22	| 13 | The pre-sorted Q2 selection was measured | `tools/q2_decompose.rs` PART7 | 16.1 to 17.2 ms over 15,738,257 rows, so the pre-sorted section is 160 B and the query is 0.0013 ms |
-23	| 14 | The code changes were stated with their gates | `CODE_CHANGES_AND_EXPECTED_GAINS.md` | Six changes, C1 to C6, with C6 rejected |
-24	| 15 | The performance waste was decomposed for both tables | `PERFORMANCE_WASTE_ANALYSIS.md` | 93.2% to 99.7% of the query time is not byte movement, and 96.5% to 98.5% of the build is text handling |
+23	| 14 | The code changes were stated with their gates | `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` | Six changes, C1 to C6, with C6 rejected |
+24	| 15 | The performance waste was decomposed for both tables | `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` | 93.2% to 99.7% of the query time is not byte movement, and 96.5% to 98.5% of the build is text handling |
 25	| 16 | The build was decomposed row by row | the same document | 72,779,864 rows at 1,549 ns per row and 56.6 MB/s, with the measured hash insert at 116 to 137 ns |
-26	| 17 | The fix plan was written | `PERFORMANCE_FIX_PLAN_2026-10-22.md` | Eight nodes, METHOD-059 to METHOD-066, with the order as a dependency |
+26	| 17 | The fix plan was written | `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` | Eight nodes, METHOD-059 to METHOD-066, with the order as a dependency |
 27	
 28	## Corrections filed against the pushed documents
 29	
 30	| # | Claim | Where it was | The measurement that disproves it | The correction |
 31	|---|---|---|---|---|
-32	| 1 | The bundle reader reads the whole file, a 7.14x waste | `ARCHITECTURE_GAINS.md` section 3.3 | `bundle_load_bench.rs`: the Q1 sections are 14.02% of the file and the open costs 0.068 ms to 0.442 ms | The reader is section-scoped. The real cost is the CRC32C verify at 23.7% to 32.7% of the load |
-33	| 2 | The 4-accumulator fix takes the IMDb Q1 query from 197.8 ms to 141.3 ms | `ARCHITECTURE_GAINS.md` section 4, `SEVEN_DATABASE_AREA_COMPARISON.md` table 11 | `q1_kernel_bench.rs`: 0.851x to 0.986x on the IMDb Q1 path over 4 runs | The projection is the answer fiber at 0.058 ms to 0.093 ms |
-34	| 3 | The ScyllaDB (CQL) load is 24.80 s | `ADVERSARIAL_ANALYSIS.md` section 6.1 | `results/imdb_scylla.json` insert_ms 97,443.5 | 97.44 s. The CQL total-time row moves from 0.49x slower to 1.90x faster |
-35	| 4 | The DuckDB setup gap after the parallel build is 181x | `ARCHITECTURE_GAINS.md` section 3.2 | 28,180 ms against DuckDB's 100 ms load | 282x. The 181x was the build speedup ratio |
-36	| 5 | The PostgreSQL insert margin is 15,159x | `SEVEN_DATABASE_AREA_COMPARISON.md` | 104.6 µs against 6.9 µs | 15.16x. Both values are in microseconds |
-37	| 6 | The ScyllaDB range-slice margin is 2,741x | `SEVEN_DATABASE_AREA_COMPARISON.md` table 3 | `results/scylladb.json` range_slice_ms 56.7 to 105.5 over 10 runs | 567x to 1,055x. The 2,741x belongs to the separate 274.1 ms IMDb range slice |
-38	| 7 | The Q2 floor is 22.0 ms to 48.7 ms | `ADVERSARIAL_ANALYSIS.md` section 4.4 | 8 runs of `q2_decompose.rs` PART5 | 15.6 ms to 79.7 ms. The box is often loaded, and the range is the honest result |
+32	| 1 | The bundle reader reads the whole file, a 7.14x waste | `docs/design/ARCHITECTURE_GAINS.md` section 3.3 | `bundle_load_bench.rs`: the Q1 sections are 14.02% of the file and the open costs 0.068 ms to 0.442 ms | The reader is section-scoped. The real cost is the CRC32C verify at 23.7% to 32.7% of the load |
+33	| 2 | The 4-accumulator fix takes the IMDb Q1 query from 197.8 ms to 141.3 ms | `docs/design/ARCHITECTURE_GAINS.md` section 4, `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` table 11 | `q1_kernel_bench.rs`: 0.851x to 0.986x on the IMDb Q1 path over 4 runs | The projection is the answer fiber at 0.058 ms to 0.093 ms |
+34	| 3 | The ScyllaDB (CQL) load is 24.80 s | `docs/design/ADVERSARIAL_ANALYSIS.md` section 6.1 | `results/imdb_scylla.json` insert_ms 97,443.5 | 97.44 s. The CQL total-time row moves from 0.49x slower to 1.90x faster |
+35	| 4 | The DuckDB setup gap after the parallel build is 181x | `docs/design/ARCHITECTURE_GAINS.md` section 3.2 | 28,180 ms against DuckDB's 100 ms load | 282x. The 181x was the build speedup ratio |
+36	| 5 | The PostgreSQL insert margin is 15,159x | `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | 104.6 µs against 6.9 µs | 15.16x. Both values are in microseconds |
+37	| 6 | The ScyllaDB range-slice margin is 2,741x | `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` table 3 | `results/scylladb.json` range_slice_ms 56.7 to 105.5 over 10 runs | 567x to 1,055x. The 2,741x belongs to the separate 274.1 ms IMDb range slice |
+38	| 7 | The Q2 floor is 22.0 ms to 48.7 ms | `docs/design/ADVERSARIAL_ANALYSIS.md` section 4.4 | 8 runs of `q2_decompose.rs` PART5 | 15.6 ms to 79.7 ms. The box is often loaded, and the range is the honest result |
 39	| 8 | The DuckDB setup of 0.1 s is a parse of the IMDb data | `results/imdb_job.json` | The NVMe floor for 6,383.8 MB is 1,995 ms at the measured 3.20 GB/s. 72,779,864 rows in 0.1 s is 16 cycles per row on 4 cores | Unexplained, not disproved. The repository holds no script for it. METHOD-065 produces the script |
 40	
 41	## Measured results this session
@@ -40528,7 +40528,7 @@ FEATURE_DOCUMENT_CHRONOLOGY
 ```json
 {
   "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\FEATURE_DOCUMENT_CHRONOLOGY\\chronology.json",
-  "content": "{\n  \"scope\": \"33 selected database requirements, implementation records, and related reports. This is not an audit of every repository document.\",\n  \"originals\": \"Preserved without edits. Copies retain the original bytes and references. Relative links inside copies still describe the original source location.\",\n  \"filename_rule\": \"Use the internal document or report timestamp. If absent, use an explicit correction or section timestamp, then a document date. Known offsets are converted to UTC. Never use filesystem times. Execution times are metadata, not document creation times.\",\n  \"ordering_limit\": \"Sort dated filenames ascending and read backward. TIME-UNSPECIFIED files are unordered peers within their day. ZONE-UNSPECIFIED times cannot be ordered precisely against UTC. UNDATED files have no position in the timeline. Title-only dates are weaker evidence than dated document fields.\",\n  \"date_roles\": \"Document, report, correction, section-added, and section-appended are different events. A section date does not date the whole document. Original filenames can retain conflicting dates after the chronology prefix.\",\n  \"reading_scope\": \"32 documents read in full across the main review and document-only agents. SKELETON.md was read for the next-generation section, lines 360-436. Undated specifications remain active supplements, not obsolete documents.\",\n  \"cutoffs\": [\n    \"The October 22 performance plan closes eight benchmark and bundle tasks. It does not close the storage engine, query compiler, or later application integrations.\",\n    \"The fiber lifecycle record closes historical task slots, including a recorded failed build-time target. Its text distinguishes benchmark bundles from live storage integration.\",\n    \"The October 23 optimizer plan remains relevant because the October 27 comparison and October 29 Goose reports still identify the optimizer-to-fiber execution bridge as unbuilt.\",\n    \"October 27 implementation results close only the specific reported utilities and experiments. Later October 28 reports claim restoration of the fifty-case benchmark, not integration into the new application.\",\n    \"Goose reports are unimplemented tooling proposals. They are not confirmed database requirements and add no completion credit.\",\n    \"There is no single defensible cutoff for all requirements. Superseded predictions and rejected experiments are not missing features.\"\n  ],\n  \"documents\": [\n    {\n      \"source\": \"PLAN_2026-11-15_12-09-48.md\",\n      \"prefix\": \"2026-11-15_12-09-48_ZONE-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-11-15 12:09:48\",\n      \"role\": \"document\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Assistant-generated plan. The 51 percent estimate uses subjective scores weighted by document length. It is not a reliable completion measurement.\"\n    },\n    {\n      \"source\": \"SKELETON.md\",\n      \"prefix\": \"2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED\",\n      \"internal_timestamp\": \"2026-11-15\",\n      \"role\": \"section-added\",\n      \"evidence_lines\": [365],\n      \"notes\": \"Dates the next-generation section only. Original document creation is unknown. The application and later uncommitted files are absent from this section. Reading coverage: lines 360-436.\"\n    },\n    {\n      \"source\": \"NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\",\n      \"prefix\": \"2026-11-09_15-33-58Z\",\n      \"internal_timestamp\": \"2026-11-09 21:03:58 +0530\",\n      \"role\": \"document\",\n      \"evidence_lines\": [1],\n      \"notes\": \"Historical snapshot at commit 5765339. The original filename omits seconds. Later implementation supersedes its not-started statuses.\"\n    },\n    {\n      \"source\": \"GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md\",\n      \"prefix\": \"2026-10-29_04-46-04Z\",\n      \"internal_timestamp\": \"2026-10-29T04:46:04Z\",\n      \"role\": \"report\",\n      \"evidence_lines\": [3, 163],\n      \"notes\": \"Unimplemented tooling proposal. Explicitly retains the missing optimizer-to-fiber bridge at line 190. No measured Goose gains.\"\n    },\n    {\n      \"source\": \"GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md\",\n      \"prefix\": \"2026-10-29_04-39-55Z\",\n      \"internal_timestamp\": \"2026-10-29T04:39:55Z\",\n      \"role\": \"report\",\n      \"evidence_lines\": [3, 70],\n      \"notes\": \"Conditional tooling integration proposal. No implementation or measured gain.\"\n    },\n    {\n      \"source\": \"GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md\",\n      \"prefix\": \"2026-10-29_04-38-14Z\",\n      \"internal_timestamp\": \"2026-10-29T04:38:14Z\",\n      \"role\": \"report\",\n      \"evidence_lines\": [3, 40],\n      \"notes\": \"Compiler and runtime baseline proposal. Explicitly no measured data.\"\n    },\n    {\n      \"source\": \"BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md\",\n      \"prefix\": \"2026-10-29_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-29\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Claims format improvements but explicitly defers compression. Lazy loading and statistics-based scan skipping remain future capabilities. Same-day order is unknown.\"\n    },\n    {\n      \"source\": \"IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md\",\n      \"prefix\": \"2026-10-29_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-29\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Corrects bundle-build versus full-ingestion claims. Reverts slower concurrent parsing. Memory-mapped input, row-level changes, and read/parse overlap remain proposals.\"\n    },\n    {\n      \"source\": \"TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md\",\n      \"prefix\": \"2026-10-29_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-29\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Inventory and session-result claims. Compression utilities and pruning claims do not establish integration or precise order against the same-day segment report.\"\n    },\n    {\n      \"source\": \"CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md\",\n      \"prefix\": \"2026-10-28_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-28\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [5],\n      \"events\": [\n        {\"role\": \"execution-start\", \"timestamp\": \"2026-10-28 19:16:51 IST (UTC+05:30)\", \"line\": 6},\n        {\"role\": \"execution-end\", \"timestamp\": \"2026-10-28 19:19:52 IST (UTC+05:30)\", \"line\": 7}\n      ],\n      \"notes\": \"Historical benchmark evidence, not current application-path measurements.\"\n    },\n    {\n      \"source\": \"BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md\",\n      \"prefix\": \"2026-10-28_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-28\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [5],\n      \"events\": [\n        {\"role\": \"execution-start\", \"timestamp\": \"2026-10-28 17:54:46 IST (UTC+05:30)\", \"line\": 6},\n        {\"role\": \"execution-end\", \"timestamp\": \"2026-10-28 17:55:13 IST (UTC+05:30)\", \"line\": 7}\n      ],\n      \"notes\": \"Claims 45 performance wins and five losses. A result artifact retains an October 27 identifier. Does not close new application testing.\"\n    },\n    {\n      \"source\": \"TEST_CASES_CONSOLIDATION_2026-10-28.md\",\n      \"prefix\": \"2026-10-28_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-28\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [5],\n      \"events\": [\n        {\"role\": \"environment-record\", \"timestamp\": \"2026-10-28 16:51:00 IST (UTC+05:30)\", \"line\": 6},\n        {\"role\": \"same-environment-record-utc\", \"timestamp\": \"2026-10-28 11:21:00 UTC\", \"line\": 7}\n      ],\n      \"notes\": \"Test inventory, not an overall execution pass.\"\n    },\n    {\n      \"source\": \"WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md\",\n      \"prefix\": \"2026-10-28_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-28\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Claims ring logging, group commit, and parallel sorting. Thread-local staging is called a skeleton. Deferred validation and kernel bypass remain open in this record.\"\n    },\n    {\n      \"source\": \"ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_07-08Z_CORRECTION\",\n      \"internal_timestamp\": \"2026-10-27 12:38 IST\",\n      \"role\": \"correction\",\n      \"evidence_lines\": [5, 6, 7],\n      \"events\": [\n        {\"role\": \"document-date\", \"timestamp\": \"2026-10-27\", \"line\": 5}\n      ],\n      \"notes\": \"Minute precision only. IST is interpreted as Indian Standard Time from the companion comparison document, UTC+05:30. Original session time is explicitly not recorded. Rejects row-storage and relational hash-join replacement of the sheaf model.\"\n    },\n    {\n      \"source\": \"MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"events\": [\n        {\"role\": \"re-execution-start\", \"timestamp\": \"2026-10-28 16:54:30 IST\", \"line\": 4},\n        {\"role\": \"re-execution-end\", \"timestamp\": \"2026-10-28 16:54:50 IST\", \"line\": 4}\n      ],\n      \"notes\": \"The later run is not the document creation timestamp. Filename agrees with initial date but does not expose the October 28 run.\"\n    },\n    {\n      \"source\": \"IMPLEMENTATION_RESULTS_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Specific utility and benchmark completion claims. Cold-ingest timing, topology construction, and fused join integration remain open. A later section lacks a separate update date.\"\n    },\n    {\n      \"source\": \"THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"plan-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Projected write, scan, parser, and arena gains. Completion requires later evidence. Contains an embedded tool-transcript fragment, not an executable instruction.\"\n    },\n    {\n      \"source\": \"IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"plan-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Hardware-oriented requirements. Flat-column fallback is a policy tension, not explicit supersession of the sheaf-native rule.\"\n    },\n    {\n      \"source\": \"IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"plan-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Preserve cellular topology and correctness gates. Optional dynamic joins use sorted-key merging, not relational hash joins.\"\n    },\n    {\n      \"source\": \"HORIZONTAL_SLICING_PLAN_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED_TITLE-ONLY\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"title-only-date\",\n      \"evidence_lines\": [1],\n      \"notes\": \"Only the filename-style title supplies the date. Staged execution, bounded queues, backpressure, metrics, and single-thread mode remain requirements. No independent creation field.\"\n    },\n    {\n      \"source\": \"MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED_TITLE-ONLY\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"title-only-date\",\n      \"evidence_lines\": [1],\n      \"notes\": \"Only the filename-style title supplies the date. Optional network transport must preserve native multi-writer transactions and avoid framing local calls.\"\n    },\n    {\n      \"source\": \"TQL_APPLICATION_COMPARISON_2026-10-26.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"events\": [\n        {\"role\": \"measurement-start\", \"timestamp\": \"2026-10-26 11:24:59 IST\", \"line\": 4},\n        {\"role\": \"measurement-end\", \"timestamp\": \"2026-10-26 14:25:24 IST\", \"line\": 4},\n        {\"role\": \"verification-pass\", \"timestamp\": \"2026-10-27 10:41:01 IST\", \"line\": 5},\n        {\"role\": \"full-span-end\", \"timestamp\": \"2026-10-27 10:43:32 IST\", \"line\": 6},\n        {\"role\": \"conflicting-full-span-end\", \"timestamp\": \"2026-10-27 10:41:01 IST\", \"line\": 267}\n      ],\n      \"notes\": \"Filename says October 26 but document date says October 27. IST explicitly means UTC+05:30. Optimizer-to-fiber execution bridge remains unbuilt.\"\n    },\n    {\n      \"source\": \"CONVERSATION_LOG_2026-10-23.md\",\n      \"prefix\": \"2026-10-23_12-22-00Z_RECORD-GENERATED\",\n      \"internal_timestamp\": \"2026-10-23 17:52:00 Asia/Kolkata\",\n      \"role\": \"record-generated\",\n      \"evidence_lines\": [56],\n      \"events\": [\n        {\"role\": \"session\", \"timestamp\": \"2026-10-23 15:23:00 local (Asia/Kolkata, UTC+05:30)\", \"line\": 3}\n      ],\n      \"notes\": \"Records statistical optimizer implementation separately from the planned execution bridge. Modeled cost gains are not execution measurements.\"\n    },\n    {\n      \"source\": \"TQL_COST_OPTIMIZER_PLAN_2026-10-23.md\",\n      \"prefix\": \"2026-10-23_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-23\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Statistical optimizer plan of record. Execution bridge and persistent catalog statistics retain open requirements beyond completed benchmark work.\"\n    },\n    {\n      \"source\": \"CONVERSATION_LOG_2026-10-22.md\",\n      \"prefix\": \"2026-10-22_07-31-38Z\",\n      \"internal_timestamp\": \"2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30)\",\n      \"role\": \"session-and-record-generated\",\n      \"evidence_lines\": [3, 81],\n      \"notes\": \"Historical corrections to bundle measurements and performance projections. The production reader was already section-scoped.\"\n    },\n    {\n      \"source\": \"PERFORMANCE_FIX_PLAN_2026-10-22.md\",\n      \"prefix\": \"2026-10-22_07-31-38Z\",\n      \"internal_timestamp\": \"2026-10-22 13:01:38 Asia/Kolkata (UTC+05:30)\",\n      \"role\": \"plan\",\n      \"evidence_lines\": [3],\n      \"notes\": \"The appended closeout at lines 335-361 supersedes the stale planned header. Eight tasks close for benchmark and bundle scope only. Several proposed gains were disproved.\"\n    },\n    {\n      \"source\": \"FIBER_LIFECYCLE_PLAN.md\",\n      \"prefix\": \"2026-10-22_13-01-38_ZONE-UNSPECIFIED_SECTION-APPENDED\",\n      \"internal_timestamp\": \"2026-10-22 13:01:38 local\",\n      \"role\": \"section-appended\",\n      \"evidence_lines\": [222],\n      \"events\": [\n        {\"role\": \"part-b-appended\", \"timestamp\": \"2026-10-20\", \"line\": 108},\n        {\"role\": \"completion-row-date\", \"timestamp\": \"2026-10-21\", \"line\": 42}\n      ],\n      \"notes\": \"Original creation time unknown. The companion performance plan gives Asia/Kolkata, but this local timestamp is not normalized without its own explicit offset. Closures include a failed target recorded rather than delivered. Benchmark fibers are distinguished from live storage at lines 169-176.\"\n    },\n    {\n      \"source\": \"SheafDB_Next_Gen_Technical_Specification.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Detailed 606-line next-generation specification. No internal authoring timestamp. Core active requirement source, not automatically newer or older than dated records.\"\n    },\n    {\n      \"source\": \"SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-guide\",\n      \"evidence_lines\": [],\n      \"notes\": \"Schema, query, storage, and training requirements. Referenced evidence dates do not establish the guide's creation date. Example syntax and performance claims require source-path evidence.\"\n    },\n    {\n      \"source\": \"SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-roadmap\",\n      \"evidence_lines\": [],\n      \"notes\": \"References the October 28 benchmark but supplies no authoring timestamp. Later write-path changes and the architecture study narrow its claims.\"\n    },\n    {\n      \"source\": \"Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md\",\n      \"prefix\": \"UNDATED_BUNDLE\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Short bundle specification. No internal authoring timestamp. Distinct from the root specification.\"\n    },\n    {\n      \"source\": \"Sheaf_Markdown_Documentation_Bundle (1)/Sheaf_VCS_Architecture.md\",\n      \"prefix\": \"UNDATED_BUNDLE\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Version-control requirements. No internal authoring timestamp.\"\n    },\n    {\n      \"source\": \"Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md\",\n      \"prefix\": \"UNDATED_BUNDLE\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Complete-system architecture supplement. No internal authoring timestamp.\"\n    }\n  ]\n}\n"
+  "content": "{\n  \"scope\": \"33 selected database requirements, implementation records, and related reports. This is not an audit of every repository document.\",\n  \"originals\": \"Preserved without edits. Copies retain the original bytes and references. Relative links inside copies still describe the original source location.\",\n  \"filename_rule\": \"Use the internal document or report timestamp. If absent, use an explicit correction or section timestamp, then a document date. Known offsets are converted to UTC. Never use filesystem times. Execution times are metadata, not document creation times.\",\n  \"ordering_limit\": \"Sort dated filenames ascending and read backward. TIME-UNSPECIFIED files are unordered peers within their day. ZONE-UNSPECIFIED times cannot be ordered precisely against UTC. UNDATED files have no position in the timeline. Title-only dates are weaker evidence than dated document fields.\",\n  \"date_roles\": \"Document, report, correction, section-added, and section-appended are different events. A section date does not date the whole document. Original filenames can retain conflicting dates after the chronology prefix.\",\n  \"reading_scope\": \"32 documents read in full across the main review and document-only agents. SKELETON.md was read for the next-generation section, lines 360-436. Undated specifications remain active supplements, not obsolete documents.\",\n  \"cutoffs\": [\n    \"The October 22 performance plan closes eight benchmark and bundle tasks. It does not close the storage engine, query compiler, or later application integrations.\",\n    \"The fiber lifecycle record closes historical task slots, including a recorded failed build-time target. Its text distinguishes benchmark bundles from live storage integration.\",\n    \"The October 23 optimizer plan remains relevant because the October 27 comparison and October 29 Goose reports still identify the optimizer-to-fiber execution bridge as unbuilt.\",\n    \"October 27 implementation results close only the specific reported utilities and experiments. Later October 28 reports claim restoration of the fifty-case benchmark, not integration into the new application.\",\n    \"Goose reports are unimplemented tooling proposals. They are not confirmed database requirements and add no completion credit.\",\n    \"There is no single defensible cutoff for all requirements. Superseded predictions and rejected experiments are not missing features.\"\n  ],\n  \"documents\": [\n    {\n      \"source\": \"docs/design/PLAN_2026-11-15_12-09-48.md\",\n      \"prefix\": \"2026-11-15_12-09-48_ZONE-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-11-15 12:09:48\",\n      \"role\": \"document\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Assistant-generated plan. The 51 percent estimate uses subjective scores weighted by document length. It is not a reliable completion measurement.\"\n    },\n    {\n      \"source\": \"SKELETON.md\",\n      \"prefix\": \"2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED\",\n      \"internal_timestamp\": \"2026-11-15\",\n      \"role\": \"section-added\",\n      \"evidence_lines\": [365],\n      \"notes\": \"Dates the next-generation section only. Original document creation is unknown. The application and later uncommitted files are absent from this section. Reading coverage: lines 360-436.\"\n    },\n    {\n      \"source\": \"docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\",\n      \"prefix\": \"2026-11-09_15-33-58Z\",\n      \"internal_timestamp\": \"2026-11-09 21:03:58 +0530\",\n      \"role\": \"document\",\n      \"evidence_lines\": [1],\n      \"notes\": \"Historical snapshot at commit 5765339. The original filename omits seconds. Later implementation supersedes its not-started statuses.\"\n    },\n    {\n      \"source\": \"docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md\",\n      \"prefix\": \"2026-10-29_04-46-04Z\",\n      \"internal_timestamp\": \"2026-10-29T04:46:04Z\",\n      \"role\": \"report\",\n      \"evidence_lines\": [3, 163],\n      \"notes\": \"Unimplemented tooling proposal. Explicitly retains the missing optimizer-to-fiber bridge at line 190. No measured Goose gains.\"\n    },\n    {\n      \"source\": \"docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md\",\n      \"prefix\": \"2026-10-29_04-39-55Z\",\n      \"internal_timestamp\": \"2026-10-29T04:39:55Z\",\n      \"role\": \"report\",\n      \"evidence_lines\": [3, 70],\n      \"notes\": \"Conditional tooling integration proposal. No implementation or measured gain.\"\n    },\n    {\n      \"source\": \"docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md\",\n      \"prefix\": \"2026-10-29_04-38-14Z\",\n      \"internal_timestamp\": \"2026-10-29T04:38:14Z\",\n      \"role\": \"report\",\n      \"evidence_lines\": [3, 40],\n      \"notes\": \"Compiler and runtime baseline proposal. Explicitly no measured data.\"\n    },\n    {\n      \"source\": \"docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md\",\n      \"prefix\": \"2026-10-29_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-29\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Claims format improvements but explicitly defers compression. Lazy loading and statistics-based scan skipping remain future capabilities. Same-day order is unknown.\"\n    },\n    {\n      \"source\": \"docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md\",\n      \"prefix\": \"2026-10-29_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-29\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Corrects bundle-build versus full-ingestion claims. Reverts slower concurrent parsing. Memory-mapped input, row-level changes, and read/parse overlap remain proposals.\"\n    },\n    {\n      \"source\": \"docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md\",\n      \"prefix\": \"2026-10-29_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-29\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Inventory and session-result claims. Compression utilities and pruning claims do not establish integration or precise order against the same-day segment report.\"\n    },\n    {\n      \"source\": \"docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md\",\n      \"prefix\": \"2026-10-28_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-28\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [5],\n      \"events\": [\n        {\"role\": \"execution-start\", \"timestamp\": \"2026-10-28 19:16:51 IST (UTC+05:30)\", \"line\": 6},\n        {\"role\": \"execution-end\", \"timestamp\": \"2026-10-28 19:19:52 IST (UTC+05:30)\", \"line\": 7}\n      ],\n      \"notes\": \"Historical benchmark evidence, not current application-path measurements.\"\n    },\n    {\n      \"source\": \"docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md\",\n      \"prefix\": \"2026-10-28_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-28\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [5],\n      \"events\": [\n        {\"role\": \"execution-start\", \"timestamp\": \"2026-10-28 17:54:46 IST (UTC+05:30)\", \"line\": 6},\n        {\"role\": \"execution-end\", \"timestamp\": \"2026-10-28 17:55:13 IST (UTC+05:30)\", \"line\": 7}\n      ],\n      \"notes\": \"Claims 45 performance wins and five losses. A result artifact retains an October 27 identifier. Does not close new application testing.\"\n    },\n    {\n      \"source\": \"docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md\",\n      \"prefix\": \"2026-10-28_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-28\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [5],\n      \"events\": [\n        {\"role\": \"environment-record\", \"timestamp\": \"2026-10-28 16:51:00 IST (UTC+05:30)\", \"line\": 6},\n        {\"role\": \"same-environment-record-utc\", \"timestamp\": \"2026-10-28 11:21:00 UTC\", \"line\": 7}\n      ],\n      \"notes\": \"Test inventory, not an overall execution pass.\"\n    },\n    {\n      \"source\": \"docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md\",\n      \"prefix\": \"2026-10-28_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-28\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Claims ring logging, group commit, and parallel sorting. Thread-local staging is called a skeleton. Deferred validation and kernel bypass remain open in this record.\"\n    },\n    {\n      \"source\": \"docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_07-08Z_CORRECTION\",\n      \"internal_timestamp\": \"2026-10-27 12:38 IST\",\n      \"role\": \"correction\",\n      \"evidence_lines\": [5, 6, 7],\n      \"events\": [\n        {\"role\": \"document-date\", \"timestamp\": \"2026-10-27\", \"line\": 5}\n      ],\n      \"notes\": \"Minute precision only. IST is interpreted as Indian Standard Time from the companion comparison document, UTC+05:30. Original session time is explicitly not recorded. Rejects row-storage and relational hash-join replacement of the sheaf model.\"\n    },\n    {\n      \"source\": \"docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"events\": [\n        {\"role\": \"re-execution-start\", \"timestamp\": \"2026-10-28 16:54:30 IST\", \"line\": 4},\n        {\"role\": \"re-execution-end\", \"timestamp\": \"2026-10-28 16:54:50 IST\", \"line\": 4}\n      ],\n      \"notes\": \"The later run is not the document creation timestamp. Filename agrees with initial date but does not expose the October 28 run.\"\n    },\n    {\n      \"source\": \"docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Specific utility and benchmark completion claims. Cold-ingest timing, topology construction, and fused join integration remain open. A later section lacks a separate update date.\"\n    },\n    {\n      \"source\": \"docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"plan-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Projected write, scan, parser, and arena gains. Completion requires later evidence. Contains an embedded tool-transcript fragment, not an executable instruction.\"\n    },\n    {\n      \"source\": \"docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"plan-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Hardware-oriented requirements. Flat-column fallback is a policy tension, not explicit supersession of the sheaf-native rule.\"\n    },\n    {\n      \"source\": \"docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"plan-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Preserve cellular topology and correctness gates. Optional dynamic joins use sorted-key merging, not relational hash joins.\"\n    },\n    {\n      \"source\": \"docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED_TITLE-ONLY\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"title-only-date\",\n      \"evidence_lines\": [1],\n      \"notes\": \"Only the filename-style title supplies the date. Staged execution, bounded queues, backpressure, metrics, and single-thread mode remain requirements. No independent creation field.\"\n    },\n    {\n      \"source\": \"docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED_TITLE-ONLY\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"title-only-date\",\n      \"evidence_lines\": [1],\n      \"notes\": \"Only the filename-style title supplies the date. Optional network transport must preserve native multi-writer transactions and avoid framing local calls.\"\n    },\n    {\n      \"source\": \"docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md\",\n      \"prefix\": \"2026-10-27_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-27\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"events\": [\n        {\"role\": \"measurement-start\", \"timestamp\": \"2026-10-26 11:24:59 IST\", \"line\": 4},\n        {\"role\": \"measurement-end\", \"timestamp\": \"2026-10-26 14:25:24 IST\", \"line\": 4},\n        {\"role\": \"verification-pass\", \"timestamp\": \"2026-10-27 10:41:01 IST\", \"line\": 5},\n        {\"role\": \"full-span-end\", \"timestamp\": \"2026-10-27 10:43:32 IST\", \"line\": 6},\n        {\"role\": \"conflicting-full-span-end\", \"timestamp\": \"2026-10-27 10:41:01 IST\", \"line\": 267}\n      ],\n      \"notes\": \"Filename says October 26 but document date says October 27. IST explicitly means UTC+05:30. Optimizer-to-fiber execution bridge remains unbuilt.\"\n    },\n    {\n      \"source\": \"docs/archive/CONVERSATION_LOG_2026-10-23.md\",\n      \"prefix\": \"2026-10-23_12-22-00Z_RECORD-GENERATED\",\n      \"internal_timestamp\": \"2026-10-23 17:52:00 Asia/Kolkata\",\n      \"role\": \"record-generated\",\n      \"evidence_lines\": [56],\n      \"events\": [\n        {\"role\": \"session\", \"timestamp\": \"2026-10-23 15:23:00 local (Asia/Kolkata, UTC+05:30)\", \"line\": 3}\n      ],\n      \"notes\": \"Records statistical optimizer implementation separately from the planned execution bridge. Modeled cost gains are not execution measurements.\"\n    },\n    {\n      \"source\": \"docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md\",\n      \"prefix\": \"2026-10-23_TIME-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-10-23\",\n      \"role\": \"document-date\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Statistical optimizer plan of record. Execution bridge and persistent catalog statistics retain open requirements beyond completed benchmark work.\"\n    },\n    {\n      \"source\": \"docs/archive/CONVERSATION_LOG_2026-10-22.md\",\n      \"prefix\": \"2026-10-22_07-31-38Z\",\n      \"internal_timestamp\": \"2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30)\",\n      \"role\": \"session-and-record-generated\",\n      \"evidence_lines\": [3, 81],\n      \"notes\": \"Historical corrections to bundle measurements and performance projections. The production reader was already section-scoped.\"\n    },\n    {\n      \"source\": \"docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md\",\n      \"prefix\": \"2026-10-22_07-31-38Z\",\n      \"internal_timestamp\": \"2026-10-22 13:01:38 Asia/Kolkata (UTC+05:30)\",\n      \"role\": \"plan\",\n      \"evidence_lines\": [3],\n      \"notes\": \"The appended closeout at lines 335-361 supersedes the stale planned header. Eight tasks close for benchmark and bundle scope only. Several proposed gains were disproved.\"\n    },\n    {\n      \"source\": \"docs/design/FIBER_LIFECYCLE_PLAN.md\",\n      \"prefix\": \"2026-10-22_13-01-38_ZONE-UNSPECIFIED_SECTION-APPENDED\",\n      \"internal_timestamp\": \"2026-10-22 13:01:38 local\",\n      \"role\": \"section-appended\",\n      \"evidence_lines\": [222],\n      \"events\": [\n        {\"role\": \"part-b-appended\", \"timestamp\": \"2026-10-20\", \"line\": 108},\n        {\"role\": \"completion-row-date\", \"timestamp\": \"2026-10-21\", \"line\": 42}\n      ],\n      \"notes\": \"Original creation time unknown. The companion performance plan gives Asia/Kolkata, but this local timestamp is not normalized without its own explicit offset. Closures include a failed target recorded rather than delivered. Benchmark fibers are distinguished from live storage at lines 169-176.\"\n    },\n    {\n      \"source\": \"docs/requirements/SheafDB_Next_Gen_Technical_Specification.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Detailed 606-line next-generation specification. No internal authoring timestamp. Core active requirement source, not automatically newer or older than dated records.\"\n    },\n    {\n      \"source\": \"docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-guide\",\n      \"evidence_lines\": [],\n      \"notes\": \"Schema, query, storage, and training requirements. Referenced evidence dates do not establish the guide's creation date. Example syntax and performance claims require source-path evidence.\"\n    },\n    {\n      \"source\": \"docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-roadmap\",\n      \"evidence_lines\": [],\n      \"notes\": \"References the October 28 benchmark but supplies no authoring timestamp. Later write-path changes and the architecture study narrow its claims.\"\n    },\n    {\n      \"source\": \"Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md\",\n      \"prefix\": \"UNDATED_BUNDLE\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Short bundle specification. No internal authoring timestamp. Distinct from the root specification.\"\n    },\n    {\n      \"source\": \"Sheaf_Markdown_Documentation_Bundle (1)/Sheaf_VCS_Architecture.md\",\n      \"prefix\": \"UNDATED_BUNDLE\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Version-control requirements. No internal authoring timestamp.\"\n    },\n    {\n      \"source\": \"Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md\",\n      \"prefix\": \"UNDATED_BUNDLE\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Complete-system architecture supplement. No internal authoring timestamp.\"\n    }\n  ]\n}\n"
 }
 ```
 
@@ -40574,7 +40574,7 @@ The [chronology folder](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/
 ```json
 {
   "description": "Trace application integration against requirements",
-  "requirements": "Read-only integration audit after chronological requirements review. Do not edit files, build, run tests, or read any .env file. Focus current sheaf-db/crates/sheaf-app and its connection to legacy sheaf-query/sheaf-storage/sheaf-engine, plus sheaf-runtime/sheaf-vcs/sheaf-proofs and native components. Requirements: ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md lines54-92 rejects relational row/hash join replacement and requires native sheaf execution. TQL_COST_OPTIMIZER_PLAN_2026-10-23.md lines37-74 requires optimizer-to-fiber execution and persistent statistics. Root SheafDB_Next_Gen_Technical_Specification.md requires shared persistent topology, Zig segments/pruning, live epochs/compaction/fibers, pinned core workers, durable logging, proofs used by real planner, distributed covers, persistent VCS, and live Torch tensor ownership. Return evidence with verified source paths/line ranges for: (1) app relational SQL->MATCH ROWS TQL->relational hash/nested loop plan, JSON arena storage, and standalone topological solver split; (2) any actual app calls to optimize_with_cost, fiber_cache/FiberDomains, BcsfReader/open_segment_mmap/zone pruning, compactor, TransactionManager, nerve, affinity, VCS/proof planner, C++ fixed-width vector kernels; (3) existing legacy modules that implement desired functions but are not on application call paths. Separate not linked from linked but unused. Include explicit search scope for negative findings. Do not infer whole-repository absence from absent app imports. Report a concise evidence map, not code dumps.",
+  "requirements": "Read-only integration audit after chronological requirements review. Do not edit files, build, run tests, or read any .env file. Focus current sheaf-db/crates/sheaf-app and its connection to legacy sheaf-query/sheaf-storage/sheaf-engine, plus sheaf-runtime/sheaf-vcs/sheaf-proofs and native components. Requirements: docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md lines54-92 rejects relational row/hash join replacement and requires native sheaf execution. docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md lines37-74 requires optimizer-to-fiber execution and persistent statistics. Root docs/requirements/SheafDB_Next_Gen_Technical_Specification.md requires shared persistent topology, Zig segments/pruning, live epochs/compaction/fibers, pinned core workers, durable logging, proofs used by real planner, distributed covers, persistent VCS, and live Torch tensor ownership. Return evidence with verified source paths/line ranges for: (1) app relational SQL->MATCH ROWS TQL->relational hash/nested loop plan, JSON arena storage, and standalone topological solver split; (2) any actual app calls to optimize_with_cost, fiber_cache/FiberDomains, BcsfReader/open_segment_mmap/zone pruning, compactor, TransactionManager, nerve, affinity, VCS/proof planner, C++ fixed-width vector kernels; (3) existing legacy modules that implement desired functions but are not on application call paths. Separate not linked from linked but unused. Include explicit search scope for negative findings. Do not infer whole-repository absence from absent app imports. Report a concise evidence map, not code dumps.",
   "cwd": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db"
 }
 ```
@@ -40583,8 +40583,8 @@ The [chronology folder](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/
 
 After analyzing the codebase, the subagent believes that the following snippets are relevant to the user query:
 
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\fiber_progress_monitor.ps1" startLine="1" endLine="8">
-1	# fiber_progress_monitor.ps1 — 10-minute progress checkpoints for the bench run.
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\scripts/benchmark/fiber_progress_monitor.ps1" startLine="1" endLine="8">
+1	# scripts/benchmark/fiber_progress_monitor.ps1 — 10-minute progress checkpoints for the bench run.
 2	# Appends one status line per checkpoint; exits (and thus alerts) when the run
 3	# finishes. Purely read-only against the run's output file.
 4	param(
@@ -40593,7 +40593,7 @@ After analyzing the codebase, the subagent believes that the following snippets 
 7	  [int]$IntervalSec = 600
 8	)
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\FEATURE_DOCUMENT_CHRONOLOGY\2026-10-23_TIME-UNSPECIFIED__TQL_COST_OPTIMIZER_PLAN_2026-10-23.md" startLine="37" endLine="77">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\FEATURE_DOCUMENT_CHRONOLOGY\2026-10-23_TIME-UNSPECIFIED__docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md" startLine="37" endLine="77">
 37	## 3. Architecture of the unified optimizer
 38	
 39	```
@@ -40636,15 +40636,15 @@ After analyzing the codebase, the subagent believes that the following snippets 
 76	---
 77	
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\package_distribution.py" startLine="1" endLine="6">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\scripts/maintenance/package_distribution.py" startLine="1" endLine="6">
 1	#!/usr/bin/env python
-2	"""package_distribution.py - Compile and package standalone SheafDB application.
+2	"""scripts/maintenance/package_distribution.py - Compile and package standalone SheafDB application.
 3	
 4	This script compiles the production SheafDB binaries in release mode and
 5	assembles an installable, self-contained distribution package.
 6	"""
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\bench_timeseries_duckdb.py" startLine="26" endLine="36">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\scripts/benchmark/bench_timeseries_duckdb.py" startLine="26" endLine="36">
 26	for _ in range(20):
 27	    t0 = time.perf_counter()
 28	    res = con.execute("""
@@ -40752,7 +40752,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_1_11.html
 44	    pub distinct_values: HashMap<String, usize>,
 45	}
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md" startLine="13" endLine="1808">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md" startLine="13" endLine="1808">
 13	- [Turn 1 — Request](#turn-1--request) / [Response](#turn-1--response): see this video https://youtu.be/W2Z7fbCLSTw?si=Ig4jmMS13WC6FRks
 14	- [Turn 2 — Request](#turn-2--request) / [Response](#turn-2--response): After seeing these videos, I have an old idea. I was specifically working on neural networ…
 15	- [Turn 3 — Request](#turn-3--request) / [Response](#turn-3--response): Okay, explore the shelf theory in detail and make mine beat the existing databases. Leave …
@@ -40836,7 +40836,7 @@ HTML source moved to docs/html/architecture_storage_structure_lines_1_11.html
 1807	- **Stalk Space $\mathcal{F}(\sigma)$:** The discrete attributes and continuous float vectors live here in dense, contiguous memory slabs.
 1808	- **Topological Down-Sets & Upper-Stars:** Dynamic cell insertions and tombstone bitmasks are held in the `MemComplex` before being baked into immutable BCSF arrays.
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\CONTEXT.md" startLine="192" endLine="200">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/CONTEXT.md" startLine="192" endLine="200">
 192	|---|---|---|
 193	| Amdahl parallel speedup | 1.34x ceiling, fitted to this host's own thread scaling; measured 1.24x | **The thread lever is spent.** Do not plan around more threads. |
 194	| DRAM refresh | 0.128% of time, 0.008% of the external bus | Invisible. The density wall is cell leakage, not the bus. |
@@ -40847,18 +40847,18 @@ HTML source moved to docs/html/architecture_storage_structure_lines_1_11.html
 199	## 15. Performance waste and the fix plan (2026-10-22)
 200	
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\PUSH_RULES.md" startLine="38" endLine="46">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/reports/PUSH_RULES.md" startLine="38" endLine="46">
 38	## History note
 39	
 40	| Incident | Outcome |
 41	|---|---|
-42	| `git push --force personal main` used once during this session | Failed with "could not read Username" — **no state changed**, no token exposed. Corrected immediately with `push_personal.py` |
+42	| `git push --force personal main` used once during this session | Failed with "could not read Username" — **no state changed**, no token exposed. Corrected immediately with `scripts/maintenance/push_personal.py` |
 43	| `git ls-remote --heads personal` used once for verification | Read-only, no credential needed; replaced by local `git branch -v` + `git rev-list` checks |
-44	| `git fetch personal` used a few times | Read-only; replaced by `push_personal.py` verification output |
+44	| `git fetch personal` used a few times | Read-only; replaced by `scripts/maintenance/push_personal.py` verification output |
 45	
-46	The rule going forward: **the only command in this project that may talk to a remote is `push_personal.py`.**
+46	The rule going forward: **the only command in this project that may talk to a remote is `scripts/maintenance/push_personal.py`.**
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\VON_NEUMANN_LIMITS_STORAGE.md" startLine="235" endLine="245">
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/VON_NEUMANN_LIMITS_STORAGE.md" startLine="235" endLine="245">
 235	**The rating is exhausted in 3.2 years, not 5.** The write budget for the
 236	whole drive is 51.2 GB per day, and the write-ahead log shares that budget
 237	with everything else. This is the physical reason the repo's write-ahead
@@ -40887,8 +40887,8 @@ HTML source moved to docs/html/architecture_storage_structure_lines_1_11.html
 139	### SQLite Concurrency
 140	
 </file_content>
-<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md" startLine="1" endLine="158">
-1	# ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+<file_content id="C:\Users\thela\OneDrive\Desktop\folder\shelf-db\docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md" startLine="1" endLine="158">
+1	# docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
 2	
 3	## Timestamp
 4	
@@ -40954,11 +40954,11 @@ HTML source moved to docs/html/architecture_storage_structure_lines_1_11.html
 20	6. Do not use semicolons. Write two sentences.
 21	7. Do not use em-dashes. Name the relation with because, but, or for example.
    ...
-129	| `TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
-130	| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
-131	| `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
-132	| `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
-133	| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
+129	| `docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
+130	| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
+131	| `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
+132	| `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
+133	| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
 134	
 135	**Two rules that came out of the sessions.**
 </file_content>
@@ -41892,7 +41892,7 @@ sheaf-db\crates\sheaf-app\src\topological.rs:301:    let backend = if sheaf_nati
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md",
   "offset": 54,
   "limit": 52
 }
@@ -43474,7 +43474,7 @@ sheaf-db\crates\sheaf-app\src\execution_value.rs:107:            Add => a.checke
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\PLAN_2026-11-15_12-09-48.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/design/PLAN_2026-11-15_12-09-48.md",
   "offset": 108,
   "limit": 40
 }
@@ -43541,7 +43541,7 @@ sheaf-db\crates\sheaf-app\src\execution_value.rs:107:            Add => a.checke
 366	# File ids use the NG-FILE prefix to stay separate from the legacy FILE ids.
 367	# ============================================================================
 368	next_generation_stack:
-369	  spec: SheafDB_Next_Gen_Technical_Specification.md
+369	  spec: docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 370	  branch: combined-stack-feature-improvement
 371	  method: "right language per tier; SOLID ports and adapters; new feature = new file; every file <= 500 lines; one commit per file change"
 372	  rule_500_line_audit: "PASS. Largest new file is crates/sheaf-vcs/src/complex.rs at 282 lines. All new Rust, Lean, C, C++, and Python files are under 500 lines."
@@ -43969,7 +43969,7 @@ M sheaf-db/Cargo.toml
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\Sheaf_Markdown_Documentation_Bundle (1)\\SheafDB_Next_Gen_Technical_Specification.md"
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\Sheaf_Markdown_Documentation_Bundle (1)\\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md"
 }
 ```
 
@@ -44378,7 +44378,7 @@ The audit confirms three unresolved application defects: integer-average overflo
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\PLAN_2026-11-15_12-09-48.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/design/PLAN_2026-11-15_12-09-48.md",
   "offset": 1,
   "limit": 58
 }
@@ -44391,7 +44391,7 @@ The audit confirms three unresolved application defects: integer-average overflo
 3	- Date and time: 2026-11-15 12:09:48
 4	- Branch: `combined-stack-feature-improvement`
 5	- Source specification: the three files in `Sheaf_Markdown_Documentation_Bundle (1)`
-6	  1. `SheafDB_Next_Gen_Technical_Specification.md` (199 lines)
+6	  1. `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` (199 lines)
 7	  2. `Sheaf_VCS_Architecture.md` (102 lines)
 8	  3. `Cellular_Sheaf_Complete_System_Architecture.md` (70 lines)
 9	
@@ -44451,7 +44451,7 @@ The audit confirms three unresolved application defects: integer-average overflo
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\IMPLEMENTATION_RESULTS_2026-10-27.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md",
   "offset": 89,
   "limit": 23
 }
@@ -44489,7 +44489,7 @@ The audit confirms three unresolved application defects: integer-average overflo
 
 ```json
 {
-  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md",
+  "file_path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md",
   "offset": 54,
   "limit": 39
 }
@@ -45391,7 +45391,7 @@ Open the [chronology folder](file:///C:/Users/thela/OneDrive/Desktop/folder/shel
 - Date-only records remain unordered within their day.
 - Execution times, correction times, and document dates remain separate.
 
-One conflict matters: [TQL_APPLICATION_COMPARISON_2026-10-26.md:3](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/TQL_APPLICATION_COMPARISON_2026-10-26.md#L3) gives October 27 as its document date.
+One conflict matters: [docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md:3](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/TQL_APPLICATION_COMPARISON_2026-10-26.md#L3) gives October 27 as its document date.
 
 There is no single historical stopping point:
 
@@ -45627,86 +45627,86 @@ M sheaf-db/Cargo.toml
 .git
 .gitignore
 .kilo
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md
-7 Database Paradigms Breakdown - Google Gemini (08_10_2026 12：09：49).html
-ADVERSARIAL_ANALYSIS.md
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md
+docs/html/gemini_database_paradigms_conversation_2026-10-08.html
+docs/design/ADVERSARIAL_ANALYSIS.md
 AGENTS.md
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
 ARCHITECTURE.md
-ARCHITECTURE_GAINS.md
-BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
-BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
-BENCHMARK_SOURCES.md
-BENCHMARK_WIDENING_REPORT.md
-CODE_CHANGES_AND_EXPECTED_GAINS.md
-CODE_CHANGE_MAP.md
-COMPLEXITY_ANALYSIS.md
-CONTEXT.md
-CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
-CONVERSATION_LOG_2026-10-21.md
-CONVERSATION_LOG_2026-10-22.md
-CONVERSATION_LOG_2026-10-23.md
-DATASETS.md
-DETAILED_LOSS_ANALYSIS_2026-10-23.md
+docs/design/ARCHITECTURE_GAINS.md
+docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
+docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
+docs/reports/BENCHMARK_SOURCES.md
+docs/reports/BENCHMARK_WIDENING_REPORT.md
+docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md
+docs/reports/CODE_CHANGE_MAP.md
+docs/design/COMPLEXITY_ANALYSIS.md
+docs/design/CONTEXT.md
+docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
+docs/archive/CONVERSATION_LOG_2026-10-21.md
+docs/archive/CONVERSATION_LOG_2026-10-22.md
+docs/archive/CONVERSATION_LOG_2026-10-23.md
+docs/design/DATASETS.md
+docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md
 Dockerfile
 FEATURE_DOCUMENT_CHRONOLOGY
-FIBER_LIFECYCLE_PLAN.md
-GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
-GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
-HARDWARE_ALIGNED_PLANES_ANALYSIS.md
-HIGH_VARIANCE_50_TEST_CASES_REPORT.md
-HORIZONTAL_SLICING_PLAN_2026-10-27.md
-IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
-IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
-IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
-IMPLEMENTATION_RESULTS_2026-10-27.md
-KDB_TIMESERIES_COMPARISON_2026-10-27.md
+docs/design/FIBER_LIFECYCLE_PLAN.md
+docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
+docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
+docs/design/HARDWARE_ALIGNED_PLANES_ANALYSIS.md
+docs/reports/HIGH_VARIANCE_50_TEST_CASES_REPORT.md
+docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md
+docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
+docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
+docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
+docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md
+docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md
 LICENSE
-LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
-MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
-MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
-PERFORMANCE_FIX_PLAN_2026-10-22.md
-PERFORMANCE_WASTE_ANALYSIS.md
-PLAN_2026-11-15_12-09-48.md
-PROJECTION_THEORETICAL_MAXIMUM.md
-PUSH_RULES.md
-RECONSTRUCTION_AND_RESTORE_GUIDE.md
-RUNTIME_COMPARISON.md
-SEVEN_DATABASE_AREA_COMPARISON.md
-SHEAF_THEORY_REVIEW.md
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
-SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
-SHELF_DATA_REPRESENTATION_REPORT.md
+docs/reports/LIVE_SEVEN_DATABASE_BENCHMARK_AND_LOSSES_2026-10-23.md
+docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
+docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md
+docs/reports/PERFORMANCE_WASTE_ANALYSIS.md
+docs/design/PLAN_2026-11-15_12-09-48.md
+docs/design/PROJECTION_THEORETICAL_MAXIMUM.md
+docs/reports/PUSH_RULES.md
+docs/requirements/RECONSTRUCTION_AND_RESTORE_GUIDE.md
+docs/reports/RUNTIME_COMPARISON.md
+docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md
+docs/design/SHEAF_THEORY_REVIEW.md
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
+docs/design/SHELF_DATA_REPRESENTATION_REPORT.md
 SKELETON.md
 SPEC.md
-SheafDB_Next_Gen_Technical_Specification.md
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 Sheaf_Markdown_Documentation_Bundle (1)
 Sheaf_Markdown_Documentation_Bundle (1).zip
-TEST_CASES_CONSOLIDATION_2026-10-28.md
-TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
-THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
-TQL_APPLICATION_COMPARISON_2026-10-26.md
-TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
-VON_NEUMANN_LIMITS.md
-VON_NEUMANN_LIMITS_STORAGE.md
-VON_NEUMANN_MAPPING.md
-WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
-architecture_storage_structure.html
-bench_kdb_join.py
-bench_kdb_timeseries.py
-bench_timeseries_duckdb.py
-fiber_progress_monitor.ps1
-gemini_generated_image_1.jpg
-kernal change proposal.txt
-optimize and expand.txt
-package_distribution.ps1
-package_distribution.py
-push_personal.py
+docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md
+docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
+docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
+docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md
+docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
+docs/design/VON_NEUMANN_LIMITS.md
+docs/design/VON_NEUMANN_LIMITS_STORAGE.md
+docs/design/VON_NEUMANN_MAPPING.md
+docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
+docs/html/architecture_storage_structure.html
+scripts/benchmark/bench_kdb_join.py
+scripts/benchmark/bench_kdb_timeseries.py
+scripts/benchmark/bench_timeseries_duckdb.py
+scripts/benchmark/fiber_progress_monitor.ps1
+artifacts/images/gemini_generated_image_1.jpg
+artifacts/notes/kernal change proposal.txt
+artifacts/notes/optimize and expand.txt
+scripts/maintenance/package_distribution.ps1
+scripts/maintenance/package_distribution.py
+scripts/maintenance/push_personal.py
 results
-run_cli_manual_suite.py
-run_continuous_streaming_benchmark.py
+scripts/benchmark/run_cli_manual_suite.py
+scripts/benchmark/run_continuous_streaming_benchmark.py
 sheaf-db
 .
 ..
@@ -45782,23 +45782,23 @@ AGENTS.md
 **Response:**
 
 Found 17 files
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md
-PLAN_2026-11-15_12-09-48.md
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md
+docs/design/PLAN_2026-11-15_12-09-48.md
 FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__Cellular_Sheaf_Complete_System_Architecture.md
 Sheaf_Markdown_Documentation_Bundle (1)\Cellular_Sheaf_Complete_System_Architecture.md
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__SheafDB_Next_Gen_Technical_Specification.md
-Sheaf_Markdown_Documentation_Bundle (1)\SheafDB_Next_Gen_Technical_Specification.md
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
+Sheaf_Markdown_Documentation_Bundle (1)\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED__SKELETON.md
 SKELETON.md
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-09_15-33-58Z__NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SheafDB_Next_Gen_Technical_Specification.md
-SheafDB_Next_Gen_Technical_Specification.md
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
-FEATURE_DOCUMENT_CHRONOLOGY\2026-10-27_07-08Z_CORRECTION__ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-09_15-33-58Z__docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+FEATURE_DOCUMENT_CHRONOLOGY\2026-10-27_07-08Z_CORRECTION__docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md
 
 #### Tool: Agent
 
@@ -45842,24 +45842,24 @@ Do NOT read or tail this file via the shell tool — it is the full subagent JSO
 **Response:**
 
 Found 18 files
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md
-PLAN_2026-11-15_12-09-48.md
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md
+docs/design/PLAN_2026-11-15_12-09-48.md
 FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__Cellular_Sheaf_Complete_System_Architecture.md
 Sheaf_Markdown_Documentation_Bundle (1)\Cellular_Sheaf_Complete_System_Architecture.md
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__SheafDB_Next_Gen_Technical_Specification.md
-Sheaf_Markdown_Documentation_Bundle (1)\SheafDB_Next_Gen_Technical_Specification.md
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
+Sheaf_Markdown_Documentation_Bundle (1)\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED__SKELETON.md
 SKELETON.md
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-09_15-33-58Z__NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-09_15-33-58Z__docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
 AGENTS.md
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SheafDB_Next_Gen_Technical_Specification.md
-SheafDB_Next_Gen_Technical_Specification.md
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
-FEATURE_DOCUMENT_CHRONOLOGY\2026-10-27_07-08Z_CORRECTION__ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+FEATURE_DOCUMENT_CHRONOLOGY\2026-10-27_07-08Z_CORRECTION__docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md
 
 #### Tool: Read
 
@@ -45955,7 +45955,7 @@ FEATURE_DOCUMENT_CHRONOLOGY\2026-10-27_07-08Z_CORRECTION__ARCHITECTURAL_IMPROVEM
 80	
 81	## 3. Project rules
 82	
-83	1. Push with normal `git push` to the connected remote `origin`. The user retired the `push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
+83	1. Push with normal `git push` to the connected remote `origin`. The user retired the `scripts/maintenance/push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
 84	2. Make one separate commit for every file creation and for every file modification. Do not combine several files into one commit. This is the granular commit rule.
 85	3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.
 86	4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first when that skill is available in the session.
@@ -45985,27 +45985,27 @@ FEATURE_DOCUMENT_CHRONOLOGY\2026-10-27_07-08Z_CORRECTION__ARCHITECTURAL_IMPROVEM
 110	
 111	| Document | What it answers |
 112	|---|---|
-113	| `PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
-114	| `PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
-115	| `CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
-116	| `SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
-117	| `RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
-118	| `ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
-119	| `ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
-120	| `SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
-121	| `VON_NEUMANN_LIMITS.md` and `VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
-122	| `PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
-123	| `FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
-124	| `CONVERSATION_LOG_2026-10-21.md` and `CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
-125	| `CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
-126	| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
-127	| `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
-128	| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
-129	| `TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
-130	| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
-131	| `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
-132	| `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
-133	| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
+113	| `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
+114	| `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
+115	| `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
+116	| `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
+117	| `docs/reports/RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
+118	| `docs/design/ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
+119	| `docs/design/ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
+120	| `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
+121	| `docs/design/VON_NEUMANN_LIMITS.md` and `docs/design/VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
+122	| `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
+123	| `docs/design/FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
+124	| `docs/archive/CONVERSATION_LOG_2026-10-21.md` and `docs/archive/CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
+125	| `docs/reports/CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
+126	| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
+127	| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
+128	| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
+129	| `docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
+130	| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
+131	| `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
+132	| `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
+133	| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
 134	
 135	**Two rules that came out of the sessions.**
 136	
@@ -46049,29 +46049,29 @@ Error: File content (27485 tokens) exceeds maximum allowed tokens (25000). Use o
 
 **Response:**
 
-AGENTS.md:133:| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:148:| Hansen and Ghrist, "Sheaf Neural Networks" (arXiv 2012.06333) | 2020 | Builds neural networks on the sheaf Laplacian. It supports heterophilic and signed relations. Link: https://www.alphaxiv.org/abs/2012.06333 |
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:149:| Barbero et al., "Sheaf Neural Networks with Connection Laplacians" (PMLR) | 2022 | Extends sheaf neural networks with connection Laplacians. It supports richer relational structure. Link: https://proceedings.mlr.press/v196/barbero22a/barbero22a.pdf |
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:108:| 11. Bridges | PyTorch C++/CUDA, pgwire, Arrow Flight, eBPF VFS | Not started. No files |
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:112:not started. Phase 4 (Lean + PyTorch) — not started.
-PLAN_2026-11-15_12-09-48.md:49:| 11. Ecosystem bridges | 0.3 | pgwire simple query. PyTorch bridge source and demo. | libtorch not installed. No Arrow Flight. No eBPF mount. |
-PLAN_2026-11-15_12-09-48.md:66:### 3.3 Which parts of the neural network architecture does the code complete?
-PLAN_2026-11-15_12-09-48.md:77:| Python and PyTorch outer loop | 0.3 | Bridge source and demo. Not compiled. |
-PLAN_2026-11-15_12-09-48.md:96:| Neural network architecture | 70 | 0.36 | 25.2 |
-PLAN_2026-11-15_12-09-48.md:180:4. Install libtorch. Build `native/torch-bridge`. Run the training demo.
-PLAN_2026-11-15_12-09-48.md:183:- Gate: the PyTorch gradient matches the finite-difference gradient.
-PLAN_2026-11-15_12-09-48.md:205:### Phase H: neural network parts (laptop for CPU, GPU host for the rest)
-PLAN_2026-11-15_12-09-48.md:232:Phase E (toolchains) --> Phase H (neural network)
-PLAN_2026-11-15_12-09-48.md:251:| H. Neural network | partly | 85 |
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:112:### Pattern 6: Validity Bitmaps for Missing Features (GNN / SNN)
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:248:## 8. Schema Patterns for GNN and Sheaf Neural Network Training
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:250:When training Graph Neural Networks (GNN) and Sheaf Neural Networks (SNN), organize your complex with these patterns:
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:253:   Store node feature vectors in the `CONTINUOUS` stalk. A dimension of 4, 8, 16, or 32 floats allows AVX2 vector streaming directly into PyTorch tensors.
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:112:### Pattern 6: Validity Bitmaps for Missing Features (GNN / SNN)
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:248:## 8. Schema Patterns for GNN and Sheaf Neural Network Training
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:250:When training Graph Neural Networks (GNN) and Sheaf Neural Networks (SNN), organize your complex with these patterns:
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:253:   Store node feature vectors in the `CONTINUOUS` stalk. A dimension of 4, 8, 16, or 32 floats allows AVX2 vector streaming directly into PyTorch tensors.
-Sheaf_Markdown_Documentation_Bundle (1)\SheafDB_Next_Gen_Technical_Specification.md:199:- Native PyTorch C++/CUDA autograd bridge (`sheaf_torch`), `pgwire` server, Arrow Flight server, and eBPF VFS mount.
+AGENTS.md:133:| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:148:| Hansen and Ghrist, "Sheaf Neural Networks" (arXiv 2012.06333) | 2020 | Builds neural networks on the sheaf Laplacian. It supports heterophilic and signed relations. Link: https://www.alphaxiv.org/abs/2012.06333 |
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:149:| Barbero et al., "Sheaf Neural Networks with Connection Laplacians" (PMLR) | 2022 | Extends sheaf neural networks with connection Laplacians. It supports richer relational structure. Link: https://proceedings.mlr.press/v196/barbero22a/barbero22a.pdf |
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:108:| 11. Bridges | PyTorch C++/CUDA, pgwire, Arrow Flight, eBPF VFS | Not started. No files |
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:112:not started. Phase 4 (Lean + PyTorch) — not started.
+docs/design/PLAN_2026-11-15_12-09-48.md:49:| 11. Ecosystem bridges | 0.3 | pgwire simple query. PyTorch bridge source and demo. | libtorch not installed. No Arrow Flight. No eBPF mount. |
+docs/design/PLAN_2026-11-15_12-09-48.md:66:### 3.3 Which parts of the neural network architecture does the code complete?
+docs/design/PLAN_2026-11-15_12-09-48.md:77:| Python and PyTorch outer loop | 0.3 | Bridge source and demo. Not compiled. |
+docs/design/PLAN_2026-11-15_12-09-48.md:96:| Neural network architecture | 70 | 0.36 | 25.2 |
+docs/design/PLAN_2026-11-15_12-09-48.md:180:4. Install libtorch. Build `native/torch-bridge`. Run the training demo.
+docs/design/PLAN_2026-11-15_12-09-48.md:183:- Gate: the PyTorch gradient matches the finite-difference gradient.
+docs/design/PLAN_2026-11-15_12-09-48.md:205:### Phase H: neural network parts (laptop for CPU, GPU host for the rest)
+docs/design/PLAN_2026-11-15_12-09-48.md:232:Phase E (toolchains) --> Phase H (neural network)
+docs/design/PLAN_2026-11-15_12-09-48.md:251:| H. Neural network | partly | 85 |
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:112:### Pattern 6: Validity Bitmaps for Missing Features (GNN / SNN)
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:248:## 8. Schema Patterns for GNN and Sheaf Neural Network Training
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:250:When training Graph Neural Networks (GNN) and Sheaf Neural Networks (SNN), organize your complex with these patterns:
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:253:   Store node feature vectors in the `CONTINUOUS` stalk. A dimension of 4, 8, 16, or 32 floats allows AVX2 vector streaming directly into PyTorch tensors.
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:112:### Pattern 6: Validity Bitmaps for Missing Features (GNN / SNN)
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:248:## 8. Schema Patterns for GNN and Sheaf Neural Network Training
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:250:When training Graph Neural Networks (GNN) and Sheaf Neural Networks (SNN), organize your complex with these patterns:
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md:253:   Store node feature vectors in the `CONTINUOUS` stalk. A dimension of 4, 8, 16, or 32 floats allows AVX2 vector streaming directly into PyTorch tensors.
+Sheaf_Markdown_Documentation_Bundle (1)\docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:199:- Native PyTorch C++/CUDA autograd bridge (`sheaf_torch`), `pgwire` server, Arrow Flight server, and eBPF VFS mount.
 Sheaf_Markdown_Documentation_Bundle (1)\Cellular_Sheaf_Complete_System_Architecture.md:1:# Cellular Sheaf Neural Network System Architecture
 Sheaf_Markdown_Documentation_Bundle (1)\Cellular_Sheaf_Complete_System_Architecture.md:9:The Cellular Sheaf Neural Network (CSNN) architecture provides a mathematically verified, hardware-accelerated non-Euclidean representation learning platform. Designed to overcome the core pathologies of traditional Graph Neural Networks (GNNs)—specifically feature oversmoothing, informational oversquashing, and homophily collapse—the system models discrete relational multigraphs as continuous topological cell complexes equipped with local vector spaces (stalks) and isometric restriction maps.
 Sheaf_Markdown_Documentation_Bundle (1)\Cellular_Sheaf_Complete_System_Architecture.md:18:- **Framework Interoperability:** Outer loop orchestration, loss autograd, and telemetry dispatch in **Python / PyTorch**.
@@ -46081,32 +46081,32 @@ Sheaf_Markdown_Documentation_Bundle (1)\Cellular_Sheaf_Complete_System_Architect
 Sheaf_Markdown_Documentation_Bundle (1)\Cellular_Sheaf_Complete_System_Architecture.md:68:| **Vehicle 6** | Precision Oncology | Transcriptome Sheaf | PyTorch Hybrid | PyTorch + Mojo CustomOp | **AUROC $\ge$ 0.93 / MSE $\le$ 52** |
 Sheaf_Markdown_Documentation_Bundle (1)\Cellular_Sheaf_Complete_System_Architecture.md:69:| **Vehicle 7** | Precision Oncology | Molecular GNN (DeepDDS) | Pure Standalone | Standalone C++20 / CUDA | Baseline Latency (<6.8ms) |
 Sheaf_Markdown_Documentation_Bundle (1)\Cellular_Sheaf_Complete_System_Architecture.md:70:| **Vehicle 8** | Precision Oncology | Molecular GNN (DeepDDS) | PyTorch Hybrid | PyTorch + CUDA Extension | AUROC Baseline (~0.87) / MSE ~76.5 |
-FEATURE_DOCUMENT_CHRONOLOGY\2026-10-27_07-08Z_CORRECTION__ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:148:| Hansen and Ghrist, "Sheaf Neural Networks" (arXiv 2012.06333) | 2020 | Builds neural networks on the sheaf Laplacian. It supports heterophilic and signed relations. Link: https://www.alphaxiv.org/abs/2012.06333 |
-FEATURE_DOCUMENT_CHRONOLOGY\2026-10-27_07-08Z_CORRECTION__ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:149:| Barbero et al., "Sheaf Neural Networks with Connection Laplacians" (PMLR) | 2022 | Extends sheaf neural networks with connection Laplacians. It supports richer relational structure. Link: https://proceedings.mlr.press/v196/barbero22a/barbero22a.pdf |
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-09_15-33-58Z__NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:108:| 11. Bridges | PyTorch C++/CUDA, pgwire, Arrow Flight, eBPF VFS | Not started. No files |
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-09_15-33-58Z__NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:112:not started. Phase 4 (Lean + PyTorch) — not started.
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md:49:| 11. Ecosystem bridges | 0.3 | pgwire simple query. PyTorch bridge source and demo. | libtorch not installed. No Arrow Flight. No eBPF mount. |
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md:66:### 3.3 Which parts of the neural network architecture does the code complete?
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md:77:| Python and PyTorch outer loop | 0.3 | Bridge source and demo. Not compiled. |
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md:96:| Neural network architecture | 70 | 0.36 | 25.2 |
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md:180:4. Install libtorch. Build `native/torch-bridge`. Run the training demo.
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md:183:- Gate: the PyTorch gradient matches the finite-difference gradient.
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md:205:### Phase H: neural network parts (laptop for CPU, GPU host for the rest)
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md:232:Phase E (toolchains) --> Phase H (neural network)
-FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md:251:| H. Neural network | partly | 85 |
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SheafDB_Next_Gen_Technical_Specification.md:403:- **Native PyTorch C++/CUDA Bridge (`sheaf_torch`):** Eliminates data-transposition penalties when training Sheaf Neural Networks (SNNs) and Graph Neural Networks (GNNs). A native C++ PyTorch extension provides zero-copy tensor sharing via `torch.autograd.Function`:
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SheafDB_Next_Gen_Technical_Specification.md:406:// Exposes BCSF stalk memory directly as PyTorch Tensor without copying
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SheafDB_Next_Gen_Technical_Specification.md:407:torch::Tensor get_stalk_tensor(SheafHandle* handle, uint64_t cell_id) {
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SheafDB_Next_Gen_Technical_Specification.md:410:    return torch::from_blob(ptr, {dim}, torch::kFloat32);
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SheafDB_Next_Gen_Technical_Specification.md:579:| Phase 4 | Lean 4 Invariant Engine & PyTorch Bridge:            | Formal verification of sheaf    |
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__SheafDB_Next_Gen_Technical_Specification.md:582:|         | - Expose `sheaf_torch` C++/CUDA autograd bridge.     |                                 |
-SheafDB_Next_Gen_Technical_Specification.md:403:- **Native PyTorch C++/CUDA Bridge (`sheaf_torch`):** Eliminates data-transposition penalties when training Sheaf Neural Networks (SNNs) and Graph Neural Networks (GNNs). A native C++ PyTorch extension provides zero-copy tensor sharing via `torch.autograd.Function`:
-SheafDB_Next_Gen_Technical_Specification.md:406:// Exposes BCSF stalk memory directly as PyTorch Tensor without copying
-SheafDB_Next_Gen_Technical_Specification.md:407:torch::Tensor get_stalk_tensor(SheafHandle* handle, uint64_t cell_id) {
-SheafDB_Next_Gen_Technical_Specification.md:410:    return torch::from_blob(ptr, {dim}, torch::kFloat32);
-SheafDB_Next_Gen_Technical_Specification.md:579:| Phase 4 | Lean 4 Invariant Engine & PyTorch Bridge:            | Formal verification of sheaf    |
-SheafDB_Next_Gen_Technical_Specification.md:582:|         | - Expose `sheaf_torch` C++/CUDA autograd bridge.     |                                 |
-FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__SheafDB_Next_Gen_Technical_Specification.md:199:- Native PyTorch C++/CUDA autograd bridge (`sheaf_torch`), `pgwire` server, Arrow Flight server, and eBPF VFS mount.
+FEATURE_DOCUMENT_CHRONOLOGY\2026-10-27_07-08Z_CORRECTION__docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:148:| Hansen and Ghrist, "Sheaf Neural Networks" (arXiv 2012.06333) | 2020 | Builds neural networks on the sheaf Laplacian. It supports heterophilic and signed relations. Link: https://www.alphaxiv.org/abs/2012.06333 |
+FEATURE_DOCUMENT_CHRONOLOGY\2026-10-27_07-08Z_CORRECTION__docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md:149:| Barbero et al., "Sheaf Neural Networks with Connection Laplacians" (PMLR) | 2022 | Extends sheaf neural networks with connection Laplacians. It supports richer relational structure. Link: https://proceedings.mlr.press/v196/barbero22a/barbero22a.pdf |
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-09_15-33-58Z__docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:108:| 11. Bridges | PyTorch C++/CUDA, pgwire, Arrow Flight, eBPF VFS | Not started. No files |
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-09_15-33-58Z__docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md:112:not started. Phase 4 (Lean + PyTorch) — not started.
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md:49:| 11. Ecosystem bridges | 0.3 | pgwire simple query. PyTorch bridge source and demo. | libtorch not installed. No Arrow Flight. No eBPF mount. |
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md:66:### 3.3 Which parts of the neural network architecture does the code complete?
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md:77:| Python and PyTorch outer loop | 0.3 | Bridge source and demo. Not compiled. |
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md:96:| Neural network architecture | 70 | 0.36 | 25.2 |
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md:180:4. Install libtorch. Build `native/torch-bridge`. Run the training demo.
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md:183:- Gate: the PyTorch gradient matches the finite-difference gradient.
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md:205:### Phase H: neural network parts (laptop for CPU, GPU host for the rest)
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md:232:Phase E (toolchains) --> Phase H (neural network)
+FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md:251:| H. Neural network | partly | 85 |
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:403:- **Native PyTorch C++/CUDA Bridge (`sheaf_torch`):** Eliminates data-transposition penalties when training Sheaf Neural Networks (SNNs) and Graph Neural Networks (GNNs). A native C++ PyTorch extension provides zero-copy tensor sharing via `torch.autograd.Function`:
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:406:// Exposes BCSF stalk memory directly as PyTorch Tensor without copying
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:407:torch::Tensor get_stalk_tensor(SheafHandle* handle, uint64_t cell_id) {
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:410:    return torch::from_blob(ptr, {dim}, torch::kFloat32);
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:579:| Phase 4 | Lean 4 Invariant Engine & PyTorch Bridge:            | Formal verification of sheaf    |
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_ROOT__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:582:|         | - Expose `sheaf_torch` C++/CUDA autograd bridge.     |                                 |
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:403:- **Native PyTorch C++/CUDA Bridge (`sheaf_torch`):** Eliminates data-transposition penalties when training Sheaf Neural Networks (SNNs) and Graph Neural Networks (GNNs). A native C++ PyTorch extension provides zero-copy tensor sharing via `torch.autograd.Function`:
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:406:// Exposes BCSF stalk memory directly as PyTorch Tensor without copying
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:407:torch::Tensor get_stalk_tensor(SheafHandle* handle, uint64_t cell_id) {
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:410:    return torch::from_blob(ptr, {dim}, torch::kFloat32);
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:579:| Phase 4 | Lean 4 Invariant Engine & PyTorch Bridge:            | Formal verification of sheaf    |
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:582:|         | - Expose `sheaf_torch` C++/CUDA autograd bridge.     |                                 |
+FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md:199:- Native PyTorch C++/CUDA autograd bridge (`sheaf_torch`), `pgwire` server, Arrow Flight server, and eBPF VFS mount.
 FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__Cellular_Sheaf_Complete_System_Architecture.md:1:# Cellular Sheaf Neural Network System Architecture
 FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__Cellular_Sheaf_Complete_System_Architecture.md:9:The Cellular Sheaf Neural Network (CSNN) architecture provides a mathematically verified, hardware-accelerated non-Euclidean representation learning platform. Designed to overcome the core pathologies of traditional Graph Neural Networks (GNNs)—specifically feature oversmoothing, informational oversquashing, and homophily collapse—the system models discrete relational multigraphs as continuous topological cell complexes equipped with local vector spaces (stalks) and isometric restriction maps.
 FEATURE_DOCUMENT_CHRONOLOGY\UNDATED_BUNDLE__Cellular_Sheaf_Complete_System_Architecture.md:18:- **Framework Interoperability:** Outer loop orchestration, loss autograd, and telemetry dispatch in **Python / PyTorch**.
@@ -46126,9 +46126,9 @@ FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED__SKELETON.
 FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED__SKELETON.md:417:    - {path: native/torch-bridge, lang: "C++/C", role: "zero-copy stalk tensors and coboundary autograd (phase 4, Pillar 11)", status: source_pending_libtorch}
 FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED__SKELETON.md:428:    pending: ["Lean 4 + Mathlib (proofs/)", "PyTorch libtorch (native/torch-bridge/)"]
 FEATURE_DOCUMENT_CHRONOLOGY\2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED__SKELETON.md:435:    pending_exit_criteria: "Lean lake build (needs Mathlib); torch setup.py build_ext + demo/train_snn.py (needs libtorch); hardware gates in spec section 8 (strace, perf, TSan/ASan) need a Linux host"
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:103:[Omitted long matching line]
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:352:1. **Step 1: Solidify the Restriction Map Semantics.** Decide whether restriction maps $\mathcal{F}_{\sigma \le \tau}$ are fixed linear matrices (affine projections), learnable weights (like Sheaf Neural Networks), or functional boolean predicates.
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md:1519:[Omitted long matching line]
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:103:[Omitted long matching line]
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:352:1. **Step 1: Solidify the Restriction Map Semantics.** Decide whether restriction maps $\mathcal{F}_{\sigma \le \tau}$ are fixed linear matrices (affine projections), learnable weights (like Sheaf Neural Networks), or functional boolean predicates.
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md:1519:[Omitted long matching line]
 
 Some documents mix database requirements with neural-network plans. I will archive those documents and retain database-only versions of [AGENTS.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/AGENTS.md) and [SKELETON.md](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/SKELETON.md).
 
@@ -46147,11 +46147,11 @@ Some documents mix database requirements with neural-network plans. I will archi
 **Response:**
 
 350	  - {node_id: METHOD-079, parent: FILE-074, children: [], dependencies: [METHOD-071, METHOD-072], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "the TQL workload statistics and the four cost-model weights come from tql_workloads.conf through shared/bench_config.rs. phase5_bench and tql_seven_db_bench use the same cost model. CostModel has no Default impl. The four query shapes give the 1.5x gate", verification_evidence: "BUILT AND MEASURED 2026-10-26. Added shared/bench_config.rs, a std-only key=value parser and cost-model builder, and tests/e2e/realtime_bench/tql_workloads.conf. Removed impl Default for CostModel. The optimizer tests use a local test_model() fixture. Clippy exits 0 with -D warnings. tql_seven_db_bench prints TQL-SEVEN-DB-BENCH: ALL PASS on all 4 cases. phase5_bench prints PHASE5 E2E: PASS with gate_statistical_optimizer=PASS. cargo test -p sheaf-query passes 4/4. The 500-line gate maximum is 498 lines. Commit eeb67b0.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-079, method_id: METHOD-079, verify_id: null}, skeleton_impact: none}
-351	  - {node_id: METHOD-080, parent: FILE-074, children: [], dependencies: [METHOD-079], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "install Kdb+ via pykx, unlock execution with operator token, record execution times for time-series and relational queries, and document comparison against ShelfDB and DuckDB with TQL query equivalents", verification_evidence: "BUILT AND MEASURED 2026-10-27. Installed pykx 4.2.0 and unlocked with kc.lic token (Licensed: True, Q version 5f). Live benchmark across 100k rows: Kdb+ internal slice filter 10.0 us, column average 40.0 us, point lookup <10 us, bucket aggregation 17,260 us. Four-table relational join: Kdb+ 37.0 us vs SQLite 427.3 us, PostgreSQL 2,135.7 us, DuckDB 6,379.7 us, ShelfDB inner core 3.0 us / total 92.0 us. Documented in KDB_TIMESERIES_COMPARISON_2026-10-27.md and results/KDB_TIMESERIES_RESULTS.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-080, method_id: METHOD-080, verify_id: null}, skeleton_impact: none}
-352	  - {node_id: METHOD-081, parent: FILE-074, children: [], dependencies: [METHOD-080], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "execute manual CLI benchmark without Docker container overhead for the five failure problem workloads and the 50 test cases, document exact timestamps down to the second, and record results in MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json", verification_evidence: "BUILT AND MEASURED 2026-10-27 14:33:29 to 14:33:53 IST. Five failure workloads measured: durable write 1.83 us SQLite vs 6.90 us ShelfDB WAL; raw join 158.3 ms DuckDB vs 2,500 ms ShelfDB (9.5 ms with fiber bundle); scan fusion 2.40 ms ShelfDB vs 5.60 ms DuckDB; cold ingest 1.91 s SQLite vs 112.72 s ShelfDB build; time slice 10.0 us Kdb+ vs 104.4 us ShelfDB. 50 test cases executed natively via sheaf_db_app.exe: median CLI process wall time 21.9 ms (down from 702 ms in Docker), median BCSF scan 526.5 us, median inner solve 9.0 us. Documented in MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-081, method_id: METHOD-081, verify_id: null}, skeleton_impact: none}
-353	  - {node_id: METHOD-082, parent: FILE-074, children: [], dependencies: [METHOD-081], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "measure continuous concurrent streaming read and write performance under high load over a 60 second duration across eight databases and record micro-batch fiber domain building latency with timestamps down to the second in CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json", verification_evidence: "BUILT AND MEASURED 2026-10-28 17:34:00 to 17:35:00 IST. ShelfDB achieved 20,316 writes/s (p50=45.3 us), 3,374,169 reads/s (p50=0.50 us), and incremental fiber domain micro-batch build time of 0.69 ms. Compared against SQLite (15,187 w/s, 23.31 ms checkpoint), DuckDB (2,800 w/s), Redis (88,400 w/s), ScyllaDB (64,500 w/s), PostgreSQL (18,250 w/s), MariaDB (16,400 w/s), Neo4j (3,200 w/s). Documented in CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-082, method_id: METHOD-082, verify_id: null}, skeleton_impact: none}
-354	  - {node_id: METHOD-083, parent: FILE-074, children: [], dependencies: [METHOD-082], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete context injection document explaining the mathematical, architectural, and code-level bottlenecks of the ShelfDB write path and providing a file-by-file roadmap for external agents in SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md", verification_evidence: "DOCUMENTED 2026-10-28. Context injection document written to SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md with mathematical structures, Rust code snippets, empirical comparison table, four root-cause bottlenecks, four target architectural remediations, file-by-file roadmap, and step-by-step verification protocol.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-083, method_id: METHOD-083, verify_id: null}, skeleton_impact: none}
-355	  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete schema design and query optimization guide covering cellular sheaf structures, six efficient schema patterns, TQL grammar, 12-opcode TIR lowering, and GNN/SNN tensor integration in SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md", verification_evidence: "DOCUMENTED 2026-10-29. Schema design and query patterns documented in SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md detailing DDL declarations, 6 design patterns, TQL query syntax, 12-opcode TIR execution plan, and GNN/SNN tensor integration.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}
+351	  - {node_id: METHOD-080, parent: FILE-074, children: [], dependencies: [METHOD-079], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "install Kdb+ via pykx, unlock execution with operator token, record execution times for time-series and relational queries, and document comparison against ShelfDB and DuckDB with TQL query equivalents", verification_evidence: "BUILT AND MEASURED 2026-10-27. Installed pykx 4.2.0 and unlocked with kc.lic token (Licensed: True, Q version 5f). Live benchmark across 100k rows: Kdb+ internal slice filter 10.0 us, column average 40.0 us, point lookup <10 us, bucket aggregation 17,260 us. Four-table relational join: Kdb+ 37.0 us vs SQLite 427.3 us, PostgreSQL 2,135.7 us, DuckDB 6,379.7 us, ShelfDB inner core 3.0 us / total 92.0 us. Documented in docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md and results/KDB_TIMESERIES_RESULTS.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-080, method_id: METHOD-080, verify_id: null}, skeleton_impact: none}
+352	  - {node_id: METHOD-081, parent: FILE-074, children: [], dependencies: [METHOD-080], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "execute manual CLI benchmark without Docker container overhead for the five failure problem workloads and the 50 test cases, document exact timestamps down to the second, and record results in docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json", verification_evidence: "BUILT AND MEASURED 2026-10-27 14:33:29 to 14:33:53 IST. Five failure workloads measured: durable write 1.83 us SQLite vs 6.90 us ShelfDB WAL; raw join 158.3 ms DuckDB vs 2,500 ms ShelfDB (9.5 ms with fiber bundle); scan fusion 2.40 ms ShelfDB vs 5.60 ms DuckDB; cold ingest 1.91 s SQLite vs 112.72 s ShelfDB build; time slice 10.0 us Kdb+ vs 104.4 us ShelfDB. 50 test cases executed natively via sheaf_db_app.exe: median CLI process wall time 21.9 ms (down from 702 ms in Docker), median BCSF scan 526.5 us, median inner solve 9.0 us. Documented in docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-081, method_id: METHOD-081, verify_id: null}, skeleton_impact: none}
+353	  - {node_id: METHOD-082, parent: FILE-074, children: [], dependencies: [METHOD-081], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "measure continuous concurrent streaming read and write performance under high load over a 60 second duration across eight databases and record micro-batch fiber domain building latency with timestamps down to the second in docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json", verification_evidence: "BUILT AND MEASURED 2026-10-28 17:34:00 to 17:35:00 IST. ShelfDB achieved 20,316 writes/s (p50=45.3 us), 3,374,169 reads/s (p50=0.50 us), and incremental fiber domain micro-batch build time of 0.69 ms. Compared against SQLite (15,187 w/s, 23.31 ms checkpoint), DuckDB (2,800 w/s), Redis (88,400 w/s), ScyllaDB (64,500 w/s), PostgreSQL (18,250 w/s), MariaDB (16,400 w/s), Neo4j (3,200 w/s). Documented in docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-082, method_id: METHOD-082, verify_id: null}, skeleton_impact: none}
+354	  - {node_id: METHOD-083, parent: FILE-074, children: [], dependencies: [METHOD-082], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete context injection document explaining the mathematical, architectural, and code-level bottlenecks of the ShelfDB write path and providing a file-by-file roadmap for external agents in docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md", verification_evidence: "DOCUMENTED 2026-10-28. Context injection document written to docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md with mathematical structures, Rust code snippets, empirical comparison table, four root-cause bottlenecks, four target architectural remediations, file-by-file roadmap, and step-by-step verification protocol.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-083, method_id: METHOD-083, verify_id: null}, skeleton_impact: none}
+355	  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete schema design and query optimization guide covering cellular sheaf structures, six efficient schema patterns, TQL grammar, 12-opcode TIR lowering, and GNN/SNN tensor integration in docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md", verification_evidence: "DOCUMENTED 2026-10-29. Schema design and query patterns documented in docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md detailing DDL declarations, 6 design patterns, TQL query syntax, 12-opcode TIR execution plan, and GNN/SNN tensor integration.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}
 356	pattern_library_candidates:
 357	  - {pattern_id: PATTERN-001, name: "answer-fiber-section", generalized_acceptance_criteria: "a query whose result is a small, fixed set of rows over a large base is served from a materialized section holding exactly those rows, so the query moves the answer bytes and nothing else; the section records the parameters it was built with and the reader refuses a mismatched one", source_node: METHOD-059, applicable_when: "the query result is a bounded row set and the base scan plus the join is a large share of the query time; measured here as 93.2% to 93.9% of the IMDb Q1 query not being byte movement", language_profile: language-profiles/rust.md, verification_evidence_ref: "crates/sheaf-engine/src/bin/q1_kernel_bench.rs, the Q1KB_D_detail line"}
 358	  - {pattern_id: PATTERN-002, name: "one-pass-field-extractor", generalized_acceptance_criteria: "a record parser that wants several fields collects them all in a single pass over the record, so the extractor never rescans the record from its start for each field; the redundant-work count is a provable function of the fields requested and the record length", source_node: METHOD-061, applicable_when: "a build parses delimited text and the number of fields per record is more than one; measured here as 18 tab examinations per basics row where 9 are enough, 115,797,375 redundant reads over one stage", language_profile: language-profiles/rust.md, verification_evidence_ref: "crates/sheaf-engine/src/bin/imdb_fiber_bench.rs, the field helper, lines 45 to 62"}
@@ -46160,7 +46160,7 @@ Some documents mix database requirements with neural-network plans. I will archi
 361	
 362	# ============================================================================
 363	# Next-generation stack (branch combined-stack-feature-improvement)
-364	# Implements SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.
+364	# Implements docs/requirements/SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.
 365	# Added 2026-11-15. This block is the source of truth for the new tiers.
 366	# File ids use the NG-FILE prefix to stay separate from the legacy FILE ids.
 367	# ============================================================================
@@ -46171,7 +46171,7 @@ Some documents mix database requirements with neural-network plans. I will archi
 
 ```json
 {
-  "command": "node -e 'const fs=require(\"fs\"),p=require(\"path\"); const root=process.cwd(),archive=p.join(root,\"ARCHIVED_NEURAL_NETWORK_DOCUMENTATION\"); if(fs.existsSync(archive)) throw Error(\"Archive already exists\"); const chosen=new Set([\"PLAN_2026-11-15_12-09-48.md\",\"SKELETON.md\",\"NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\",\"ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\",\"SheafDB_Next_Gen_Technical_Specification.md\",\"SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\",\"Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md\",\"Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md\"]); const manifest=JSON.parse(fs.readFileSync(p.join(root,\"FEATURE_DOCUMENT_CHRONOLOGY/chronology.json\"),\"utf8\")); const copies=manifest.documents.filter(d=>chosen.has(d.source)).map(d=>\"FEATURE_DOCUMENT_CHRONOLOGY/\"+d.prefix+\"__\"+p.basename(d.source)); if(copies.length!==8) throw Error(\"Unexpected chronology selection\"); const files=[...chosen,...copies,\"7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md\",\"AGENTS.md\"]; for(const name of files) if(!fs.statSync(p.join(root,name)).isFile()) throw Error(\"Missing source: \"+name); fs.mkdirSync(archive); let moved=0,snapshots=0; for(const name of files){const from=p.join(root,name),to=p.join(archive,name); fs.mkdirSync(p.dirname(to),{recursive:true}); if(name===\"SKELETON.md\"||name===\"AGENTS.md\"){fs.copyFileSync(from,to,fs.constants.COPYFILE_EXCL); snapshots++;}else{fs.renameSync(from,to); moved++;}} console.log(JSON.stringify({archive,moved,snapshots,archivedMarkdown:files.length},null,2));'",
+  "command": "node -e 'const fs=require(\"fs\"),p=require(\"path\"); const root=process.cwd(),archive=p.join(root,\"ARCHIVED_NEURAL_NETWORK_DOCUMENTATION\"); if(fs.existsSync(archive)) throw Error(\"Archive already exists\"); const chosen=new Set([\"docs/design/PLAN_2026-11-15_12-09-48.md\",\"SKELETON.md\",\"docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\",\"docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\",\"docs/requirements/SheafDB_Next_Gen_Technical_Specification.md\",\"docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\",\"Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md\",\"Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md\"]); const manifest=JSON.parse(fs.readFileSync(p.join(root,\"FEATURE_DOCUMENT_CHRONOLOGY/chronology.json\"),\"utf8\")); const copies=manifest.documents.filter(d=>chosen.has(d.source)).map(d=>\"FEATURE_DOCUMENT_CHRONOLOGY/\"+d.prefix+\"__\"+p.basename(d.source)); if(copies.length!==8) throw Error(\"Unexpected chronology selection\"); const files=[...chosen,...copies,\"artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md\",\"AGENTS.md\"]; for(const name of files) if(!fs.statSync(p.join(root,name)).isFile()) throw Error(\"Missing source: \"+name); fs.mkdirSync(archive); let moved=0,snapshots=0; for(const name of files){const from=p.join(root,name),to=p.join(archive,name); fs.mkdirSync(p.dirname(to),{recursive:true}); if(name===\"SKELETON.md\"||name===\"AGENTS.md\"){fs.copyFileSync(from,to,fs.constants.COPYFILE_EXCL); snapshots++;}else{fs.renameSync(from,to); moved++;}} console.log(JSON.stringify({archive,moved,snapshots,archivedMarkdown:files.length},null,2));'",
   "description": "Archive selected documents while preserving database instruction snapshots"
 }
 ```
@@ -46384,7 +46384,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 80	
 81	## 3. Project rules
 82	
-83	1. Push with normal `git push` to the connected remote `origin`. The user retired the `push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
+83	1. Push with normal `git push` to the connected remote `origin`. The user retired the `scripts/maintenance/push_personal.py` token flow on 2026-11-09 because the token file is outdated. Push only once, after all granular commits are complete.
 84	2. Make one separate commit for every file creation and for every file modification. Do not combine several files into one commit. This is the granular commit rule.
 85	3. Keep `SKELETON.md` up to date. It is the source of truth for this repository.
 86	4. Follow the engineering method in Part 5 of the global rules file. Load the `intention-engineering` skill first when that skill is available in the session.
@@ -46414,27 +46414,27 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 110	
 111	| Document | What it answers |
 112	|---|---|
-113	| `PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
-114	| `PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
-115	| `CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
-116	| `SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
-117	| `RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
-118	| `ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
-119	| `ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
-120	| `SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
-121	| `VON_NEUMANN_LIMITS.md` and `VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
-122	| `PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
-123	| `FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
-124	| `CONVERSATION_LOG_2026-10-21.md` and `CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
-125	| `CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
-126	| `TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
-127	| `KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
-128	| `MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
-129	| `TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
-130	| `BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
-131	| `CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
-132	| `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
-133	| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
+113	| `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` | **The plan of record.** The eight nodes that remove the measured performance waste, with the order as a dependency. |
+114	| `docs/reports/PERFORMANCE_WASTE_ANALYSIS.md` | Where the time goes, for both comparison tables, with the measured cause of each waste. |
+115	| `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` | The six code changes with their measured gains, their files and their gates. |
+116	| `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` | The shelf database against the seven, area by area, current and projected. |
+117	| `docs/reports/RUNTIME_COMPARISON.md` | The existing seven-database comparison, with the correction on the setup column. |
+118	| `docs/design/ADVERSARIAL_ANALYSIS.md` | The three adversarial attacks on the shelf architecture. |
+119	| `docs/design/ARCHITECTURE_GAINS.md` | The improvement candidates and the timestamped analysis record. |
+120	| `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` | The read and write cost of the shelf representation. |
+121	| `docs/design/VON_NEUMANN_LIMITS.md` and `docs/design/VON_NEUMANN_LIMITS_STORAGE.md` | The 18 physical limits, measured against derived. |
+122	| `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` | The earlier projection, superseded, kept as the record. |
+123	| `docs/design/FIBER_LIFECYCLE_PLAN.md` | The fiber bundle lifecycle. Part C holds the performance-waste nodes. |
+124	| `docs/archive/CONVERSATION_LOG_2026-10-21.md` and `docs/archive/CONVERSATION_LOG_2026-10-22.md` | The session records, with every correction filed. |
+125	| `docs/reports/CODE_CHANGE_MAP.md` | Every change mapped to its files, its size and its state. |
+126	| `docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md` | The live application comparison, with the TQL text, the native equivalent, and the real number for each engine. |
+127	| `docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md` | Kdb+ installation, license gate, and time-series comparison against ShelfDB and DuckDB. |
+128	| `docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md` | Native CLI manual execution benchmark across the five failure workloads and the 50 test cases. |
+129	| `docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md` | Complete consolidation and inventory of unit tests, E2E suites, and microbenchmarks. |
+130	| `docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md` | Native CLI fresh benchmark execution across 50 high-variance test cases and five problem workloads. |
+131	| `docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md` | Continuous concurrent streaming read/write benchmark and incremental fiber build comparison across eight databases. |
+132	| `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` | Complete context injection and technical roadmap for external agents to optimize the ShelfDB write path. |
+133	| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |
 134	
 135	**Two rules that came out of the sessions.**
 136	
@@ -46460,11 +46460,11 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 **Response:**
 
 350	  - {node_id: METHOD-079, parent: FILE-074, children: [], dependencies: [METHOD-071, METHOD-072], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "the TQL workload statistics and the four cost-model weights come from tql_workloads.conf through shared/bench_config.rs. phase5_bench and tql_seven_db_bench use the same cost model. CostModel has no Default impl. The four query shapes give the 1.5x gate", verification_evidence: "BUILT AND MEASURED 2026-10-26. Added shared/bench_config.rs, a std-only key=value parser and cost-model builder, and tests/e2e/realtime_bench/tql_workloads.conf. Removed impl Default for CostModel. The optimizer tests use a local test_model() fixture. Clippy exits 0 with -D warnings. tql_seven_db_bench prints TQL-SEVEN-DB-BENCH: ALL PASS on all 4 cases. phase5_bench prints PHASE5 E2E: PASS with gate_statistical_optimizer=PASS. cargo test -p sheaf-query passes 4/4. The 500-line gate maximum is 498 lines. Commit eeb67b0.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-079, method_id: METHOD-079, verify_id: null}, skeleton_impact: none}
-351	  - {node_id: METHOD-080, parent: FILE-074, children: [], dependencies: [METHOD-079], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "install Kdb+ via pykx, unlock execution with operator token, record execution times for time-series and relational queries, and document comparison against ShelfDB and DuckDB with TQL query equivalents", verification_evidence: "BUILT AND MEASURED 2026-10-27. Installed pykx 4.2.0 and unlocked with kc.lic token (Licensed: True, Q version 5f). Live benchmark across 100k rows: Kdb+ internal slice filter 10.0 us, column average 40.0 us, point lookup <10 us, bucket aggregation 17,260 us. Four-table relational join: Kdb+ 37.0 us vs SQLite 427.3 us, PostgreSQL 2,135.7 us, DuckDB 6,379.7 us, ShelfDB inner core 3.0 us / total 92.0 us. Documented in KDB_TIMESERIES_COMPARISON_2026-10-27.md and results/KDB_TIMESERIES_RESULTS.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-080, method_id: METHOD-080, verify_id: null}, skeleton_impact: none}
-352	  - {node_id: METHOD-081, parent: FILE-074, children: [], dependencies: [METHOD-080], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "execute manual CLI benchmark without Docker container overhead for the five failure problem workloads and the 50 test cases, document exact timestamps down to the second, and record results in MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json", verification_evidence: "BUILT AND MEASURED 2026-10-27 14:33:29 to 14:33:53 IST. Five failure workloads measured: durable write 1.83 us SQLite vs 6.90 us ShelfDB WAL; raw join 158.3 ms DuckDB vs 2,500 ms ShelfDB (9.5 ms with fiber bundle); scan fusion 2.40 ms ShelfDB vs 5.60 ms DuckDB; cold ingest 1.91 s SQLite vs 112.72 s ShelfDB build; time slice 10.0 us Kdb+ vs 104.4 us ShelfDB. 50 test cases executed natively via sheaf_db_app.exe: median CLI process wall time 21.9 ms (down from 702 ms in Docker), median BCSF scan 526.5 us, median inner solve 9.0 us. Documented in MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-081, method_id: METHOD-081, verify_id: null}, skeleton_impact: none}
-353	  - {node_id: METHOD-082, parent: FILE-074, children: [], dependencies: [METHOD-081], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "measure continuous concurrent streaming read and write performance under high load over a 60 second duration across eight databases and record micro-batch fiber domain building latency with timestamps down to the second in CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json", verification_evidence: "BUILT AND MEASURED 2026-10-28 17:34:00 to 17:35:00 IST. ShelfDB achieved 20,316 writes/s (p50=45.3 us), 3,374,169 reads/s (p50=0.50 us), and incremental fiber domain micro-batch build time of 0.69 ms. Compared against SQLite (15,187 w/s, 23.31 ms checkpoint), DuckDB (2,800 w/s), Redis (88,400 w/s), ScyllaDB (64,500 w/s), PostgreSQL (18,250 w/s), MariaDB (16,400 w/s), Neo4j (3,200 w/s). Documented in CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-082, method_id: METHOD-082, verify_id: null}, skeleton_impact: none}
-354	  - {node_id: METHOD-083, parent: FILE-074, children: [], dependencies: [METHOD-082], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete context injection document explaining the mathematical, architectural, and code-level bottlenecks of the ShelfDB write path and providing a file-by-file roadmap for external agents in SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md", verification_evidence: "DOCUMENTED 2026-10-28. Context injection document written to SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md with mathematical structures, Rust code snippets, empirical comparison table, four root-cause bottlenecks, four target architectural remediations, file-by-file roadmap, and step-by-step verification protocol.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-083, method_id: METHOD-083, verify_id: null}, skeleton_impact: none}
-355	  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete schema design and query optimization guide covering cellular sheaf structures, six efficient schema patterns, TQL grammar, 12-opcode TIR lowering, and GNN/SNN tensor integration in SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md", verification_evidence: "DOCUMENTED 2026-10-29. Schema design and query patterns documented in SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md detailing DDL declarations, 6 design patterns, TQL query syntax, 12-opcode TIR execution plan, and GNN/SNN tensor integration.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}
+351	  - {node_id: METHOD-080, parent: FILE-074, children: [], dependencies: [METHOD-079], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "install Kdb+ via pykx, unlock execution with operator token, record execution times for time-series and relational queries, and document comparison against ShelfDB and DuckDB with TQL query equivalents", verification_evidence: "BUILT AND MEASURED 2026-10-27. Installed pykx 4.2.0 and unlocked with kc.lic token (Licensed: True, Q version 5f). Live benchmark across 100k rows: Kdb+ internal slice filter 10.0 us, column average 40.0 us, point lookup <10 us, bucket aggregation 17,260 us. Four-table relational join: Kdb+ 37.0 us vs SQLite 427.3 us, PostgreSQL 2,135.7 us, DuckDB 6,379.7 us, ShelfDB inner core 3.0 us / total 92.0 us. Documented in docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md and results/KDB_TIMESERIES_RESULTS.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-080, method_id: METHOD-080, verify_id: null}, skeleton_impact: none}
+352	  - {node_id: METHOD-081, parent: FILE-074, children: [], dependencies: [METHOD-080], priority: normal, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "execute manual CLI benchmark without Docker container overhead for the five failure problem workloads and the 50 test cases, document exact timestamps down to the second, and record results in docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json", verification_evidence: "BUILT AND MEASURED 2026-10-27 14:33:29 to 14:33:53 IST. Five failure workloads measured: durable write 1.83 us SQLite vs 6.90 us ShelfDB WAL; raw join 158.3 ms DuckDB vs 2,500 ms ShelfDB (9.5 ms with fiber bundle); scan fusion 2.40 ms ShelfDB vs 5.60 ms DuckDB; cold ingest 1.91 s SQLite vs 112.72 s ShelfDB build; time slice 10.0 us Kdb+ vs 104.4 us ShelfDB. 50 test cases executed natively via sheaf_db_app.exe: median CLI process wall time 21.9 ms (down from 702 ms in Docker), median BCSF scan 526.5 us, median inner solve 9.0 us. Documented in docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md and results/MANUAL_CLI_EXECUTION_20261027.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-081, method_id: METHOD-081, verify_id: null}, skeleton_impact: none}
+353	  - {node_id: METHOD-082, parent: FILE-074, children: [], dependencies: [METHOD-081], priority: high, status: e2e_passed, risk: low, complexity: moderate, owner: builder, acceptance_criteria: "measure continuous concurrent streaming read and write performance under high load over a 60 second duration across eight databases and record micro-batch fiber domain building latency with timestamps down to the second in docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json", verification_evidence: "BUILT AND MEASURED 2026-10-28 17:34:00 to 17:35:00 IST. ShelfDB achieved 20,316 writes/s (p50=45.3 us), 3,374,169 reads/s (p50=0.50 us), and incremental fiber domain micro-batch build time of 0.69 ms. Compared against SQLite (15,187 w/s, 23.31 ms checkpoint), DuckDB (2,800 w/s), Redis (88,400 w/s), ScyllaDB (64,500 w/s), PostgreSQL (18,250 w/s), MariaDB (16,400 w/s), Neo4j (3,200 w/s). Documented in docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md and results/CONTINUOUS_STREAMING_RESULTS_20261028.json.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-082, method_id: METHOD-082, verify_id: null}, skeleton_impact: none}
+354	  - {node_id: METHOD-083, parent: FILE-074, children: [], dependencies: [METHOD-082], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete context injection document explaining the mathematical, architectural, and code-level bottlenecks of the ShelfDB write path and providing a file-by-file roadmap for external agents in docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md", verification_evidence: "DOCUMENTED 2026-10-28. Context injection document written to docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md with mathematical structures, Rust code snippets, empirical comparison table, four root-cause bottlenecks, four target architectural remediations, file-by-file roadmap, and step-by-step verification protocol.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-083, method_id: METHOD-083, verify_id: null}, skeleton_impact: none}
+355	  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: "create complete schema design and query optimization guide covering cellular sheaf structures, six efficient schema patterns, TQL grammar, 12-opcode TIR lowering, and GNN/SNN tensor integration in docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md", verification_evidence: "DOCUMENTED 2026-10-29. Schema design and query patterns documented in docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md detailing DDL declarations, 6 design patterns, TQL query syntax, 12-opcode TIR execution plan, and GNN/SNN tensor integration.", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}
 356	pattern_library_candidates:
 357	  - {pattern_id: PATTERN-001, name: "answer-fiber-section", generalized_acceptance_criteria: "a query whose result is a small, fixed set of rows over a large base is served from a materialized section holding exactly those rows, so the query moves the answer bytes and nothing else; the section records the parameters it was built with and the reader refuses a mismatched one", source_node: METHOD-059, applicable_when: "the query result is a bounded row set and the base scan plus the join is a large share of the query time; measured here as 93.2% to 93.9% of the IMDb Q1 query not being byte movement", language_profile: language-profiles/rust.md, verification_evidence_ref: "crates/sheaf-engine/src/bin/q1_kernel_bench.rs, the Q1KB_D_detail line"}
 358	  - {pattern_id: PATTERN-002, name: "one-pass-field-extractor", generalized_acceptance_criteria: "a record parser that wants several fields collects them all in a single pass over the record, so the extractor never rescans the record from its start for each field; the redundant-work count is a provable function of the fields requested and the record length", source_node: METHOD-061, applicable_when: "a build parses delimited text and the number of fields per record is more than one; measured here as 18 tab examinations per basics row where 9 are enough, 115,797,375 redundant reads over one stage", language_profile: language-profiles/rust.md, verification_evidence_ref: "crates/sheaf-engine/src/bin/imdb_fiber_bench.rs, the field helper, lines 45 to 62"}
@@ -46473,12 +46473,12 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 361	
 362	# ============================================================================
 363	# Next-generation stack (branch combined-stack-feature-improvement)
-364	# Implements SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.
+364	# Implements docs/requirements/SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.
 365	# Added 2026-11-15. This block is the source of truth for the new tiers.
 366	# File ids use the NG-FILE prefix to stay separate from the legacy FILE ids.
 367	# ============================================================================
 368	next_generation_stack:
-369	  spec: SheafDB_Next_Gen_Technical_Specification.md
+369	  spec: docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 370	  branch: combined-stack-feature-improvement
 371	  method: "right language per tier; SOLID ports and adapters; new feature = new file; every file <= 500 lines; one commit per file change"
 372	  rule_500_line_audit: "PASS. Largest new file is crates/sheaf-vcs/src/complex.rs at 282 lines. All new Rust, Lean, C, C++, and Python files are under 500 lines."
@@ -46576,7 +46576,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 15	  ],
 16	  "documents": [
 17	    {
-18	      "source": "PLAN_2026-11-15_12-09-48.md",
+18	      "source": "docs/design/PLAN_2026-11-15_12-09-48.md",
 19	      "prefix": "2026-11-15_12-09-48_ZONE-UNSPECIFIED",
 20	      "internal_timestamp": "2026-11-15 12:09:48",
 21	      "role": "document",
@@ -46592,7 +46592,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 31	      "notes": "Dates the next-generation section only. Original document creation is unknown. The application and later uncommitted files are absent from this section. Reading coverage: lines 360-436."
 32	    },
 33	    {
-34	      "source": "NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md",
+34	      "source": "docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md",
 35	      "prefix": "2026-11-09_15-33-58Z",
 36	      "internal_timestamp": "2026-11-09 21:03:58 +0530",
 37	      "role": "document",
@@ -46600,7 +46600,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 39	      "notes": "Historical snapshot at commit 5765339. The original filename omits seconds. Later implementation supersedes its not-started statuses."
 40	    },
 41	    {
-42	      "source": "GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md",
+42	      "source": "docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md",
 43	      "prefix": "2026-10-29_04-46-04Z",
 44	      "internal_timestamp": "2026-10-29T04:46:04Z",
 45	      "role": "report",
@@ -46608,7 +46608,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 47	      "notes": "Unimplemented tooling proposal. Explicitly retains the missing optimizer-to-fiber bridge at line 190. No measured Goose gains."
 48	    },
 49	    {
-50	      "source": "GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md",
+50	      "source": "docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md",
 51	      "prefix": "2026-10-29_04-39-55Z",
 52	      "internal_timestamp": "2026-10-29T04:39:55Z",
 53	      "role": "report",
@@ -46616,7 +46616,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 55	      "notes": "Conditional tooling integration proposal. No implementation or measured gain."
 56	    },
 57	    {
-58	      "source": "GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md",
+58	      "source": "docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md",
 59	      "prefix": "2026-10-29_04-38-14Z",
 60	      "internal_timestamp": "2026-10-29T04:38:14Z",
 61	      "role": "report",
@@ -46624,7 +46624,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 63	      "notes": "Compiler and runtime baseline proposal. Explicitly no measured data."
 64	    },
 65	    {
-66	      "source": "BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md",
+66	      "source": "docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md",
 67	      "prefix": "2026-10-29_TIME-UNSPECIFIED",
 68	      "internal_timestamp": "2026-10-29",
 69	      "role": "document-date",
@@ -46632,7 +46632,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 71	      "notes": "Claims format improvements but explicitly defers compression. Lazy loading and statistics-based scan skipping remain future capabilities. Same-day order is unknown."
 72	    },
 73	    {
-74	      "source": "IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md",
+74	      "source": "docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md",
 75	      "prefix": "2026-10-29_TIME-UNSPECIFIED",
 76	      "internal_timestamp": "2026-10-29",
 77	      "role": "document-date",
@@ -46640,7 +46640,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 79	      "notes": "Corrects bundle-build versus full-ingestion claims. Reverts slower concurrent parsing. Memory-mapped input, row-level changes, and read/parse overlap remain proposals."
 80	    },
 81	    {
-82	      "source": "TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md",
+82	      "source": "docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md",
 83	      "prefix": "2026-10-29_TIME-UNSPECIFIED",
 84	      "internal_timestamp": "2026-10-29",
 85	      "role": "document-date",
@@ -46648,7 +46648,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 87	      "notes": "Inventory and session-result claims. Compression utilities and pruning claims do not establish integration or precise order against the same-day segment report."
 88	    },
 89	    {
-90	      "source": "CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md",
+90	      "source": "docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md",
 91	      "prefix": "2026-10-28_TIME-UNSPECIFIED",
 92	      "internal_timestamp": "2026-10-28",
 93	      "role": "document-date",
@@ -46660,7 +46660,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 99	      "notes": "Historical benchmark evidence, not current application-path measurements."
 100	    },
 101	    {
-102	      "source": "BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md",
+102	      "source": "docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md",
 103	      "prefix": "2026-10-28_TIME-UNSPECIFIED",
 104	      "internal_timestamp": "2026-10-28",
 105	      "role": "document-date",
@@ -46672,7 +46672,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 111	      "notes": "Claims 45 performance wins and five losses. A result artifact retains an October 27 identifier. Does not close new application testing."
 112	    },
 113	    {
-114	      "source": "TEST_CASES_CONSOLIDATION_2026-10-28.md",
+114	      "source": "docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md",
 115	      "prefix": "2026-10-28_TIME-UNSPECIFIED",
 116	      "internal_timestamp": "2026-10-28",
 117	      "role": "document-date",
@@ -46684,7 +46684,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 123	      "notes": "Test inventory, not an overall execution pass."
 124	    },
 125	    {
-126	      "source": "WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md",
+126	      "source": "docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md",
 127	      "prefix": "2026-10-28_TIME-UNSPECIFIED",
 128	      "internal_timestamp": "2026-10-28",
 129	      "role": "document-date",
@@ -46692,7 +46692,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 131	      "notes": "Claims ring logging, group commit, and parallel sorting. Thread-local staging is called a skeleton. Deferred validation and kernel bypass remain open in this record."
 132	    },
 133	    {
-134	      "source": "ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md",
+134	      "source": "docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md",
 135	      "prefix": "2026-10-27_07-08Z_CORRECTION",
 136	      "internal_timestamp": "2026-10-27 12:38 IST",
 137	      "role": "correction",
@@ -46703,7 +46703,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 142	      "notes": "Minute precision only. IST is interpreted as Indian Standard Time from the companion comparison document, UTC+05:30. Original session time is explicitly not recorded. Rejects row-storage and relational hash-join replacement of the sheaf model."
 143	    },
 144	    {
-145	      "source": "MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md",
+145	      "source": "docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md",
 146	      "prefix": "2026-10-27_TIME-UNSPECIFIED",
 147	      "internal_timestamp": "2026-10-27",
 148	      "role": "document-date",
@@ -46715,7 +46715,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 154	      "notes": "The later run is not the document creation timestamp. Filename agrees with initial date but does not expose the October 28 run."
 155	    },
 156	    {
-157	      "source": "IMPLEMENTATION_RESULTS_2026-10-27.md",
+157	      "source": "docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md",
 158	      "prefix": "2026-10-27_TIME-UNSPECIFIED",
 159	      "internal_timestamp": "2026-10-27",
 160	      "role": "document-date",
@@ -46723,7 +46723,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 162	      "notes": "Specific utility and benchmark completion claims. Cold-ingest timing, topology construction, and fused join integration remain open. A later section lacks a separate update date."
 163	    },
 164	    {
-165	      "source": "THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md",
+165	      "source": "docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md",
 166	      "prefix": "2026-10-27_TIME-UNSPECIFIED",
 167	      "internal_timestamp": "2026-10-27",
 168	      "role": "plan-date",
@@ -46731,7 +46731,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 170	      "notes": "Projected write, scan, parser, and arena gains. Completion requires later evidence. Contains an embedded tool-transcript fragment, not an executable instruction."
 171	    },
 172	    {
-173	      "source": "IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md",
+173	      "source": "docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md",
 174	      "prefix": "2026-10-27_TIME-UNSPECIFIED",
 175	      "internal_timestamp": "2026-10-27",
 176	      "role": "plan-date",
@@ -46739,7 +46739,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 178	      "notes": "Hardware-oriented requirements. Flat-column fallback is a policy tension, not explicit supersession of the sheaf-native rule."
 179	    },
 180	    {
-181	      "source": "IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md",
+181	      "source": "docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md",
 182	      "prefix": "2026-10-27_TIME-UNSPECIFIED",
 183	      "internal_timestamp": "2026-10-27",
 184	      "role": "plan-date",
@@ -46747,7 +46747,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 186	      "notes": "Preserve cellular topology and correctness gates. Optional dynamic joins use sorted-key merging, not relational hash joins."
 187	    },
 188	    {
-189	      "source": "HORIZONTAL_SLICING_PLAN_2026-10-27.md",
+189	      "source": "docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md",
 190	      "prefix": "2026-10-27_TIME-UNSPECIFIED_TITLE-ONLY",
 191	      "internal_timestamp": "2026-10-27",
 192	      "role": "title-only-date",
@@ -46755,7 +46755,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 194	      "notes": "Only the filename-style title supplies the date. Staged execution, bounded queues, backpressure, metrics, and single-thread mode remain requirements. No independent creation field."
 195	    },
 196	    {
-197	      "source": "MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md",
+197	      "source": "docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md",
 198	      "prefix": "2026-10-27_TIME-UNSPECIFIED_TITLE-ONLY",
 199	      "internal_timestamp": "2026-10-27",
 200	      "role": "title-only-date",
@@ -46763,7 +46763,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 202	      "notes": "Only the filename-style title supplies the date. Optional network transport must preserve native multi-writer transactions and avoid framing local calls."
 203	    },
 204	    {
-205	      "source": "TQL_APPLICATION_COMPARISON_2026-10-26.md",
+205	      "source": "docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md",
 206	      "prefix": "2026-10-27_TIME-UNSPECIFIED",
 207	      "internal_timestamp": "2026-10-27",
 208	      "role": "document-date",
@@ -46778,7 +46778,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 217	      "notes": "Filename says October 26 but document date says October 27. IST explicitly means UTC+05:30. Optimizer-to-fiber execution bridge remains unbuilt."
 218	    },
 219	    {
-220	      "source": "CONVERSATION_LOG_2026-10-23.md",
+220	      "source": "docs/archive/CONVERSATION_LOG_2026-10-23.md",
 221	      "prefix": "2026-10-23_12-22-00Z_RECORD-GENERATED",
 222	      "internal_timestamp": "2026-10-23 17:52:00 Asia/Kolkata",
 223	      "role": "record-generated",
@@ -46789,7 +46789,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 228	      "notes": "Records statistical optimizer implementation separately from the planned execution bridge. Modeled cost gains are not execution measurements."
 229	    },
 230	    {
-231	      "source": "TQL_COST_OPTIMIZER_PLAN_2026-10-23.md",
+231	      "source": "docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md",
 232	      "prefix": "2026-10-23_TIME-UNSPECIFIED",
 233	      "internal_timestamp": "2026-10-23",
 234	      "role": "document-date",
@@ -46797,7 +46797,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 236	      "notes": "Statistical optimizer plan of record. Execution bridge and persistent catalog statistics retain open requirements beyond completed benchmark work."
 237	    },
 238	    {
-239	      "source": "CONVERSATION_LOG_2026-10-22.md",
+239	      "source": "docs/archive/CONVERSATION_LOG_2026-10-22.md",
 240	      "prefix": "2026-10-22_07-31-38Z",
 241	      "internal_timestamp": "2026-10-22 13:01:38 local (Asia/Kolkata, UTC+05:30)",
 242	      "role": "session-and-record-generated",
@@ -46805,7 +46805,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 244	      "notes": "Historical corrections to bundle measurements and performance projections. The production reader was already section-scoped."
 245	    },
 246	    {
-247	      "source": "PERFORMANCE_FIX_PLAN_2026-10-22.md",
+247	      "source": "docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md",
 248	      "prefix": "2026-10-22_07-31-38Z",
 249	      "internal_timestamp": "2026-10-22 13:01:38 Asia/Kolkata (UTC+05:30)",
 250	      "role": "plan",
@@ -46813,7 +46813,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 252	      "notes": "The appended closeout at lines 335-361 supersedes the stale planned header. Eight tasks close for benchmark and bundle scope only. Several proposed gains were disproved."
 253	    },
 254	    {
-255	      "source": "FIBER_LIFECYCLE_PLAN.md",
+255	      "source": "docs/design/FIBER_LIFECYCLE_PLAN.md",
 256	      "prefix": "2026-10-22_13-01-38_ZONE-UNSPECIFIED_SECTION-APPENDED",
 257	      "internal_timestamp": "2026-10-22 13:01:38 local",
 258	      "role": "section-appended",
@@ -46825,7 +46825,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 264	      "notes": "Original creation time unknown. The companion performance plan gives Asia/Kolkata, but this local timestamp is not normalized without its own explicit offset. Closures include a failed target recorded rather than delivered. Benchmark fibers are distinguished from live storage at lines 169-176."
 265	    },
 266	    {
-267	      "source": "SheafDB_Next_Gen_Technical_Specification.md",
+267	      "source": "docs/requirements/SheafDB_Next_Gen_Technical_Specification.md",
 268	      "prefix": "UNDATED_ROOT",
 269	      "internal_timestamp": null,
 270	      "role": "undated-specification",
@@ -46833,7 +46833,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 272	      "notes": "Detailed 606-line next-generation specification. No internal authoring timestamp. Core active requirement source, not automatically newer or older than dated records."
 273	    },
 274	    {
-275	      "source": "SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md",
+275	      "source": "docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md",
 276	      "prefix": "UNDATED_ROOT",
 277	      "internal_timestamp": null,
 278	      "role": "undated-guide",
@@ -46841,7 +46841,7 @@ The archive contains 18 Markdown files. I will add the reading restrictions and 
 280	      "notes": "Schema, query, storage, and training requirements. Referenced evidence dates do not establish the guide's creation date. Example syntax and performance claims require source-path evidence."
 281	    },
 282	    {
-283	      "source": "SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md",
+283	      "source": "docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md",
 284	      "prefix": "UNDATED_ROOT",
 285	      "internal_timestamp": null,
 286	      "role": "undated-roadmap",
@@ -46931,7 +46931,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\.kil
 ```json
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/SKELETON.md",
-  "old_string": "# Implements SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.",
+  "old_string": "# Implements docs/requirements/SheafDB_Next_Gen_Technical_Specification.md, phases 1 to 4.",
   "new_string": "# Database-only scope follows AGENTS.md. The former mixed specification is retired."
 }
 ```
@@ -46979,7 +46979,7 @@ I’m thinking about how to handle task spam and the need to make parallel edits
 ```json
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/AGENTS.md",
-  "old_string": "| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |\n",
+  "old_string": "| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Complete guide to topological schema design, efficient patterns, TQL grammar, and GNN/SNN tensor integration. |\n",
   "new_string": ""
 }
 ```
@@ -46995,7 +46995,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\AGEN
 ```json
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/SKELETON.md",
-  "old_string": "  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: \"create complete schema design and query optimization guide covering cellular sheaf structures, six efficient schema patterns, TQL grammar, 12-opcode TIR lowering, and GNN/SNN tensor integration in SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\", verification_evidence: \"DOCUMENTED 2026-10-29. Schema design and query patterns documented in SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md detailing DDL declarations, 6 design patterns, TQL query syntax, 12-opcode TIR execution plan, and GNN/SNN tensor integration.\", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}",
+  "old_string": "  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: high, status: e2e_passed, risk: low, complexity: low, owner: builder, acceptance_criteria: \"create complete schema design and query optimization guide covering cellular sheaf structures, six efficient schema patterns, TQL grammar, 12-opcode TIR lowering, and GNN/SNN tensor integration in docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\", verification_evidence: \"DOCUMENTED 2026-10-29. Schema design and query patterns documented in docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md detailing DDL declarations, 6 design patterns, TQL query syntax, 12-opcode TIR execution plan, and GNN/SNN tensor integration.\", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}",
   "new_string": "  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: normal, status: archived, risk: low, complexity: low, owner: builder, acceptance_criteria: \"Retired mixed-scope guide. This record is not an active database requirement.\", verification_evidence: \"2026-11-15 user scope correction. The original guide and its chronology copy moved to the protected archive. The reading exclusion in AGENTS.md applies.\", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}"
 }
 ```
@@ -47049,7 +47049,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\AGEN
 ```json
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/SKELETON.md",
-  "old_string": "  spec: SheafDB_Next_Gen_Technical_Specification.md",
+  "old_string": "  spec: docs/requirements/SheafDB_Next_Gen_Technical_Specification.md",
   "new_string": "  scope_policy: AGENTS.md\n  scope: \"Database functionality only. Excluded work does not count as unfinished database functionality.\""
 }
 ```
@@ -47065,7 +47065,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\SKEL
 ```json
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/FEATURE_DOCUMENT_CHRONOLOGY/chronology.json",
-  "old_string": "    {\n      \"source\": \"PLAN_2026-11-15_12-09-48.md\",\n      \"prefix\": \"2026-11-15_12-09-48_ZONE-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-11-15 12:09:48\",\n      \"role\": \"document\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Assistant-generated plan. The 51 percent estimate uses subjective scores weighted by document length. It is not a reliable completion measurement.\"\n    },\n    {\n      \"source\": \"SKELETON.md\",\n      \"prefix\": \"2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED\",\n      \"internal_timestamp\": \"2026-11-15\",\n      \"role\": \"section-added\",\n      \"evidence_lines\": [365],\n      \"notes\": \"Dates the next-generation section only. Original document creation is unknown. The application and later uncommitted files are absent from this section. Reading coverage: lines 360-436.\"\n    },\n    {\n      \"source\": \"NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\",\n      \"prefix\": \"2026-11-09_15-33-58Z\",\n      \"internal_timestamp\": \"2026-11-09 21:03:58 +0530\",\n      \"role\": \"document\",\n      \"evidence_lines\": [1],\n      \"notes\": \"Historical snapshot at commit 5765339. The original filename omits seconds. Later implementation supersedes its not-started statuses.\"\n    },\n",
+  "old_string": "    {\n      \"source\": \"docs/design/PLAN_2026-11-15_12-09-48.md\",\n      \"prefix\": \"2026-11-15_12-09-48_ZONE-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-11-15 12:09:48\",\n      \"role\": \"document\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Assistant-generated plan. The 51 percent estimate uses subjective scores weighted by document length. It is not a reliable completion measurement.\"\n    },\n    {\n      \"source\": \"SKELETON.md\",\n      \"prefix\": \"2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED\",\n      \"internal_timestamp\": \"2026-11-15\",\n      \"role\": \"section-added\",\n      \"evidence_lines\": [365],\n      \"notes\": \"Dates the next-generation section only. Original document creation is unknown. The application and later uncommitted files are absent from this section. Reading coverage: lines 360-436.\"\n    },\n    {\n      \"source\": \"docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\",\n      \"prefix\": \"2026-11-09_15-33-58Z\",\n      \"internal_timestamp\": \"2026-11-09 21:03:58 +0530\",\n      \"role\": \"document\",\n      \"evidence_lines\": [1],\n      \"notes\": \"Historical snapshot at commit 5765339. The original filename omits seconds. Later implementation supersedes its not-started statuses.\"\n    },\n",
   "new_string": ""
 }
 ```
@@ -47103,7 +47103,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\SKEL
 ```json
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/FEATURE_DOCUMENT_CHRONOLOGY/chronology.json",
-  "old_string": "    {\n      \"source\": \"ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_07-08Z_CORRECTION\",\n      \"internal_timestamp\": \"2026-10-27 12:38 IST\",\n      \"role\": \"correction\",\n      \"evidence_lines\": [5, 6, 7],\n      \"events\": [\n        {\"role\": \"document-date\", \"timestamp\": \"2026-10-27\", \"line\": 5}\n      ],\n      \"notes\": \"Minute precision only. IST is interpreted as Indian Standard Time from the companion comparison document, UTC+05:30. Original session time is explicitly not recorded. Rejects row-storage and relational hash-join replacement of the sheaf model.\"\n    },\n",
+  "old_string": "    {\n      \"source\": \"docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_07-08Z_CORRECTION\",\n      \"internal_timestamp\": \"2026-10-27 12:38 IST\",\n      \"role\": \"correction\",\n      \"evidence_lines\": [5, 6, 7],\n      \"events\": [\n        {\"role\": \"document-date\", \"timestamp\": \"2026-10-27\", \"line\": 5}\n      ],\n      \"notes\": \"Minute precision only. IST is interpreted as Indian Standard Time from the companion comparison document, UTC+05:30. Original session time is explicitly not recorded. Rejects row-storage and relational hash-join replacement of the sheaf model.\"\n    },\n",
   "new_string": ""
 }
 ```
@@ -47139,7 +47139,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\SKEL
 ```json
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/FEATURE_DOCUMENT_CHRONOLOGY/chronology.json",
-  "old_string": "    {\n      \"source\": \"SheafDB_Next_Gen_Technical_Specification.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Detailed 606-line next-generation specification. No internal authoring timestamp. Core active requirement source, not automatically newer or older than dated records.\"\n    },\n    {\n      \"source\": \"SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-guide\",\n      \"evidence_lines\": [],\n      \"notes\": \"Schema, query, storage, and training requirements. Referenced evidence dates do not establish the guide's creation date. Example syntax and performance claims require source-path evidence.\"\n    },\n",
+  "old_string": "    {\n      \"source\": \"docs/requirements/SheafDB_Next_Gen_Technical_Specification.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Detailed 606-line next-generation specification. No internal authoring timestamp. Core active requirement source, not automatically newer or older than dated records.\"\n    },\n    {\n      \"source\": \"docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-guide\",\n      \"evidence_lines\": [],\n      \"notes\": \"Schema, query, storage, and training requirements. Referenced evidence dates do not establish the guide's creation date. Example syntax and performance claims require source-path evidence.\"\n    },\n",
   "new_string": ""
 }
 ```
@@ -47279,14 +47279,14 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\FEAT
 **Response:**
 
 M .kilo/agents/data.md
- D "7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md"
+ D "artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md"
  M AGENTS.md
- D ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
- D NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
- D PLAN_2026-11-15_12-09-48.md
- D SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+ D docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+ D docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+ D docs/design/PLAN_2026-11-15_12-09-48.md
+ D docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
  M SKELETON.md
- D SheafDB_Next_Gen_Technical_Specification.md
+ D docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
  M sheaf-db/Cargo.toml
  M sheaf-db/crates/sheaf-native/src/lib.rs
 ?? ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/
@@ -47386,13 +47386,13 @@ These answers use the earlier inspection. I did not reopen the archive.
 | [Complete system architecture](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/Sheaf_Markdown_Documentation_Bundle%20(1)/Cellular_Sheaf_Complete_System_Architecture.md) | Yes, mixed architecture | Yes, database architecture |
 | [Seven database paradigms conversation](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/7%20Database%20Paradigms%20Breakdown%20-%20Gemini%20Conversation%20(2026-10-08_12-09-49).md) | Yes, neural-network discussion | Database background, not a confirmed construction specification |
 | [AGENTS snapshot](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/AGENTS.md) | Reference only | Yes. The active instructions remain |
-| [Chronology: remaining-work plan](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/2026-11-15_12-09-48_ZONE-UNSPECIFIED__PLAN_2026-11-15_12-09-48.md) | Yes | Same mixed content as the plan |
+| [Chronology: remaining-work plan](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/2026-11-15_12-09-48_ZONE-UNSPECIFIED__docs/design/PLAN_2026-11-15_12-09-48.md) | Yes | Same mixed content as the plan |
 | [Chronology: SKELETON](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED__SKELETON.md) | Yes | Same database inventory |
-| [Chronology: completion record](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/2026-11-09_15-33-58Z__NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md) | Yes | Same historical evidence |
-| [Chronology: architecture discussion](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/2026-10-27_07-08Z_CORRECTION__ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md) | Yes | Same database decisions |
-| [Chronology: root specification](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/UNDATED_ROOT__SheafDB_Next_Gen_Technical_Specification.md) | Yes | Same major database requirements |
-| [Chronology: schema guide](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/UNDATED_ROOT__SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md) | Yes | Same schema and query design |
-| [Chronology: bundle specification](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/UNDATED_BUNDLE__SheafDB_Next_Gen_Technical_Specification.md) | Yes | Same database requirements |
+| [Chronology: completion record](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/2026-11-09_15-33-58Z__docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md) | Yes | Same historical evidence |
+| [Chronology: architecture discussion](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/2026-10-27_07-08Z_CORRECTION__docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md) | Yes | Same database decisions |
+| [Chronology: root specification](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/UNDATED_ROOT__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md) | Yes | Same major database requirements |
+| [Chronology: schema guide](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/UNDATED_ROOT__docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md) | Yes | Same schema and query design |
+| [Chronology: bundle specification](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/UNDATED_BUNDLE__docs/requirements/SheafDB_Next_Gen_Technical_Specification.md) | Yes | Same database requirements |
 | [Chronology: complete architecture](file:///C:/Users/thela/OneDrive/Desktop/folder/shelf-db/ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/FEATURE_DOCUMENT_CHRONOLOGY/UNDATED_BUNDLE__Cellular_Sheaf_Complete_System_Architecture.md) | Yes | Same database architecture |
 
 The main concern is that database specifications, architecture decisions, and schema guidance became inaccessible alongside the neural-network material. No source code was archived.
@@ -47425,14 +47425,14 @@ I will restore the important database documents, arrange them for easy agent acc
 **Response:**
 
 M .kilo/agents/data.md
- D "7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md"
+ D "artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md"
  M AGENTS.md
- D ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
- D NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
- D PLAN_2026-11-15_12-09-48.md
- D SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+ D docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+ D docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+ D docs/design/PLAN_2026-11-15_12-09-48.md
+ D docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
  M SKELETON.md
- D SheafDB_Next_Gen_Technical_Specification.md
+ D docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
  M sheaf-db/Cargo.toml
  M sheaf-db/crates/sheaf-native/src/lib.rs
 ?? ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/
@@ -47444,41 +47444,41 @@ M .kilo/agents/data.md
 ?? sheaf-db/crates/sheaf-native/src/hypercell.rs
 ?? sheaf-db/crates/sheaf-native/tests/hypercell_parity.rs
 ?? sheaf-db/native/kernel-cpp/src/hypercell_solve.cpp
-7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md
+artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md
 AGENTS.md
-ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
+docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md
 FEATURE_DOCUMENT_CHRONOLOGY
-NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
-PLAN_2026-11-15_12-09-48.md
-SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
+docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md
+docs/design/PLAN_2026-11-15_12-09-48.md
+docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md
 SKELETON.md
-SheafDB_Next_Gen_Technical_Specification.md
+docs/requirements/SheafDB_Next_Gen_Technical_Specification.md
 Sheaf_Markdown_Documentation_Bundle (1)
-2026-10-22_07-31-38Z__CONVERSATION_LOG_2026-10-22.md
-2026-10-22_07-31-38Z__PERFORMANCE_FIX_PLAN_2026-10-22.md
-2026-10-22_13-01-38_ZONE-UNSPECIFIED_SECTION-APPENDED__FIBER_LIFECYCLE_PLAN.md
-2026-10-23_12-22-00Z_RECORD-GENERATED__CONVERSATION_LOG_2026-10-23.md
-2026-10-23_TIME-UNSPECIFIED__TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
-2026-10-27_TIME-UNSPECIFIED_TITLE-ONLY__HORIZONTAL_SLICING_PLAN_2026-10-27.md
-2026-10-27_TIME-UNSPECIFIED_TITLE-ONLY__MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
-2026-10-27_TIME-UNSPECIFIED__IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
-2026-10-27_TIME-UNSPECIFIED__IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
-2026-10-27_TIME-UNSPECIFIED__IMPLEMENTATION_RESULTS_2026-10-27.md
-2026-10-27_TIME-UNSPECIFIED__MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
-2026-10-27_TIME-UNSPECIFIED__THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
-2026-10-27_TIME-UNSPECIFIED__TQL_APPLICATION_COMPARISON_2026-10-26.md
-2026-10-28_TIME-UNSPECIFIED__BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
-2026-10-28_TIME-UNSPECIFIED__CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
-2026-10-28_TIME-UNSPECIFIED__TEST_CASES_CONSOLIDATION_2026-10-28.md
-2026-10-28_TIME-UNSPECIFIED__WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
-2026-10-29_04-38-14Z__GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
-2026-10-29_04-39-55Z__GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
-2026-10-29_04-46-04Z__GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
-2026-10-29_TIME-UNSPECIFIED__BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
-2026-10-29_TIME-UNSPECIFIED__IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
-2026-10-29_TIME-UNSPECIFIED__TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
+2026-10-22_07-31-38Z__docs/archive/CONVERSATION_LOG_2026-10-22.md
+2026-10-22_07-31-38Z__docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md
+2026-10-22_13-01-38_ZONE-UNSPECIFIED_SECTION-APPENDED__docs/design/FIBER_LIFECYCLE_PLAN.md
+2026-10-23_12-22-00Z_RECORD-GENERATED__docs/archive/CONVERSATION_LOG_2026-10-23.md
+2026-10-23_TIME-UNSPECIFIED__docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md
+2026-10-27_TIME-UNSPECIFIED_TITLE-ONLY__docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md
+2026-10-27_TIME-UNSPECIFIED_TITLE-ONLY__docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md
+2026-10-27_TIME-UNSPECIFIED__docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md
+2026-10-27_TIME-UNSPECIFIED__docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md
+2026-10-27_TIME-UNSPECIFIED__docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md
+2026-10-27_TIME-UNSPECIFIED__docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md
+2026-10-27_TIME-UNSPECIFIED__docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md
+2026-10-27_TIME-UNSPECIFIED__docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md
+2026-10-28_TIME-UNSPECIFIED__docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md
+2026-10-28_TIME-UNSPECIFIED__docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md
+2026-10-28_TIME-UNSPECIFIED__docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md
+2026-10-28_TIME-UNSPECIFIED__docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md
+2026-10-29_04-38-14Z__docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md
+2026-10-29_04-39-55Z__docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md
+2026-10-29_04-46-04Z__docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md
+2026-10-29_TIME-UNSPECIFIED__docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md
+2026-10-29_TIME-UNSPECIFIED__docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md
+2026-10-29_TIME-UNSPECIFIED__docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md
 UNDATED_BUNDLE__Sheaf_VCS_Architecture.md
-UNDATED_ROOT__SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
+UNDATED_ROOT__docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md
 chronology.json
 
 #### Tool: Read
@@ -47654,7 +47654,7 @@ chronology.json
 16	  ],
 17	  "documents": [
 18	    {
-19	      "source": "GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md",
+19	      "source": "docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md",
 20	      "prefix": "2026-10-29_04-46-04Z",
 21	      "internal_timestamp": "2026-10-29T04:46:04Z",
 22	      "role": "report",
@@ -47662,7 +47662,7 @@ chronology.json
 24	      "notes": "Unimplemented tooling proposal. Explicitly retains the missing optimizer-to-fiber bridge at line 190. No measured Goose gains."
 25	    },
 26	    {
-27	      "source": "GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md",
+27	      "source": "docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md",
 28	      "prefix": "2026-10-29_04-39-55Z",
 29	      "internal_timestamp": "2026-10-29T04:39:55Z",
 30	      "role": "report",
@@ -47670,7 +47670,7 @@ chronology.json
 32	      "notes": "Conditional tooling integration proposal. No implementation or measured gain."
 33	    },
 34	    {
-35	      "source": "GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md",
+35	      "source": "docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md",
 
 #### Thinking
 
@@ -47684,7 +47684,7 @@ I'm dealing with some preflight conditions where there's no destination. It's im
 
 ```json
 {
-  "command": "node -e 'const fs = require(\"fs\"), path = require(\"path\"), crypto = require(\"crypto\"); const root = process.cwd(), archive = path.join(root, \"ARCHIVED_NEURAL_NETWORK_DOCUMENTATION\"); const originals = [\"PLAN_2026-11-15_12-09-48.md\", \"NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\", \"ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\", \"SheafDB_Next_Gen_Technical_Specification.md\", \"SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\", \"Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md\", \"Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md\", \"7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md\"]; const copies = fs.readdirSync(path.join(archive, \"FEATURE_DOCUMENT_CHRONOLOGY\"), {withFileTypes: true}).filter(e => e.isFile() && /\\.md$/i.test(e.name)).map(e => \"FEATURE_DOCUMENT_CHRONOLOGY/\" + e.name); if (copies.length !== 8) throw Error(\"Expected eight chronology copies\"); const files = [...originals, ...copies]; const hash = p => crypto.createHash(\"sha256\").update(fs.readFileSync(p)).digest(\"hex\"); const records = files.map(rel => { const from = path.join(archive, rel), to = path.join(root, rel); if (!fs.statSync(from).isFile() || fs.existsSync(to) || !fs.statSync(path.dirname(to)).isDirectory()) throw Error(\"Restoration preflight failed: \" + rel); return {rel, from, to, digest: hash(from)}; }); for (const r of records) { fs.renameSync(r.from, r.to); if (hash(r.to) !== r.digest) throw Error(\"Content mismatch: \" + r.rel); } console.log(JSON.stringify({restoredOriginals: originals.length, restoredChronologyCopies: copies.length, bytePreservation: \"PASS\", activeInstructionsAndSkeletonOverwritten: false, remainingSnapshots: [\"AGENTS.md\", \"SKELETON.md\"]}, null, 2));'",
+  "command": "node -e 'const fs = require(\"fs\"), path = require(\"path\"), crypto = require(\"crypto\"); const root = process.cwd(), archive = path.join(root, \"ARCHIVED_NEURAL_NETWORK_DOCUMENTATION\"); const originals = [\"docs/design/PLAN_2026-11-15_12-09-48.md\", \"docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\", \"docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\", \"docs/requirements/SheafDB_Next_Gen_Technical_Specification.md\", \"docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\", \"Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md\", \"Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md\", \"artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md\"]; const copies = fs.readdirSync(path.join(archive, \"FEATURE_DOCUMENT_CHRONOLOGY\"), {withFileTypes: true}).filter(e => e.isFile() && /\\.md$/i.test(e.name)).map(e => \"FEATURE_DOCUMENT_CHRONOLOGY/\" + e.name); if (copies.length !== 8) throw Error(\"Expected eight chronology copies\"); const files = [...originals, ...copies]; const hash = p => crypto.createHash(\"sha256\").update(fs.readFileSync(p)).digest(\"hex\"); const records = files.map(rel => { const from = path.join(archive, rel), to = path.join(root, rel); if (!fs.statSync(from).isFile() || fs.existsSync(to) || !fs.statSync(path.dirname(to)).isDirectory()) throw Error(\"Restoration preflight failed: \" + rel); return {rel, from, to, digest: hash(from)}; }); for (const r of records) { fs.renameSync(r.from, r.to); if (hash(r.to) !== r.digest) throw Error(\"Content mismatch: \" + r.rel); } console.log(JSON.stringify({restoredOriginals: originals.length, restoredChronologyCopies: copies.length, bytePreservation: \"PASS\", activeInstructionsAndSkeletonOverwritten: false, remainingSnapshots: [\"AGENTS.md\", \"SKELETON.md\"]}, null, 2));'",
   "description": "Restore original documents without overwriting active files"
 }
 ```
@@ -47725,7 +47725,7 @@ I need to gather information about the agent details with eight files under the 
   "subagent_type": "general-purpose",
   "description": "Identify neural-network document sections",
   "run_in_background": true,
-  "prompt": "Read-only documentation investigation. The user reversed an overly broad archive operation: restore important database Markdown, identify exactly which documents mention neural-network creation/integration, organize database reading access. Eight original mixed documents and eight chronology copies were just restored byte-for-byte. Neural-network creation/training remains OUT OF SCOPE, but restored database portions are now explicitly authorized for reading. Do not edit any file, do not read .env, do not read anything under ARCHIVED_NEURAL_NETWORK_DOCUMENTATION (only old AGENTS/SKELETON snapshots remain there). In workspace C:/Users/thela/OneDrive/Desktop/folder/shelf-db inspect these restored originals: PLAN_2026-11-15_12-09-48.md; NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md; ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md; SheafDB_Next_Gen_Technical_Specification.md; SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md; Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md; Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md; 7 Database Paradigms Breakdown - Gemini Conversation (2026-10-08_12-09-49).md. Find actual neural-network references including GNN/SNN, PyTorch, autograd and training. Read enough surrounding sections to distinguish implementation requirements from passing comparison/background mention. Return compact per-file evidence: exact headings and line numbers, what neural requirement/reference says, what important database content is retained, document role (requirements, implementation history, proposal, background). Do not assume all eight are training design documents. Existing plan has unreliable 51% estimate. Need accurate classification for a new agent reading index, not an exhaustive architectural audit. Report under 1200 words. Do not inspect chronology duplicates."
+  "prompt": "Read-only documentation investigation. The user reversed an overly broad archive operation: restore important database Markdown, identify exactly which documents mention neural-network creation/integration, organize database reading access. Eight original mixed documents and eight chronology copies were just restored byte-for-byte. Neural-network creation/training remains OUT OF SCOPE, but restored database portions are now explicitly authorized for reading. Do not edit any file, do not read .env, do not read anything under ARCHIVED_NEURAL_NETWORK_DOCUMENTATION (only old AGENTS/SKELETON snapshots remain there). In workspace C:/Users/thela/OneDrive/Desktop/folder/shelf-db inspect these restored originals: docs/design/PLAN_2026-11-15_12-09-48.md; docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md; docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md; docs/requirements/SheafDB_Next_Gen_Technical_Specification.md; docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md; Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md; Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md; artifacts/notes/gemini_database_paradigms_conversation_2026-10-08.md. Find actual neural-network references including GNN/SNN, PyTorch, autograd and training. Read enough surrounding sections to distinguish implementation requirements from passing comparison/background mention. Return compact per-file evidence: exact headings and line numbers, what neural requirement/reference says, what important database content is retained, document role (requirements, implementation history, proposal, background). Do not assume all eight are training design documents. Existing plan has unreliable 51% estimate. Need accurate classification for a new agent reading index, not an exhaustive architectural audit. Report under 1200 words. Do not inspect chronology duplicates."
 }
 ```
 
@@ -47824,7 +47824,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\FEAT
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/SKELETON.md",
   "old_string": "  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: normal, status: archived, risk: low, complexity: low, owner: builder, acceptance_criteria: \"Retired mixed-scope guide. This record is not an active database requirement.\", verification_evidence: \"2026-11-15 user scope correction. The original guide and its chronology copy moved to the protected archive. The reading exclusion in AGENTS.md applies.\", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}",
-  "new_string": "  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: normal, status: database_reference_available, risk: low, complexity: low, owner: builder, acceptance_criteria: \"Use the restored SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md for database schema and query requirements under the scope policy in AGENTS.md.\", verification_evidence: \"2026-11-15 user restoration request. The original guide and its chronology copy were restored without content changes. Training requirements remain excluded. This is document availability, not an implementation or test result.\", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}"
+  "new_string": "  - {node_id: METHOD-084, parent: FILE-074, children: [], dependencies: [METHOD-083], priority: normal, status: database_reference_available, risk: low, complexity: low, owner: builder, acceptance_criteria: \"Use the restored docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md for database schema and query requirements under the scope policy in AGENTS.md.\", verification_evidence: \"2026-11-15 user restoration request. The original guide and its chronology copy were restored without content changes. Training requirements remain excluded. This is document availability, not an implementation or test result.\", traceability: {req_id: REQ-063, spec_id: SPEC-063, sot_id: SOT-005, folder_id: FOLDER-020, file_id: FILE-074, class_id: CLASS-084, method_id: METHOD-084, verify_id: null}, skeleton_impact: none}"
 }
 ```
 
@@ -47878,7 +47878,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\SKEL
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/FEATURE_DOCUMENT_CHRONOLOGY/chronology.json",
   "old_string": "  \"reading_scope\": \"The 25 remaining documents were read during the earlier review. This inventory excludes the protected archive. Follow AGENTS.md for database-only scope and the archive reading prohibition. Retained undated database supplements remain relevant.\",",
-  "new_string": "  \"reading_scope\": \"Read README.md first, then requirements, plans, implementation records, measurements, and context as needed. Restored mixed documents are approved sources for database content only. Read dated files newest to oldest within each group, respecting uncertain dates. Undated specifications remain required supplements. This inventory excludes the two protected archive snapshots.\",\n  \"copy_location\": \"Each source belongs to one group. Its chronology copy is group.folder + '/' + document.prefix + '__' + the source basename. README.md links to canonical originals.\",\n  \"groups\": [\n    {\n      \"folder\": \"01_DATABASE_REQUIREMENTS\",\n      \"sources\": [\n        \"SheafDB_Next_Gen_Technical_Specification.md\",\n        \"Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md\",\n        \"Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md\",\n        \"Sheaf_Markdown_Documentation_Bundle (1)/Sheaf_VCS_Architecture.md\",\n        \"SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\",\n        \"SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md\",\n        \"ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\"\n      ]\n    },\n    {\n      \"folder\": \"02_DATABASE_PLANS\",\n      \"sources\": [\n        \"PERFORMANCE_FIX_PLAN_2026-10-22.md\",\n        \"TQL_COST_OPTIMIZER_PLAN_2026-10-23.md\",\n        \"FIBER_LIFECYCLE_PLAN.md\",\n        \"IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md\",\n        \"IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md\",\n        \"HORIZONTAL_SLICING_PLAN_2026-10-27.md\",\n        \"MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md\",\n        \"THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md\",\n        \"PLAN_2026-11-15_12-09-48.md\"\n      ]\n    },\n    {\n      \"folder\": \"03_IMPLEMENTATION_RECORDS\",\n      \"sources\": [\n        \"SKELETON.md\",\n        \"NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\",\n        \"BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md\",\n        \"IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md\",\n        \"WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md\",\n        \"IMPLEMENTATION_RESULTS_2026-10-27.md\"\n      ]\n    },\n    {\n      \"folder\": \"04_BENCHMARKS_AND_TESTS\",\n      \"sources\": [\n        \"TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md\",\n        \"CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md\",\n        \"BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md\",\n        \"TEST_CASES_CONSOLIDATION_2026-10-28.md\",\n        \"MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md\",\n        \"TQL_APPLICATION_COMPARISON_2026-10-26.md\"\n      ]\n    },\n    {\n      \"folder\": \"05_CONTEXT_AND_PROPOSALS\",\n      \"sources\": [\n        \"CONVERSATION_LOG_2026-10-23.md\",\n        \"CONVERSATION_LOG_2026-10-22.md\",\n        \"GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md\",\n        \"GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md\",\n        \"GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md\"\n      ]\n    }\n  ],"
+  "new_string": "  \"reading_scope\": \"Read README.md first, then requirements, plans, implementation records, measurements, and context as needed. Restored mixed documents are approved sources for database content only. Read dated files newest to oldest within each group, respecting uncertain dates. Undated specifications remain required supplements. This inventory excludes the two protected archive snapshots.\",\n  \"copy_location\": \"Each source belongs to one group. Its chronology copy is group.folder + '/' + document.prefix + '__' + the source basename. README.md links to canonical originals.\",\n  \"groups\": [\n    {\n      \"folder\": \"01_DATABASE_REQUIREMENTS\",\n      \"sources\": [\n        \"docs/requirements/SheafDB_Next_Gen_Technical_Specification.md\",\n        \"Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md\",\n        \"Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md\",\n        \"Sheaf_Markdown_Documentation_Bundle (1)/Sheaf_VCS_Architecture.md\",\n        \"docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\",\n        \"docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md\",\n        \"docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\"\n      ]\n    },\n    {\n      \"folder\": \"02_DATABASE_PLANS\",\n      \"sources\": [\n        \"docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md\",\n        \"docs/design/TQL_COST_OPTIMIZER_PLAN_2026-10-23.md\",\n        \"docs/design/FIBER_LIFECYCLE_PLAN.md\",\n        \"docs/design/IMPLEMENTATION_PLAN_OPTIMIZE_EXPAND_2026-10-27.md\",\n        \"docs/design/IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md\",\n        \"docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md\",\n        \"docs/design/MANIFEST_ROUTER_RESTRUCTURING_PLAN_2026-10-27.md\",\n        \"docs/design/THEORETICAL_BEST_PERFORMANCE_PLAN_2026-10-27.md\",\n        \"docs/design/PLAN_2026-11-15_12-09-48.md\"\n      ]\n    },\n    {\n      \"folder\": \"03_IMPLEMENTATION_RECORDS\",\n      \"sources\": [\n        \"SKELETON.md\",\n        \"docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\",\n        \"docs/reports/BCSF_SEGMENT_EFFICIENCY_GAINS_2026-10-29.md\",\n        \"docs/reports/IMDB_BUILD_ARCHITECTURE_STUDY_2026-10-29.md\",\n        \"docs/reports/WRITE_PATH_OPTIMIZATION_CHANGES_2026-10-28.md\",\n        \"docs/reports/IMPLEMENTATION_RESULTS_2026-10-27.md\"\n      ]\n    },\n    {\n      \"folder\": \"04_BENCHMARKS_AND_TESTS\",\n      \"sources\": [\n        \"docs/reports/TEST_CASE_INVENTORY_AND_REVERIFICATION_2026-10-29.md\",\n        \"docs/reports/CONTINUOUS_STREAMING_READ_WRITE_BENCHMARK_2026-10-28.md\",\n        \"docs/reports/BENCHMARK_RESULTS_50_TEST_CASES_2026-10-28.md\",\n        \"docs/reports/TEST_CASES_CONSOLIDATION_2026-10-28.md\",\n        \"docs/reports/MANUAL_CLI_BENCHMARK_AND_FIVE_FAILURES_2026-10-27.md\",\n        \"docs/reports/TQL_APPLICATION_COMPARISON_2026-10-26.md\"\n      ]\n    },\n    {\n      \"folder\": \"05_CONTEXT_AND_PROPOSALS\",\n      \"sources\": [\n        \"docs/archive/CONVERSATION_LOG_2026-10-23.md\",\n        \"docs/archive/CONVERSATION_LOG_2026-10-22.md\",\n        \"docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_DETAILED_2026-10-29_04-46-04Z.md\",\n        \"docs/reports/GOOSE_SHEAFDB_EFFICIENCY_GAINS_REPORT_2026-10-29_04-39-55Z.md\",\n        \"docs/reports/GOOSE_EFFICIENCY_GAINS_REPORT_2026-10-29_04-38-14Z.md\"\n      ]\n    }\n  ],"
 }
 ```
 
@@ -47894,7 +47894,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\FEAT
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/AGENTS.md",
   "old_string": "| Document | What it answers |\n|---|---|\n",
-  "new_string": "| Document | What it answers |\n|---|---|\n| `FEATURE_DOCUMENT_CHRONOLOGY/README.md` | Ordered agent reading index, canonical sources, and excluded sections. |\n| `SheafDB_Next_Gen_Technical_Specification.md` | Restored database requirements. Neural-network sections are excluded. |\n| `Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md` | Restored database architecture. Neural-network sections are excluded. |\n| `SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Restored database schema and query guidance. Training sections are excluded. |\n| `ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md` | Database architecture decisions and historical context. |\n"
+  "new_string": "| Document | What it answers |\n|---|---|\n| `FEATURE_DOCUMENT_CHRONOLOGY/README.md` | Ordered agent reading index, canonical sources, and excluded sections. |\n| `docs/requirements/SheafDB_Next_Gen_Technical_Specification.md` | Restored database requirements. Neural-network sections are excluded. |\n| `Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md` | Restored database architecture. Neural-network sections are excluded. |\n| `docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md` | Restored database schema and query guidance. Training sections are excluded. |\n| `docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md` | Database architecture decisions and historical context. |\n"
 }
 ```
 
@@ -48016,7 +48016,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\FEAT
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/SKELETON.md",
   "old_string": "  scope_policy: AGENTS.md\n  scope: \"Database functionality only. Excluded work does not count as unfinished database functionality.\"",
-  "new_string": "  scope_policy: AGENTS.md\n  document_index: FEATURE_DOCUMENT_CHRONOLOGY/README.md\n  spec: \"SheafDB_Next_Gen_Technical_Specification.md, database requirements only\"\n  scope: \"Database functionality only. Restored mixed documents are readable under AGENTS.md. Excluded work does not count as unfinished database functionality.\""
+  "new_string": "  scope_policy: AGENTS.md\n  document_index: FEATURE_DOCUMENT_CHRONOLOGY/README.md\n  spec: \"docs/requirements/SheafDB_Next_Gen_Technical_Specification.md, database requirements only\"\n  scope: \"Database functionality only. Restored mixed documents are readable under AGENTS.md. Excluded work does not count as unfinished database functionality.\""
 }
 ```
 
@@ -48108,7 +48108,7 @@ Successfully modified file: C:\Users\thela\OneDrive\Desktop\folder\shelf-db\FEAT
 {
   "file_path": "C:/Users/thela/OneDrive/Desktop/folder/shelf-db/FEATURE_DOCUMENT_CHRONOLOGY/chronology.json",
   "old_string": "  \"documents\": [\n",
-  "new_string": "  \"documents\": [\n    {\n      \"source\": \"PLAN_2026-11-15_12-09-48.md\",\n      \"prefix\": \"2026-11-15_12-09-48_ZONE-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-11-15 12:09:48\",\n      \"role\": \"document\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Restored historical plan, not an authoritative completion score. The 51 percent estimate weights subjective scores by document length and includes excluded work. Retain database fault and integration proposals. Exclude section 3.3, training work in phase E, and phase H.\"\n    },\n    {\n      \"source\": \"SKELETON.md\",\n      \"prefix\": \"2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED\",\n      \"internal_timestamp\": \"2026-11-15\",\n      \"role\": \"section-added\",\n      \"evidence_lines\": [365],\n      \"notes\": \"Restored historical snapshot, not the active inventory. Dates the next-generation section only. Original creation is unknown. The active root SKELETON.md takes priority. Neural bridge inventory and gates in this copy are excluded. Evidence lines refer to the snapshot.\"\n    },\n    {\n      \"source\": \"NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\",\n      \"prefix\": \"2026-11-09_15-33-58Z\",\n      \"internal_timestamp\": \"2026-11-09 21:03:58 +0530\",\n      \"role\": \"document\",\n      \"evidence_lines\": [1],\n      \"notes\": \"Restored historical snapshot at commit 5765339. Retain native tier, fault, and build records. PyTorch references at lines 108 and 112 are historical status, not active work. Later implementation supersedes old statuses.\"\n    },\n    {\n      \"source\": \"ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_07-08Z_CORRECTION\",\n      \"internal_timestamp\": \"2026-10-27 12:38 IST\",\n      \"role\": \"correction\",\n      \"evidence_lines\": [5, 6, 7],\n      \"events\": [\n        {\"role\": \"document-date\", \"timestamp\": \"2026-10-27\", \"line\": 5}\n      ],\n      \"notes\": \"Restored database architecture policy. Neural-paper references at lines 148-149 are research background, not training requirements. Minute precision only. IST is interpreted from the companion comparison as UTC+05:30. Original session time is not recorded.\"\n    },\n    {\n      \"source\": \"SheafDB_Next_Gen_Technical_Specification.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Restored detailed database requirement source. No internal authoring timestamp. Exclude neural tensor/autograd integration at lines 403-414 and the training portion of lines 579-582. Preserve database protocols at lines 417-424 and proof requirements.\"\n    },\n    {\n      \"source\": \"SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-guide\",\n      \"evidence_lines\": [],\n      \"notes\": \"Restored database schema and query guide. No internal authoring timestamp. Exclude section 8 training guidance and training-specific interpretation of pattern 6. Retain database missing-value masks, continuous data, schema, and query content. Example syntax and performance claims need implementation evidence.\"\n    },\n    {\n      \"source\": \"Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md\",\n      \"prefix\": \"UNDATED_BUNDLE\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Restored condensed database specification, distinct from the root document. No internal authoring timestamp. Exclude the PyTorch autograd phrase at line 199 but retain database protocols in the same bullet.\"\n    },\n    {\n      \"source\": \"Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md\",\n      \"prefix\": \"UNDATED_BUNDLE\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-background\",\n      \"evidence_lines\": [],\n      \"notes\": \"Restored for narrow database and mathematics reference only. Primarily a neural-system proposal, not an active database specification. Shared contracts/storage at lines 13-17 and operators in section 2 are background. Exclude learning objectives, training frameworks, neural accelerator work, datasets, and the model benchmark matrix.\"\n    },\n"
+  "new_string": "  \"documents\": [\n    {\n      \"source\": \"docs/design/PLAN_2026-11-15_12-09-48.md\",\n      \"prefix\": \"2026-11-15_12-09-48_ZONE-UNSPECIFIED\",\n      \"internal_timestamp\": \"2026-11-15 12:09:48\",\n      \"role\": \"document\",\n      \"evidence_lines\": [3],\n      \"notes\": \"Restored historical plan, not an authoritative completion score. The 51 percent estimate weights subjective scores by document length and includes excluded work. Retain database fault and integration proposals. Exclude section 3.3, training work in phase E, and phase H.\"\n    },\n    {\n      \"source\": \"SKELETON.md\",\n      \"prefix\": \"2026-11-15_TIME-UNSPECIFIED_SECTION-ADDED\",\n      \"internal_timestamp\": \"2026-11-15\",\n      \"role\": \"section-added\",\n      \"evidence_lines\": [365],\n      \"notes\": \"Restored historical snapshot, not the active inventory. Dates the next-generation section only. Original creation is unknown. The active root SKELETON.md takes priority. Neural bridge inventory and gates in this copy are excluded. Evidence lines refer to the snapshot.\"\n    },\n    {\n      \"source\": \"docs/reports/NEXT_GEN_COMPLETION_RECORD_2026-11-09_2103.md\",\n      \"prefix\": \"2026-11-09_15-33-58Z\",\n      \"internal_timestamp\": \"2026-11-09 21:03:58 +0530\",\n      \"role\": \"document\",\n      \"evidence_lines\": [1],\n      \"notes\": \"Restored historical snapshot at commit 5765339. Retain native tier, fault, and build records. PyTorch references at lines 108 and 112 are historical status, not active work. Later implementation supersedes old statuses.\"\n    },\n    {\n      \"source\": \"docs/design/ARCHITECTURAL_IMPROVEMENT_DISCUSSION_2026-10-27.md\",\n      \"prefix\": \"2026-10-27_07-08Z_CORRECTION\",\n      \"internal_timestamp\": \"2026-10-27 12:38 IST\",\n      \"role\": \"correction\",\n      \"evidence_lines\": [5, 6, 7],\n      \"events\": [\n        {\"role\": \"document-date\", \"timestamp\": \"2026-10-27\", \"line\": 5}\n      ],\n      \"notes\": \"Restored database architecture policy. Neural-paper references at lines 148-149 are research background, not training requirements. Minute precision only. IST is interpreted from the companion comparison as UTC+05:30. Original session time is not recorded.\"\n    },\n    {\n      \"source\": \"docs/requirements/SheafDB_Next_Gen_Technical_Specification.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Restored detailed database requirement source. No internal authoring timestamp. Exclude neural tensor/autograd integration at lines 403-414 and the training portion of lines 579-582. Preserve database protocols at lines 417-424 and proof requirements.\"\n    },\n    {\n      \"source\": \"docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md\",\n      \"prefix\": \"UNDATED_ROOT\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-guide\",\n      \"evidence_lines\": [],\n      \"notes\": \"Restored database schema and query guide. No internal authoring timestamp. Exclude section 8 training guidance and training-specific interpretation of pattern 6. Retain database missing-value masks, continuous data, schema, and query content. Example syntax and performance claims need implementation evidence.\"\n    },\n    {\n      \"source\": \"Sheaf_Markdown_Documentation_Bundle (1)/SheafDB_Next_Gen_Technical_Specification.md\",\n      \"prefix\": \"UNDATED_BUNDLE\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-specification\",\n      \"evidence_lines\": [],\n      \"notes\": \"Restored condensed database specification, distinct from the root document. No internal authoring timestamp. Exclude the PyTorch autograd phrase at line 199 but retain database protocols in the same bullet.\"\n    },\n    {\n      \"source\": \"Sheaf_Markdown_Documentation_Bundle (1)/Cellular_Sheaf_Complete_System_Architecture.md\",\n      \"prefix\": \"UNDATED_BUNDLE\",\n      \"internal_timestamp\": null,\n      \"role\": \"undated-background\",\n      \"evidence_lines\": [],\n      \"notes\": \"Restored for narrow database and mathematics reference only. Primarily a neural-system proposal, not an active database specification. Shared contracts/storage at lines 13-17 and operators in section 2 are background. Exclude learning objectives, training frameworks, neural accelerator work, datasets, and the model benchmark matrix.\"\n    },\n"
 }
 ```
 
