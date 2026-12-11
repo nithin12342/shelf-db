@@ -4,7 +4,7 @@ Timestamp: 2026-11-29_19-51-30, local time 19:51:30 +05:30 (Asia/Kolkata).
 Remote: `origin https://github.com/nithin12342/shelf-db.git`.
 Branch: `combined-stack-feature-improvement`.
 Top commit at writing: `5acec4c9fc4689785f833f3543eb7997d1b8796a`.
-Source review: `HARDWARE_ESTIMATE_REVIEW_2026-11-29_19-11-55.md`.
+Source review: `docs/design/HARDWARE_ESTIMATE_REVIEW_2026-11-29_19-11-55.md`.
 
 ## 1. Result
 
@@ -46,7 +46,7 @@ Each row is one measured input. Columns give the value, the unit, and the source
 | Kdb+ embedded q run | 12 | s | Kdb+ pair |
 | Neo4j 600k path traversal | 0.8468 | s | seven-database live run |
 | TPC-H join and scan, all engines | 152.95 | s/pass | seven-database live run |
-| IMDb nine-engine comparison | 4.65 | s/pass | conversation record in `CONTEXT.md` |
+| IMDb nine-engine comparison | 4.65 | s/pass | conversation record in `docs/design/CONTEXT.md` |
 
 ## 4. Table 1, deterministic floors
 
@@ -101,7 +101,7 @@ The former estimate of 33.1 hours is 24.8 times this deterministic floor. The ga
 ## 7. Inputs I rejected
 
 1. I rejected the Neo4j batch window of 4,603 seconds. A container stop ended that run. I used the measured 0.8468-second traversal instead.
-2. I rejected the i7-1165G7 numbers in `VON_NEUMANN_LIMITS.md`. They describe another host.
+2. I rejected the i7-1165G7 numbers in `docs/design/VON_NEUMANN_LIMITS.md`. They describe another host.
 3. I rejected the first NVMe write probe at 0.033 GB/s. It was a cold outlier. I used the two steady runs.
 4. I did not invent a row width for TPC-H, ClickBench, IEEE fraud, or LDBC. I used the named archive byte counts.
 
