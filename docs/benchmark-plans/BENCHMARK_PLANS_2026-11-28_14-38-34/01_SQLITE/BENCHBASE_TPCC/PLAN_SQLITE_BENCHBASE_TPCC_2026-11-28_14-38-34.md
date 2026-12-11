@@ -21,7 +21,7 @@ Table 1 answers this question: which link and command identify the original benc
 | Item | Value | Source |
 |---|---|---|
 | Original benchmark link | `https://github.com/cmu-db/benchbase` | Bundle root `README.md` |
-| Official specification link | `https://www.tpc.org/tpcc/` | `BENCHMARK_SOURCES.md`, row 1 |
+| Official specification link | `https://www.tpc.org/tpcc/` | `docs/reports/BENCHMARK_SOURCES.md`, row 1 |
 | Build command | `./mvnw clean package -P sqlite` | Extracted `benchbase-main/README.md`, "How to Build" |
 | Documented run command | `java -jar benchbase.jar -b tpcc -c config/postgres/sample_tpcc_config.xml --create=true --load=true --execute=true` | Same file, Quickstart |
 | Help command | `java -jar benchbase.jar -h` | Same file |
@@ -35,14 +35,14 @@ Table 2 answers this question: which data and subset the pair uses. Rows are fac
 | Fact | Value | Source |
 |---|---|---|
 | Benchmark name | `tpcc` | Extracted `benchbase-main/README.md`, work bench list |
-| Table count (count) | 9 | `BENCHMARK_WIDENING_REPORT.md`, TPC-C row |
+| Table count (count) | 9 | `docs/reports/BENCHMARK_WIDENING_REPORT.md`, TPC-C row |
 | Transaction types (count) | 5 | Same row |
 | Warehouse size (MB) | about 100 | Same row |
 | Bundle path | `oltp_btree_tpcc/` | Bundle root `README.md` |
 | Local data root | `D:\bench\data\sqlite\bench.db` | `sheaf-db/tests/e2e/realtime_bench/PLAN.md`, line 75 |
-| Subset | the smallest warehouse count that finishes in 30 minutes | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Subset | the smallest warehouse count that finishes in 30 minutes | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 
-`BENCHMARK_WIDENING_REPORT.md` gives no warehouse count and no measured TPC-C result for ShelfDB. Record the warehouse count that you load. Do not compare a run with an unrecorded warehouse count. BenchBase generates the data through its loader. No manual download is required.
+`docs/reports/BENCHMARK_WIDENING_REPORT.md` gives no warehouse count and no measured TPC-C result for ShelfDB. Record the warehouse count that you load. Do not compare a run with an unrecorded warehouse count. BenchBase generates the data through its loader. No manual download is required.
 
 ## 4. Test-case documents and specific cases
 
@@ -50,7 +50,7 @@ Table 3 answers this question: which documents name the cases. Rows are document
 
 | Document path | Specific cases | Text type |
 |---|---|---|
-| `BENCHMARK_WIDENING_REPORT.md` | TPC-C, five transactions over nine tables | Counts and workload name |
+| `docs/reports/BENCHMARK_WIDENING_REPORT.md` | TPC-C, five transactions over nine tables | Counts and workload name |
 | Extracted `benchbase-main/README.md` | `tpcc` benchmark, Quickstart and Usage Guide | Command text, no SQL text |
 | Extracted `benchbase-main/docker/README.md` | `benchbase` and `benchbase-{profile}` images | Image and run commands |
 | `sheaf-db/tests/e2e/realtime_bench/PLAN.md` | Matrix test 3.1, SQLite WAL against `phase2_bench` | Workload name |
@@ -62,7 +62,7 @@ The approved documents name the benchmark `tpcc` and the count of five transacti
 
 The source documents give no SQL text for the TPC-C transactions. Record the benchmark name `tpcc` only. Do not write SQL for this pair.
 
-The ShelfDB side uses the write path. `COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md`, line 162, gives one exact write statement that the repository executed:
+The ShelfDB side uses the write path. `docs/design/COMPLETE_EXECUTION_PLAN_2026-11-22_09-02-56.md`, line 162, gives one exact write statement that the repository executed:
 
 ```sql
 INSERT INTO t VALUES (1, 'alpha'), (2, 'beta')
@@ -81,7 +81,7 @@ Table 4 answers this question: which image and limits apply. Rows are items. Col
 | Run step | `docker run --rm --env BENCHBASE_PROFILE='sqlite' -v results:/benchbase/results benchbase.azurecr.io/benchbase --help` | Same file, line 86, with the profile changed |
 | Database image for SQLite | None. SQLite is embedded. | ClickBench `json/sqlite/README.md` |
 | SQLite install | `sqlite3` CLI through Scoop | `sheaf-db/tests/e2e/realtime_bench/PLAN.md`, line 75 |
-| Concurrent containers (count) | 1 | `BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
+| Concurrent containers (count) | 1 | `docs/design/BENCHMARK_EXECUTION_PLAN_2026-11-28_14-19-54.md`, section 2 |
 | Container CPUs (count) | 1 | Same section |
 | Container memory (GB) | 2 | Same section |
 | Benchmark threads (count) | 1 | Same section |
@@ -113,7 +113,7 @@ Table 6 answers this question: which files hold the evidence. Rows are files. Co
 |---|---|
 | Extracted `benchbase-main/README.md` | Build, run, and Docker commands |
 | Extracted `benchbase-main/docker/README.md` | Image names and pull command |
-| `BENCHMARK_WIDENING_REPORT.md` | TPC-C table and transaction counts |
+| `docs/reports/BENCHMARK_WIDENING_REPORT.md` | TPC-C table and transaction counts |
 | `sheaf-db/tests/e2e/realtime_bench/PLAN.md` | SQLite WAL against `phase2_bench` |
 | `sheaf-db/tests/e2e/realtime_bench/results/wal_insert.json` | ShelfDB write latency record |
 | `sheaf-db/tests/e2e/realtime_bench/results/epoch.json` | ShelfDB epoch write record |
