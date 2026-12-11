@@ -1,4 +1,4 @@
-# DETAILED_LOSS_ANALYSIS_2026-10-23.md - comprehensive technical analysis of ShelfDB performance deficits
+# docs/design/DETAILED_LOSS_ANALYSIS_2026-10-23.md - comprehensive technical analysis of ShelfDB performance deficits
 
 **Document date:** 2026-10-23.
 **Execution timestamp:** 2026-10-23 17:50:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-23 12:20:00 UTC.
