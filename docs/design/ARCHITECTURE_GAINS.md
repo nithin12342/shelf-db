@@ -1,7 +1,7 @@
 # Architecture improvement gains, and the timestamped record of the analysis
 
 > **CORRECTION, 2026-10-22 12:40:00.** Two figures in this document were wrong, and
-> `CODE_CHANGES_AND_EXPECTED_GAINS.md` gives the measurements that disprove them.
+> `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` gives the measurements that disprove them.
 >
 > 1. **The 7.14x bundle read waste does not exist.** Section 3.3 measured the analysis
 >    tool's own `std::fs::read`, not the production reader. The production reader is
@@ -15,12 +15,12 @@
 >
 > The projection of the IMDb Q1 query is therefore the **answer fiber**, which measures
 > 0.058 ms to 0.093 ms against 153 ms to 174 ms. Section 4 and the tables in
-> `SEVEN_DATABASE_AREA_COMPARISON.md` are corrected accordingly.
+> `docs/reports/SEVEN_DATABASE_AREA_COMPARISON.md` are corrected accordingly.
 
 **Analysis window:** 2026-10-21 21:34:47 to 2026-10-22 09:55:00 local (Asia/Kolkata, UTC+05:30), which is 2026-10-21 16:04:47 to 2026-10-22 04:25:00 UTC.
 **Document generated:** 2026-10-22 09:55:00 local, 2026-10-22 04:25:00 UTC.
 **Commits in the window, in order:** `2c9c3c6` 21:34:47, `afd9439` 22:06:05, `26e590f` 22:11:12, `6263aad` 22:34:34, `5d53cf9` 22:35:03, `6016ae5` 2026-10-22 08:56:07, `727f742` 2026-10-22 09:36:13, `cc48af7` 2026-10-22 09:45:xx.
-**Companion documents:** `ADVERSARIAL_ANALYSIS.md` (the three attacks), `SHELF_DATA_REPRESENTATION_REPORT.md` (the representation question), `PROJECTION_THEORETICAL_MAXIMUM.md` (the projection, since partly corrected), `VON_NEUMANN_LIMITS.md` (the 18 physical limits).
+**Companion documents:** `docs/design/ADVERSARIAL_ANALYSIS.md` (the three attacks), `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` (the representation question), `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` (the projection, since partly corrected), `docs/design/VON_NEUMANN_LIMITS.md` (the 18 physical limits).
 **Tools:** six standalone analysis programs under `sheaf-db/tests/e2e/von_neumann/tools`, run by `tools/run_tools.sh`.
 
 **Rule for this document.** Every number is measured in the window, read from a committed result file, or taken from a named published source. Where a number is a projection, the projection and its basis are both stated.
@@ -56,7 +56,7 @@ Rows = the improvement. Columns = the measured gain, the class of change, and th
 | 2026-10-21 22:11:12 | Wrote the data representation report | `26e590f` |
 | 2026-10-21 22:34:34 | Wrote the projection against the seven databases | `6263aad` |
 | 2026-10-21 22:35:03 | Removed the compiled tools from the tree | `5d53cf9` |
-| 2026-10-21 23:0x to 23:4x | Ran the three adversarial attacks | `ADVERSARIAL_ANALYSIS.md` |
+| 2026-10-21 23:0x to 23:4x | Ran the three adversarial attacks | `docs/design/ADVERSARIAL_ANALYSIS.md` |
 | 2026-10-22 08:56:07 | Refreshed the gate artifact from a fresh run | `6016ae5` |
 | 2026-10-22 09:36:13 | Wrote the adversarial analysis and the five tools | `727f742` |
 | 2026-10-22 09:45:00 | Removed a stray tool copy from the repository root | `cc48af7` |
@@ -73,10 +73,10 @@ Rows = the improvement. Columns = the measured gain, the class of change, and th
 | `physical_limits_probe.rs` and 6 shared modules | Sections A to J: latency ladder, bandwidth, clock with 2 cross-checks, storage, derived floors, utilization, fundamental ceilings, amplification | 19 gates, all PASS in 3 runs |
 | `tests/e2e/von_neumann/run.sh` | The end-to-end gate | PASS |
 | `tests/e2e/von_neumann/tools/` | 5 standalone analysis tools | All run, `PROJECTION TOOLS: COMPLETE` |
-| `VON_NEUMANN_LIMITS.md` | 18 physical limits | Cites the gate artifact |
-| `SHELF_DATA_REPRESENTATION_REPORT.md` | The representation comparison | Cites the gate artifact |
-| `PROJECTION_THEORETICAL_MAXIMUM.md` | The projection | **Partly corrected by this document** |
-| `ADVERSARIAL_ANALYSIS.md` | The three attacks | Cites result files and tools |
+| `docs/design/VON_NEUMANN_LIMITS.md` | 18 physical limits | Cites the gate artifact |
+| `docs/design/SHELF_DATA_REPRESENTATION_REPORT.md` | The representation comparison | Cites the gate artifact |
+| `docs/design/PROJECTION_THEORETICAL_MAXIMUM.md` | The projection | **Partly corrected by this document** |
+| `docs/design/ADVERSARIAL_ANALYSIS.md` | The three attacks | Cites result files and tools |
 
 ---
 
@@ -98,7 +98,7 @@ Rows = the improvement. Columns = the measured gain, the class of change, and th
 
 **The gain compounds.** The 1,175x Q2 gain from a pre-aggregate is a bytes reduction, and it applies at any bus width. The accumulator gain is a latency fix on the TPC-H path, and it applies at any bus width. The second channel makes both more effective, because more of the machine is fed.
 
-**The risk is zero for the code.** Adding a DIMM changes no source file. The 64 MB L3 domain assumption (section 7 of `ADVERSARIAL_ANALYSIS.md`) must also be revisited, because the domain budget is a proxy for cache capacity and a second channel does not enlarge the L3.
+**The risk is zero for the code.** Adding a DIMM changes no source file. The 64 MB L3 domain assumption (section 7 of `docs/design/ADVERSARIAL_ANALYSIS.md`) must also be revisited, because the domain budget is a proxy for cache capacity and a second channel does not enlarge the L3.
 
 ### 3.2 The fiber build can drop from 51.1 s to about 28.2 s
 
@@ -129,7 +129,7 @@ build principals: 11626391 titles, 42453755 edges in 89565 ms
 | Four-way parallel parse, perfect scaling | 28,180 | **4.0x** |
 | `principals` stage alone, four-way parallel | 22,391 | 4.0x on 80% of the build |
 
-**The bundle build has two committed measurements.** The benchmark build is 51,100 ms (`CONVERSATION_LOG_2026-10-21.md` event 10). The forced full rebuild on 2026-10-22 is 112,721 ms, and it has the per-stage times above. A four-way parallel parse gives **112,721 ms to 28,180 ms, a 4.00x cut**, and that is 1.81x faster than the 51,100 ms benchmark build.
+**The bundle build has two committed measurements.** The benchmark build is 51,100 ms (`docs/archive/CONVERSATION_LOG_2026-10-21.md` event 10). The forced full rebuild on 2026-10-22 is 112,721 ms, and it has the per-stage times above. A four-way parallel parse gives **112,721 ms to 28,180 ms, a 4.00x cut**, and that is 1.81x faster than the 51,100 ms benchmark build.
 
 **The consequence for the comparison.** The DuckDB setup gap is currently 511x (51,100 ms against 0.1 s). At 28,180 ms it becomes **282x**, and at a full 4x on the whole build it becomes **128x**. The gap narrows but does not close, because DuckDB's vectorized reader is faster at parsing than a hand-written scalar parser.
 
@@ -158,7 +158,7 @@ build principals: 11626391 titles, 42453755 edges in 89565 ms
 
 **There is a 1.31x to 1.48x verify cost to remove.** The CRC32C verify is a second pass over the same 201.7 MB, and `crc_hw` already uses the SSE4.2 instruction, so the algorithm is at its limit. The only gain is to fold the verify into the read, so the bytes are checked while they are still in the cache. The ceiling is 120.8 ms down to 84.0 ms on the quoted run, and 137.9 ms down to 89.4 ms on the slowest run, a 1.31x to 1.48x on the load.
 
-**The bigger gain is to stop reading the base at all.** The answer fiber of `CODE_CHANGES_AND_EXPECTED_GAINS.md` change C1 cuts the Q1 load from 201.7 MB to 718,496 B.
+**The bigger gain is to stop reading the base at all.** The answer fiber of `docs/reports/CODE_CHANGES_AND_EXPECTED_GAINS.md` change C1 cuts the Q1 load from 201.7 MB to 718,496 B.
 
 ### 3.4 Pre-aggregates are the gain that is not bounded by the hardware
 
@@ -235,7 +235,7 @@ The 64 MB L3 domain budget in `SPEC-016` and `ARCHITECTURE.md` is 5.3 times this
 
 **The suite wall drops by 263x to 1,315x.** The setup gap against DuckDB goes from 511x to 282x with the parallel build, and to 128x at a full 4x on the whole build.
 
-**These projections rest on the measured floors, and the models that produced them do not reproduce the real code.** The Q1 and Q2 models are 1.6x to 6.4x off the measured times (`ADVERSARIAL_ANALYSIS.md` section 4.2 and 4.3). The projections are therefore stated as a direction and an order of magnitude, not as a promise.
+**These projections rest on the measured floors, and the models that produced them do not reproduce the real code.** The Q1 and Q2 models are 1.6x to 6.4x off the measured times (`docs/design/ADVERSARIAL_ANALYSIS.md` section 4.2 and 4.3). The projections are therefore stated as a direction and an order of magnitude, not as a promise.
 
 ---
 
@@ -246,7 +246,7 @@ The 64 MB L3 domain budget in `SPEC-016` and `ARCHITECTURE.md` is 5.3 times this
 | Candidate | Why not |
 |---|---|
 | A faster processor | The clock is 2.5 to 3.5 GHz and the kernel is 1.95% of the memory ceiling. A faster processor does not feed a memory system that is already idle. |
-| A GPU | The GPU has the same problem. It needs the same bytes, and the roofline for the GPU is set by its own bus. The TPU table in `VON_NEUMANN_LIMITS.md` shows the balance moves from 2.9 to 20 to 1,930 FLOP/byte by widening the bus, not by adding cores. |
+| A GPU | The GPU has the same problem. It needs the same bytes, and the roofline for the GPU is set by its own bus. The TPU table in `docs/design/VON_NEUMANN_LIMITS.md` shows the balance moves from 2.9 to 20 to 1,930 FLOP/byte by widening the bus, not by adding cores. |
 | A faster disk | The NVMe reads at 3.20 GB/s and the bundle load runs at 1.24 GB/s. The gap is in the read path, not the device. |
 | More threads | The fitted Amdahl ceiling is 1.69x to 2.16x and the measured speedup already sits under it. |
 | A quantum computer | The Margolus-Levitin limit is 6.0e33 operations per second at 1 watt, and the machine does 1e10. It is 24 orders of magnitude away. |
@@ -282,7 +282,7 @@ The 64 MB L3 domain budget in `SPEC-016` and `ARCHITECTURE.md` is 5.3 times this
 | The 19.3 GB/s 8-thread figure | `physical_limits_probe` section B |
 | The large page privilege failure | `VirtualAlloc` with `MEM_LARGE_PAGES`, error 1314 |
 | The seven opponents' times and load times | `results/imdb_multi_engine.json`, `results/imdb_job.json` |
-| The 51,100 ms build | `CONVERSATION_LOG_2026-10-21.md` event 10 |
+| The 51,100 ms build | `docs/archive/CONVERSATION_LOG_2026-10-21.md` event 10 |
 | The 12 MiB L3 and the L2 to L3 cliff | `physical_limits_probe` section A, committed gate artifact |
 
 **Reproduce every measurement:**
