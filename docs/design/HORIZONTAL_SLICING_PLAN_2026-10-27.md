@@ -1,4 +1,4 @@
-# HORIZONTAL_SLICING_PLAN_2026-10-27.md
+# docs/design/HORIZONTAL_SLICING_PLAN_2026-10-27.md
 
 ## 1. Verdict
 
@@ -35,7 +35,7 @@ The monolith in `crates/sheaf-engine/src/bin/sheaf_db_app.rs` runs five phases i
 
 ### 2.4 Dependency
 
-Finish the nodes in `PERFORMANCE_FIX_PLAN_2026-10-22.md` first. Slicing a slow pipeline only moves the slowness between threads.
+Finish the nodes in `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` first. Slicing a slow pipeline only moves the slowness between threads.
 
 ---
 
