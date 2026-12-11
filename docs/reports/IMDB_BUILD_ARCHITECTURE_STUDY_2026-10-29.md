@@ -10,7 +10,7 @@
 
 > "The initial ingestion of 72 million IMDb records still requires 112.72 seconds."
 
-**Not accurate for the code path that exists.** The 112.72 s figure in `SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` refers to a *graded-poset cold ingest with inline δ²=0 verification + BCSF emission* (`real_load_bench.rs` / `imdb_fiber_bench.rs#L100`). The code actually in the repo builds pre-computed *answer fibers* (`imdb_fiber_bench`), which is a different, narrower path.
+**Not accurate for the code path that exists.** The 112.72 s figure in `docs/requirements/SHELFDB_WRITE_PATH_FUNDAMENTAL_ARCHITECTURE_AND_OPTIMIZATION.md` refers to a *graded-poset cold ingest with inline δ²=0 verification + BCSF emission* (`real_load_bench.rs` / `imdb_fiber_bench.rs#L100`). The code actually in the repo builds pre-computed *answer fibers* (`imdb_fiber_bench`), which is a different, narrower path.
 
 Measured against the real dataset present in the repo (`D:\d2\data\imdb/`, ~7 GB, 132M rows across 4 parsed TSVs):
 
