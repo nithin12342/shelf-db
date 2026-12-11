@@ -23,7 +23,7 @@ Table 1 answers this question: which original links belong to this pair. Rows ar
 | Role | Address |
 |---|---|
 | SNAP LiveJournal data set | `https://snap.stanford.edu/data/soc-LiveJournal1.html` |
-| Graph source record | `BENCHMARK_SOURCES.md`, row 6 |
+| Graph source record | `docs/reports/BENCHMARK_SOURCES.md`, row 6 |
 
 Table 2 answers this question: which data set and subset this pair uses. Rows are items. Columns are the item, the recorded value, and the source.
 
@@ -32,7 +32,7 @@ Table 2 answers this question: which data set and subset this pair uses. Rows ar
 | Bundle path | `graph_production/soc-LiveJournal1.txt.gz` | `DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md`, Table 1 |
 | Archive form | Compressed graph file. Size not recorded in the approved sources. | Same table |
 | Extraction state | Deferred until approval | Same table |
-| Data family | Graph work with SNAP Facebook, LiveJournal, and LDBC | `DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md`, section 2, item 7 |
+| Data family | Graph work with SNAP Facebook, LiveJournal, and LDBC | `docs/reports/DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md`, section 2, item 7 |
 
 Do not extract this file before approval. Do not guess a size. Record the real file size and checksum in the evidence folder after extraction.
 
@@ -44,8 +44,8 @@ Table 3 answers this question: which documents name this test case. Rows are doc
 |---|---|---|
 | Master index | `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/MASTER_INDEX_2026-11-28_14-38-34.md` | Section 4, Table 3, SNAP LiveJournal row |
 | Dataset usage sequence | `BENCHMARK_PLANS_2026-11-28_14-38-34/00_INDEX/DATASET_USAGE_AND_EXECUTION_SEQUENCE_2026-11-28_14-38-34.md` | Table 1, production graph row |
-| Dataset bundle investigation | `DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md` | Section 2, item 7. Names LiveJournal as a graph family only. |
-| Benchmark source index | `BENCHMARK_SOURCES.md` | Row 6. Names graph sources for Neo4j. |
+| Dataset bundle investigation | `docs/reports/DATASET_BUNDLE_INVESTIGATION_2026-11-28_14-19-54.md` | Section 2, item 7. Names LiveJournal as a graph family only. |
+| Benchmark source index | `docs/reports/BENCHMARK_SOURCES.md` | Row 6. Names graph sources for Neo4j. |
 
 The approved documents give the graph name only. They give no specific test case and no exact Cypher text. Do not invent a test case. Do not invent Cypher. The operator must define the case in the evidence folder before a run.
 
