@@ -57,6 +57,16 @@ data/
 *.zip
 *.gz
 
+# Dataset compression workflow (2026-12-12). Generated Parquet outputs and
+# staged originals are large local artifacts. Git must never index them.
+datasets_parquet/
+_old_dataset_copies_manual_review/
+*.parquet
+*.jsonl
+*.sqlite
+*.sqlite3
+*.db
+
 
 # Session artifacts (large, not code)
 fiber-bundle-build-avoidance-plan.json
