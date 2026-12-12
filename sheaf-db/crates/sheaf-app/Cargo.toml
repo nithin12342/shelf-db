@@ -15,6 +15,9 @@ tonic = { version = "0.12", optional = true }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time"], optional = true }
 futures = { version = "0.3", optional = true }
 
+[dev-dependencies]
+sheaf-verif-extract = { path = "../sheaf-verif-extract" }
+
 [features]
 force-fallback = ["sheaf-native/force-fallback"]
 flight = ["dep:arrow", "dep:arrow-flight", "dep:tonic", "dep:tokio", "dep:futures", "sheaf-runtime/grpc"]
