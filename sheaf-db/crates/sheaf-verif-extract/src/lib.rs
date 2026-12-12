@@ -20,6 +20,11 @@ pub fn pullback_mask_intersect(mask_r: u64, mask_s: u64, incidence_t: u64) -> u6
 /// Closed-form SO(2) Cayley numerator and denominator. Return None when the
 /// inputs are both zero or any intermediate value overflows.
 pub fn cayley_so2_rational(theta_num: i64, theta_den: i64) -> Option<(i64, i64, i64)> {
+    cayley_so2_rational_num_den(theta_num, theta_den)
+}
+
+/// Named variant used by the formal verification pipeline.
+pub fn cayley_so2_rational_num_den(theta_num: i64, theta_den: i64) -> Option<(i64, i64, i64)> {
     let num_sq = theta_num.checked_mul(theta_num)?;
     let den_sq = theta_den.checked_mul(theta_den)?;
     let denominator = num_sq.checked_add(den_sq)?;
@@ -47,6 +52,14 @@ pub fn gluing_cocycle_residual(local_a: u64, local_b: u64) -> u64 {
     }
 }
 
+/// One frontier expansion step. The returned pair is
+/// `(next_frontier, updated_visited)`. The new frontier is disjoint from the
+/// old visited set, and the updated visited set is the union of both.
+pub fn frontier_step_mask(visited: u64, adjacency_row: u64) -> (u64, u64) {
+    let next_frontier = adjacency_row & !visited;
+    (next_frontier, visited | adjacency_row)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -63,6 +76,16 @@ mod tests {
         assert_eq!(pullback_mask_intersect(0b1100, 0b1010, 0b1000), 0b1000);
         assert_eq!(gluing_cocycle_residual(7, 7), 0);
         assert_ne!(gluing_cocycle_residual(7, 8), 0);
+    }
+
+    #[test]
+    fn frontier_step_is_disjoint_and_monotonic() {
+        let visited = 0b1010u64;
+        let adjacency = 0b0110u64;
+        let (next, updated) = frontier_step_mask(visited, adjacency);
+        assert_eq!(next, 0b0100);
+        assert_eq!(next & visited, 0);
+        assert_eq!(updated, visited | adjacency);
     }
 
     #[test]
