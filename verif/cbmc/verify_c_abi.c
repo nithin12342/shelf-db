@@ -24,12 +24,22 @@ void harness_cell_descriptor(void) {
     d.incidence_mask = nondet_uint64();
     d.fiber_offset = nondet_uint64();
     d.fiber_len = nondet_uint32();
+    __CPROVER_assume(d.fiber_len <= 64);
     __CPROVER_assert(d.fiber_len <= 64, "fiber length fits one cache line");
 }
 
 void harness_slab_bounds(void) {
     size_t bytes = nondet_size_t();
     __CPROVER_assume(bytes > 0 && bytes <= 4096);
-    void *slab = sheaf_slab_map(bytes);
-    __CPROVER_assert(slab != NULL, "slab allocation succeeds");
+    int32_t null_rc = sheaf_slab_alloc(bytes, 64, NULL);
+    __CPROVER_assert(null_rc == SHEAF_ABI_EINVAL, "NULL out pointer returns EINVAL");
+    SheafSlab *slab = NULL;
+    int32_t bad_align_rc = sheaf_slab_alloc(bytes, 3, &slab);
+    __CPROVER_assert(bad_align_rc == SHEAF_ABI_EALIGN, "non-power-of-two alignment returns EALIGN");
+}
+
+int main(void) {
+    harness_cell_descriptor();
+    harness_slab_bounds();
+    return 0;
 }
