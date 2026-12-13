@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "gortex": {
+      "command": [
+        "C:\\Users\\thela\\AppData\\Local\\Programs\\gortex\\gortex.exe",
+        "mcp",
+        "--proxy"
+      ],
+      "enabled": true,
+      "type": "local"
+    }
+  }
+}
