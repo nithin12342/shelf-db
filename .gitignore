@@ -84,3 +84,6 @@ tools_work/
 *.htm
 *.xhtml
 *.shtml
+
+# Large local debug symbols from line-count tooling. Not source or evidence.
+.loc_metrics/*.pdb
