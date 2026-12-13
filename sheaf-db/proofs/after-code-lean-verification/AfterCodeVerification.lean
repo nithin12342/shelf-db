@@ -11,6 +11,7 @@ import AfterCodeVerification.Proofs.Offsets
 import AfterCodeVerification.Proofs.Mask
 import AfterCodeVerification.Proofs.Gluing
 import AfterCodeVerification.Proofs.Cayley
+import AfterCodeVerification.Proofs.Generated
 
 #check AfterCodeVerification.Offsets.cell_offset_no_overflow
 #check AfterCodeVerification.Offsets.temporal_offset_no_overflow
