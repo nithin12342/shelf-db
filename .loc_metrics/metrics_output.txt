@@ -1,0 +1,91 @@
+﻿Code Metrics for 2026-12-11 (Excluding Docs & Trailing Spaces)
+
+=== Rust (63 files) ===
+  - sheaf-db/crates/sheaf-app/build.rs
+  - sheaf-db/crates/sheaf-app/src/exec/acc.rs
+  - sheaf-db/crates/sheaf-app/src/exec/cardinality.rs
+  - sheaf-db/crates/sheaf-app/src/exec/fold.rs
+  - sheaf-db/crates/sheaf-app/src/exec/frontier.rs
+  - sheaf-db/crates/sheaf-app/src/exec/frontier_algorithm.rs
+  - sheaf-db/crates/sheaf-app/src/exec/incidence_csr.rs
+  - sheaf-db/crates/sheaf-app/src/exec/mod.rs
+  - sheaf-db/crates/sheaf-app/src/exec/radix.rs
+  - sheaf-db/crates/sheaf-app/src/exec/sieve.rs
+  - sheaf-db/crates/sheaf-app/src/exec/window_stride.rs
+  - sheaf-db/crates/sheaf-app/src/topological.rs
+  - sheaf-db/crates/sheaf-app/src/tql_eval.rs
+  - sheaf-db/crates/sheaf-app/tests/t_cardinality.rs
+  - sheaf-db/crates/sheaf-app/tests/t_count_distinct_accelerated.rs
+  - sheaf-db/crates/sheaf-app/tests/t_frontier_bfs.rs
+  - sheaf-db/crates/sheaf-app/tests/t_radix_stride.rs
+  - sheaf-db/crates/sheaf-app/tests/t_tql_topological_ops.rs
+  - sheaf-db/crates/sheaf-codec/src/fused/errors.rs
+  - sheaf-db/crates/sheaf-codec/src/fused/mod.rs
+  - sheaf-db/crates/sheaf-codec/src/fused/scan.rs
+  - sheaf-db/crates/sheaf-codec/src/fused/tests.rs
+  - sheaf-db/crates/sheaf-codec/src/lib.rs
+  - sheaf-db/crates/sheaf-core/src/poset/block_sparse.rs
+  - sheaf-db/crates/sheaf-core/src/poset/cell_descriptor.rs
+  - sheaf-db/crates/sheaf-core/src/poset/mod.rs
+  - sheaf-db/crates/sheaf-kernel-macros/src/cayley.rs
+  - sheaf-db/crates/sheaf-kernel-macros/src/lib.rs
+  - sheaf-db/crates/sheaf-kernel-macros/src/sieve.rs
+  - sheaf-db/crates/sheaf-kernel-macros/src/stalk.rs
+  - sheaf-db/crates/sheaf-kernel-macros/tests/stage2_macro_test.rs
+  - sheaf-db/crates/sheaf-query/src/ir/mod.rs
+  - sheaf-db/crates/sheaf-query/src/ir/tir.rs
+  - sheaf-db/crates/sheaf-query/src/ir/topological_validator.rs
+  - sheaf-db/crates/sheaf-query/src/ir/validator.rs
+  - sheaf-db/crates/sheaf-query/src/lib.rs
+  - sheaf-db/crates/sheaf-query/src/ops/frontier_model.rs
+  - sheaf-db/crates/sheaf-query/src/ops/glue.rs
+  - sheaf-db/crates/sheaf-query/src/ops/join.rs
+  - sheaf-db/crates/sheaf-query/src/ops/mod.rs
+  - sheaf-db/crates/sheaf-query/src/ops/result.rs
+  - sheaf-db/crates/sheaf-query/src/ops/table.rs
+  - sheaf-db/crates/sheaf-query/src/ops/temporal.rs
+  - sheaf-db/crates/sheaf-query/src/syntax/ast.rs
+  - sheaf-db/crates/sheaf-query/src/syntax/lexer.rs
+  - sheaf-db/crates/sheaf-query/src/syntax/mod.rs
+  - sheaf-db/crates/sheaf-query/src/syntax/parser.rs
+  - sheaf-db/crates/sheaf-query/src/syntax/topological_ast.rs
+  - sheaf-db/crates/sheaf-query/src/syntax/topological_parser.rs
+  - sheaf-db/crates/sheaf-runtime/build.rs
+  - sheaf-db/crates/sheaf-runtime/src/consensus/mod.rs
+  - sheaf-db/crates/sheaf-runtime/src/consensus/named.rs
+  - sheaf-db/crates/sheaf-runtime/src/consensus/quorum.rs
+  - sheaf-db/crates/sheaf-runtime/src/lib.rs
+  - sheaf-db/crates/sheaf-runtime/src/temporal.rs
+  - sheaf-db/crates/sheaf-runtime/tests/named_gluing.rs
+  - sheaf-db/crates/sheaf-storage/src/codec_fusion/errors.rs
+  - sheaf-db/crates/sheaf-storage/src/codec_fusion/mod.rs
+  - sheaf-db/crates/sheaf-storage/src/codec_fusion/scan.rs
+  - sheaf-db/crates/sheaf-storage/src/codec_fusion/tests.rs
+  - sheaf-db/crates/sheaf-storage/src/lib.rs
+  - sheaf-db/crates/sheaf-sys/build.rs
+  - sheaf-db/crates/sheaf-sys/src/lib.rs
+  Lines: 10070 (Non-empty: 9363) | Chars: 376948 | Inter-word spaces: 29104
+
+=== C++ (2 files) ===
+  - sheaf-db/csrc/src/cayley.cpp
+  - sheaf-db/csrc/src/simd_pullback.cpp
+  Lines: 237 (Non-empty: 212) | Chars: 7852 | Inter-word spaces: 664
+
+=== C (5 files) ===
+  - docs/hardware-probe/HARDWARE_PROBE_2026-11-29_19-11-55/flops_probe.c
+  - docs/hardware-probe/HARDWARE_PROBE_2026-11-29_19-11-55/fsync_probe.c
+  - docs/hardware-probe/HARDWARE_PROBE_2026-11-29_19-11-55/nvme_probe.c
+  - sheaf-db/csrc/include/sheaf_abi.h
+  - sheaf-db/csrc/src/slab_dma.c
+  Lines: 595 (Non-empty: 546) | Chars: 20023 | Inter-word spaces: 1687
+
+=== Zig (5 files) ===
+  - sheaf-db/native/frontier-kernel/src/expand.zig
+  - sheaf-db/zig/build.zig
+  - sheaf-db/zig/src/frontier_bfs.zig
+  - sheaf-db/zig/src/lib.zig
+  - sheaf-db/zig/src/pullback_sieve.zig
+  Lines: 333 (Non-empty: 305) | Chars: 11611 | Inter-word spaces: 1087
+
+=== GRAND TOTAL ===
+Files: 75 | Lines: 11235 (Non-empty: 10426) | Chars: 416434 | Inter-word spaces: 32542
