@@ -6,3 +6,5 @@ pub mod expr_arith;
 pub mod expr_parser;
 pub mod lexer;
 pub mod parser;
+pub mod topological_ast;
+pub mod topological_parser;
