@@ -1,0 +1,952 @@
+﻿### sheaf-db/crates/sheaf-app/src/exec/acc.rs - modified
+
+Changed today in commit: dbbe532e3309ee48430a82df8819de4b64c90d93 2026-12-11T16:52:01+05:30 distinct: use the O(1) bit-plane index for dense numeric keys
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-app/src/exec/acc.rs b/sheaf-db/crates/sheaf-app/src/exec/acc.rs
+index 4a5396f..a5fbd75 100644
+--- a/sheaf-db/crates/sheaf-app/src/exec/acc.rs
++++ b/sheaf-db/crates/sheaf-app/src/exec/acc.rs
+@@ -9,6 +9,7 @@
+ // states add COUNT(DISTINCT x), MEDIAN, STDDEV, and QUANTILE (G06, G34).
+ // Every aggregate skips a NULL value, as Structured Query Language (SQL) does.
+ 
++use crate::exec::cardinality::ExactCardinality;
+ use crate::model::{Result, Value};
+ use crate::tql_eval::value;
+ use sheaf_query::syntax::ast::AggFn;
+@@ -23,6 +24,31 @@ pub(crate) fn numeric(value: &Value, what: &str) -> Result<f64> {
+     }
+ }
+ 
++/// The largest key that the dense bit-plane index accepts. This bound caps
++/// the index at 262,144 words (2 MiB), so a key outside the range reports
++/// `unsupported` instead of resizing the vector to a huge length.
++const DENSE_KEY_MAX: u64 = 1 << 24;
++
++/// Map a non-negative integer or an integral non-negative float to a dense
++/// key. Both families share one u64 space, so `Int(5)` and `Float(5.0)` map to
++/// the same key and compare equal, as `tql_eval::value::compare` does. Other
++/// values return `None` and keep the hash bucket state. A numeric value past
++/// `DENSE_KEY_MAX` returns an explicit `unsupported` error.
++fn dense_key(value: &Value) -> Result<Option<u64>> {
++    let candidate = match value {
++        Value::Int(v) if *v >= 0 => Some(*v as u64),
++        Value::Float(v) if v.is_finite() && *v >= 0.0 && v.fract() == 0.0 => Some(*v as u64),
++        _ => None,
++    };
++    match candidate {
++        Some(key) if key > DENSE_KEY_MAX => Err(format!(
++            "unsupported: COUNT DISTINCT dense key {key} exceeds {DENSE_KEY_MAX}"
++        )),
++        Some(key) => Ok(Some(key)),
++        None => Ok(None),
++    }
++}
++
+ /// One accumulator per aggregate emit item. SUM keeps an integer result while
+ /// every input is an integer, so an integer column does not become a float.
+ pub(crate) enum Acc {
+@@ -32,7 +58,13 @@ pub(crate) enum Acc {
+     Max(Option<Value>),
+     Count(u64),
+     Last(Value),
+-    CountDistinct { buckets: HashMap<u64, Vec<Value>>, size: u64 },
++    /// Non-negative integers and integral non-negative floats use the dense
++    /// bit-plane index. Other values keep the hash bucket state.
++    CountDistinct {
++        dense: ExactCardinality,
++        buckets: HashMap<u64, Vec<Value>>,
++        fallback_keys: u64,
++    },
+     Median(Vec<Value>),
+     StdDev { count: u64, sum: f64, sum_sq: f64 },
+     Quantile { q: f64, values: Vec<Value> },
+@@ -47,7 +79,11 @@ impl Acc {
+             AggFn::Max => Self::Max(None),
+             AggFn::Count => Self::Count(0),
+             AggFn::Last => Self::Last(Value::Null),
+-            AggFn::CountDistinct => Self::CountDistinct { buckets: HashMap::new(), size: 0 },
++            AggFn::CountDistinct => Self::CountDistinct {
++                dense: ExactCardinality::new(),
++                buckets: HashMap::new(),
++                fallback_keys: 0,
++            },
+             AggFn::Median => Self::Median(Vec::new()),
+             AggFn::StdDev => Self::StdDev { count: 0, sum: 0.0, sum_sq: 0.0 },
+             AggFn::Quantile(q) => Self::Quantile { q, values: Vec::new() },
+@@ -103,12 +139,21 @@ impl Acc {
+                 *count = count.checked_add(1).ok_or("COUNT overflow")?;
+             }
+             Self::Last(slot) => *slot = value,
+-            Self::CountDistinct { buckets, size } => {
+-                let key = value::hash(std::slice::from_ref(&value))?;
+-                let bucket = buckets.entry(key).or_default();
+-                if bucket.iter().all(|old| value::compare(&value, old) != Ok(Ordering::Equal)) {
+-                    bucket.push(value);
+-                    *size = size.checked_add(1).ok_or("COUNT DISTINCT overflow")?;
++            Self::CountDistinct { dense, buckets, fallback_keys } => {
++                if let Some(key) = dense_key(&value)? {
++                    dense.insert(key);
++                } else {
++                    let key = value::hash(std::slice::from_ref(&value))?;
++                    let bucket = buckets.entry(key).or_default();
++                    if bucket
++                        .iter()
++                        .all(|old| value::compare(&value, old) != Ok(Ordering::Equal))
++                    {
++                        bucket.push(value);
++                        *fallback_keys = fallback_keys
++                            .checked_add(1)
++                            .ok_or("COUNT DISTINCT overflow")?;
++                    }
+                 }
+             }
+             Self::Median(values) => values.push(value),
+@@ -144,7 +189,13 @@ impl Acc {
+             Self::Min(value) | Self::Max(value) => value.unwrap_or(Value::Null),
+             Self::Count(count) => Value::Int(count as i64),
+             Self::Last(value) => value,
+-            Self::CountDistinct { size, .. } => Value::Int(size as i64),
++            Self::CountDistinct { dense, fallback_keys, .. } => {
++                let total = dense
++                    .count()
++                    .checked_add(fallback_keys)
++                    .ok_or("COUNT DISTINCT overflow")?;
++                Value::Int(i64::try_from(total).map_err(|_| "COUNT DISTINCT result exceeds i64")?)
++            }
+             Self::Median(values) => quantile(values, 0.5)?,
+             Self::StdDev { count, sum, sum_sq } => {
+                 if count < 2 {
+@@ -159,6 +210,14 @@ impl Acc {
+         })
+     }
+ 
++    /// Report whether any COUNT DISTINCT value used the hash bucket fallback.
++    pub fn used_fallback(&self) -> bool {
++        match self {
++            Self::CountDistinct { fallback_keys, .. } => *fallback_keys > 0,
++            _ => false,
++        }
++    }
++
+     pub(crate) fn function(&self) -> AggFn {
+         match self {
+             Self::Avg { .. } => AggFn::Avg,
+````
+
+### sheaf-db/crates/sheaf-app/src/exec/fold.rs - modified
+
+Changed today in commit: 1921e91d6c36465befdf79acbd993435d4087a78 2026-12-11T16:52:01+05:30 distinct: report fallback use in the fold plan
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-app/src/exec/fold.rs b/sheaf-db/crates/sheaf-app/src/exec/fold.rs
+index 48ac2f9..b0e06b9 100644
+--- a/sheaf-db/crates/sheaf-app/src/exec/fold.rs
++++ b/sheaf-db/crates/sheaf-app/src/exec/fold.rs
+@@ -98,6 +98,16 @@ pub(crate) fn aggregate(
+         groups.len(),
+         specs.len()
+     ));
++    // Report the reported fallback counter of the COUNT DISTINCT adapter.
++    // The flag is computed before groups are consumed by the emit loop.
++    if specs.iter().any(|(function, _)| *function == ast::AggFn::CountDistinct) {
++        let fallback = groups
++            .iter()
++            .any(|(_, states)| states.iter().any(|state| state.used_fallback()));
++        out.plan.push(format!(
++            "COUNT DISTINCT: dense bit-plane index, fallback observed={fallback}"
++        ));
++    }
+     for (key, states) in groups {
+         let (group_columns, group_row, finished) = group_row(query, &specs, &key, states)?;
+         if let Some(h) = having {
+````
+
+### sheaf-db/crates/sheaf-app/src/exec/mod.rs - modified
+
+Changed today in commit: 114b06924f52e148d912185bb4c4785a88ddd595 2026-12-11T16:49:33+05:30 frontier: register the frontier and sieve modules
+Changed today in commit: 4623a2bce62cfc091da810c8d151a9b40e591aa9 2026-12-11T15:33:07+05:30 window: register radix and stride operators
+Changed today in commit: ef3a30c96d6234125a56a64a1b500731411c93a6 2026-12-11T14:51:39+05:30 cardinality: register the exact count operator module
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-app/src/exec/mod.rs b/sheaf-db/crates/sheaf-app/src/exec/mod.rs
+index 02fa8f2..ed2bb68 100644
+--- a/sheaf-db/crates/sheaf-app/src/exec/mod.rs
++++ b/sheaf-db/crates/sheaf-app/src/exec/mod.rs
+@@ -8,7 +8,14 @@
+ // the typed local scan or the BCSF 16-byte slab.
+ 
+ pub mod acc;
++pub mod cardinality;
+ pub mod expr_map;
+ pub mod fold;
++pub mod frontier;
++pub mod frontier_algorithm;
++pub mod incidence_csr;
+ pub mod order_by;
++pub mod radix;
++pub mod sieve;
+ pub mod string_pred;
++pub mod window_stride;
+````
+
+### sheaf-db/crates/sheaf-app/src/topological.rs - modified
+
+Changed today in commit: d01ca3a60f758a4be4b2dc152a70662d6f4821ad 2026-12-11T18:36:43+05:30 tql: dispatch final topological statements in the executor
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-app/src/topological.rs b/sheaf-db/crates/sheaf-app/src/topological.rs
+index e1d946c..eaa5d44 100644
+--- a/sheaf-db/crates/sheaf-app/src/topological.rs
++++ b/sheaf-db/crates/sheaf-app/src/topological.rs
+@@ -190,6 +190,7 @@ impl<'a> Local<'a> {
+                 ast::Stmt::InsertHyper(c) => local.insert(Cell { typ: &c.type_name, id: c.id,
+                     discrete: &c.discrete, stalk: &c.stalk, boundary: &c.boundary }, fields, true, max_cells)?,
+                 ast::Stmt::Query(_) => {}
++                ast::Stmt::Topological(_) => {}
+             }
+         }
+         for c in local.cells.values() {
+@@ -326,8 +327,21 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
+     let parsed = Instant::now();
+     let (program, fields) = frontend(source, &limits)?;
+     let parse_us = parsed.elapsed().as_micros();
+-    let query = match program.stmts.last() {
+-        Some(ast::Stmt::Query(q)) if program.stmts.iter().filter(|s| matches!(s, ast::Stmt::Query(_))).count() == 1 => q,
++    let final_stmt = program.stmts.last().ok_or("a program requires a final statement")?;
++    if matches!(final_stmt, ast::Stmt::Topological(_)) {
++        let operators = program
++            .stmts
++            .iter()
++            .filter(|s| matches!(s, ast::Stmt::Topological(_) | ast::Stmt::Query(_)))
++            .count();
++        if operators != 1 {
++            return Err("a program requires exactly one final query or topological operator".into());
++        }
++        let _ = Local::load(&program, &fields, limits.max_cells)?;
++        return crate::tql_eval::execute_topological(&program, source, start);
++    }
++    let query = match final_stmt {
++        ast::Stmt::Query(q) if program.stmts.iter().filter(|s| matches!(s, ast::Stmt::Query(_))).count() == 1 => q,
+         _ => return Err("a program requires exactly one final MATCH query".into()),
+     };
+     // The legacy validator imposes equal source and target stalk sizes. Our
+````
+
+### sheaf-db/crates/sheaf-app/src/tql_eval.rs - modified
+
+Changed today in commit: 36d31e895e214f72caa757823d52a4a88285b739 2026-12-11T18:36:43+05:30 tql: lower and evaluate topological operators
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-app/src/tql_eval.rs b/sheaf-db/crates/sheaf-app/src/tql_eval.rs
+index 85bc088..aaf5d93 100644
+--- a/sheaf-db/crates/sheaf-app/src/tql_eval.rs
++++ b/sheaf-db/crates/sheaf-app/src/tql_eval.rs
+@@ -9,8 +9,25 @@
+ // This module belongs to TQL. It holds no Structured Query Language (SQL)
+ // tree and no relational scan.
+ 
+-use crate::model::{BinaryOp, Expr, Result, Row, Value};
++// Timestamp: 2026-12-11_17-00-40 +05:30
++// Remote: origin https://github.com/nithin12342/shelf-db.git
++// Branch: combined-stack-feature-improvement
++// Base commit: e7d7915914fabaded4238696437cf34f020d8991
++//
++// First-class topological operators lower here onto the existing frontier,
++// pullback, gluing, and monotonic kernels. The flat rows come from the same
++// program that the production executor parses.
++
++use crate::exec::frontier::Frontier;
++use crate::exec::frontier_algorithm::{frontier_bfs, Backend, Unsupported};
++use crate::exec::incidence_csr::IncidenceCsr;
++use crate::exec::sieve::Sieve;
++use crate::model::{BinaryOp, ExecutionStats, Expr, QueryOutput, Result, Row, Value};
++use sheaf_query::ops::{frontier_model, glue, join, result::OpResult, table, temporal};
++use sheaf_query::syntax::ast::{Lit, Program, Stmt};
++use sheaf_query::syntax::topological_ast::TopoStmt;
+ use std::cmp::Ordering;
++use std::time::Instant;
+ 
+ pub mod value {
+     use crate::model::{BinaryOp, Result, Value};
+@@ -288,3 +305,149 @@ pub fn binary(left: &Value, op: BinaryOp, right: &Value) -> Result<Value> {
+         _ => unreachable!(),
+     }))
+ }
++
++fn lit_value(lit: &Lit) -> Value {
++    match lit {
++        Lit::Int(v) => Value::Int(*v),
++        Lit::Float(v) => Value::Float(*v),
++        Lit::Str(v) => Value::Text(v.clone()),
++        Lit::Bool(v) => Value::Bool(*v),
++        Lit::Null => Value::Null,
++    }
++}
++
++fn kernel_output(result: OpResult, source: &str, note: String, scanned: usize, start: Instant) -> QueryOutput {
++    let output_rows = result.rows.len();
++    let rows = result
++        .rows
++        .iter()
++        .map(|row| row.iter().map(lit_value).collect::<Row>())
++        .collect();
++    QueryOutput {
++        columns: result.columns,
++        rows,
++        affected: 0,
++        tql: Some(source.to_owned()),
++        plan: vec![note],
++        stats: ExecutionStats {
++            scanned_rows: scanned,
++            output_rows,
++            elapsed_us: start.elapsed().as_micros(),
++            ..ExecutionStats::default()
++        },
++    }
++}
++
++fn unsupported_cause(error: Unsupported) -> String {
++    match error {
++        Unsupported::DepthLimitExceeded { limit, requested } => {
++            format!("FRONTIER BFS depth {requested} exceeds the universe limit {limit}")
++        }
++        Unsupported::UniverseTooLarge { vertices, max } => {
++            format!("FRONTIER BFS universe {vertices} exceeds the addressable maximum {max}")
++        }
++    }
++}
++
++/// Execute the single final topological statement of a parsed program. Every
++/// kernel reads the same declared rows that the scalar executor reads, and
++/// every failure returns a named cause instead of a default result.
++pub fn execute_topological(program: &Program, source: &str, start: Instant) -> Result<QueryOutput> {
++    let final_stmt = program.stmts.last().ok_or("a program requires a final statement")?;
++    let statement = match final_stmt {
++        Stmt::Topological(statement) => statement,
++        _ => return Err("the final statement must be a topological operator".into()),
++    };
++    for error in sheaf_query::ir::validator::validate_program(program) {
++        return Err(format!("{}:{}: {}", error.line, error.col, error.msg));
++    }
++    let tables = table::extract(&program.stmts)?;
++    let scanned: usize = tables.iter().map(|table| table.rows.len()).sum();
++
++    match statement {
++        TopoStmt::FrontierBfs { source: name, depth } => {
++            let model = frontier_model::build(name, &tables)?;
++            let incidence = IncidenceCsr::from_edges(model.vertex_count, &model.edges);
++            let sieve = Sieve::all(model.vertex_count);
++            let mut seeds = Frontier::new(model.vertex_count);
++            for vertex in model.seeds {
++                seeds.insert(vertex);
++            }
++            let expanded = frontier_bfs(&incidence, &sieve, &seeds, *depth, Backend::Prototype)
++                .map_err(unsupported_cause)?;
++            let rows: Vec<Row> = expanded
++                .frontier
++                .set_bits()
++                .map(|vertex| vec![Value::Int(vertex as i64)])
++                .collect();
++            let count = rows.len();
++            let note = format!(
++                "{}: source={name}, depth_requested={}, depth_reached={}, word_ops={}, incidence_touches={}, backend=prototype",
++                statement.name(), depth, expanded.depth, expanded.word_ops, expanded.incidence_touches
++            );
++            Ok(QueryOutput {
++                columns: vec!["vertex".to_string()],
++                rows,
++                affected: 0,
++                tql: Some(source.to_owned()),
++                plan: vec![note],
++                stats: ExecutionStats {
++                    scanned_rows: scanned,
++                    output_rows: count,
++                    elapsed_us: start.elapsed().as_micros(),
++                    ..ExecutionStats::default()
++                },
++            })
++        }
++        TopoStmt::PullbackJoin { left, right } => {
++            let result = join::pullback(left, right, &tables)?;
++            Ok(kernel_output(
++                result,
++                source,
++                format!("{}: left={left}, right={right}", statement.name()),
++                scanned,
++                start,
++            ))
++        }
++        TopoStmt::GlueSections { a, b } => {
++            let result = glue::check(a, b, &tables)?;
++            Ok(kernel_output(
++                result,
++                source,
++                format!("{}: a={a}, b={b}, check=local_cocycle", statement.name()),
++                scanned,
++                start,
++            ))
++        }
++        TopoStmt::SampleBy { interval } => {
++            let result = temporal::sample(*interval, &tables)?;
++            Ok(kernel_output(
++                result,
++                source,
++                format!("{}: interval={interval}", statement.name()),
++                scanned,
++                start,
++            ))
++        }
++        TopoStmt::LatestOn { key } => {
++            let result = temporal::latest(key, &tables)?;
++            Ok(kernel_output(
++                result,
++                source,
++                format!("{}: key={key}", statement.name()),
++                scanned,
++                start,
++            ))
++        }
++        TopoStmt::AsOfJoin { left, right } => {
++            let result = temporal::asof_join(left, right, &tables)?;
++            Ok(kernel_output(
++                result,
++                source,
++                format!("{}: left={left}, right={right}", statement.name()),
++                scanned,
++                start,
++            ))
++        }
++    }
++}
+````
+
+### sheaf-db/crates/sheaf-codec/src/lib.rs - modified
+
+Changed today in commit: ef71b2fd7ab0f5d35f9b2314cd98f242bdaa70e7 2026-12-11T18:47:49+05:30 codec: register the zero-copy fused scanners
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-codec/src/lib.rs b/sheaf-db/crates/sheaf-codec/src/lib.rs
+index 25c69c1..340b1c5 100644
+--- a/sheaf-db/crates/sheaf-codec/src/lib.rs
++++ b/sheaf-db/crates/sheaf-codec/src/lib.rs
+@@ -23,6 +23,7 @@ pub mod bitpack;
+ pub mod error;
+ pub mod for_;
+ pub mod fsst;
++pub mod fused;
+ pub mod raw;
+ pub mod rle;
+ pub mod select;
+@@ -33,6 +34,7 @@ pub use bitpack::{BitPackCodec, BITPACK_ID};
+ pub use error::CodecError;
+ pub use for_::{FrameOfReferenceCodec, FOR_ID};
+ pub use fsst::{train, FsstCodec, SymbolTable, FSST_ID, MAX_SYMBOLS};
++pub use fused::{FusedError, FusedScan};
+ pub use raw::{RawCodec, RAW_ID};
+ pub use rle::{RunLengthCodec, RLE_ID};
+ pub use select::{codec_by_id, codecs, codecs_for, decode, select, CodecChoice};
+````
+
+### sheaf-db/crates/sheaf-core/src/poset/mod.rs - modified
+
+Changed today in commit: 17fa92737592f992b7986cf803b2f18a185e89bc 2026-12-11T18:47:48+05:30 core: register the descriptor and block-sparse poset
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-core/src/poset/mod.rs b/sheaf-db/crates/sheaf-core/src/poset/mod.rs
+index 934a4c8..d80cd93 100644
+--- a/sheaf-db/crates/sheaf-core/src/poset/mod.rs
++++ b/sheaf-db/crates/sheaf-core/src/poset/mod.rs
+@@ -1,5 +1,10 @@
+ // crates/sheaf-core/src/poset/mod.rs
++pub mod block_sparse;
+ pub mod cell;
++pub mod cell_descriptor;
+ pub mod id;
+ pub mod incidence;
+ pub mod ordering;
++
++pub use block_sparse::{BlockSparsePoset, PosetError};
++pub use cell_descriptor::{CellDescriptor, ABI_ALIGN, ABI_SIZE, ABI_VERSION};
+````
+
+### sheaf-db/crates/sheaf-kernel-macros/src/lib.rs - modified
+
+Changed today in commit: cc3e70596aae2b524a1adbdead3915dfe6c03577 2026-12-11T18:47:47+05:30 macros: register the stage 2 macro modules
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-kernel-macros/src/lib.rs b/sheaf-db/crates/sheaf-kernel-macros/src/lib.rs
+index c960b0f..c8b543d 100644
+--- a/sheaf-db/crates/sheaf-kernel-macros/src/lib.rs
++++ b/sheaf-db/crates/sheaf-kernel-macros/src/lib.rs
+@@ -10,6 +10,10 @@
+ 
+ extern crate proc_macro;
+ 
++mod cayley;
++mod sieve;
++mod stalk;
++
+ use proc_macro::TokenStream;
+ use proc_macro2::Span;
+ use quote::{format_ident, quote};
+@@ -194,3 +198,30 @@ pub fn rule_table(attr: TokenStream, item: TokenStream) -> TokenStream {
+     }
+     .into()
+ }
++
++/// Derive a 64-byte aligned wrapper and a structure-of-arrays field layout.
++///
++/// The input struct is unchanged. The generated module exposes field sizes,
++/// alignments, offsets, and SoA strides as compile-time constants.
++#[proc_macro_derive(SheafStalk)]
++pub fn sheaf_stalk(item: TokenStream) -> TokenStream {
++    stalk::expand(item)
++}
++
++/// Attach a closed-form Cayley rational coefficient module to a function.
++///
++/// `#[sheaf_morphism(dim = 2)]` emits SO(2) coefficients. Dimension three is
++/// the default. The annotated function is emitted byte for byte.
++#[proc_macro_attribute]
++pub fn sheaf_morphism(attr: TokenStream, item: TokenStream) -> TokenStream {
++    cayley::expand(attr, item)
++}
++
++/// Attach compile-time incidence mask wiring to a function.
++///
++/// `#[pullback_sieve(bits = [0, 3, 7])]` builds one u64 mask. The sieve
++/// intersects two incidence words and keeps only the wired bits.
++#[proc_macro_attribute]
++pub fn pullback_sieve(attr: TokenStream, item: TokenStream) -> TokenStream {
++    sieve::expand(attr, item)
++}
+````
+
+### sheaf-db/crates/sheaf-query/src/ir/mod.rs - modified
+
+Changed today in the working tree; change is not committed.
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-query/src/ir/mod.rs b/sheaf-db/crates/sheaf-query/src/ir/mod.rs
+index 2035999..5d0c1a3 100644
+--- a/sheaf-db/crates/sheaf-query/src/ir/mod.rs
++++ b/sheaf-db/crates/sheaf-query/src/ir/mod.rs
+@@ -3,4 +3,5 @@ pub mod optimizer;
+ pub mod rewrite;
+ pub mod rule_oracle;
+ pub mod tir;
++pub mod topological_validator;
+ pub mod validator;
+````
+
+### sheaf-db/crates/sheaf-query/src/ir/tir.rs - modified
+
+Changed today in commit: 133335fd9d0574e70a631939a5ac2827198bf9ec 2026-12-11T18:36:42+05:30 tql: add topological TIR opcodes
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-query/src/ir/tir.rs b/sheaf-db/crates/sheaf-query/src/ir/tir.rs
+index 569647f..60dfbcf 100644
+--- a/sheaf-db/crates/sheaf-query/src/ir/tir.rs
++++ b/sheaf-db/crates/sheaf-query/src/ir/tir.rs
+@@ -3,6 +3,7 @@
+ // architecture: every query lowers to exactly these steps in canonical
+ // order; Phase-5's optimizer rewrites them, never invents new ones.
+ use super::super::syntax::ast::{Expr, Query};
++use super::super::syntax::topological_ast::TopoStmt;
+ 
+ #[derive(Clone, Debug, PartialEq)]
+ pub enum TirOp {
+@@ -18,6 +19,38 @@ pub enum TirOp {
+     FilterThreshold { energy_threshold: f64 },
+     Materialize,
+     Yield,
++    /// First-class topological operators lower to one leaf opcode each.
++    FrontierBfs { source: String, depth: usize },
++    PullbackJoin { left: String, right: String },
++    GlueSections { a: String, b: String },
++    SampleBy { interval: i64 },
++    LatestOn { key: String },
++    AsOfJoin { left: String, right: String },
++}
++
++/// Lower one topological statement to its single-opcode plan. The statement
++/// already passed the validator, so its operands are resolved before lowering.
++pub fn lower_topological(stmt: &TopoStmt) -> Vec<TirOp> {
++    vec![match stmt {
++        TopoStmt::FrontierBfs { source, depth } => TirOp::FrontierBfs {
++            source: source.clone(),
++            depth: *depth,
++        },
++        TopoStmt::PullbackJoin { left, right } => TirOp::PullbackJoin {
++            left: left.clone(),
++            right: right.clone(),
++        },
++        TopoStmt::GlueSections { a, b } => TirOp::GlueSections {
++            a: a.clone(),
++            b: b.clone(),
++        },
++        TopoStmt::SampleBy { interval } => TirOp::SampleBy { interval: *interval },
++        TopoStmt::LatestOn { key } => TirOp::LatestOn { key: key.clone() },
++        TopoStmt::AsOfJoin { left, right } => TirOp::AsOfJoin {
++            left: left.clone(),
++            right: right.clone(),
++        },
++    }]
+ }
+ 
+ /// Lower one query to the canonical 12-opcode plan. DDL/DML statements are
+````
+
+### sheaf-db/crates/sheaf-query/src/ir/validator.rs - modified
+
+Changed today in commit: 96adbc0cdc1bd3ec57459c9745bb5bb1431d1c40 2026-12-11T18:36:42+05:30 tql: validate the new statement forms
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-query/src/ir/validator.rs b/sheaf-db/crates/sheaf-query/src/ir/validator.rs
+index ee9380e..6c02f71 100644
+--- a/sheaf-db/crates/sheaf-query/src/ir/validator.rs
++++ b/sheaf-db/crates/sheaf-query/src/ir/validator.rs
+@@ -7,6 +7,7 @@
+ // rejected here, which IS the Eulerian â•¬â”¤â”¬â–“=0 gate at query level.
+ use std::collections::{HashMap, HashSet};
+ use super::super::syntax::ast::{EmitItem, Expr, Program, RichExpr, Stmt};
++use super::topological_validator::validate_topological;
+ use sheaf_core::poset::ordering::can_be_face;
+ 
+ #[derive(Debug, Clone, PartialEq)]
+@@ -382,6 +383,7 @@ pub fn validate_program(p: &Program) -> Vec<ValidationError> {
+                     expr_fields_gated(e, &bound, &mut errs, aggregating, &q.group_by);
+                 }
+             }
++            Stmt::Topological(t) => errs.extend(validate_topological(t, &cell_fields)),
+         }
+     }
+     errs
+````
+
+### sheaf-db/crates/sheaf-query/src/lib.rs - modified
+
+Changed today in the working tree; change is not committed.
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-query/src/lib.rs b/sheaf-db/crates/sheaf-query/src/lib.rs
+index e0ce04b..91b3672 100644
+--- a/sheaf-db/crates/sheaf-query/src/lib.rs
++++ b/sheaf-db/crates/sheaf-query/src/lib.rs
+@@ -1,3 +1,4 @@
+ // sheaf-query root Î“Ã‡Ã¶ Phase 4 exposes syntax + ir (optimizer arrives Phase 5).
+ pub mod ir;
++pub mod ops;
+ pub mod syntax;
+````
+
+### sheaf-db/crates/sheaf-query/src/syntax/ast.rs - modified
+
+Changed today in commit: edc88175c9c4c9578fd5f463e9204e7d1cb181b1 2026-12-11T18:36:42+05:30 tql: extend the AST with topological statements
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-query/src/syntax/ast.rs b/sheaf-db/crates/sheaf-query/src/syntax/ast.rs
+index 2ec0722..6ebc796 100644
+--- a/sheaf-db/crates/sheaf-query/src/syntax/ast.rs
++++ b/sheaf-db/crates/sheaf-query/src/syntax/ast.rs
+@@ -2,6 +2,7 @@
+ // FILE-032. Depends on nothing. Plain data: parser builds it, TIR lowers it,
+ // validator checks it. Discrete literal maps are ordered pairs (insertion
+ // order preserved for canonical class hashing downstream).
++use super::topological_ast::TopoStmt;
+ #[derive(Clone, Debug, PartialEq)]
+ pub enum Lit {
+     Int(i64),
+@@ -212,6 +213,9 @@ pub enum Stmt {
+     InsertCell(InsertCell),
+     InsertHyper(InsertHyper),
+     Query(Query),
++    /// A first-class topological operator statement, evaluated after the
++    /// DEFINE and INSERT prefix of the same program.
++    Topological(TopoStmt),
+ }
+ 
+ #[derive(Clone, Debug, PartialEq)]
+````
+
+### sheaf-db/crates/sheaf-query/src/syntax/lexer.rs - modified
+
+Changed today in commit: 92313aa44b3d2e5b7b02a1d8ccf0396fc3bcbfe3 2026-12-11T18:36:41+05:30 tql: add lexer keywords for topological operators
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-query/src/syntax/lexer.rs b/sheaf-db/crates/sheaf-query/src/syntax/lexer.rs
+index 3426bd7..0daca17 100644
+--- a/sheaf-db/crates/sheaf-query/src/syntax/lexer.rs
++++ b/sheaf-db/crates/sheaf-query/src/syntax/lexer.rs
+@@ -59,6 +59,8 @@ const KEYWORDS: &[&str] = &[
+     "RESTRICT", "TO", "SOLVE", "HARMONIC", "EMIT", "SECTION", "GROUP", "BY",
+     "ORDER", "LIMIT", "OFFSET", "ASC", "DESC",
+     "NULL", "IS", "LIKE", "ILIKE", "HAVING", "DISTINCT",
++    "FRONTIER", "BFS", "DEPTH", "PULLBACK", "JOIN", "GLUE", "SECTIONS", "WITH", "SAMPLE",
++    "LATEST", "ON", "ASOF",
+ ];
+ 
+ pub fn lex(src: &str) -> Result<Vec<Spanned>, LexError> {
+````
+
+### sheaf-db/crates/sheaf-query/src/syntax/mod.rs - modified
+
+Changed today in the working tree; change is not committed.
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-query/src/syntax/mod.rs b/sheaf-db/crates/sheaf-query/src/syntax/mod.rs
+index fd8a167..fbddada 100644
+--- a/sheaf-db/crates/sheaf-query/src/syntax/mod.rs
++++ b/sheaf-db/crates/sheaf-query/src/syntax/mod.rs
+@@ -6,3 +6,5 @@ pub mod expr_arith;
+ pub mod expr_parser;
+ pub mod lexer;
+ pub mod parser;
++pub mod topological_ast;
++pub mod topological_parser;
+````
+
+### sheaf-db/crates/sheaf-query/src/syntax/parser.rs - modified
+
+Changed today in commit: 8a258eed93ed19f14b51745b993b76304f7540d3 2026-12-11T18:36:42+05:30 tql: dispatch topological statements in the parser
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-query/src/syntax/parser.rs b/sheaf-db/crates/sheaf-query/src/syntax/parser.rs
+index 324ce5b..c3034ab 100644
+--- a/sheaf-db/crates/sheaf-query/src/syntax/parser.rs
++++ b/sheaf-db/crates/sheaf-query/src/syntax/parser.rs
+@@ -200,7 +200,16 @@ impl Parser {
+             Some(s) if is_kw(&s.tok, "DEFINE") => self.parse_define(),
+             Some(s) if is_kw(&s.tok, "INSERT") => self.parse_insert(),
+             Some(s) if is_kw(&s.tok, "MATCH") => self.parse_query(),
+-            _ => self.err("DEFINE, INSERT, or MATCH"),
++            Some(s) if is_kw(&s.tok, "FRONTIER")
++                || is_kw(&s.tok, "PULLBACK")
++                || is_kw(&s.tok, "GLUE")
++                || is_kw(&s.tok, "SAMPLE")
++                || is_kw(&s.tok, "LATEST")
++                || is_kw(&s.tok, "ASOF") =>
++            {
++                super::topological_parser::parse_topological_stmt(self)
++            }
++            _ => self.err("DEFINE, INSERT, MATCH, FRONTIER, PULLBACK, GLUE, SAMPLE, LATEST, or ASOF"),
+         }
+     }
+ 
+````
+
+### sheaf-db/crates/sheaf-runtime/build.rs - modified
+
+Changed today in commit: c79229c947fec515c071ded9db165f9465070d4e 2026-12-11T18:33:54+05:30 zig: link the native archive into sheaf-runtime
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-runtime/build.rs b/sheaf-db/crates/sheaf-runtime/build.rs
+index 644785d..0d0e454 100644
+--- a/sheaf-db/crates/sheaf-runtime/build.rs
++++ b/sheaf-db/crates/sheaf-runtime/build.rs
+@@ -1,12 +1,125 @@
+-// Timestamp: 2026-11-22_11-53-08 +05:30
+-// build.rs - generate the gRPC service when the grpc feature is on (NF-10).
++// Timestamp: 2026-12-11_17-00-40, local time 17:00:40 +05:30 (Asia/Kolkata).
++// Remote: origin https://github.com/nithin12342/shelf-db.git
++// Branch: combined-stack-feature-improvement
++// Base commit: e7d7915914fabaded4238696437cf34f020d8991
++//
++// build.rs - generate the gRPC service when the grpc feature is on (NF-10),
++// and link the same Zig frontier kernels that sheaf-app uses.
+ //
+ // The generated code goes to OUT_DIR. The build script finds protoc in the
+ // repository tools directory first, then on PATH. Without the feature the
+-// crate keeps its zero-dependency default build.
++// crate keeps its zero-dependency default build. A missing Zig toolchain is
++// a hard error; this crate has no runtime native fallback.
++
++use std::env;
++use std::path::PathBuf;
++use std::process::Command;
++
++/// Find Zig on PATH and verify the version that the kernels require.
++fn require_zig() -> PathBuf {
++    let output = match Command::new("zig").arg("version").output() {
++        Ok(output) => output,
++        Err(error) => panic!(
++            "sheaf-runtime build requires Zig 0.17.0 on PATH, but 'zig version' could not run: {}. Install Zig 0.17.0 or add it to PATH; there is no runtime fallback.",
++            error
++        ),
++    };
++    if !output.status.success() {
++        let detail = String::from_utf8_lossy(&output.stderr);
++        panic!(
++            "sheaf-runtime build requires Zig 0.17.0 on PATH, but 'zig version' failed: {}",
++            detail.trim()
++        );
++    }
++    let version = String::from_utf8_lossy(&output.stdout);
++    let version = version.trim();
++    if !version.starts_with("0.17.") {
++        panic!(
++            "sheaf-runtime build requires Zig 0.17.0, but 'zig version' reported '{}'. Install Zig 0.17.0 or add it to PATH; there is no runtime fallback.",
++            version
++        );
++    }
++    PathBuf::from("zig")
++}
++
++/// Run one external command and panic with its full output on failure.
++fn run(command: &mut Command, label: &str) {
++    let output = match command.output() {
++        Ok(output) => output,
++        Err(error) => panic!("sheaf-runtime build could not execute {}: {}", label, error),
++    };
++    if !output.status.success() {
++        let stdout = String::from_utf8_lossy(&output.stdout);
++        let stderr = String::from_utf8_lossy(&output.stderr);
++        panic!(
++            "sheaf-runtime build command '{}' failed with status {}: stdout={} stderr={}",
++            label,
++            output.status,
++            stdout.trim(),
++            stderr.trim()
++        );
++    }
++}
++
++/// Build and link libsheaf_zig.a with a private prefix.
++///
++/// Cargo can run sheaf-app and sheaf-runtime build scripts at the same time.
++/// A private prefix gives this crate its own copy of the identical archive,
++/// so two installs never write one path concurrently.
++fn link_zig_kernels() {
++    let manifest = PathBuf::from(
++        env::var("CARGO_MANIFEST_DIR").expect("sheaf-runtime build requires CARGO_MANIFEST_DIR from Cargo"),
++    );
++    let workspace = manifest
++        .parent()
++        .and_then(|parent| parent.parent())
++        .unwrap_or_else(|| panic!("sheaf-runtime build cannot locate the workspace root above {}", manifest.display()));
++    let zig_dir = workspace.join("zig");
++    let build_file = zig_dir.join("build.zig");
++    if !build_file.is_file() {
++        panic!(
++            "sheaf-runtime build requires the Zig build file at {}. The native backend has no runtime fallback.",
++            build_file.display()
++        );
++    }
++
++    println!("cargo:rerun-if-env-changed=SHEAF_ZIG");
++    println!("cargo:rerun-if-changed={}", build_file.display());
++    for source in ["src/lib.zig", "src/frontier_bfs.zig", "src/pullback_sieve.zig"] {
++        let path = zig_dir.join(source);
++        if !path.is_file() {
++            panic!("sheaf-runtime build requires the Zig source at {}", path.display());
++        }
++        println!("cargo:rerun-if-changed={}", path.display());
++    }
++
++    let prefix = zig_dir.join("zig-out-runtime");
++    let zig = require_zig();
++    run(
++        Command::new(&zig)
++            .arg("build")
++            .arg("-Doptimize=ReleaseFast")
++            .arg("--prefix")
++            .arg(&prefix)
++            .current_dir(&zig_dir),
++        "zig build -Doptimize=ReleaseFast --prefix <runtime-prefix>",
++    );
++
++    let lib_dir = prefix.join("lib");
++    let archive = lib_dir.join("libsheaf_zig.a");
++    if !archive.is_file() {
++        panic!(
++            "sheaf-runtime build ran zig build but found no archive at {}. The native backend fails at link time; no runtime fallback is used.",
++            archive.display()
++        );
++    }
++    println!("cargo:rustc-link-search=native={}", lib_dir.display());
++    println!("cargo:rustc-link-lib=static=sheaf_zig");
++}
+ 
+ #[cfg(feature = "grpc")]
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
++    link_zig_kernels();
+     let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+     let protoc = manifest.join("../../tools/protoc/bin/protoc.exe");
+     if protoc.is_file() {
+@@ -22,4 +135,5 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+ 
+ #[cfg(not(feature = "grpc"))]
+ fn main() {
++    link_zig_kernels();
+     println!("cargo:rustc-check-cfg=cfg(sheaf_native_rdma)");}
+````
+
+### sheaf-db/crates/sheaf-runtime/src/consensus/mod.rs - modified
+
+Changed today in commit: c289129097f5c41af0a0af0797b12fb22ef9faa7 2026-12-11T16:48:04+05:30 gluing: register the named and quorum modules
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-runtime/src/consensus/mod.rs b/sheaf-db/crates/sheaf-runtime/src/consensus/mod.rs
+index c4070d5..4da3907 100644
+--- a/sheaf-db/crates/sheaf-runtime/src/consensus/mod.rs
++++ b/sheaf-db/crates/sheaf-runtime/src/consensus/mod.rs
+@@ -6,5 +6,7 @@
+ // module owns that rule. No leader, term, or vote exists in this tier.
+ 
+ pub mod gluing;
++pub mod named;
++pub mod quorum;
+ 
+ pub use gluing::{Boundary, GluingCluster, GluingError};
+````
+
+### sheaf-db/crates/sheaf-runtime/src/lib.rs - modified
+
+Changed today in commit: 199fb9d60e59b629a1acadac84071ee63f3a9684 2026-12-11T18:47:51+05:30 runtime: register the monotonic temporal stalk
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-runtime/src/lib.rs b/sheaf-db/crates/sheaf-runtime/src/lib.rs
+index 62a1c58..1d31588 100644
+--- a/sheaf-db/crates/sheaf-runtime/src/lib.rs
++++ b/sheaf-db/crates/sheaf-runtime/src/lib.rs
+@@ -34,6 +34,7 @@ pub mod nerve_queue;
+ pub mod pin;
+ pub mod pinning;
+ pub mod replication;
++pub mod temporal;
+ 
+ pub use epoch::{EpochGuard, EpochRegistry};
+ pub use nerve_lockfree::LockFreeNerveRouter;
+@@ -41,4 +42,8 @@ pub use nerve_partition_map::{IndexError, PartitionIndex, PartitionRanges};
+ pub use nerve_port::{NerveError, NerveMessage, NerveTransport};
+ pub use nerve_queue::{BoundedRing, RingError};
+ pub use pin::PinnedStalkView;
+-pub use pinning::{OsThreadPinner, PinError, PinErrorKind, PinToken, ThreadPinner};
+\ No newline at end of file
++pub use pinning::{OsThreadPinner, PinError, PinErrorKind, PinToken, ThreadPinner};
++pub use temporal::{
++    parse_lineitem_row, parse_orders_row, AsOfPair, MonotonicTemporalStalk, Sample, SampleAgg,
++    TemporalCell, TemporalError, DEFAULT_SLAB_CELLS,
++};
+````
+
+### sheaf-db/crates/sheaf-storage/src/lib.rs - modified
+
+Changed today in commit: eae7d8cfb65ba0125055b8edcb91492d479c20b5 2026-12-11T18:47:50+05:30 storage: register the codec fusion module
+
+````rust
+diff --git a/sheaf-db/crates/sheaf-storage/src/lib.rs b/sheaf-db/crates/sheaf-storage/src/lib.rs
+index c7f3ce4..98e21ee 100644
+--- a/sheaf-db/crates/sheaf-storage/src/lib.rs
++++ b/sheaf-db/crates/sheaf-storage/src/lib.rs
+@@ -1,5 +1,6 @@
+ // sheaf-storage root Î“Ã‡Ã¶ Phase 2 exposes bcsf + lsp.
+ pub mod bcsf;
++pub mod codec_fusion;
+ pub mod dict;
+ pub mod index;
+ pub mod lsp;
+````
+
