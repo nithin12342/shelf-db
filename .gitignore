@@ -87,3 +87,7 @@ tools_work/
 
 # Large local debug symbols from line-count tooling. Not source or evidence.
 .loc_metrics/*.pdb
+
+# Generated benchmark databases stay local. Their JSON evidence is committed.
+sheaf-db/results/**/*.sqlite
+sheaf-db/results/**/*.duckdb
