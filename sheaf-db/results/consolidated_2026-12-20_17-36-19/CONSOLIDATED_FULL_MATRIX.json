@@ -1,0 +1,91 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "numbers_policy": "every number is read from an evidence JSON; no result is hardcoded",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one database at a time; 2 CPUs; 4 GB per container",
+  "rows": [
+    {
+      "cause": "",
+      "database": "SQLite",
+      "dataset": "TPC-H SF1 full lineitem.tbl",
+      "driver": "full_tpch_driver.exe",
+      "numbers": "SQLite best 1994.957 ms; ShelfDB best 72.6 ms; rows 6001215",
+      "status": "Measured",
+      "strength": "Embedded single-file scan"
+    },
+    {
+      "cause": "",
+      "database": "DuckDB",
+      "dataset": "TPC-H SF1 full lineitem.tbl",
+      "driver": "full_duckdb_driver.exe",
+      "numbers": "DuckDB best 128 ms; ShelfDB best 73.5 ms; rows 6001215",
+      "status": "Measured",
+      "strength": "Columnar analytical scan"
+    },
+    {
+      "cause": "No full-data IMDb driver",
+      "database": "DuckDB",
+      "dataset": "IMDb 1.900 GB",
+      "driver": "none",
+      "numbers": "",
+      "status": "Unsupported",
+      "strength": "Columnar analytical join"
+    },
+    {
+      "cause": "",
+      "database": "PostgreSQL",
+      "dataset": "TPC-H SF1 full lineitem.tbl",
+      "driver": "full_postgres_driver.exe",
+      "numbers": "PostgreSQL best 4626.062 ms; ShelfDB best 107.3 ms; rows 6001215",
+      "status": "Measured",
+      "strength": "Relational scan with ACID engine"
+    },
+    {
+      "cause": "No full-data join driver",
+      "database": "PostgreSQL",
+      "dataset": "IMDb 1.900 GB and LDBC SNB",
+      "driver": "none",
+      "numbers": "",
+      "status": "Unsupported",
+      "strength": "Relational join with optimizer"
+    },
+    {
+      "cause": "",
+      "database": "Redis",
+      "dataset": "redis-benchmark full workload, 5000000 operations per case",
+      "driver": "full_redis_driver.exe",
+      "numbers": "Redis 38.68979336168263 us/op over 5000000 ops; ShelfDB 6894 us/op",
+      "status": "Measured",
+      "strength": "In-memory key set and get"
+    },
+    {
+      "cause": "",
+      "database": "ScyllaDB",
+      "dataset": "IEEE fraud full, 100000 rows loaded",
+      "driver": "full_scylla_driver.exe",
+      "numbers": "ScyllaDB point 2063140.1 us and range 1957465.7 us; ShelfDB point 12247 us and range 12142 us; rows 2526",
+      "status": "Measured",
+      "strength": "Wide-column point and clustering range"
+    },
+    {
+      "cause": "No evidence JSON for full_neo4j_driver.exe",
+      "database": "Neo4j",
+      "dataset": "SNAP Facebook full graph, 4039 nodes and 88234 edges",
+      "driver": "full_neo4j_driver.exe",
+      "numbers": "",
+      "status": "Unsupported",
+      "strength": "Two-hop graph traversal"
+    },
+    {
+      "cause": "PyKX and q unavailable; Python exits 9009; token present",
+      "database": "Kdb+",
+      "dataset": "Full synthetic tick series and IEEE fraud",
+      "driver": "none",
+      "numbers": "",
+      "status": "Unsupported",
+      "strength": "Vector window aggregation and exact timestamp lookup"
+    }
+  ],
+  "timestamp": "2026-12-20T17:36:19+05:30",
+  "top_commit": "5f7ca1620cfe5a1d2926f53ff85428b6cea52545"
+}
