@@ -17,6 +17,7 @@ use crate::bcsf::reader::BcsfReader;
 
 /// Open a segment file. The format is detected from magic and version.
 pub fn open_segment(path: &Path) -> Result<BcsfReader, String> {
+    crate::lsp::vfs_intercept::check_segment_open(path)?;
     let bytes = std::fs::read(path).map_err(|e| format!("{path:?}: {e}"))?;
     if bytes.len() < 12 {
         return Err(format!(
@@ -39,6 +40,7 @@ pub fn open_segment(path: &Path) -> Result<BcsfReader, String> {
 /// The map is dropped after the reader copies the parts it needs. The reader
 /// owns its data, so a later file change cannot alter a live reader.
 pub fn open_segment_mmap(path: &Path) -> Result<BcsfReader, String> {
+    crate::lsp::vfs_intercept::check_segment_open(path)?;
     let file = std::fs::File::open(path).map_err(|e| format!("{path:?}: {e}"))?;
     let mmap = unsafe { Mmap::map(&file) }.map_err(|e| format!("{path:?}: mmap failed: {e}"))?;
     let bytes: &[u8] = &mmap;
