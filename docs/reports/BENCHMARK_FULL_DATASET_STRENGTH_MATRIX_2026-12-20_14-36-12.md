@@ -2,6 +2,7 @@
 
 Timestamp: 2026-12-20_14-36-12, local time 14:36:12 +05:30 (Asia/Kolkata).
 Revised: 2026-12-20_14-39-06, local time 14:39:06 +05:30.
+Revised again: 2026-12-20_14-56-00, local time 14:56:00 +05:30.
 Remote: `origin https://github.com/nithin12342/shelf-db.git`.
 Branch: `combined-stack-feature-improvement`.
 Top commit at writing: `19d78dfcbf44d318eb05dc47f5a326a7570cd5d4`.
@@ -42,7 +43,7 @@ counterpart, the selection evidence, and the gate.
 | Embedded and durable write | SQLite | TPC-H SF1, 1.101 GB, 6,001,215 lineitem rows. IMDb, 1.900 GB, seven tables. IEEE fraud, 590,540 rows. | Single-file lookup and durable write. | Hypercell point lookup, scan, and section energy. | SQLite measured 1.6 to 2.1 microseconds durable write, at parity with ShelfDB. `RUNTIME_COMPARISON.md`, section 4. | Ready |
 | Columnar analytical | DuckDB | TPC-H SF1, 1.101 GB. ClickBench, 91 MB archive. IMDb, 1.900 GB. | Columnar scan and multi-table join. | Hypercell scan and boundary join with harmonic solve. | DuckDB measured 6.4 milliseconds bulk scan and 158 milliseconds join, best in class. `RUNTIME_COMPARISON.md`, sections 3 and 4. | Ready |
 | Client-server relational | PostgreSQL | TPC-H SF1, 1.101 GB. IMDb, 1.900 GB. LDBC SNB interactive. IEEE fraud, 590,540 rows. | Relational join under ACID transactions with an optimizer. | Boundary incidence join and harmonic section solve. | PostgreSQL measured 4,133 milliseconds on the TPC-H join. MariaDB measured 52,444 milliseconds and SQLite 196,628 milliseconds. `RUNTIME_COMPARISON.md`, section 3. | Ready |
-| In-memory key-value | Redis | YCSB, 708 MB archive, workloads A to F. memtier key-value. | Point lookup and set and get throughput. | Out of structure for ShelfDB. | Redis measured 73 microseconds point lookup. Valkey is a fork in the same class. `RUNTIME_COMPARISON.md`, section 4. | Unsupported |
+| In-memory key-value | Redis | YCSB, 708 MB archive, workloads A to F. memtier key-value. | Point lookup and set and get throughput. | KeySpace 0-cell and KeyValue hypercell with lowercase `string` fields. | Redis measured 73 microseconds point lookup. The corrected ShelfDB structure measured both set and get. Valkey is a fork in the same class. `RUNTIME_COMPARISON.md`, section 4. `REDIS_SHELFB_KEY_VALUE_PAIR_EVIDENCE_2026-12-20_14-56-00.md`. | Ready, structure fixed |
 | Wide-column and NoSQL | ScyllaDB | IMDb denormalized, 1.900 GB. IEEE fraud, 590,540 rows. YCSB, 708 MB. | Partition point lookup, clustering range slice, and write-time join. | Wide-row hypercell point and range query, and boundary join. | ScyllaDB holds the NoSQL slot after MongoDB was uninstalled. Range slice measured 63 to 96 milliseconds. `RUNTIME_COMPARISON.md`, sections 4 and 6. | Ready |
 | Graph | Neo4j | SNAP Facebook, 4,039 nodes and 88,234 edges. SNAP LiveJournal, 260 MB. LDBC SNB interactive. | Traversal and two-hop path query. | Boundary incidence chain over the same graph. | Neo4j measured 637 to 878 milliseconds traversal, best in class. `RUNTIME_COMPARISON.md`, section 4. | Ready |
 | Time-series | Kdb+ | Full synthetic tick series. IEEE fraud, 590,540 rows. | Vector window aggregation and exact timestamp lookup. | Tick window, slice, point, scan, and four-table join. | Kdb+ measured 17,260 microseconds window aggregation against 32,375 microseconds for DuckDB. `KDB_TIMESERIES_COMPARISON_2026-10-27.md`, section 5. | Ready, token present |
@@ -102,8 +103,9 @@ limits in that plan. Do not report a subset result as a full data result.
 
 ## 7. Unsupported gates
 
-1. Redis key-value work is out of structure for ShelfDB. Record `unsupported`
-   with that cause. Do not substitute a result from another engine.
+1. Java and Maven are absent. The full YCSB workload cannot build. The Redis
+   pair uses a complete generated key set of 100 keys. Install a Java toolchain
+   and build the local YCSB archive before the final full-data Redis pair.
 2. The Kdb+ token is at `~/.kx/kc.lic`. Make sure that the token loads before
    the pair starts. Record `unsupported` if it does not load.
 3. The `Tick` hypercell type is absent for the TSBS set. Kdb+ uses a synthetic
@@ -121,3 +123,7 @@ limits in that plan. Do not report a subset result as a full data result.
   it as the reference system.
 - **NOTE:** The selection uses committed prior measurements. It does not claim
   that an untested engine is slower.
+- **NOTE:** Redis moved from `unsupported` to `Ready, structure fixed`. The
+  evidence is `REDIS_SHELFB_KEY_VALUE_PAIR_EVIDENCE_2026-12-20_14-56-00.md`.
+- **CAUTION:** The Redis measurement used a complete generated key set of 100
+  keys. It is not the full YCSB workload. The Java toolchain gate stays open.
