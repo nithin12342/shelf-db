@@ -8,7 +8,7 @@
 // is rejected with an explicit error.
 
 use crate::model::MAX_REQUEST_BYTES;
-use crate::{topological, QueryOutput, Result};
+use crate::{QueryOutput, Result};
 use serde::{Deserialize, Serialize};
 use sheaf_runtime::ingress::RequestHandler;
 
@@ -29,6 +29,7 @@ pub struct Application;
 
 impl Application {
     pub fn new() -> Self {
+        crate::engine_bridge::initialize();
         Self
     }
 
@@ -37,7 +38,11 @@ impl Application {
             return Err("query exceeds request limit".into());
         }
         match request.language.as_str() {
-            "tql" => Ok(vec![topological::execute(&request.query)?]),
+            "tql" => {
+                crate::engine_bridge::initialize();
+                let output = sheaf_engine::query::fiber_bridge::execute_fiber_plan(&request.query)?;
+                Ok(vec![crate::engine_bridge::output_from_engine(output)])
+            }
             other => Err(format!("language must be tql, not '{other}'")),
         }
     }
