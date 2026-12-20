@@ -100,7 +100,7 @@ fn specs() -> Vec<Spec> {
             driver: "none",
             evidence_dir: "",
             evidence_prefix: "",
-            cause: "Token present but no full-data Kdb+ driver",
+            cause: "PyKX and q unavailable; Python exits 9009; token present",
         },
     ]
 }

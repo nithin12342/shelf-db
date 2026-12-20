@@ -1,0 +1,139 @@
+{
+  "artifact": "FULL_KDB_SHELFB_PAIR_2026-12-20_16-44-45.json",
+  "branch": "combined-stack-feature-improvement",
+  "build_command": "cargo +stable-x86_64-pc-windows-gnu build -p sheaf-trilateral --bin full_kdb_driver",
+  "csv": {
+    "bytes": 1988890,
+    "deterministic": true,
+    "fnv1a64": "307d3fe453f22d44",
+    "generator": "i,price,size where price=100+((i*37)%150)/7 and size=10+(i%90)",
+    "path": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\results\\full_kdb_pair_2026-12-20_16-43-39\\tick.csv"
+  },
+  "end_utc_offset": "2026-12-20T16:44:37+05:30",
+  "evidence_source": "results/KDB_TIMESERIES_RESULTS.json",
+  "hardware": {
+    "logical_cpus": 8,
+    "physical_memory_gb": "5.74",
+    "platform": "windows",
+    "processor": "AMD Ryzen 3 7320U with Radeon Graphics"
+  },
+  "kdb": {
+    "licensed": false,
+    "pykx_version": null,
+    "python": null,
+    "q_version": null
+  },
+  "orchestrator": "Rust full_kdb_driver",
+  "passes": 25,
+  "reference_document": "docs/reports/KDB_TIMESERIES_COMPARISON_2026-10-27.md",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "requested_rows": 100000,
+  "resource_limits": "one engine path at a time; declared 2 CPUs and 4096 MB; no containers",
+  "results": [
+    {
+      "kdb": {
+        "cause": "PyKX unavailable; license file present at C:\\Users\\thela\\.kx\\kc.lic (434 bytes); no q executable on PATH; python: Python exited 9009: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases. | python3: Python exited 9009: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.",
+        "status": "unsupported"
+      },
+      "label": "Time window aggregation with one-minute buckets",
+      "q": "select avg price, sum size by 0D00:01:00 xbar time from quotes",
+      "query": "window",
+      "shelfb": {
+        "backend": "cpp23",
+        "checksum": "26bdd1280251b7a4",
+        "elapsed_us": 10782302,
+        "engine": "shelfb",
+        "fallback_observed": false,
+        "load_us": 404977,
+        "note": "tick_bench wrote C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\results\\full_kdb_pair_2026-12-20_16-43-39\\tick_window.json\ntick_bench hypercell wrote C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\results\\full_kdb_pair_2026-12-20_16-43-39\\tick_window.json (100000 rows)",
+        "output_rows": 1667,
+        "query": "window",
+        "scanned_rows": 100000,
+        "source_label": "cpp23",
+        "status": "measured",
+        "tql_path": "sheaf-app/src/bin/tick_bench.rs::queries"
+      },
+      "tql": "MATCH HYPERCELL t: Tick OVER (s: Symbol) WHERE t.time >= 20261027090000 AND t.time < 20261027100000 SOLVE HARMONIC (REGULARIZATION: 0.01, MAX_ITERATIONS: 25, ENERGY_THRESHOLD: 0.005) EMIT SECTION { t.price, t.size, SECTION_ENERGY };"
+    },
+    {
+      "kdb": {
+        "cause": "PyKX unavailable; license file present at C:\\Users\\thela\\.kx\\kc.lic (434 bytes); no q executable on PATH; python: Python exited 9009: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases. | python3: Python exited 9009: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.",
+        "status": "unsupported"
+      },
+      "label": "One-hour range slice filter",
+      "q": "select avg price, sum size from quotes where time within (2026.10.27D09:15:00.000000000; 2026.10.27D10:15:00.000000000)",
+      "query": "slice",
+      "shelfb": {
+        "backend": "cpp23",
+        "checksum": "486fac2d61f23fee",
+        "elapsed_us": 9421268,
+        "engine": "shelfb",
+        "fallback_observed": false,
+        "load_us": 370941,
+        "note": "tick_bench wrote C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\results\\full_kdb_pair_2026-12-20_16-43-39\\tick_slice.json\ntick_bench hypercell wrote C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\results\\full_kdb_pair_2026-12-20_16-43-39\\tick_slice.json (100000 rows)",
+        "output_rows": 1,
+        "query": "slice",
+        "scanned_rows": 100000,
+        "source_label": "cpp23",
+        "status": "measured",
+        "tql_path": "sheaf-app/src/bin/tick_bench.rs::queries"
+      },
+      "tql": "MATCH HYPERCELL t: Tick OVER (s: Symbol) WHERE t.time >= 20261027091500 AND t.time <= 20261027101500 SOLVE HARMONIC (REGULARIZATION: 0.01, MAX_ITERATIONS: 25, ENERGY_THRESHOLD: 0.005) EMIT SECTION { t.price, t.size, SECTION_ENERGY };"
+    },
+    {
+      "kdb": {
+        "cause": "PyKX unavailable; license file present at C:\\Users\\thela\\.kx\\kc.lic (434 bytes); no q executable on PATH; python: Python exited 9009: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases. | python3: Python exited 9009: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.",
+        "status": "unsupported"
+      },
+      "label": "Exact timestamp point lookup",
+      "q": "select price, size from quotes where time = 2026.10.27D09:42:15.000000000",
+      "query": "point",
+      "shelfb": {
+        "backend": "cpp23",
+        "checksum": "3a050b7f8a35ffee",
+        "elapsed_us": 9348161,
+        "engine": "shelfb",
+        "fallback_observed": false,
+        "load_us": 375020,
+        "note": "tick_bench wrote C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\results\\full_kdb_pair_2026-12-20_16-43-39\\tick_point.json\ntick_bench hypercell wrote C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\results\\full_kdb_pair_2026-12-20_16-43-39\\tick_point.json (100000 rows)",
+        "output_rows": 1,
+        "query": "point",
+        "scanned_rows": 100000,
+        "source_label": "cpp23",
+        "status": "measured",
+        "tql_path": "sheaf-app/src/bin/tick_bench.rs::queries"
+      },
+      "tql": "MATCH HYPERCELL t: Tick OVER (s: Symbol) WHERE t.time == 20261027094215 SOLVE HARMONIC (REGULARIZATION: 0.01, MAX_ITERATIONS: 25, ENERGY_THRESHOLD: 0.005) EMIT SECTION { t.price, t.size, SECTION_ENERGY };"
+    },
+    {
+      "kdb": {
+        "cause": "PyKX unavailable; license file present at C:\\Users\\thela\\.kx\\kc.lic (434 bytes); no q executable on PATH; python: Python exited 9009: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases. | python3: Python exited 9009: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.",
+        "status": "unsupported"
+      },
+      "label": "Full column average scan",
+      "q": "exec avg price from quotes",
+      "query": "scan",
+      "shelfb": {
+        "backend": "cpp23",
+        "checksum": "9fc3050f5ce86a5d",
+        "elapsed_us": 8863678,
+        "engine": "shelfb",
+        "fallback_observed": false,
+        "load_us": 331955,
+        "note": "tick_bench wrote C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\results\\full_kdb_pair_2026-12-20_16-43-39\\tick_scan.json\ntick_bench hypercell wrote C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\results\\full_kdb_pair_2026-12-20_16-43-39\\tick_scan.json (100000 rows)",
+        "output_rows": 1,
+        "query": "scan",
+        "scanned_rows": 100000,
+        "source_label": "cpp23",
+        "status": "measured",
+        "tql_path": "sheaf-app/src/bin/tick_bench.rs::queries"
+      },
+      "tql": "MATCH HYPERCELL t: Tick OVER (s: Symbol) SOLVE HARMONIC (REGULARIZATION: 0.01, MAX_ITERATIONS: 25, ENERGY_THRESHOLD: 0.005) EMIT SECTION { AVG(t.price) };"
+    }
+  ],
+  "rows": 100000,
+  "start_utc_offset": "2026-12-20T16:43:40+05:30",
+  "timestamp": "2026-12-20_16-44-45 local UTC+05:30",
+  "top_commit": "1d5d498624f31bc648561f4f4180c553484cd214",
+  "wall_ms": 58427
+}
