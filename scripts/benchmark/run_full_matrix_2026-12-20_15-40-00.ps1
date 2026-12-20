@@ -47,7 +47,8 @@ if ((Test-Path $sqliteDriver) -and (Test-Path $lineitem)) {
         $bestShelf = ($data.shelfb_runs | Where-Object status -eq "measured" | `
             ForEach-Object { [double]$_.rep_ms } | Measure-Object -Minimum).Minimum
         $bestSqlite = ($data.sqlite_time_ms_each | Measure-Object -Minimum).Minimum
-        $numbers = "SQLite best $bestSqlite ms; ShelfDB best $bestShelf ms; rows 6001215"
+        $rowCount = $data.shelfb_runs[0].rows
+        $numbers = "SQLite best $bestSqlite ms; ShelfDB best $bestShelf ms; rows $rowCount"
         $records += New-record "SQLite" "TPC-H SF1 full lineitem.tbl" `
             "Embedded single-file scan" "full_tpch_driver.exe" "Measured" "" $numbers
     } else {
@@ -74,7 +75,8 @@ if ((Test-Path $duckDriver) -and (Test-Path $duckCli) -and (Test-Path $lineitem)
         $bestDuck = ($data.duckdb_time_ms_each | Measure-Object -Minimum).Minimum
         $bestShelf = ($data.shelfb_runs | Where-Object status -eq "measured" | `
             ForEach-Object { [double]$_.rep_ms } | Measure-Object -Minimum).Minimum
-        $numbers = "DuckDB best $bestDuck ms; ShelfDB best $bestShelf ms; rows 6001215"
+        $rowCount = $data.shelfb_runs[0].rows
+        $numbers = "DuckDB best $bestDuck ms; ShelfDB best $bestShelf ms; rows $rowCount"
         $records += New-record "DuckDB" "TPC-H SF1 full lineitem.tbl" `
             "Columnar analytical scan" "full_duckdb_driver.exe" "Measured" "" $numbers
     } else {
@@ -89,7 +91,7 @@ if ($PauseSeconds -gt 0) { Start-Sleep -Seconds $PauseSeconds }
 
 # 3 to 7. No full-data driver exists yet. Record the named cause. Do not invent numbers.
 $pending = @(
-    @{ Database="DuckDB"; Dataset="TPC-H SF1 full lineitem.tbl and IMDb 1.900 GB"; Strength="Columnar analytical scan and join"; Cause="No full-data DuckDB driver; synthetic Tick driver only" },
+    @{ Database="DuckDB"; Dataset="IMdb 1.900 GB"; Strength="Columnar analytical join"; Cause="No full-data IMDb driver" },
     @{ Database="PostgreSQL"; Dataset="TPC-H SF1 full lineitem.tbl and IMDb 1.900 GB"; Strength="Relational join with ACID and optimizer"; Cause="postgres_driver uses a synthetic Tick fixture; full loader not built" },
     @{ Database="Redis"; Dataset="YCSB 0.17.0 full workload"; Strength="In-memory key lookup and set and get throughput"; Cause="Java and Maven absent; YCSB cannot build. redis_driver uses a generated key set" },
     @{ Database="ScyllaDB"; Dataset="IMDb denormalized 1.900 GB and YCSB"; Strength="Wide-column point lookup and range slice"; Cause="No full-data ScyllaDB driver" },
