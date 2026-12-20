@@ -90,6 +90,18 @@ The global rules at `~/.config/opencode/AGENTS.md` also apply. This file holds t
 4. Do not use a paragraph where a list or a table is clearer.
 5. Do not use bold as decoration. Do not use emoji as structure.
 
+### 2.4 Mandatory answer shape
+
+1. Use ASD-STE100 Simplified Technical English for every user-facing answer.
+2. Give the result first. Then give point-by-point steps.
+3. Use a clear table matrix for any comparison, inventory, or status report.
+4. Give every table a title that says what it answers.
+5. State what each row is and what each column is before the table.
+6. Put the unit in every numeric column header.
+7. Put pass, fail, or status in its own column. Do not mix it into a number.
+8. Keep the reference system last in a comparison table and label it clearly.
+9. Do not answer a multi-part request with one paragraph. Answer each part under its own numbered heading.
+
 ---
 
 ## 3. Project rules
