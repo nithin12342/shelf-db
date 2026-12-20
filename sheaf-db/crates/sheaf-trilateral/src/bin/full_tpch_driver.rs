@@ -113,8 +113,8 @@ fn main() {
     let db = database.to_string_lossy().into_owned();
     let tbl = args.lineitem.to_string_lossy().into_owned();
     let create = "CREATE TABLE lineitem(f1 TEXT,f2 TEXT,f3 TEXT,f4 TEXT,f5 TEXT,f6 TEXT,f7 TEXT,f8 TEXT,f9 TEXT,f10 TEXT,f11 TEXT,f12 TEXT,f13 TEXT,f14 TEXT,f15 TEXT,f16 TEXT);";
-    let import = format!(".import --csv --skip 0 '{}' lineitem", tbl.replace('\\', "/"));
-    let arguments = vec![db.clone(), create.to_string(), ".mode list".to_string(), "|".to_string(), import];
+    let import = format!(".import --skip 0 '{}' lineitem", tbl.replace('\\', "/"));
+    let arguments = vec![db.clone(), create.to_string(), ".separator |".to_string(), import];
     let refs: Vec<&str> = arguments.iter().map(|s| s.as_str()).collect();
     if let Ok((false, text)) = run(&args.sqlite, &refs) {
         eprintln!("sqlite load failed: {}", text.trim());
