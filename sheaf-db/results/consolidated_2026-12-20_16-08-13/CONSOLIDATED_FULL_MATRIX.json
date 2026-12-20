@@ -1,0 +1,91 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "numbers_policy": "every number is read from an evidence JSON; no result is hardcoded",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one database at a time; 2 CPUs; 4 GB per container",
+  "rows": [
+    {
+      "cause": "",
+      "database": "SQLite",
+      "dataset": "TPC-H SF1 full lineitem.tbl",
+      "driver": "full_tpch_driver.exe",
+      "numbers": "SQLite best 1994.957 ms; ShelfDB best 72.6 ms; rows 6001215",
+      "status": "Measured",
+      "strength": "Embedded single-file scan"
+    },
+    {
+      "cause": "",
+      "database": "DuckDB",
+      "dataset": "TPC-H SF1 full lineitem.tbl",
+      "driver": "full_duckdb_driver.exe",
+      "numbers": "DuckDB best 128 ms; ShelfDB best 73.5 ms; rows 6001215",
+      "status": "Measured",
+      "strength": "Columnar analytical scan"
+    },
+    {
+      "cause": "No full-data IMDb driver",
+      "database": "DuckDB",
+      "dataset": "IMDb 1.900 GB",
+      "driver": "none",
+      "numbers": "",
+      "status": "Unsupported",
+      "strength": "Columnar analytical join"
+    },
+    {
+      "cause": "",
+      "database": "PostgreSQL",
+      "dataset": "TPC-H SF1 full lineitem.tbl",
+      "driver": "full_postgres_driver.exe",
+      "numbers": "PostgreSQL best 4626.062 ms; ShelfDB best 107.3 ms; rows 6001215",
+      "status": "Measured",
+      "strength": "Relational scan with ACID engine"
+    },
+    {
+      "cause": "No full-data join driver",
+      "database": "PostgreSQL",
+      "dataset": "IMDb 1.900 GB and LDBC SNB",
+      "driver": "none",
+      "numbers": "",
+      "status": "Unsupported",
+      "strength": "Relational join with optimizer"
+    },
+    {
+      "cause": "Java and Maven absent; YCSB cannot build",
+      "database": "Redis",
+      "dataset": "YCSB 0.17.0 full workload",
+      "driver": "none",
+      "numbers": "",
+      "status": "Unsupported",
+      "strength": "In-memory key lookup and set and get"
+    },
+    {
+      "cause": "No full-data ScyllaDB driver",
+      "database": "ScyllaDB",
+      "dataset": "IMDb denormalized 1.900 GB and YCSB",
+      "driver": "none",
+      "numbers": "",
+      "status": "Unsupported",
+      "strength": "Wide-column point lookup and range slice"
+    },
+    {
+      "cause": "No full-data Neo4j driver",
+      "database": "Neo4j",
+      "dataset": "SNAP Facebook and LiveJournal and LDBC SNB",
+      "driver": "none",
+      "numbers": "",
+      "status": "Unsupported",
+      "strength": "Graph traversal and two-hop path"
+    },
+    {
+      "cause": "Token present but no full-data Kdb+ driver",
+      "database": "Kdb+",
+      "dataset": "Full synthetic tick series and IEEE fraud",
+      "driver": "none",
+      "numbers": "",
+      "status": "Unsupported",
+      "strength": "Vector window aggregation and exact timestamp lookup"
+    }
+  ],
+  "timestamp": "2026-12-20T16:08:14+05:30",
+  "top_commit": "e7faca5e74637d6f0ff35feed1504c133d27b9d1"
+}

@@ -1,0 +1,48 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "dataset": "TPC-H scale factor 1, full lineitem.tbl, 6,001,215 rows",
+  "end_utc_offset": "2026-12-20T16:07:53+05:30",
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
+  "pair": "Full TPC-H SF1 scan: PostgreSQL versus ShelfDB",
+  "postgres": {
+    "elapsed_us_each": [
+      8784905.0,
+      4685421.0,
+      4626062.0
+    ],
+    "engine": "postgresql",
+    "median_us": 4685421.0,
+    "output": [
+      "Timing is on.",
+      "        sum        |  count  ",
+      "-------------------+---------",
+      " 218102223884.9997 | 6001215"
+    ],
+    "sql": "SELECT SUM(CAST(f6 AS DOUBLE PRECISION) * (1 - CAST(f7 AS DOUBLE PRECISION))), COUNT(*) FROM lineitem;",
+    "status": "measured"
+  },
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one container; 2 CPUs; 4 GB; youki OCI runtime",
+  "shelfb_runs": [
+    {
+      "rep_ms": 144.7,
+      "rows": 6001215,
+      "status": "measured",
+      "sum": 218102223881.86
+    },
+    {
+      "rep_ms": 109.9,
+      "rows": 6001215,
+      "status": "measured",
+      "sum": 218102223881.86
+    },
+    {
+      "rep_ms": 107.3,
+      "rows": 6001215,
+      "status": "measured",
+      "sum": 218102223881.86
+    }
+  ],
+  "start_utc_offset": "2026-12-20T16:03:56+05:30",
+  "top_commit": "e7faca5e74637d6f0ff35feed1504c133d27b9d1"
+}
