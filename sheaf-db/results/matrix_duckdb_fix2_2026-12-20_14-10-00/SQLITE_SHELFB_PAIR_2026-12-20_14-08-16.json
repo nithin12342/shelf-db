@@ -1,0 +1,289 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
+  "orchestrator": "Rust matrix_driver",
+  "pair": "SQLite versus ShelfDB",
+  "passes": 3,
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one process at a time; one CPU; 2048 MB; no container for this pair",
+  "results": [
+    {
+      "duckdb": {
+        "elapsed_us_each": [
+          8000.0,
+          8000.0,
+          8000.0
+        ],
+        "engine": "duckdb",
+        "median_us": 8000.0,
+        "output_lines": 85,
+        "query": "window",
+        "sql": "SELECT i // 60 AS bucket, AVG(price), SUM(size) FROM Tick GROUP BY i // 60 ORDER BY bucket;",
+        "status": "measured"
+      },
+      "end_utc_offset": "2026-12-20T14:08:13+05:30",
+      "query": "window",
+      "shelfb": {
+        "backend": "cpp23",
+        "checksum": "c7fcff08e4446825",
+        "elapsed_us": 202091,
+        "engine": "shelfb",
+        "fallback_observed": false,
+        "output_rows": 84,
+        "query": "window",
+        "scanned_rows": 5000,
+        "source_label": "cpp23",
+        "status": "measured",
+        "tql_path": "sheaf-app/src/bin/tick_bench.rs::queries"
+      },
+      "sqlite": {
+        "elapsed_us_each": [
+          2208.0,
+          2117.0,
+          2152.0
+        ],
+        "engine": "sqlite",
+        "median_us": 2152.0,
+        "output_lines": 84,
+        "query": "window",
+        "sql": "SELECT i/60 AS bucket, AVG(price), SUM(size) FROM Tick GROUP BY i/60 ORDER BY bucket;",
+        "status": "measured"
+      },
+      "start_utc_offset": "2026-12-20T14:08:12+05:30",
+      "unix_seconds": 1797755893,
+      "wall_ms": 637
+    },
+    {
+      "duckdb": {
+        "elapsed_us_each": [
+          8000.0,
+          7000.0,
+          8000.0
+        ],
+        "engine": "duckdb",
+        "median_us": 8000.0,
+        "output_lines": 2,
+        "query": "slice",
+        "sql": "SELECT AVG(price), SUM(size) FROM Tick WHERE i >= 900 AND i < 4500;",
+        "status": "measured"
+      },
+      "end_utc_offset": "2026-12-20T14:08:14+05:30",
+      "query": "slice",
+      "shelfb": {
+        "backend": "cpp23",
+        "checksum": "486fac2d61f23fee",
+        "elapsed_us": 211289,
+        "engine": "shelfb",
+        "fallback_observed": false,
+        "output_rows": 1,
+        "query": "slice",
+        "scanned_rows": 5000,
+        "source_label": "cpp23",
+        "status": "measured",
+        "tql_path": "sheaf-app/src/bin/tick_bench.rs::queries"
+      },
+      "sqlite": {
+        "elapsed_us_each": [
+          1054.0,
+          990.0,
+          1235.0
+        ],
+        "engine": "sqlite",
+        "median_us": 1054.0,
+        "output_lines": 1,
+        "query": "slice",
+        "sql": "SELECT AVG(price), SUM(size) FROM Tick WHERE i >= 900 AND i < 4500;",
+        "status": "measured"
+      },
+      "start_utc_offset": "2026-12-20T14:08:13+05:30",
+      "unix_seconds": 1797755894,
+      "wall_ms": 660
+    },
+    {
+      "duckdb": {
+        "elapsed_us_each": [
+          2000.0,
+          2000.0,
+          2000.0
+        ],
+        "engine": "duckdb",
+        "median_us": 2000.0,
+        "output_lines": 2,
+        "query": "point",
+        "sql": "SELECT price, size FROM Tick WHERE i = 2535;",
+        "status": "measured"
+      },
+      "end_utc_offset": "2026-12-20T14:08:14+05:30",
+      "query": "point",
+      "shelfb": {
+        "backend": "cpp23",
+        "checksum": "3a050b7f8a35ffee",
+        "elapsed_us": 166348,
+        "engine": "shelfb",
+        "fallback_observed": false,
+        "output_rows": 1,
+        "query": "point",
+        "scanned_rows": 5000,
+        "source_label": "cpp23",
+        "status": "measured",
+        "tql_path": "sheaf-app/src/bin/tick_bench.rs::queries"
+      },
+      "sqlite": {
+        "elapsed_us_each": [
+          548.0,
+          538.0,
+          607.0
+        ],
+        "engine": "sqlite",
+        "median_us": 548.0,
+        "output_lines": 1,
+        "query": "point",
+        "sql": "SELECT price, size FROM Tick WHERE i = 2535;",
+        "status": "measured"
+      },
+      "start_utc_offset": "2026-12-20T14:08:14+05:30",
+      "unix_seconds": 1797755894,
+      "wall_ms": 593
+    },
+    {
+      "duckdb": {
+        "elapsed_us_each": [
+          7000.0,
+          7000.0,
+          7000.0
+        ],
+        "engine": "duckdb",
+        "median_us": 7000.0,
+        "output_lines": 2,
+        "query": "scan",
+        "sql": "SELECT AVG(price) FROM Tick;",
+        "status": "measured"
+      },
+      "end_utc_offset": "2026-12-20T14:08:15+05:30",
+      "query": "scan",
+      "shelfb": {
+        "backend": "cpp23",
+        "checksum": "ff06cc690557228f",
+        "elapsed_us": 169788,
+        "engine": "shelfb",
+        "fallback_observed": false,
+        "output_rows": 1,
+        "query": "scan",
+        "scanned_rows": 5000,
+        "source_label": "cpp23",
+        "status": "measured",
+        "tql_path": "sheaf-app/src/bin/tick_bench.rs::queries"
+      },
+      "sqlite": {
+        "elapsed_us_each": [
+          693.0,
+          627.0,
+          802.0
+        ],
+        "engine": "sqlite",
+        "median_us": 693.0,
+        "output_lines": 1,
+        "query": "scan",
+        "sql": "SELECT AVG(price) FROM Tick;",
+        "status": "measured"
+      },
+      "start_utc_offset": "2026-12-20T14:08:14+05:30",
+      "unix_seconds": 1797755895,
+      "wall_ms": 592
+    },
+    {
+      "duckdb": {
+        "elapsed_us_each": [
+          9000.0,
+          8000.0,
+          10000.0
+        ],
+        "engine": "duckdb",
+        "median_us": 9000.0,
+        "output_lines": 61,
+        "query": "single-groupby-1-1-1",
+        "sql": "SELECT i // 60 AS bucket, AVG(price) FROM Tick WHERE i >= 0 AND i < 3600 GROUP BY i // 60 ORDER BY bucket;",
+        "status": "measured"
+      },
+      "end_utc_offset": "2026-12-20T14:08:15+05:30",
+      "query": "single-groupby-1-1-1",
+      "shelfb": {
+        "backend": "cpp23",
+        "checksum": "b9a4275d9d7598fd",
+        "elapsed_us": 200894,
+        "engine": "shelfb",
+        "fallback_observed": false,
+        "output_rows": 60,
+        "query": "single-groupby-1-1-1",
+        "scanned_rows": 5000,
+        "source_label": "cpp23",
+        "status": "measured",
+        "tql_path": "sheaf-app/src/bin/tick_bench.rs::queries"
+      },
+      "sqlite": {
+        "elapsed_us_each": [
+          1590.0,
+          1689.0,
+          1573.0
+        ],
+        "engine": "sqlite",
+        "median_us": 1590.0,
+        "output_lines": 60,
+        "query": "single-groupby-1-1-1",
+        "sql": "SELECT i/60 AS bucket, AVG(price) FROM Tick WHERE i >= 0 AND i < 3600 GROUP BY i/60 ORDER BY bucket;",
+        "status": "measured"
+      },
+      "start_utc_offset": "2026-12-20T14:08:15+05:30",
+      "unix_seconds": 1797755895,
+      "wall_ms": 645
+    },
+    {
+      "duckdb": {
+        "elapsed_us_each": [
+          9000.0,
+          8000.0,
+          9000.0
+        ],
+        "engine": "duckdb",
+        "median_us": 9000.0,
+        "output_lines": 2,
+        "query": "lastpoint",
+        "sql": "SELECT i, price, size FROM Tick ORDER BY i DESC LIMIT 1;",
+        "status": "measured"
+      },
+      "end_utc_offset": "2026-12-20T14:08:16+05:30",
+      "query": "lastpoint",
+      "shelfb": {
+        "backend": "cpp23",
+        "checksum": "49ccf10365c6b221",
+        "elapsed_us": 196727,
+        "engine": "shelfb",
+        "fallback_observed": false,
+        "output_rows": 1,
+        "query": "lastpoint",
+        "scanned_rows": 5000,
+        "source_label": "cpp23",
+        "status": "measured",
+        "tql_path": "sheaf-app/src/bin/tick_bench.rs::queries"
+      },
+      "sqlite": {
+        "elapsed_us_each": [
+          1778.0,
+          1754.0,
+          1766.0
+        ],
+        "engine": "sqlite",
+        "median_us": 1766.0,
+        "output_lines": 1,
+        "query": "lastpoint",
+        "sql": "SELECT i, price, size FROM Tick ORDER BY i DESC LIMIT 1;",
+        "status": "measured"
+      },
+      "start_utc_offset": "2026-12-20T14:08:15+05:30",
+      "unix_seconds": 1797755896,
+      "wall_ms": 653
+    }
+  ],
+  "rows": 5000,
+  "top_commit": "4223162cfa18c2be2f9dc5669ce5802171a3219b"
+}
