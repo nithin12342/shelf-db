@@ -77,12 +77,12 @@ fn specs() -> Vec<Spec> {
         },
         Spec {
             database: "ScyllaDB",
-            strength: "Wide-column point lookup and range slice",
-            dataset: "IMDb denormalized 1.900 GB and YCSB",
-            driver: "none",
-            evidence_dir: "",
-            evidence_prefix: "",
-            cause: "No full-data ScyllaDB driver",
+            strength: "Wide-column point and clustering range",
+            dataset: "IEEE fraud full, 100000 rows loaded",
+            driver: "full_scylla_driver.exe",
+            evidence_dir: "scylla_widecolumn_full_2026-12-20_17-32-56",
+            evidence_prefix: "FULL_SCYLLA_WIDECOLUMN_PAIR_",
+            cause: "",
         },
         Spec {
             database: "Neo4j",
@@ -113,6 +113,11 @@ fn min_of(values: &[f64]) -> Option<f64> {
 }
 
 fn format_numbers(spec: &Spec, document: &Value) -> String {
+    if spec.database == "ScyllaDB" {
+        let get = |k: &str| document.get(k).and_then(|v| v.get("median_us")).and_then(Value::as_f64).unwrap_or(0.0);
+        let rows = document.get("point").and_then(|v| v.get("expected_rows")).and_then(Value::as_u64).unwrap_or(0);
+        return format!("ScyllaDB point {} us and range {} us; ShelfDB point {} us and range {} us; rows {}", get("point"), get("range"), get("shelfb_point"), get("shelfb_range"), rows);
+    }
     if spec.database == "Redis" {
         let first = document.get("results").and_then(Value::as_array).and_then(|a| a.first());
         let o = first.and_then(|r| r.get("redis")).and_then(|v| v.get("microseconds_per_operation")).and_then(Value::as_f64).unwrap_or(0.0);

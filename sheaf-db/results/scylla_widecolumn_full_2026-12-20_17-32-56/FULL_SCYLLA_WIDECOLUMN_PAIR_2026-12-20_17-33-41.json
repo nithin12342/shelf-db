@@ -1,0 +1,92 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "cause": null,
+  "container": {
+    "host_port_map": "59048:9042",
+    "image": "docker.io/scylladb/scylla:latest",
+    "runtime": "/usr/local/bin/youki",
+    "seastar_memory": "900M",
+    "seastar_smp": 2
+  },
+  "dataset": "datasets_parquet/ieee_fraud/train_transaction.parquet, first 100000 rows",
+  "end_utc_offset": "2026-12-20T17:33:40+05:30",
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM; WSL Ubuntu-22.04, 2.7 GiB RAM, 1.0 GiB swap",
+  "pair": "ScyllaDB wide-column point and clustering range versus ShelfDB",
+  "point": {
+    "cql": "SELECT clustering, value FROM shelfbench.wide_rows WHERE partition = 'product:S';",
+    "elapsed_us_each": [
+      2039431.3,
+      2087863.5,
+      2063140.1
+    ],
+    "engine": "scylladb",
+    "expected_rows": 2526,
+    "measurement": "client-side wall time including wsl, systemd-run, podman, and cqlsh startup",
+    "median_us": 2063140.1,
+    "output_excerpt": "clustering | value\n------------+-----------------\n    2987038 |  amt=25|fraud=0\n    2987069 |  amt=20|fraud=0\n    2987188 |  amt=12|fraud=0\n    2987281 |  amt=30|fraud=0\n    2987366 |  amt=20|fraud=0\n    2987461 |   amt=7|fraud=0\n    2987469 |  amt=40|fraud=0\n    2987515 |  amt=35|fraud=0\n    298752",
+    "source": "native cqlsh on scylladb/scylla:latest",
+    "status": "measured"
+  },
+  "range": {
+    "cql": "SELECT clustering, value FROM shelfbench.wide_rows WHERE partition = 'product:S' AND clustering >= 3012027 AND clustering < 3037017;",
+    "elapsed_us_each": [
+      1957465.7,
+      2042240.6999999997,
+      1946137.7
+    ],
+    "engine": "scylladb",
+    "expected_rows": 766,
+    "measurement": "client-side wall time including wsl, systemd-run, podman, and cqlsh startup",
+    "median_us": 1957465.7,
+    "output_excerpt": "clustering | value\n------------+-----------------\n    3012027 |  amt=25|fraud=0\n    3012037 |  amt=10|fraud=0\n    3012052 | amt=110|fraud=0\n    3012078 |  amt=15|fraud=0\n    3012106 |  amt=30|fraud=0\n    3012147 |  amt=55|fraud=0\n    3012178 |  amt=70|fraud=0\n    3012208 |  amt=25|fraud=0\n    301221",
+    "source": "native cqlsh on scylladb/scylla:latest",
+    "status": "measured"
+  },
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one container; 2 CPUs; 4 GB; youki OCI runtime",
+  "shelfb_point": {
+    "elapsed_us_each": [
+      14893.0,
+      12247.0,
+      12077.0
+    ],
+    "engine": "shelfb",
+    "expected_rows": 200,
+    "median_us": 12247.0,
+    "output_rows": 200,
+    "program": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\sheaf-db\\results\\scylla_widecolumn_full_2026-12-20_17-32-56\\wide_point_173335833663300.tql",
+    "source": "cpp23",
+    "status": "measured",
+    "workload": "point"
+  },
+  "shelfb_range": {
+    "elapsed_us_each": [
+      14218.0,
+      11804.0,
+      12142.0
+    ],
+    "engine": "shelfb",
+    "expected_rows": 100,
+    "median_us": 12142.0,
+    "output_rows": 100,
+    "program": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\sheaf-db\\results\\scylla_widecolumn_full_2026-12-20_17-32-56\\wide_range_173335987533200.tql",
+    "source": "cpp23",
+    "status": "measured",
+    "workload": "range"
+  },
+  "shelfdb_structure": "Set D D-POINT and D-RANGE: WideRow over PartitionKey",
+  "start_utc_offset": "2026-12-20T17:32:56+05:30",
+  "status": "measured",
+  "subset": {
+    "point_partition": "product:S",
+    "point_rows": 2526,
+    "range_high": 3037017,
+    "range_low": 3012027,
+    "range_rows": 766,
+    "rows": 100000,
+    "shelfb_point_rows": 200,
+    "shelfb_range_rows": 200,
+    "wide_csv": "C:\\Users\\thela\\OneDrive\\Desktop\\folder\\shelf-db\\sheaf-db\\results\\scylla_widecolumn_full_2026-12-20_17-32-56\\wide_rows.csv"
+  },
+  "top_commit": "360e3d9002ede38dfb36f6f41655273de0504add"
+}
