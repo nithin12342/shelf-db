@@ -1,31 +1,30 @@
-// crates/sheaf-storage/src/lsp/io_uring_wal.rs — io_uring WAL writer (Linux only).
-// Node H1 of IMPLEMENTATION_PLAN_HARDWARE_MAPPED_2026-10-27.md.
-// On non-Linux targets this module is a no-op stub. The existing DeltaWal path
-// remains the default on Windows.
-#[cfg(target_os = "linux")]
-mod imp {
-    // Placeholder: real io_uring implementation goes here. Requires the
-    // io-uring crate and a Linux kernel >= 5.1.
-    pub struct IoUringWal;
-    impl IoUringWal {
-        pub fn create(_path: &std::path::Path) -> std::io::Result<Self> {
-            Ok(Self)
-        }
-    }
-}
+// Timestamp: 2026-12-20_20-31-53 +05:30
+// crates/sheaf-storage/src/lsp/io_uring_wal.rs — io_uring WAL capability gate (F01).
+//
+// The ring submission adapter is selected through the hardware capability
+// probe. A host without io_uring returns Unsupported with the named cause.
+// The portable WAL path is reported by wal_backend.rs when it is used.
 
-#[cfg(target_os = "linux")]
-pub use imp::IoUringWal;
+use sheaf_runtime::hardware::capability::{probe_host, Capability};
 
-#[cfg(not(target_os = "linux"))]
 pub struct IoUringWal;
 
-#[cfg(not(target_os = "linux"))]
 impl IoUringWal {
+    /// The kernel capability for this host.
+    pub fn capability() -> Capability {
+        probe_host().io_uring
+    }
+
     pub fn create(_path: &std::path::Path) -> std::io::Result<Self> {
-        Err(std::io::Error::new(
-            std::io::ErrorKind::Unsupported,
-            "io_uring is not available on this platform",
-        ))
+        match Self::capability() {
+            Capability::Unsupported { reason } => Err(std::io::Error::new(
+                std::io::ErrorKind::Unsupported,
+                format!("io_uring is not available on this platform: {reason}"),
+            )),
+            Capability::Available { .. } => Err(std::io::Error::new(
+                std::io::ErrorKind::Unsupported,
+                "io_uring ring submission is not linked in this build",
+            )),
+        }
     }
 }
