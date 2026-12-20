@@ -698,3 +698,44 @@ query_surface_extension:
       scalar_expr: {command: "cargo test -p sheaf-app --test t_scalar_expr", result: "8 passed"}
       having_agg: {command: "cargo test -p sheaf-app --test t_having_agg", result: "8 passed"}
     workspace: {command: "cargo test --workspace", result: "pass, 0 failed"}
+
+missing_features_core_implementation:
+  timestamp_local: "2026-12-20_21-45-00 +05:30"
+  remote: "origin https://github.com/nithin12342/shelf-db.git"
+  branch: combined-stack-feature-improvement
+  base_commit: 911f542877629a0d2e43ec1862ee3610ca4a3915
+  status: partially_implemented_and_verified
+  added_modules:
+    runtime_hardware: [capability.rs, probe_windows.rs, probe_linux.rs, probe_unsupported.rs, topology.rs, calibration.rs, tile_budget.rs, placement.rs, partition_route.rs, dram_cache.rs, eviction.rs]
+    runtime_consensus: [process_transport.rs, host_transport.rs]
+    runtime_replication: [roce_adapter.rs]
+    storage_lsp: [wal_shard_header.rs, wal_backend.rs, wal_replication.rs, registered_wal_buffers.rs, nvme_tier.rs, hdd_tier.rs, huge_pages_windows.rs, huge_pages_linux.rs, io_uring_ring.rs, vfs_intercept.rs]
+    storage_bcsf: [shard_manifest_file.rs, ghost_sidecar.rs]
+    vcs_sharding: [manifest.rs]
+    query_ir: [fiber_plan.rs, rule_planner.rs]
+    engine_query: [mod.rs, model.rs, fiber_bridge.rs, rule_optimizer.rs, h1_quotient.rs, morton_scan.rs, fma_scan.rs, parallel_scan.rs, placement.rs, partition_route.rs, partition_sidecar.rs, segment_lookup.rs]
+    engine_sharding: [mod.rs, manifest.rs, recovery.rs, fanout.rs, glue.rs, ghost_persist.rs, replication.rs, agreement.rs, distributed_lock.rs]
+    engine_tiering: [mod.rs, backends.rs, cache.rs, scheduler_bridge.rs]
+    app_bridge: [engine_bridge.rs]
+  production_link: "sheaf_app::service::Application::execute uses sheaf_engine::query::fiber_bridge::execute_fiber_plan and registers topological::execute as the local executor."
+  direct_checks:
+    command_pattern: "$env:SHEAF_NATIVE_DISABLE=\"1\"; cargo +stable-x86_64-pc-windows-gnu test -p sheaf-app --test direct_<name>"
+    result: "DC-01 through DC-09 each 1 passed, 0 failed"
+    evidence: "docs/reports/MISSING_FEATURES_IMPLEMENTATION_EVIDENCE_2026-12-20_21-45-00.md"
+  crate_tests:
+    runtime: "73 passed"
+    storage: "65 passed"
+    vcs: "58 passed"
+    query: "11 passed"
+    engine: "8 passed"
+    app_service_and_tick: "5 passed, 6 passed"
+  platform_gates:
+    rdma: "Unsupported: no RDMA device"
+    hdd: "Unsupported: no HDD present"
+    cuda: "Unsupported: no CUDA device"
+    io_uring: "Unsupported: not Linux"
+    multi_host_agreement: "Unsupported: no multi-host cluster configured"
+  remaining_scope:
+    - "45 open transformation gaps and 4 partial transformation gaps remain."
+    - "8 planned missing-feature nodes remain."
+    - "Default MSVC workspace test is blocked because link.exe is absent."
