@@ -89,7 +89,7 @@ fn specs() -> Vec<Spec> {
             strength: "Two-hop graph traversal",
             dataset: "SNAP Facebook full graph, 4039 nodes and 88234 edges",
             driver: "full_neo4j_driver.exe",
-            evidence_dir: "../results",
+            evidence_dir: "../../results",
             evidence_prefix: "FULL_FACEBOOK_NEO4J_PAIR_",
             cause: "",
         },
