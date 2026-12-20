@@ -1,0 +1,45 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "dataset": "TPC-H scale factor 1, full lineitem.tbl, 6,001,215 rows",
+  "duckdb_output": [
+    "sum((CAST(f6 AS DOUBLE) * (1.0 - CAST(f7 AS DOUBLE)))),count_star()",
+    "218102223884.99896,6001215"
+  ],
+  "duckdb_time_ms_each": [
+    139.0,
+    170.0,
+    128.0
+  ],
+  "end_utc_offset": "2026-12-20T15:49:14+05:30",
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
+  "pair": "Full TPC-H SF1 scan: DuckDB versus ShelfDB",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one path at a time; 2 CPUs; 4 GB; no parallel engines",
+  "shelfb_runs": [
+    {
+      "load_s": 15.5,
+      "rep_ms": 73.5,
+      "rows": 6001215,
+      "status": "measured",
+      "sum": 218102223881.86
+    },
+    {
+      "load_s": 15.0,
+      "rep_ms": 74.6,
+      "rows": 6001215,
+      "status": "measured",
+      "sum": 218102223881.86
+    },
+    {
+      "load_s": 14.9,
+      "rep_ms": 73.9,
+      "rows": 6001215,
+      "status": "measured",
+      "sum": 218102223881.86
+    }
+  ],
+  "sql": "SELECT SUM(CAST(f6 AS DOUBLE) * (1.0 - CAST(f7 AS DOUBLE))), COUNT(*) FROM lineitem;",
+  "start_utc_offset": "2026-12-20T15:48:10+05:30",
+  "top_commit": "320ab12bb66a7b3bed42cd7c45e7b769cc2e53d4",
+  "tql_source": "sheaf-engine/src/bin/tpch_scan_bench.rs full-slab scan"
+}

@@ -1,0 +1,47 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "dataset": "TPC-H scale factor 1, full lineitem.tbl, 6,001,215 rows",
+  "end_utc_offset": "2026-12-20T15:51:51+05:30",
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
+  "pair": "Full TPC-H SF1 scan: SQLite versus ShelfDB",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one path at a time; 2 CPUs; 4 GB; no parallel containers",
+  "shelfb_runs": [
+    {
+      "engine": "shelfb",
+      "load_s": 17.7,
+      "path": "production tpch_scan_bench",
+      "rep_ms": 76.8,
+      "rows": 6001215,
+      "status": "measured",
+      "sum": 218102223881.86
+    },
+    {
+      "engine": "shelfb",
+      "load_s": 15.6,
+      "path": "production tpch_scan_bench",
+      "rep_ms": 77.6,
+      "rows": 6001215,
+      "status": "measured",
+      "sum": 218102223881.86
+    },
+    {
+      "engine": "shelfb",
+      "load_s": 15.7,
+      "path": "production tpch_scan_bench",
+      "rep_ms": 76.5,
+      "rows": 6001215,
+      "status": "measured",
+      "sum": 218102223881.86
+    }
+  ],
+  "sql": "SELECT SUM(CAST(f6 AS REAL) * (1.0 - CAST(f7 AS REAL))) FROM lineitem;",
+  "sqlite_time_ms_each": [
+    2451.476,
+    2180.289,
+    2294.531
+  ],
+  "start_utc_offset": "2026-12-20T15:49:57+05:30",
+  "top_commit": "9189324d0caf8cd645fa23606dfa24f8fc9a2b98",
+  "tql_source": "sheaf-engine/src/bin/tpch_scan_bench.rs full-slab scan"
+}
