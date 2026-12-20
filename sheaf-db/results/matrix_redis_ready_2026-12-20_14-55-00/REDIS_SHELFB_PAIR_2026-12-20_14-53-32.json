@@ -1,0 +1,49 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "end_utc_offset": "2026-12-20T14:53:32+05:30",
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
+  "keys": 100,
+  "operations": 10000,
+  "orchestrator": "Rust redis_driver, youki OCI runtime",
+  "pair": "Redis versus ShelfDB key-value",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one container; 1 CPU; 2048 MB; youki OCI runtime",
+  "results": [
+    {
+      "end_utc_offset": "2026-12-20T14:53:28+05:30",
+      "redis": {
+        "cause": "no rate in output: SET: rps=0.0 (overall: -nan) avg_msec=-nan (overall: -nan)\r                                                           \rSET: rps=25169.0 (overall: 25169.0) avg_msec=0.996 (overall: 0.996)\r                                                                    \rSET: 25641.03 requests per second, p50=0.551 msec\n\nRunning scope as unit: shelfbench-kv-19044-2.scope",
+        "status": "unsupported"
+      },
+      "shelfb": {
+        "cause": "sheaf-app: 105:152: expected identifier, found Star\nUse sheaf-app --help for usage.",
+        "status": "unsupported"
+      },
+      "start_utc_offset": "2026-12-20T14:53:27+05:30",
+      "workload": "set"
+    },
+    {
+      "end_utc_offset": "2026-12-20T14:53:32+05:30",
+      "redis": {
+        "cause": "no rate in output: GET: rps=0.0 (overall: 0.0) avg_msec=-nan (overall: -nan)\r                                                          \rGET: rps=28380.0 (overall: 28266.9) avg_msec=1.098 (overall: 1.098)\r                                                                    \rGET: 28089.89 requests per second, p50=0.543 msec\n\nRunning scope as unit: shelfbench-kv-19044-3.scope",
+        "status": "unsupported"
+      },
+      "shelfb": {
+        "backend": "unknown",
+        "elapsed_us_total": 387258.0,
+        "engine": "shelfb",
+        "keys": 100,
+        "microseconds_per_operation": 3872.58,
+        "operations": 100,
+        "output_rows": 100,
+        "status": "measured",
+        "workload": "get"
+      },
+      "start_utc_offset": "2026-12-20T14:53:28+05:30",
+      "workload": "get"
+    }
+  ],
+  "start_utc_offset": "2026-12-20T14:53:20+05:30",
+  "structure": "KeySpace 0-cell and KeyValue hypercell with lowercase string fields",
+  "top_commit": "99a0921cde4062e5570779ff2fa60145ef50cc42"
+}

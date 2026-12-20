@@ -1,0 +1,64 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "end_utc_offset": "2026-12-20T14:54:42+05:30",
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
+  "keys": 100,
+  "operations": 10000,
+  "orchestrator": "Rust redis_driver, youki OCI runtime",
+  "pair": "Redis versus ShelfDB key-value",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one container; 1 CPU; 2048 MB; youki OCI runtime",
+  "results": [
+    {
+      "end_utc_offset": "2026-12-20T14:54:38+05:30",
+      "redis": {
+        "engine": "redis",
+        "microseconds_per_operation": 37.54218803380299,
+        "operations": 10000,
+        "requests_per_second": 26636.7,
+        "status": "measured",
+        "workload": "set"
+      },
+      "shelfb": {
+        "backend": "unknown",
+        "elapsed_us_total": 4928.0,
+        "engine": "shelfb",
+        "keys": 100,
+        "microseconds_per_operation": 4928.0,
+        "operations": 1,
+        "output_rows": 100,
+        "status": "measured",
+        "workload": "set"
+      },
+      "start_utc_offset": "2026-12-20T14:54:37+05:30",
+      "workload": "set"
+    },
+    {
+      "end_utc_offset": "2026-12-20T14:54:42+05:30",
+      "redis": {
+        "engine": "redis",
+        "microseconds_per_operation": 43.65211014300431,
+        "operations": 10000,
+        "requests_per_second": 22908.4,
+        "status": "measured",
+        "workload": "get"
+      },
+      "shelfb": {
+        "backend": "unknown",
+        "elapsed_us_total": 379372.0,
+        "engine": "shelfb",
+        "keys": 100,
+        "microseconds_per_operation": 3793.72,
+        "operations": 100,
+        "output_rows": 100,
+        "status": "measured",
+        "workload": "get"
+      },
+      "start_utc_offset": "2026-12-20T14:54:38+05:30",
+      "workload": "get"
+    }
+  ],
+  "start_utc_offset": "2026-12-20T14:54:32+05:30",
+  "structure": "KeySpace 0-cell and KeyValue hypercell with lowercase string fields",
+  "top_commit": "99a0921cde4062e5570779ff2fa60145ef50cc42"
+}

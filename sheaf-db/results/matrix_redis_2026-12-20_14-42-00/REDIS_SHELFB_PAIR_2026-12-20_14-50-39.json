@@ -1,0 +1,42 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "end_utc_offset": "2026-12-20T14:50:39+05:30",
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
+  "keys": 500,
+  "operations": 10000,
+  "orchestrator": "Rust redis_driver, youki OCI runtime",
+  "pair": "Redis versus ShelfDB key-value",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one container; 1 CPU; 2048 MB; youki OCI runtime",
+  "results": [
+    {
+      "end_utc_offset": "2026-12-20T14:50:38+05:30",
+      "redis": {
+        "cause": "no rate in output: SET: rps=0.0 (overall: 0.0) avg_msec=-nan (overall: -nan)\r                                                          \rSET: rps=26761.2 (overall: 26661.7) avg_msec=1.036 (overall: 1.036)\r                                                                    \rSET: 26595.75 requests per second, p50=0.559 msec\n\nRunning scope as unit: shelfbench-kv-8228-2.scope",
+        "status": "unsupported"
+      },
+      "shelfb": {
+        "cause": "sheaf-app: input file exceeds 65536 bytes\nUse sheaf-app --help for usage.",
+        "status": "unsupported"
+      },
+      "start_utc_offset": "2026-12-20T14:50:37+05:30",
+      "workload": "set"
+    },
+    {
+      "end_utc_offset": "2026-12-20T14:50:39+05:30",
+      "redis": {
+        "cause": "no rate in output: GET: rps=0.0 (overall: 0.0) avg_msec=-nan (overall: -nan)\r                                                          \rGET: rps=25681.8 (overall: 25592.3) avg_msec=0.929 (overall: 0.929)\r                                                                    \rGET: 25706.94 requests per second, p50=0.559 msec\n\nRunning scope as unit: shelfbench-kv-8228-3.scope",
+        "status": "unsupported"
+      },
+      "shelfb": {
+        "cause": "sheaf-app: input file exceeds 65536 bytes\nUse sheaf-app --help for usage.",
+        "status": "unsupported"
+      },
+      "start_utc_offset": "2026-12-20T14:50:38+05:30",
+      "workload": "get"
+    }
+  ],
+  "start_utc_offset": "2026-12-20T14:50:28+05:30",
+  "structure": "KeySpace 0-cell and KeyValue hypercell with lowercase string fields",
+  "top_commit": "99a0921cde4062e5570779ff2fa60145ef50cc42"
+}

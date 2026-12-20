@@ -1,0 +1,42 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "end_utc_offset": "2026-12-20T14:51:28+05:30",
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
+  "keys": 150,
+  "operations": 10000,
+  "orchestrator": "Rust redis_driver, youki OCI runtime",
+  "pair": "Redis versus ShelfDB key-value",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one container; 1 CPU; 2048 MB; youki OCI runtime",
+  "results": [
+    {
+      "end_utc_offset": "2026-12-20T14:51:27+05:30",
+      "redis": {
+        "cause": "no rate in output: SET: rps=0.0 (overall: 0.0) avg_msec=-nan (overall: -nan)\r                                                          \rSET: rps=27832.7 (overall: 27722.2) avg_msec=1.007 (overall: 1.007)\r                                                                    \rSET: 26041.67 requests per second, p50=0.567 msec\n\nRunning scope as unit: shelfbench-kv-18304-2.scope",
+        "status": "unsupported"
+      },
+      "shelfb": {
+        "cause": "sheaf-app: a program requires exactly one final MATCH query\nUse sheaf-app --help for usage.",
+        "status": "unsupported"
+      },
+      "start_utc_offset": "2026-12-20T14:51:26+05:30",
+      "workload": "set"
+    },
+    {
+      "end_utc_offset": "2026-12-20T14:51:28+05:30",
+      "redis": {
+        "cause": "no rate in output: GET: rps=0.0 (overall: 0.0) avg_msec=-nan (overall: -nan)\r                                                          \rGET: rps=26900.8 (overall: 26794.5) avg_msec=1.071 (overall: 1.071)\r                                                                    \rGET: 25906.73 requests per second, p50=0.575 msec\n\nRunning scope as unit: shelfbench-kv-18304-3.scope",
+        "status": "unsupported"
+      },
+      "shelfb": {
+        "cause": "sheaf-app: a program requires exactly one final MATCH query\nUse sheaf-app --help for usage.",
+        "status": "unsupported"
+      },
+      "start_utc_offset": "2026-12-20T14:51:27+05:30",
+      "workload": "get"
+    }
+  ],
+  "start_utc_offset": "2026-12-20T14:51:21+05:30",
+  "structure": "KeySpace 0-cell and KeyValue hypercell with lowercase string fields",
+  "top_commit": "99a0921cde4062e5570779ff2fa60145ef50cc42"
+}
