@@ -86,12 +86,12 @@ fn specs() -> Vec<Spec> {
         },
         Spec {
             database: "Neo4j",
-            strength: "Graph traversal and two-hop path",
-            dataset: "SNAP Facebook and LiveJournal and LDBC SNB",
-            driver: "none",
-            evidence_dir: "",
-            evidence_prefix: "",
-            cause: "No full-data Neo4j driver",
+            strength: "Two-hop graph traversal",
+            dataset: "SNAP Facebook full graph, 4039 nodes and 88234 edges",
+            driver: "full_neo4j_driver.exe",
+            evidence_dir: "../results",
+            evidence_prefix: "FULL_FACEBOOK_NEO4J_PAIR_",
+            cause: "",
         },
         Spec {
             database: "Kdb+",
@@ -113,6 +113,13 @@ fn min_of(values: &[f64]) -> Option<f64> {
 }
 
 fn format_numbers(spec: &Spec, document: &Value) -> String {
+    if spec.database == "Neo4j" {
+        let o = document.get("neo4j").and_then(|v| v.get("median_query_ms")).and_then(Value::as_f64).unwrap_or(0.0);
+        let s = document.get("shelfdb").and_then(|v| v.get("median_ms")).and_then(Value::as_f64).unwrap_or(0.0);
+        let walks = document.get("neo4j").and_then(|v| v.get("walks_each")).and_then(Value::as_array)
+            .and_then(|a| a.first()).and_then(Value::as_u64).unwrap_or(0);
+        return format!("Neo4j best {} ms; ShelfDB best {} ms; walks {}", o, s, walks);
+    }
     let opponent = if spec.database == "PostgreSQL" {
         document.get("postgres").and_then(|p| p.get("elapsed_us_each")).and_then(Value::as_array)
             .map(|a| a.iter().filter_map(Value::as_f64).map(|v| v / 1000.0).collect::<Vec<_>>())

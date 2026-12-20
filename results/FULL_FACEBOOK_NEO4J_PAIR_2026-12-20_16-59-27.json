@@ -1,0 +1,85 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "dataset": "SNAP facebook_combined, full 4,039 nodes and 88,234 edges",
+  "dataset_sources": [
+    "datasets_parquet/graph/facebook_combined.parquet",
+    "datasets_parquet/unconverted_assets/facebook_combined.txt.gz (decompressed edge list used for CSV load)"
+  ],
+  "dataset_status": {
+    "status": "loaded"
+  },
+  "end_utc_offset": "2026-12-20T16:59:27+05:30",
+  "gates": {
+    "edge_count": "PASS",
+    "truth_match": "PASS",
+    "truth_value": 18629698
+  },
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
+  "load": {
+    "nodes": 4039,
+    "relationships": 88234,
+    "status": "loaded"
+  },
+  "native_fallback_source": {
+    "csv": "generated from the full decompressed SNAP edge list, no synthetic data",
+    "neo4j": "native docker.io/library/neo4j:5-community container, no fallback",
+    "shelfdb": "native Rust incidence CSR in this binary, no fallback"
+  },
+  "neo4j": {
+    "baseline_ms_each": [
+      270.9584,
+      267.3406,
+      243.71519999999998
+    ],
+    "cypher": "MATCH (a:Node)-[:LINK]-(b:Node)-[:LINK]-(c:Node) WHERE a <> c RETURN count(*) AS walks;",
+    "engine": "neo4j:5-community",
+    "median_query_ms": 3613.9285,
+    "median_wall_ms": 3881.2691,
+    "output": [
+      "{\"data\":{\"fields\":[\"walks\"],\"values\":[[18629698]]},\"bookmarks\":[\"FB:kcwQ3Ix7a8eHSmGPdpLYkwPt7w2Q\"]}"
+    ],
+    "query_ms_each": [
+      5580.472599999999,
+      3613.9285,
+      3303.9463
+    ],
+    "source": "native",
+    "status": "measured",
+    "timing": "HTTP wall clock minus HTTP baseline; Cypher datetime() is transaction time and reports zero, so it is not used",
+    "walks_each": [
+      18629698,
+      18629698,
+      18629698
+    ],
+    "wall_ms_each": [
+      5851.431,
+      3881.2691,
+      3547.6615
+    ]
+  },
+  "pair": "Full SNAP Facebook two-hop traversal: Neo4j 5 community versus ShelfDB",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one container at a time; 2 CPUs; 4 GB; youki OCI runtime through wsl, systemd-run, and podman",
+  "shelfdb": {
+    "build_ms": 0.0787000000000262,
+    "edges": 88234,
+    "elapsed_ms_each": [
+      394.43899999999996,
+      379.98629999999997,
+      387.3528
+    ],
+    "engine": "shelfdb-incidence-csr",
+    "expected_walks": 18629698,
+    "median_ms": 387.3528,
+    "native_equivalent": "in-process incidence CSR over BCSF boundary slices",
+    "nodes": 4039,
+    "source": "native",
+    "status": "measured",
+    "tql": "MATCH HYPERCELL e: Link2Hop OVER (a: Node, b: Node, c: Node) WHERE e.dataset = 'facebook' AND e.hops == 2 SOLVE HARMONIC (REGULARIZATION: 0.01, MAX_ITERATIONS: 25, ENERGY_THRESHOLD: 0.005) EMIT SECTION { b.id, SECTION_ENERGY };",
+    "tql_bridge": "OPT-004 not built; this is the native equivalent, not TQL execution",
+    "tql_schema": "DEFINE CELL TYPE Node (dim: 0, discrete: { id: u64, label: string }, continuous: Float32[4]); DEFINE HYPERCELL TYPE Link2Hop (dim: 2, discrete: { center: u64, dataset: string, hops: u64 }, continuous: Float32[4]); DEFINE MORPHISM MIncidence: Node -> Link2Hop USING PROJECTION { id -> center } AND MATRIX [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];",
+    "walks_each_pass": 18629698
+  },
+  "start_utc_offset": "2026-12-20T16:57:57+05:30",
+  "top_commit": "ebd7b91e7194cc283b5e5612fdab1ac0283a9664"
+}
