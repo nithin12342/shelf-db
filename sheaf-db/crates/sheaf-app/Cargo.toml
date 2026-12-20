@@ -7,6 +7,9 @@ edition = "2021"
 sheaf-native = { path = "../sheaf-native" }
 sheaf-runtime = { path = "../sheaf-runtime" }
 sheaf-query = { path = "../sheaf-query" }
+sheaf-engine = { path = "../sheaf-engine" }
+sheaf-storage = { path = "../sheaf-storage" }
+sheaf-vcs = { path = "../sheaf-vcs" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 arrow = { version = "53", optional = true }
