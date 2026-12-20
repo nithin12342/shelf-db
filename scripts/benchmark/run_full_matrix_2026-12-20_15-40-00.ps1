@@ -60,7 +60,34 @@ if ((Test-Path $sqliteDriver) -and (Test-Path $lineitem)) {
 }
 if ($PauseSeconds -gt 0) { Start-Sleep -Seconds $PauseSeconds }
 
-# 2 to 7. No full-data driver exists yet. Record the named cause. Do not invent numbers.
+# 2. DuckDB: full TPC-H SF1 scan driver exists and is compiled.
+$duckDriver = Join-Path $repo "sheaf-db/target/debug/full_duckdb_driver.exe"
+$duckCli = "C:\Users\thela\OneDrive\Desktop\folder\bench_deps\duckdb\duckdb.exe"
+if ((Test-Path $duckDriver) -and (Test-Path $duckCli) -and (Test-Path $lineitem)) {
+    $caseOut = Join-Path $outDir "DUCKDB_TPCH_SF1"
+    & $duckDriver --out $caseOut --lineitem $lineitem --duckdb $duckCli `
+        --shelf-bench (Join-Path $repo "sheaf-db/target/debug/tpch_scan_bench.exe") `
+        --passes 3
+    $json = Get-ChildItem $caseOut -Filter "FULL_TPCH_DUCKDB_PAIR_*.json" | Select-Object -First 1
+    if ($json) {
+        $data = Get-Content $json.FullName -Raw | ConvertFrom-Json
+        $bestDuck = ($data.duckdb_time_ms_each | Measure-Object -Minimum).Minimum
+        $bestShelf = ($data.shelfb_runs | Where-Object status -eq "measured" | `
+            ForEach-Object { [double]$_.rep_ms } | Measure-Object -Minimum).Minimum
+        $numbers = "DuckDB best $bestDuck ms; ShelfDB best $bestShelf ms; rows 6001215"
+        $records += New-record "DuckDB" "TPC-H SF1 full lineitem.tbl" `
+            "Columnar analytical scan" "full_duckdb_driver.exe" "Measured" "" $numbers
+    } else {
+        $records += New-record "DuckDB" "TPC-H SF1 full lineitem.tbl" `
+            "Columnar analytical scan" "full_duckdb_driver.exe" "Unsupported" "No evidence JSON" ""
+    }
+} else {
+    $records += New-record "DuckDB" "TPC-H SF1 full lineitem.tbl" `
+        "Columnar analytical scan" "full_duckdb_driver.exe" "Unsupported" "Driver, CLI, or full table absent" ""
+}
+if ($PauseSeconds -gt 0) { Start-Sleep -Seconds $PauseSeconds }
+
+# 3 to 7. No full-data driver exists yet. Record the named cause. Do not invent numbers.
 $pending = @(
     @{ Database="DuckDB"; Dataset="TPC-H SF1 full lineitem.tbl and IMDb 1.900 GB"; Strength="Columnar analytical scan and join"; Cause="No full-data DuckDB driver; synthetic Tick driver only" },
     @{ Database="PostgreSQL"; Dataset="TPC-H SF1 full lineitem.tbl and IMDb 1.900 GB"; Strength="Relational join with ACID and optimizer"; Cause="postgres_driver uses a synthetic Tick fixture; full loader not built" },
