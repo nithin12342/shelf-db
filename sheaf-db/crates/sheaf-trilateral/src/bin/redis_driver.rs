@@ -81,7 +81,7 @@ fn podman(arguments: &[&str]) -> Result<(bool, String), String> {
 }
 
 fn start_container(name: &str) -> Result<(), String> {
-    let args = ["run", "-d", "--name", name, "--cpus", "1", "--memory", "2g", "-p", PORT, IMAGE];
+    let args = ["run", "-d", "--name", name, "--cpus", "2", "--memory", "4g", "-p", PORT, IMAGE];
     let (ok, text) = podman(&args)?;
     if !ok { return Err(format!("container start failed: {}", text.trim())); }
     for _ in 0..120 {
@@ -225,7 +225,7 @@ fn main() {
                 "branch": git(&["rev-parse", "--abbrev-ref", "HEAD"]),
                 "top_commit": git(&["rev-parse", "HEAD"]),
                 "orchestrator": "Rust redis_driver, youki OCI runtime",
-                "resource_limits": "one container; 1 CPU; 2048 MB; youki OCI runtime",
+                "resource_limits": "one container; 2 CPUs; 4096 MB; youki OCI runtime",
                 "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
                 "keys": args.keys, "operations": args.operations,
                 "structure": "KeySpace 0-cell and KeyValue hypercell with lowercase string fields",

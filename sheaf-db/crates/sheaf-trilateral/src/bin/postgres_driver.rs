@@ -129,7 +129,7 @@ fn podman_stdin(arguments: &[&str], input: &str) -> Result<(bool, String), Strin
 fn start_container(name: &str) -> Result<(), String> {
     let password = format!("POSTGRES_PASSWORD={PASSWORD}");
     let args = [
-        "run", "-d", "--name", name, "--cpus", "1", "--memory", "2g",
+        "run", "-d", "--name", name, "--cpus", "2", "--memory", "4g",
         "-e", &password, "-p", PORT, IMAGE,
     ];
     let (ok, text) = podman(&args)?;
@@ -289,7 +289,7 @@ fn main() {
                 "branch": git(&["rev-parse", "--abbrev-ref", "HEAD"]),
                 "top_commit": git(&["rev-parse", "HEAD"]),
                 "orchestrator": "Rust postgres_driver, youki runtime",
-                "resource_limits": "one container; 1 CPU; 2048 MB; youki OCI runtime",
+                "resource_limits": "one container; 2 CPUs; 4096 MB; youki OCI runtime",
                 "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
                 "rows": args.rows, "passes": args.passes, "results": results,
             });

@@ -118,7 +118,9 @@ limits in that plan. Do not report a subset result as a full data result.
 - **CAUTION:** The three measured pairs used a synthetic Tick fixture. They do
   not satisfy the full data rule. Do not include them in the final comparison.
 - **CAUTION:** The full IMDb data set is 1.900 GB. Run one database at a time.
-  Give one container one CPU and 2 GB of memory.
+  Give one container two CPUs and 4 GB of memory. The user approved this limit
+  on 2026-12-20. The host has 8 logical cores and 5.7 GB of memory. Two CPUs
+  and 4 GB leave four cores and 1.7 GB for the host.
 - **NOTE:** ShelfDB is last in the table. Every other database is compared with
   it as the reference system.
 - **NOTE:** The selection uses committed prior measurements. It does not claim
