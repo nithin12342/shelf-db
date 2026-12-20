@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-12-20_16-20-00 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "resource_limits": {
+    "cpus": 2,
+    "memory_mb": 4096,
+    "concurrent_databases": 1,
+    "pause_seconds_between_pairs": 180
+  },
+  "entries": [
+    {
+      "operation": "full_scan_sum",
+      "database": "SQLite",
+      "dataset": "TPC-H SF1 full lineitem.tbl",
+      "path": "bench_deps/tpch_sf1_full/lineitem.tbl",
+      "expected_rows": 6001215,
+      "loader": "full_tpch_driver.exe",
+      "status": "available"
+    },
+    {
+      "operation": "full_scan_sum",
+      "database": "DuckDB",
+      "dataset": "TPC-H SF1 full lineitem.tbl",
+      "path": "bench_deps/tpch_sf1_full/lineitem.tbl",
+      "expected_rows": 6001215,
+      "loader": "full_duckdb_driver.exe",
+      "status": "available"
+    },
+    {
+      "operation": "full_scan_sum",
+      "database": "PostgreSQL",
+      "dataset": "TPC-H SF1 full lineitem.tbl",
+      "path": "bench_deps/tpch_sf1_full/lineitem.tbl",
+      "expected_rows": 6001215,
+      "loader": "full_postgres_driver.exe",
+      "status": "available"
+    },
+    {
+      "operation": "analytical_join",
+      "database": "DuckDB",
+      "dataset": "IMDb 1.900 GB seven tables",
+      "path": "datasets_parquet/imdb/",
+      "expected_rows": 0,
+      "loader": null,
+      "status": "unsupported",
+      "cause": "No full-data IMDb loader"
+    },
+    {
+      "operation": "relational_join",
+      "database": "PostgreSQL",
+      "dataset": "IMDb 1.900 GB and LDBC SNB",
+      "path": "datasets_parquet/imdb/",
+      "expected_rows": 0,
+      "loader": null,
+      "status": "unsupported",
+      "cause": "No full-data join loader"
+    },
+    {
+      "operation": "key_lookup_and_set",
+      "database": "Redis",
+      "dataset": "YCSB 0.17.0 full workload",
+      "path": "datasets_parquet/unconverted_assets/ycsb-0.17.0.tar.gz",
+      "expected_rows": 0,
+      "loader": null,
+      "status": "unsupported",
+      "cause": "Java and Maven absent"
+    },
+    {
+      "operation": "wide_column_point_and_range",
+      "database": "ScyllaDB",
+      "dataset": "IMDb denormalized and YCSB",
+      "path": "datasets_parquet/imdb/",
+      "expected_rows": 0,
+      "loader": null,
+      "status": "unsupported",
+      "cause": "No full-data loader"
+    },
+    {
+      "operation": "graph_two_hop",
+      "database": "Neo4j",
+      "dataset": "SNAP Facebook LiveJournal LDBC SNB",
+      "path": "datasets_parquet/graph/",
+      "expected_rows": 0,
+      "loader": null,
+      "status": "unsupported",
+      "cause": "No full-data loader"
+    },
+    {
+      "operation": "time_series_window",
+      "database": "Kdb+",
+      "dataset": "Full synthetic tick series and IEEE fraud",
+      "path": "datasets_parquet/ieee_fraud/",
+      "expected_rows": 0,
+      "loader": null,
+      "status": "unsupported",
+      "cause": "Token present but no full-data loader"
+    }
+  ]
+}
