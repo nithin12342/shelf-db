@@ -16,6 +16,7 @@ struct Args {
     sqlite: PathBuf,
     tick_bench: PathBuf,
     tick_app: PathBuf,
+    duckdb: Option<PathBuf>,
     pause_seconds: u64,
     passes: usize,
 }
@@ -23,6 +24,7 @@ struct Args {
 struct Case {
     name: &'static str,
     sql: &'static str,
+    duckdb_sql: &'static str,
 }
 
 fn cases() -> Vec<Case> {
@@ -30,26 +32,32 @@ fn cases() -> Vec<Case> {
         Case {
             name: "window",
             sql: "SELECT i/60 AS bucket, AVG(price), SUM(size) FROM Tick GROUP BY i/60 ORDER BY bucket;",
+            duckdb_sql: "SELECT i // 60 AS bucket, AVG(price), SUM(size) FROM Tick GROUP BY i // 60 ORDER BY bucket;",
         },
         Case {
             name: "slice",
             sql: "SELECT AVG(price), SUM(size) FROM Tick WHERE i >= 900 AND i < 4500;",
+            duckdb_sql: "SELECT AVG(price), SUM(size) FROM Tick WHERE i >= 900 AND i < 4500;",
         },
         Case {
             name: "point",
             sql: "SELECT price, size FROM Tick WHERE i = 2535;",
+            duckdb_sql: "SELECT price, size FROM Tick WHERE i = 2535;",
         },
         Case {
             name: "scan",
             sql: "SELECT AVG(price) FROM Tick;",
+            duckdb_sql: "SELECT AVG(price) FROM Tick;",
         },
         Case {
             name: "single-groupby-1-1-1",
             sql: "SELECT i/60 AS bucket, AVG(price) FROM Tick WHERE i >= 0 AND i < 3600 GROUP BY i/60 ORDER BY bucket;",
+            duckdb_sql: "SELECT i // 60 AS bucket, AVG(price) FROM Tick WHERE i >= 0 AND i < 3600 GROUP BY i // 60 ORDER BY bucket;",
         },
         Case {
             name: "lastpoint",
             sql: "SELECT i, price, size FROM Tick ORDER BY i DESC LIMIT 1;",
+            duckdb_sql: "SELECT i, price, size FROM Tick ORDER BY i DESC LIMIT 1;",
         },
     ]
 }
@@ -60,6 +68,7 @@ fn parse_args() -> Result<Args, String> {
     let mut sqlite = None;
     let mut tick_bench = None;
     let mut tick_app = None;
+    let mut duckdb = None;
     let mut pause_seconds = 0u64;
     let mut passes = 3usize;
     let mut args = std::env::args().skip(1);
@@ -71,6 +80,7 @@ fn parse_args() -> Result<Args, String> {
             "--sqlite" => sqlite = Some(PathBuf::from(value()?)),
             "--tick-bench" => tick_bench = Some(PathBuf::from(value()?)),
             "--tick-app" => tick_app = Some(PathBuf::from(value()?)),
+            "--duckdb" => duckdb = Some(PathBuf::from(value()?)),
             "--pause" => pause_seconds = value()?.parse().map_err(|_| "bad pause".to_string())?,
             "--passes" => passes = value()?.parse().map_err(|_| "bad passes".to_string())?,
             other => return Err(format!("unknown argument {other}")),
@@ -85,6 +95,7 @@ fn parse_args() -> Result<Args, String> {
         sqlite: sqlite.ok_or("--sqlite is required")?,
         tick_bench: tick_bench.ok_or("--tick-bench is required")?,
         tick_app: tick_app.ok_or("--tick-app is required")?,
+        duckdb,
         pause_seconds,
         passes,
     })
@@ -140,7 +151,10 @@ fn sqlite_setup(sqlite: &Path, database: &Path, csv: &Path) -> Result<(), String
 
 fn timer_seconds(text: &str) -> Option<f64> {
     for line in text.lines() {
-        if let Some(rest) = line.strip_prefix("Run Time: real ") {
+        let rest = line
+            .strip_prefix("Run Time: real ")
+            .or_else(|| line.strip_prefix("Run Time (s): real "));
+        if let Some(rest) = rest {
             let value = rest.split_whitespace().next().unwrap_or("");
             if let Ok(seconds) = value.parse::<f64>() {
                 return Some(seconds);
@@ -191,6 +205,59 @@ fn run_sqlite(sqlite: &Path, database: &Path, case: &Case, passes: usize) -> Val
         "engine": "sqlite",
         "query": case.name,
         "sql": case.sql,
+        "elapsed_us_each": measured,
+        "median_us": sorted[sorted.len() / 2],
+        "output_lines": rows,
+    })
+}
+
+fn duckdb_setup(duckdb: &Path, database: &Path, csv: &Path) -> Result<(), String> {
+    let db = database.to_string_lossy().into_owned();
+    let csv_text = csv.to_string_lossy().replace('\\', "/");
+    let create = format!(
+        "CREATE TABLE Tick AS SELECT * FROM read_csv('{csv_text}', header = false, columns = {{'i': 'INTEGER', 'price': 'DOUBLE', 'size': 'INTEGER'}});"
+    );
+    let arguments = ["-no-agent", &db, &create];
+    run_tool(duckdb, &arguments).map(|_| ())
+}
+
+fn run_duckdb(duckdb: &Path, database: &Path, case: &Case, passes: usize) -> Value {
+    let db = database.to_string_lossy().into_owned();
+    let mode = ".mode csv";
+    let on = ".timer on";
+    let off = ".timer off";
+    let mut measured = Vec::new();
+    let mut last_output = String::new();
+    for _ in 0..passes {
+        let arguments = ["-no-agent", &db, "-c", mode, "-c", on, "-c", case.duckdb_sql, "-c", off];
+        match run_tool(duckdb, &arguments) {
+            Ok((true, text)) => {
+                last_output = text.clone();
+                if let Some(seconds) = timer_seconds(&text) {
+                    measured.push(seconds * 1_000_000.0);
+                }
+            }
+            Ok((false, text)) => {
+                return json!({"status":"unsupported","cause":format!("duckdb error: {}", text.trim())});
+            }
+            Err(error) => return json!({"status":"unsupported","cause":error}),
+        }
+    }
+    if measured.is_empty() {
+        return json!({"status":"unsupported","cause":"duckdb timer absent"});
+    }
+    let rows = last_output
+        .lines()
+        .filter(|line| !line.starts_with("Run Time") && !line.trim().is_empty())
+        .count()
+        .saturating_sub(1);
+    let mut sorted = measured.clone();
+    sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    json!({
+        "status": "measured",
+        "engine": "duckdb",
+        "query": case.name,
+        "sql": case.duckdb_sql,
         "elapsed_us_each": measured,
         "median_us": sorted[sorted.len() / 2],
         "output_lines": rows,
@@ -293,12 +360,23 @@ fn main() {
         eprintln!("matrix_driver: sqlite setup failed: {error}");
         std::process::exit(2);
     }
+    if let Some(duckdb) = &args.duckdb {
+        let duckdb_database = args.out.join("data/tick.duckdb");
+        if let Err(error) = duckdb_setup(duckdb, &duckdb_database, &csv) {
+            eprintln!("matrix_driver: duckdb setup failed: {error}");
+            std::process::exit(2);
+        }
+    }
     let mut results = Vec::new();
     for case in cases() {
         let start = utc_now();
         let started = Instant::now();
         let shelf = run_shelf(&args.tick_bench, &csv, args.rows, &case, &args.out);
         let sqlite = run_sqlite(&args.sqlite, &database, &case, args.passes);
+        let duckdb = match &args.duckdb {
+            Some(binary) => run_duckdb(binary, &args.out.join("data/tick.duckdb"), &case, args.passes),
+            None => json!({"status":"unsupported","cause":"no DuckDB binary supplied"}),
+        };
         let pair = json!({
             "query": case.name,
             "start_utc_offset": start,
@@ -307,6 +385,7 @@ fn main() {
             "wall_ms": started.elapsed().as_millis(),
             "shelfb": shelf,
             "sqlite": sqlite,
+            "duckdb": duckdb,
         });
         results.push(pair);
         if args.pause_seconds > 0 {
