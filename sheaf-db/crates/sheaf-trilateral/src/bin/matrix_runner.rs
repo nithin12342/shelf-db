@@ -50,12 +50,21 @@ fn specs() -> Vec<Spec> {
         },
         Spec {
             database: "PostgreSQL",
-            strength: "Relational join with ACID and optimizer",
-            dataset: "TPC-H SF1 and IMDb 1.900 GB",
+            strength: "Relational scan with ACID engine",
+            dataset: "TPC-H SF1 full lineitem.tbl",
+            driver: "full_postgres_driver.exe",
+            evidence_dir: "full_tpch_postgres_2026-12-20_15-59-00",
+            evidence_prefix: "FULL_TPCH_POSTGRES_PAIR_",
+            cause: "",
+        },
+        Spec {
+            database: "PostgreSQL",
+            strength: "Relational join with optimizer",
+            dataset: "IMDb 1.900 GB and LDBC SNB",
             driver: "none",
             evidence_dir: "",
             evidence_prefix: "",
-            cause: "postgres_driver uses a synthetic Tick fixture",
+            cause: "No full-data join driver",
         },
         Spec {
             database: "Redis",
@@ -104,10 +113,16 @@ fn min_of(values: &[f64]) -> Option<f64> {
 }
 
 fn format_numbers(spec: &Spec, document: &Value) -> String {
-    let opponent_key = if spec.database == "DuckDB" { "duckdb_time_ms_each" } else { "sqlite_time_ms_each" };
-    let opponent = document.get(opponent_key).and_then(Value::as_array)
-        .map(|a| a.iter().filter_map(Value::as_f64).collect::<Vec<_>>())
-        .unwrap_or_default();
+    let opponent = if spec.database == "PostgreSQL" {
+        document.get("postgres").and_then(|p| p.get("elapsed_us_each")).and_then(Value::as_array)
+            .map(|a| a.iter().filter_map(Value::as_f64).map(|v| v / 1000.0).collect::<Vec<_>>())
+            .unwrap_or_default()
+    } else {
+        let opponent_key = if spec.database == "DuckDB" { "duckdb_time_ms_each" } else { "sqlite_time_ms_each" };
+        document.get(opponent_key).and_then(Value::as_array)
+            .map(|a| a.iter().filter_map(Value::as_f64).collect::<Vec<_>>())
+            .unwrap_or_default()
+    };
     let shelf = document.get("shelfb_runs").and_then(Value::as_array)
         .map(|a| a.iter().filter_map(|r| r.get("rep_ms").and_then(Value::as_f64)).collect::<Vec<_>>())
         .unwrap_or_default();
