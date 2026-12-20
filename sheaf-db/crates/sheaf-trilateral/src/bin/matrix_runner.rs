@@ -68,12 +68,12 @@ fn specs() -> Vec<Spec> {
         },
         Spec {
             database: "Redis",
-            strength: "In-memory key lookup and set and get",
-            dataset: "YCSB 0.17.0 full workload",
-            driver: "none",
-            evidence_dir: "",
-            evidence_prefix: "",
-            cause: "Java and Maven absent; YCSB cannot build",
+            strength: "In-memory key set and get",
+            dataset: "redis-benchmark full workload, 5000000 operations per case",
+            driver: "full_redis_driver.exe",
+            evidence_dir: "full_redis_final_2026-12-20_16-57-12",
+            evidence_prefix: "FULL_REDIS_SHELFB_PAIR_",
+            cause: "",
         },
         Spec {
             database: "ScyllaDB",
@@ -113,6 +113,13 @@ fn min_of(values: &[f64]) -> Option<f64> {
 }
 
 fn format_numbers(spec: &Spec, document: &Value) -> String {
+    if spec.database == "Redis" {
+        let first = document.get("results").and_then(Value::as_array).and_then(|a| a.first());
+        let o = first.and_then(|r| r.get("redis")).and_then(|v| v.get("microseconds_per_operation")).and_then(Value::as_f64).unwrap_or(0.0);
+        let ops = first.and_then(|r| r.get("redis")).and_then(|v| v.get("operations")).and_then(Value::as_u64).unwrap_or(0);
+        let s = first.and_then(|r| r.get("shelfb")).and_then(|v| v.get("microseconds_per_operation")).and_then(Value::as_f64).unwrap_or(0.0);
+        return format!("Redis {} us/op over {} ops; ShelfDB {} us/op", o, ops, s);
+    }
     if spec.database == "Neo4j" {
         let o = document.get("neo4j").and_then(|v| v.get("median_query_ms")).and_then(Value::as_f64).unwrap_or(0.0);
         let s = document.get("shelfdb").and_then(|v| v.get("median_ms")).and_then(Value::as_f64).unwrap_or(0.0);

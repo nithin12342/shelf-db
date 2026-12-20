@@ -1,0 +1,86 @@
+{
+  "branch": "combined-stack-feature-improvement",
+  "build_note": "YCSB not used: Java and Maven are absent, so redis-benchmark runs the workload",
+  "dataset": "redis-benchmark -t set/get -n 5000000 -q; 5000000 operations per workload",
+  "end_utc_offset": "2026-12-20T17:03:32+05:30",
+  "hardware_basis": "AMD Ryzen 3 7320U, 8 logical cores, 5.7 GB RAM",
+  "keys": 100,
+  "native_fallback_source": {
+    "redis": "native redis-benchmark CLI in redis:7-alpine",
+    "shelfb": [
+      "native C++: typed local scan, ordered boundary match, WHERE, compact CSR, shifted conjugate gradient, EMIT"
+    ]
+  },
+  "operations": 5000000,
+  "orchestrator": "Rust full_redis_driver, youki OCI runtime",
+  "pair": "Full Redis workload: Redis versus ShelfDB key-value storage",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "resource_limits": "one container; 2 CPUs; 4096 MB; youki OCI runtime",
+  "results": [
+    {
+      "end_utc_offset": "2026-12-20T17:00:30+05:30",
+      "redis": {
+        "command": "redis-benchmark -t set -n 5000000 -q",
+        "engine": "redis",
+        "microseconds_per_operation": 38.68979336168263,
+        "native_fallback_source": "native redis-benchmark CLI in redis:7-alpine",
+        "operations": 5000000,
+        "raw_output_bytes": 112568,
+        "requests_per_second": 25846.61,
+        "status": "measured",
+        "summary": "SET: 25846.61 requests per second, p50=0.959 msec",
+        "workload": "set"
+      },
+      "shelfb": {
+        "elapsed_us_total": 6894.0,
+        "engine": "shelfb",
+        "keys": 100,
+        "microseconds_per_operation": 6894.0,
+        "native_fallback_source": [
+          "native C++: typed local scan, ordered boundary match, WHERE, compact CSR, shifted conjugate gradient, EMIT"
+        ],
+        "operations": 1,
+        "output_rows": 100,
+        "status": "measured",
+        "structure": "KeySpace 0-cell and KeyValue hypercell with lowercase string fields; one MATCH per program",
+        "workload": "set"
+      },
+      "start_utc_offset": "2026-12-20T16:57:15+05:30",
+      "workload": "set"
+    },
+    {
+      "end_utc_offset": "2026-12-20T17:03:31+05:30",
+      "redis": {
+        "command": "redis-benchmark -t get -n 5000000 -q",
+        "engine": "redis",
+        "microseconds_per_operation": 35.715599538125865,
+        "native_fallback_source": "native redis-benchmark CLI in redis:7-alpine",
+        "operations": 5000000,
+        "raw_output_bytes": 102978,
+        "requests_per_second": 27998.97,
+        "status": "measured",
+        "summary": "GET: 27998.97 requests per second, p50=0.887 msec",
+        "workload": "get"
+      },
+      "shelfb": {
+        "elapsed_us_total": 518456.0,
+        "engine": "shelfb",
+        "keys": 100,
+        "microseconds_per_operation": 5184.56,
+        "native_fallback_source": [
+          "native C++: typed local scan, ordered boundary match, WHERE, compact CSR, shifted conjugate gradient, EMIT"
+        ],
+        "operations": 100,
+        "output_rows": 100,
+        "status": "measured",
+        "structure": "KeySpace 0-cell and KeyValue hypercell with lowercase string fields; one MATCH per program",
+        "workload": "get"
+      },
+      "start_utc_offset": "2026-12-20T17:00:30+05:30",
+      "workload": "get"
+    }
+  ],
+  "start_utc_offset": "2026-12-20T16:57:13+05:30",
+  "structure": "KeySpace 0-cell and KeyValue hypercell with lowercase string fields; one MATCH per program",
+  "top_commit": "39e816deba2849d2e99ccc0a470c22a3882ce472"
+}
