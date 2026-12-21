@@ -6,6 +6,9 @@
 // sheaf-verif-extract - pure functions for Aeneas extraction. No raw unsafe,
 // no inline assembly, and no C foreign function interface calls.
 
+/// Production contracts beyond the 7 extracted helpers (F29).
+pub mod production_contracts;
+
 /// Compute the byte offset of one SoA cell. Return None on overflow.
 pub fn cell_byte_offset(header_size: u64, index: u64, stride: u64) -> Option<u64> {
     let payload = index.checked_mul(stride)?;
