@@ -29,7 +29,8 @@ pub(crate) fn open_segment_v2(bytes: &[u8], path: &Path) -> Result<BcsfReader, S
     let ncells = u64::from_le_bytes(bytes[12..20].try_into().unwrap()) as usize;
     let part_count = u32::from_le_bytes(bytes[36..40].try_into().unwrap()) as usize;
     let flags = u32::from_le_bytes(bytes[40..44].try_into().unwrap());
-    let delta_enabled = flags & 0b10 != 0;
+    let offsets_delta = flags & 0b10 != 0;
+    let indices_delta = flags & 0b100 != 0;
     let header_crc = u32::from_le_bytes(bytes[44..48].try_into().unwrap());
 
     if crc_hw(&bytes[..44]) != header_crc {
@@ -85,14 +86,14 @@ pub(crate) fn open_segment_v2(bytes: &[u8], path: &Path) -> Result<BcsfReader, S
     let validity_bytes = get_part(PART_TAG_VALIDITY)?;
 
     // Delta-decode offsets and indices when the flag is set.
-    let offsets_vec = if delta_enabled {
+    let offsets_vec = if offsets_delta {
         decode_delta_u32(&offsets_bytes, 0)
             .map(|(decoded, _)| decoded)
             .map_err(|e| format!("{path:?}: {e}"))?
     } else {
         u32s(&offsets_bytes)
     };
-    let indices_vec = if delta_enabled {
+    let indices_vec = if indices_delta {
         decode_delta_u64(&indices_bytes, 0)
             .map(|(decoded, _)| decoded)
             .map_err(|e| format!("{path:?}: {e}"))?
