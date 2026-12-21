@@ -8,6 +8,7 @@
 #![allow(clippy::result_large_err)]
 
 use super::producer::RowStore;
+use super::tql_bridge;
 use arrow::array::{ArrayRef, StringArray};
 use arrow::datatypes::{DataType, Field, Schema};
 use arrow::record_batch::RecordBatch;
@@ -97,8 +98,15 @@ impl FlightService for SheafFlightService {
         Err(Self::unsupported("get_schema"))
     }
 
-    async fn do_get(&self, _request: Request<Ticket>) -> Result<Response<Self::DoGetStream>, Status> {
-        let rows = self.store.snapshot();
+    async fn do_get(&self, request: Request<Ticket>) -> Result<Response<Self::DoGetStream>, Status> {
+        let ticket = request.get_ref().ticket.clone();
+        let ticket = std::str::from_utf8(ticket.as_ref())
+            .map_err(|error| Status::invalid_argument(error.to_string()))?;
+        let rows = if tql_bridge::program_from(ticket).is_some() {
+            tql_bridge::rows_for_ticket(ticket).map_err(Status::invalid_argument)?
+        } else {
+            self.store.snapshot()
+        };
         let batch = Self::batch(&rows)?;
         let stream = FlightDataEncoderBuilder::new()
             .build(futures::stream::once(async move { Ok(batch) }))
