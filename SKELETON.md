@@ -802,3 +802,79 @@ data_import_verification:
     - "inventory_features.csv"
     - "per_test_durations.tsv"
     - "logs/final/*.log"
+
+checklist_closure_planning:
+  timestamp_local: "2026-12-21_11-07-34 +05:30"
+  base_commit: 0a3d03806f843c8768e1482e8db703c1ecfc9ad4
+  check_in_file: CHECKLIST_CLOSURE_2026-12-21_11-07-34.md
+  requirements:
+    - {id: REQ-101, text: "Report hardware tiers with measured bytes or named BLOCKED causes", spec_id: SPEC-101}
+    - {id: REQ-102, text: "Report multi-host behavior with a named BLOCKED cause", spec_id: SPEC-102}
+    - {id: REQ-103, text: "Read real Parquet files sequentially by offset", spec_id: SPEC-103}
+    - {id: REQ-104, text: "Report Apache Kafka sequential access with a named BLOCKED cause", spec_id: SPEC-104}
+    - {id: REQ-105, text: "Run two hundred real query operations on frozen data", spec_id: SPEC-105}
+    - {id: REQ-106, text: "Connect every production file and remove unused warnings", spec_id: SPEC-106}
+  bounded_contexts:
+    - name: HardwareChain
+      reason_separate: "owns tier reports, never evaluates queries"
+      sot_id: SOT-101
+      aggregates:
+        - name: TierReport
+          invariant: "each tier reports measured bytes or a named BLOCKED cause"
+          entities: [TierReading]
+          value_objects: [MeasuredBytes, NamedCause]
+          ports_in: ["probe_host facts <- RuntimeHardware"]
+          ports_out: ["TierReport -> Verification"]
+      files:
+        - {path: crates/sheaf-runtime/src/checklist/hardware_chain.rs, file_id: FILE-101, folder_id: FOLDER-101, responsibility: "report each tier with measured or named cause", depends_on: []}
+    - name: DistributedGate
+      reason_separate: "owns cluster capability reports, never executes local queries"
+      sot_id: SOT-102
+      aggregates:
+        - name: ClusterReport
+          invariant: "multi-host access returns BLOCKED when no cluster is configured"
+          entities: [ClusterReading]
+          value_objects: [NamedCause]
+          ports_in: ["cluster configuration <- host"]
+          ports_out: ["ClusterReport -> Verification"]
+      files:
+        - {path: crates/sheaf-engine/src/checklist/distributed.rs, file_id: FILE-102, folder_id: FOLDER-102, responsibility: "report multi-host capability by named cause", depends_on: []}
+    - name: ApachePaths
+      reason_separate: "owns external data access adapters, never owns query semantics"
+      sot_id: SOT-103
+      aggregates:
+        - name: ParquetScan
+          invariant: "sequential offsets strictly increase over a real Parquet file"
+          entities: [ParquetRowGroup]
+          value_objects: [Offset, RowCount]
+          ports_in: ["Parquet file bytes <- host"]
+          ports_out: ["ParquetScanReport -> Verification"]
+        - name: KafkaScan
+          invariant: "no Apache Kafka success is reported without a reachable broker"
+          entities: [KafkaOffset]
+          value_objects: [Bootstrap, NamedCause]
+          ports_in: ["broker configuration <- host"]
+          ports_out: ["KafkaPathReport -> Verification"]
+      files:
+        - {path: crates/sheaf-parquet-check/src/lib.rs, file_id: FILE-103, folder_id: FOLDER-103, responsibility: "read Parquet rows sequentially", depends_on: []}
+        - {path: crates/sheaf-app/src/checklist/kafka_path.rs, file_id: FILE-104, folder_id: FOLDER-104, responsibility: "report Kafka sequential access cause", depends_on: []}
+    - name: OperationCorpus
+      reason_separate: "owns generated query cases, never owns production executors"
+      sot_id: SOT-104
+      aggregates:
+        - name: TwoHundredCases
+          invariant: "two hundred generated cases match an independent CSV oracle"
+          entities: [GeneratedCase]
+          value_objects: [CaseId, ExpectedValue]
+          ports_in: ["frozen customer CSV <- verification data"]
+          ports_out: ["OperationCorpusReport -> Verification"]
+      files:
+        - {path: crates/sheaf-app/tests/t_checklist_200_operations.rs, file_id: FILE-105, folder_id: FOLDER-105, responsibility: "run two hundred real query cases", depends_on: []}
+  data_flow_order: [HardwareChain, DistributedGate, ApachePaths, OperationCorpus]
+  nodes:
+    - {node_id: METHOD-101, parent: FILE-101, status: building, acceptance_criteria: "each tier returns measured bytes or a named BLOCKED cause on this host", traceability: {req_id: REQ-101, spec_id: SPEC-101, sot_id: SOT-101, folder_id: FOLDER-101, file_id: FILE-101, method_id: METHOD-101}}
+    - {node_id: METHOD-102, parent: FILE-102, status: building, acceptance_criteria: "multi-host report is BLOCKED with cause no multi-host cluster configured", traceability: {req_id: REQ-102, spec_id: SPEC-102, sot_id: SOT-102, folder_id: FOLDER-102, file_id: FILE-102, method_id: METHOD-102}}
+    - {node_id: METHOD-103, parent: FILE-103, status: building, acceptance_criteria: "real Parquet rows are read with strictly increasing offsets and metadata row count", traceability: {req_id: REQ-103, spec_id: SPEC-103, sot_id: SOT-103, folder_id: FOLDER-103, file_id: FILE-103, method_id: METHOD-103}}
+    - {node_id: METHOD-104, parent: FILE-104, status: building, acceptance_criteria: "Kafka report is BLOCKED with the named cause when no broker is configured", traceability: {req_id: REQ-104, spec_id: SPEC-104, sot_id: SOT-103, folder_id: FOLDER-104, file_id: FILE-104, method_id: METHOD-104}}
+    - {node_id: METHOD-105, parent: FILE-105, status: building, acceptance_criteria: "two hundred generated TQL cases run and match the CSV oracle", traceability: {req_id: REQ-105, spec_id: SPEC-105, sot_id: SOT-104, folder_id: FOLDER-105, file_id: FILE-105, method_id: METHOD-105}}
+    - {node_id: METHOD-106, parent: SKELETON.md, status: building, acceptance_criteria: "compiler reports no unused function, import, or dependency warning", traceability: {req_id: REQ-106, spec_id: SPEC-106, sot_id: SOT-101, folder_id: FOLDER-101, file_id: FILE-101, method_id: METHOD-106}}
