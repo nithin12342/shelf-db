@@ -11,6 +11,8 @@
 
 #[path = "build/toolchain.rs"]
 mod toolchain;
+#[path = "build/ebpf.rs"]
+mod ebpf;
 #[path = "build/kernel.rs"]
 mod kernel;
 #[path = "build/storage.rs"]
@@ -50,6 +52,7 @@ fn main() {
     println!("cargo:rustc-check-cfg=cfg(sheaf_native_kernel)");
     println!("cargo:rustc-check-cfg=cfg(sheaf_native_storage)");
     println!("cargo:rustc-check-cfg=cfg(sheaf_native_wal)");
+    println!("cargo:rustc-check-cfg=cfg(sheaf_native_ebpf)");
 
     if env::var("CARGO_FEATURE_FORCE_FALLBACK").is_ok()
         || env::var("SHEAF_NATIVE_DISABLE").map(|v| v == "1").unwrap_or(false)
@@ -61,4 +64,5 @@ fn main() {
     kernel::build(&native_root, &out_dir);
     storage::build(&native_root, &out_dir);
     wal::build(&native_root, &out_dir);
+    ebpf::build(&native_root, &out_dir);
 }
