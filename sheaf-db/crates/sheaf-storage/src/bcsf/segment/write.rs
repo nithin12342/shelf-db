@@ -67,7 +67,7 @@ fn write_segment_v2(
         let mut enc = Vec::new();
         encode_delta_u32(&reader.offsets.offsets, &mut enc);
         if enc.len() < offsets_raw.len() {
-            flags |= 0b10;
+            flags |= 0b10; // offsets part is delta-encoded
             enc
         } else {
             offsets_raw
@@ -75,11 +75,18 @@ fn write_segment_v2(
     } else {
         offsets_raw
     };
-    let indices_bytes = if reader.indices.indices.len() > 1 {
+    let indices_bytes = if reader.indices.indices.len() > 1
+        && reader
+            .indices
+            .indices
+            .windows(2)
+            .all(|pair| pair[0] <= pair[1])
+    {
+        // Delta encoding requires a non-decreasing boundary id sequence.
         let mut enc = Vec::new();
         encode_delta_u64(&reader.indices.indices, &mut enc);
         if enc.len() < indices_raw.len() {
-            flags |= 0b10;
+            flags |= 0b100; // indices part is delta-encoded
             enc
         } else {
             indices_raw
