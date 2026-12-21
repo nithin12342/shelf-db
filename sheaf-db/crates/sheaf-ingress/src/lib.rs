@@ -17,6 +17,10 @@ pub mod flight {
     pub use sheaf_app::flight::{serve, RowStore, SheafFlightService};
 }
 
+/// Arrow Flight daemon on the production TQL bridge.
+#[cfg(feature = "flight")]
+pub mod flight_daemon;
+
 /// The source of each adapter for an audit line.
 pub fn sources() -> &'static [&'static str] {
     &["sheaf-runtime::grpc", "sheaf-app::flight"]
