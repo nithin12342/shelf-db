@@ -1,0 +1,1148 @@
+=== t_cardinality.rs
+## order_keys
+## exact_count_matches_distinct_real_customer_keys
+   assert!(!keys.is_empty(), "the real data has order rows");
+   assert_eq!(index.count(), expected);
+   assert!(index.contains(*key), "an inserted real key is present");
+## repeated_inserts_do_not_change_the_count
+   assert!(!index.insert(*key), "a second insert of a present key reports false");
+   assert_eq!(index.count(), expected);
+## removals_of_real_keys_return_the_count_to_zero
+   assert!(start > 0);
+   assert!(index.remove(*key), "the first removal of a real key reports true");
+   assert!(!index.remove(*key), "a second removal of an absent key reports false");
+   assert!(!index.contains(*key), "the removed real key is absent");
+   assert_eq!(index.count(), 0);
+   assert!(!index.contains(keys[0]));
+## a_key_that_needs_a_new_word_is_counted_exactly
+   assert!(index.insert(boundary));
+   assert_eq!(index.count(), before + 1);
+   assert!(index.contains(boundary));
+   assert!(index.remove(boundary));
+   assert_eq!(index.count(), before);
+=== t_count_distinct_accelerated.rs
+## orders
+## key_of
+## program
+## run
+   assert_eq!(output.columns, ["r.o_status", "COUNT_DISTINCT(r.key)"]);
+## actual_counts
+## expected_counts
+## assert_counts
+   assert_eq!(actual_counts(output), expected_counts(rows));
+## fallback_reported
+## dense_reported
+## dense_integer_keys_match_distinct_real_customer_keys
+   assert_counts(&output, &rows);
+   assert!(dense_reported(&output), "a dense run must report no fallback");
+   assert!(!fallback_reported(&output));
+## integral_float_keys_match_distinct_real_order_totals
+   assert_counts(&output, &rows);
+   assert!(dense_reported(&output), "integral floats use the dense index");
+   assert!(!fallback_reported(&output));
+## mixed_integer_and_integral_float_keys_compare_equal
+   assert_counts(&output, &rows);
+   assert!(dense_reported(&output), "both numeric forms stay dense");
+## text_keys_use_the_hash_bucket_fallback
+   assert_counts(&output, &rows);
+   assert!(fallback_reported(&output), "text keys must report the fallback");
+   assert!(!dense_reported(&output));
+## negative_integers_and_fractional_floats_use_the_reported_fallback
+   assert_counts(&output, &rows);
+   assert!(fallback_reported(&output), "non-dense numbers must report fallback");
+## the_fallback_report_distinguishes_dense_and_text_runs
+   assert!(dense_reported(&dense_output));
+   assert!(!fallback_reported(&dense_output));
+   assert!(fallback_reported(&text_output));
+   assert!(!dense_reported(&text_output));
+## a_dense_key_past_the_declared_bound_reports_unsupported
+   assert!(error.contains("unsupported"), "unexpected error: {error}");
+=== t_extract_differential.rs
+## make_frontier
+## production_and_not_matches_extracted_frontier_step
+   assert_eq!(
+   assert_eq!(extracted_visited, visited_mask | adjacency_mask);
+   assert_eq!(extracted_next & visited_mask, 0);
+## extracted_frontier_step_handles_empty_and_full_masks
+   assert_eq!(frontier_step_mask(0, 0), (0, 0));
+   assert_eq!(next, u64::MAX);
+   assert_eq!(updated, u64::MAX);
+=== t_flight_tql_bridge.rs
+## expected
+   assert_eq!(tql_bridge::rows_for_ticket(&ticket).expect("bridge rows"), expected);
+   assert_eq!(fetch(&mut client, ticket).await, expected);
+## a_plain_ticket_is_not_treated_as_a_tql_program
+   assert!(error.contains("does not carry a TQL program"), "{error}");
+   assert!(!bad.is_empty());
+=== t_frontier_bfs.rs
+## data_dir
+## read_rows
+## parse_id
+## build_model
+## to_frontier
+## lineitem_vertices
+## excluded_orders
+## independent_layer
+## independent_bfs
+## frontier_bfs_matches_independent_walk
+   assert!(model.customer_rows.len() > 0);
+   assert!(model.order_rows.len() > 0);
+   assert!(model.lineitem_rows.len() > 0);
+   assert_eq!(produced, expected, "adjacency differs at vertex {}", vertex);
+   assert_eq!(got.depth, want_depth);
+   assert_eq!(got.frontier, to_frontier(model.vertex_count, &want_frontier));
+   assert_eq!(got.incidence_touches, want_touches);
+   assert_eq!(got.word_ops, want_word_ops);
+   assert!(want_depth > 1, "the walk must traverse more than one layer");
+   assert!(!want_frontier.is_empty(), "the walk must admit vertices");
+## anti_semi_join_matches_independent_layer
+   assert_eq!(got.frontier, to_frontier(model.vertex_count, &want));
+   assert_eq!(got.depth, 1);
+   assert_eq!(got.incidence_touches, want_touches);
+   assert_eq!(got.word_ops, 2u64 * model.word_count as u64);
+   assert!(!visited_set.contains(&vertex));
+   assert!(blocked.frontier.is_empty());
+## depth_limit_error_names_data_derived_limit
+   assert_eq!(
+## native_zig_kernel_is_active_on_real_rows
+   assert!(model.customer_rows.len() > 0);
+   assert!(model.order_rows.len() > 0);
+   assert!(model.lineitem_rows.len() > 0);
+   assert_eq!(native_zig_abi_version(), ZIG_ABI_VERSION);
+   assert!(native_zig_abi_version() > 0);
+   assert_eq!(native.frontier, to_frontier(model.vertex_count, &want_frontier));
+   assert_eq!(native.depth, want_depth);
+   assert_eq!(native.word_ops, want_word_ops);
+   assert_eq!(native.incidence_touches, want_touches);
+   assert!(want_depth > 1, "the walk must traverse more than one layer");
+   assert!(!want_frontier.is_empty(), "the walk must admit vertices");
+   assert_eq!(native, prototype, "native and reference backends must agree");
+   assert_eq!(layer.frontier, to_frontier(model.vertex_count, &want_layer));
+   assert_eq!(layer.depth, 1);
+   assert_eq!(layer.word_ops, 2u64 * model.word_count as u64);
+   assert_eq!(layer.incidence_touches, want_layer_touches);
+   assert!(blocked.frontier.is_empty());
+   assert_eq!(status, ZIG_OK);
+   assert_eq!(produced.as_slice(), sieve.as_frontier().words());
+   assert_eq!(Backend::NativeZig.as_str(), "native-zig");
+   assert_eq!(Backend::Prototype.as_str(), "prototype");
+## operation_counters_stay_within_derived_bounds
+   assert!(got.word_ops <= word_bound);
+   assert_eq!(got.word_ops, 2u64 * model.word_count as u64 * got.depth as u64);
+   assert!(got.incidence_touches <= neighbor_entries * got.depth as u64);
+   assert!(got.incidence_touches > 0);
+## universe_limit_error_names_data_universe
+   assert_eq!(
+=== t_gap_closure_exec1.rs
+## root
+## rows
+## clean
+## fixture
+## num
+## close
+   assert!((left - right).abs() < 1e-6, "{left} vs {right}");
+## to_row
+## g01_g02_g03_g58_order_and_limit_from_customer_rows
+   assert_eq!(ranks.iter().filter(|r| **r == 1).count(), balances.iter().filter(|b| **b == max_value).count());
+   assert_eq!(order.len(), customers.len());
+   assert_eq!(customers[order[0]][0], "1");
+   assert_eq!(limited.len(), 20);
+   assert_eq!(limited[0][0], rows[0][0]);
+## g05_g25_g26_g27_g38_windows_on_real_customer_data
+   assert_eq!(window::row_number(balances.len()).last(), Some(&balances.len()));
+   assert_eq!(window::lag(&balances, 1, None)[0], None);
+   assert_eq!(window::lag(&balances, 1, None)[1], Some(balances[0]));
+   assert_eq!(window::lead(&balances, 1, None)[balances.len() - 1], None);
+   assert_eq!(window::lead(&balances, 1, None)[0], Some(balances[1]));
+   assert_eq!(window::state_changes(&segments), expected_changes);
+   assert_eq!(deriv[0], 0.0);
+   assert_eq!(qualified.len(), 5);
+   assert_eq!(qualified[4][0], customers[4][0]);
+## g08_g11_g34_g42_g44_on_real_rows
+   assert!(regex_bounded::is_match("^C[0-9]+$", name, 10_000).expect("regex"));
+   assert_eq!(matched, two_digit);
+   assert!(regex_bounded::is_match("^C[0-9]+", "not-a-name-999999999", 1).is_err());
+   assert_eq!(buckets.len(), 8);
+   assert!(assigned.iter().all(Option::is_some));
+   assert_eq!(steps, expected);
+   assert!(time_bucket::time_bucket(10, 0).is_none());
+   assert_eq!(similarity::levenshtein(&names[0], &names[1]), 1);
+   assert_eq!(names_out.len(), 3);
+   assert_eq!(projected.len(), data.len());
+   assert_eq!(selected[0][0], Value::Text(customers[0][1].clone()));
+## g13_g14_g55_compose_sets_and_store_from_real_rows
+   assert_eq!(union.len(), distinct.len());
+   assert_eq!(inter, Vec::<Row>::new());
+   assert_eq!(diff.len(), distinct.iter().filter(|v| !flags.iter().any(|r| &r[5] == *v)).count());
+   assert_eq!(semi.len(), expected_semi);
+   assert_eq!(anti.len(), orders.len() - expected_semi);
+   assert_eq!(store.union_with(&flag_rows), union.len());
+   assert_eq!(store_inter, flag_distinct.len());
+## g15_to_g24_g32_graph_operations_on_lineitem_edges
+   assert!(nodes.contains(&edges[0].0) && nodes.contains(&edges[0].1));
+   assert!(reach.contains(&edges[0].0));
+   assert!(paths.iter().any(|p| p.len() == 2 && p[0] == edges[0].0 && p[1] == edges[0].1));
+   assert_eq!(depths.get(&edges[0].0), Some(&0));
+   assert_eq!(leaf_count, target_count);
+   assert!(traverse::cycle_edges(&edges).is_empty());
+   assert_eq!(lookup.get(&edges[0].1).expect("lookup"), &expected_lookup);
+   assert_eq!(path, vec![edges[0].0, edges[0].1]);
+   assert_eq!(lca, Some(parents[0].0));
+   assert!(ranks.values().all(|v| *v > 0.0));
+   assert!(labels[node] <= *node);
+## g28_g29_g33_g35_g36_g37_reshape_facet_and_temporal
+   assert_eq!(header[0], "row_key");
+   assert_eq!(pivoted.len(), unique_order_keys);
+   assert_eq!(un_header.len(), 3);
+   assert_eq!(unpivoted.len(), pivoted.len() * (header.len() - 1));
+   assert_eq!(facets[0].rows.len(), orders.len());
+   assert_eq!(facets[1].rows.len(), orders.iter().filter(|r| r[2] == "F").count());
+   assert_eq!(found.as_deref(), best.map(|(_, l)| l.as_str()));
+   assert_eq!(pairs.len(), expected_pairs);
+   assert_eq!(filled.len(), 20);
+   assert_eq!(filled[0].1, None);
+=== t_gap_closure_exec2.rs
+## root
+## rows
+## clean
+## fixture
+## num
+## customer_rows
+## g07_g39_g40_sketch_operations_and_persisted_state
+   assert!((estimate as i64 - distinct as i64).abs() <= 10, "HLL {estimate} vs {distinct}");
+   assert_eq!(restored, SketchState::HyperLogLog(hll.registers().to_vec()));
+   assert!(SketchState::load(&corrupted).is_err());
+   assert_eq!(sketch::bitmap_intersect_count(&[even.clone(), odd.clone()]), 0);
+   assert_eq!(sketch::bitmap_intersect_count(&[even.clone(), even.clone()]), even.len());
+   assert_eq!(SketchState::load(&bitmap).expect("bitmap"), SketchState::Bitmap(even));
+   for name in &names { assert!(bloom.might_contain(name)); }
+   assert_eq!(SketchState::load(&bloom_state.persist()).expect("bloom"), bloom_state);
+   assert!(cms.estimate(status.as_bytes()) >= *count);
+   assert_eq!(SketchState::load(&cms_state.persist()).expect("cms"), cms_state);
+   for name in names.iter().take(100) { assert!(cuckoo.contains(name)); }
+## g41_text_search_rank_and_index_persistence
+   assert_eq!(index.document_count(), merchants.len());
+   assert_eq!(ranked[0].0, expected_first);
+   assert!(!snippet.is_empty());
+   assert_eq!(TextIndexState::load(&persisted).expect("text index"), state);
+   assert!(TextIndexState::load(&corrupted).is_err());
+## g43_sequence_matcher_on_lineitem_return_flags
+   assert_eq!(sequence::match_sequence(&events, &[sequence::Step::label("R")]).len(), r_positions);
+   assert_eq!(sequence::match_sequence(&events, &[sequence::Step::label("A")]).len(), a_positions);
+   assert_eq!(sequence::match_sequence(&events, &pattern).len(), expected);
+## g30_g31_documents_arrays_and_json_extract
+   assert_eq!(consumed, bytes.len());
+   assert_eq!(decoded, object);
+   assert_eq!(doc_type::json_extract(&decoded, "tags.0"), Some(DocValue::Text(accounts[0][2].clone())));
+   assert_eq!(doc_type::unnest(&tags).len(), 2);
+   assert_eq!(doc_type::json_extract(&updated, "owner"), Some(DocValue::Text("changed".into())));
+## g45_g46_g47_g49_mutations_on_customer_rows
+   assert_eq!(updated.affected, building);
+   (Value::Float(a), Value::Float(b)) => assert!((*b - *a - 10.0).abs() < 1e-9),
+   assert_eq!(deleted.affected, negative);
+   assert_eq!(deleted.rows.len(), data.len() - negative);
+   assert_eq!(merged.affected, 1);
+   assert_eq!(merged.rows.len(), data.len());
+   assert_eq!(merged.rows[0][1], Value::Text("UPDATED".into()));
+   assert_eq!(labels[0], vec!["active"]);
+   assert!(mutation::remove_label(&data, &mut labels, 0, "active").expect("remove"));
+   assert!(labels[0].is_empty());
+## g48_g54_collections_sorted_sets_and_persistence
+   assert_eq!(sets.zadd(&borrowed), customers.len());
+   assert_eq!(sets.score(&customers[0][1]), Some(num(&customers[0][3])));
+   assert_eq!(copy.zremrangebyscore(f64::MIN, -1e-9), negatives);
+   assert_eq!(union.scores.len(), sets.scores.len());
+   assert_eq!(store.hset("customer", "C1", "BUILDING").expect("hset"), 1);
+   assert_eq!(store.hset("customer", "C1", "BUILDING").expect("hset"), 0);
+   assert_eq!(store.lpush("events", "first").expect("lpush"), 1);
+   assert_eq!(store.xadd("stream", "event").expect("xadd"), 1);
+   assert_eq!(store.xadd("stream", "event2").expect("xadd"), 2);
+   assert_eq!(CollectionState::decode(&encoded).expect("collection decode"), state);
+   assert!(CollectionState::decode(&encoded[..encoded.len() - 1]).is_err());
+## g50_g51_g52_partition_ttl_and_versions
+   assert!(routed[expected].contains(&index));
+   assert_eq!(routed.iter().map(Vec::len).sum::<usize>(), customers.len());
+   assert_eq!(hash_routed.iter().map(Vec::len).sum::<usize>(), customers.len());
+   assert_eq!(assignment.partition, id.div_euclid(100).rem_euclid(4) as usize);
+   assert_eq!(time.route(key).unwrap(), assignment.partition);
+   assert_eq!(&PartitionSpec::decode(&spec.encode()).expect("spec decode"), spec);
+   assert_eq!(sweep.retained.len(), expected_retained);
+   assert_eq!(sweep.expired.len(), lineitem.len() - expected_retained);
+   assert_eq!(version_query::as_of(&store, &customers[0][0], 1), Some(customers[0][3].clone()));
+   assert_eq!(snapshot.len(), customers.len());
+   assert_eq!(first.1, format!("{}", num(&customers[0][3]) + 1.0));
+   assert!(store.put(&customers[0][0], 2, "dup").is_err());
+   assert_eq!(version_query::filter_versions(&versions, 4), vec![0, 2, 4]);
+## g53_continuous_rollup_and_g56_g57_host_gates
+   assert_eq!(rollup.refresh(&rows), lineitem.len());
+   assert_eq!(rollup.refresh(&rows), 0);
+   assert!((rolled_sum - total_sum).abs() < 1e-6);
+   assert_eq!(rolled_count as usize, lineitem.len());
+   assert!(matches!(
+   assert!(error.contains("lock name"), "{error}");
+=== t_having_agg.rs
+## integer
+## float
+## text
+## sale_program
+## sample_rows
+## groups
+## quantile
+## sorted_amounts
+## sample_stddev
+## sorted_statuses
+## having_on_sum_keeps_only_the_groups_above_the_threshold
+   assert_eq!(got.len(), expected.len());
+   assert_eq!(got_key, expected_key);
+   assert!((got_sum - expected_sum).abs() < 1e-9);
+## having_on_count_filters_by_group_size
+   assert_eq!(sorted_statuses(&output), {
+   assert_eq!(counts, expected_counts);
+## count_distinct_counts_unique_amounts_in_each_group
+   assert_eq!(got, expected);
+## median_matches_the_interpolated_middle_value
+   assert_eq!(got.len(), expected.len());
+   assert_eq!(got_key, expected_key);
+   assert!((got_value - expected_value).abs() < 1e-9);
+## stddev_matches_the_sample_standard_deviation
+   assert_eq!(got_key, expected_key);
+   assert!((got_value - expected_value).abs() < 1e-9);
+## quantile_matches_linear_interpolation
+   assert_eq!(got_key, expected_key);
+   assert!((got_value - expected_value).abs() < 1e-9);
+## an_aggregate_expression_in_emit_computes_the_group_average
+   assert_eq!(got_key, expected_key);
+   assert!((got_value - expected_value).abs() < 1e-9);
+## having_combines_a_group_key_test_and_an_aggregate_test
+   assert_eq!(sorted_statuses(&output), {
+=== t_import_paths_p1_p2.rs
+## verification_dir
+## data_dir
+## clean_a_dir
+## expected
+## schema
+## read_rows
+## quote
+## int
+## float
+## text
+## trade_program
+## payment_program
+## p1_trade_bulk_import_matches_every_csv_field_and_count
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(output.stats.candidate_rows, rows.len());
+   assert_eq!(output.rows.len() as i64, want[count_key].as_i64().unwrap());
+   Value::Text(value) => assert_eq!(value, source_field),
+   assert_eq!(*value as f64, source_field.parse::<f64>().unwrap())
+   assert!((*value - source_field.parse::<f64>().unwrap()).abs() < 1e-6)
+   assert_eq!(total_rows, want["total_cells"].as_u64().unwrap() as usize);
+   assert!((float(&sum.rows[0][0]) - want["customer_balance_sum"].as_f64().unwrap()).abs() < 1e-6);
+## p1_payment_bulk_import_and_three_face_query_match_expected
+   assert_eq!(output.rows.len(), 1);
+   assert_eq!(output.stats.candidate_rows, 2000);
+   assert_eq!(int(&output.rows[0][0]), 2000);
+   assert_eq!(int(&output.rows[0][0]) as u64, want["payment_count"].as_u64().unwrap());
+   assert!(
+   assert_eq!(risk.rows.len(), 1);
+   assert_eq!(
+   assert!(
+## p1_application_execute_runs_import_program_and_reports_candidates
+   assert_eq!(results.len(), 1);
+   assert_eq!(results[0].rows.len(), 2);
+   assert_eq!(results[0].stats.candidate_rows, 2);
+   assert_eq!(int(&row[0]), payment[0].parse::<i64>().unwrap());
+   assert_eq!(int(&row[2]), payment[1].parse::<i64>().unwrap());
+   assert_eq!(int(&row[3]), payment[2].parse::<i64>().unwrap());
+   assert_eq!(int(&row[4]), payment[3].parse::<i64>().unwrap());
+   assert!(reply.ok, "{:?}", reply.error);
+## dataset_b_cells
+## p2_payment_segment_round_trips_cells_boundaries_and_stalks
+   assert_eq!(cells.len(), 2248);
+   assert!(reader.resident_bytes() > 0);
+   assert!(std::fs::metadata(&path).expect("segment metadata").len() > 0);
+   assert_eq!(opened.len(), cells.len());
+   assert!(opened.resident_bytes() > 0);
+   assert_eq!(opened.dim(index), *dim);
+   assert_eq!(opened.boundary(index), boundary.as_slice());
+   assert_eq!(opened.discrete(index), discrete.as_slice());
+   assert_eq!(opened.stalk(index), stalk.as_slice());
+=== t_import_paths_p3_p6.rs
+## temp
+## fnv1a
+## cover_1000
+## flip_middle
+## payment_form_cells
+## write_payment_segment
+## p3_manifest_ghost_sidecar_and_partition_sidecar_round_trip
+   assert_eq!(cover.shards.len(), 4);
+   assert_eq!(reloaded, expected);
+   assert_eq!(reloaded.ghost_count(), cover.ghost_count());
+   assert_eq!(reloaded.checksum, expected.checksum);
+   assert!(reloaded.verify_checksum());
+   assert!(cover.ghost_count() > 0, "the cover must have boundary ghosts");
+   assert!(manifest_path.with_extension("ghosts").exists());
+   assert_eq!(read_back, expected);
+   assert!(partition.domains.len() > 1, "expected multiple domains");
+   assert!(ghost_total > 0, "cross-domain boundary references need ghosts");
+   assert_eq!((generation, fingerprint), (41, 42));
+   assert_eq!(loaded.domains.len(), partition.domains.len());
+   assert_eq!(left.id, right.id);
+   assert_eq!(left.cell_range, right.cell_range);
+   assert_eq!(left.ghosts, right.ghosts);
+   assert_eq!(loaded.domain_bytes, partition.domain_bytes);
+   assert!(error.contains("crc mismatch"), "unexpected error: {error}");
+   assert_eq!(reopened.len(), 2248);
+   assert_eq!(std::fs::read(&segment_path).unwrap(), segment_bytes);
+   assert_eq!(fnv1a(&std::fs::read(&segment_path).unwrap()), segment_hash);
+   assert!(
+   assert_eq!(read_manifest(&manifest_path).expect("P6 manifest read"), expected);
+   assert_eq!(fnv1a(&std::fs::read(&manifest_path).unwrap()), manifest_hash);
+   assert!(!error.is_empty());
+   assert_eq!(read_manifest(&manifest_path).expect("ghost sidecar check"), expected);
+   assert_eq!(fnv1a(&std::fs::read(&ghosts_path).unwrap()), ghost_hash);
+   assert!(!error.is_empty());
+## p6_wal_round_trip_and_corrupt_byte_returns_explicit_signal
+   assert_eq!(replay.applied_records, 2);
+   assert_eq!(replay.last_sequence, 2);
+   assert!(!replay.torn_tail);
+   assert!(replay.rejected.is_empty());
+   assert_eq!(fnv1a(&std::fs::read(&wal_path).unwrap()), hash);
+   assert!(
+=== t_import_paths_p4_p5.rs
+## verification_data
+## read_rows
+## expected_value
+## dataset_c_segment
+## dataset_c_program
+## p4_sharded_dataset_c_matches_unsharded_output
+   assert!(result.conflicts.is_empty());
+   assert_eq!(result.shards_executed, 4);
+   assert_eq!(result.output.columns, expected.columns);
+   assert_eq!(result.output.rows, expected.rows);
+   assert_eq!(result.output.rows.len(), 999);
+## p5_wal_replication_on_dataset_e_matches_baseline_and_expected_sum
+   assert_eq!(rows.len(), 12);
+   assert!(sender_wal.exists(), "sender WAL must exist");
+   assert!(receiver_wal.exists(), "receiver WAL must exist");
+   assert!(report.matched_baseline);
+   assert_eq!(report.transferred, 12);
+   assert_eq!(report.sender_applied, 12);
+   assert_eq!(report.receiver_applied, 12);
+   assert_eq!(report.sender_last_sequence, 12);
+   assert_eq!(report.receiver_last_sequence, 12);
+   assert!(!reason.is_empty(), "a fallback must have a named cause");
+   assert!(!reason.is_empty(), "a fallback must have a named cause");
+   assert_eq!(recovered.columns, baseline_engine.columns);
+   assert_eq!(recovered.rows, baseline_engine.rows);
+   assert_eq!(baseline_engine.rows[0][0], recovered.rows[0][0]);
+   assert_eq!(count, 12);
+   assert!((sum - expected_value(&["expected", "dataset_e", "edge_balance_sum"])).abs() < 1e-6);
+=== t_import_schema_gate.rs
+## verification_dir
+## quote
+## read_rows
+## schema
+## phase1_production_parser_accepts_both_schemas
+   assert_eq!((cells, hypers, morphs), (6, 3, 3));
+   assert_eq!((cells, hypers, morphs), (3, 1, 3));
+## payment_program
+## integer
+## phase1_three_face_payment_query_matches_fixture_rows
+   assert_eq!(output.rows.len(), 5);
+   assert_eq!(integer(&row[0]), source_row[0].parse::<i64>().expect("tx id"));
+   assert_eq!(integer(&row[2]), source_row[1].parse::<i64>().expect("account id"));
+   assert_eq!(integer(&row[3]), source_row[2].parse::<i64>().expect("merchant id"));
+   assert_eq!(integer(&row[4]), source_row[3].parse::<i64>().expect("country id"));
+=== t_ops_matrix_aggregates.rs
+## customer_rows
+## order_rows
+## lineitem_rows
+## payment_rows
+## prices
+## balances
+## aggregate_avg_matches_the_frozen_customer_mean
+   assert_eq!(columns(&output), vec!["AVG(r.c_balance)"]);
+   assert_eq!(output.rows.len(), 1);
+   assert!((float(&output.rows[0][0]) - sum / count).abs() < 1e-6);
+## aggregate_sum_matches_the_frozen_lineitem_price_total
+   assert_eq!(output.rows.len(), 1);
+   assert!((float(&output.rows[0][0]) - want).abs() < 1e-2);
+   assert!((oracle - want).abs() < 1e-6);
+## aggregate_min_matches_independent_order_total_minimum
+   assert_eq!(output.rows.len(), 1);
+   assert!((float(&output.rows[0][0]) - oracle).abs() < 1e-6);
+## aggregate_max_matches_independent_customer_balance_maximum
+   assert_eq!(output.rows.len(), 1);
+   assert!((float(&output.rows[0][0]) - oracle).abs() < 1e-6);
+## aggregate_edge_count_sum_min_and_max_match_the_fixture
+   assert_eq!(output.rows.len(), 1);
+   assert_eq!(int(&output.rows[0][0]), want_count);
+   assert!((float(&output.rows[0][1]) - want_sum).abs() < 1e-4);
+   assert!((float(&output.rows[0][2]) - expected_min).abs() < 1e-6);
+   assert!((float(&output.rows[0][3]) - expected_max).abs() < 1e-6);
+## aggregate_last_returns_the_final_scan_order_row
+   assert_eq!(output.rows.len(), 1);
+   assert!((float(&output.rows[0][0]) - last_price).abs() < 1e-6);
+## aggregate_count_distinct_matches_the_frozen_account_total
+   assert_eq!(output.rows.len(), 1);
+   assert_eq!(int(&output.rows[0][0]), want);
+   assert_eq!(unique.len() as i64, want);
+## aggregate_median_matches_interpolated_quantile
+   assert_eq!(output.rows.len(), 1);
+   assert!((float(&output.rows[0][0]) - oracle).abs() < 1e-6);
+## aggregate_stddev_matches_sample_standard_deviation
+   assert_eq!(output.rows.len(), 1);
+   assert!((float(&output.rows[0][0]) - oracle).abs() < 1e-6, "{} vs {oracle}", float(&output.rows[0][0]));
+## aggregate_quantile_matches_linear_interpolation
+   assert_eq!(columns(&output), vec!["QUANTILE(r.c_balance,0.25)"]);
+   assert_eq!(output.rows.len(), 1);
+   assert!((float(&output.rows[0][0]) - oracle).abs() < 1e-6);
+## grouped_trade_multi_aggregate_matches_independent_segment_fold
+   assert_eq!(output.rows.len(), oracle.len());
+   assert!((float(&row[1]) - sum / count as f64).abs() < 1e-6);
+   assert!((float(&row[2]) - sum).abs() < 1e-4);
+   assert!((float(&row[3]) - min).abs() < 1e-6);
+   assert!((float(&row[4]) - max).abs() < 1e-6);
+   assert_eq!(int(&row[5]), count);
+## grouped_payment_risk_aggregates_match_independent_fold
+   assert_eq!(output.rows.len(), oracle.len());
+   assert_eq!(int(&row[2]), *count, "risk {risk}");
+   assert!((float(&row[1]) - *sum).abs() < 1e-2, "risk {risk}");
+   assert!((float(&row[3]) - *sum / *count as f64).abs() < 1e-6, "risk {risk}");
+   assert!((float(&row[1]) - want).abs() < 1e-2);
+=== t_ops_matrix_fold.rs
+## customer_rows
+## payment_rows
+## edge_rows
+## segment_groups
+## currency_groups
+## category_groups
+## group_by_one_key_equals_independent_segment_fold
+   assert_eq!(output.rows.len(), oracle.len());
+   assert_eq!(got.keys().collect::<Vec<_>>(), oracle.keys().collect::<Vec<_>>());
+   assert_eq!(got_count, *count, "{key}");
+   assert!((got_sum - *sum).abs() < 1e-6, "{key}");
+## group_by_two_keys_equals_independent_segment_name_fold
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(got[&key], 1, "{key:?}");
+## group_by_currency_fold_equals_independent_oracle
+   assert_eq!(output.rows.len(), oracle.len());
+   assert_eq!(int(&row[1]), *count, "{key}");
+   assert!((float(&row[2]) - *sum).abs() < 1e-2, "{key}");
+## group_by_boundary_category_fold_equals_independent_oracle
+   assert_eq!(output.rows.len(), oracle.len());
+   assert_eq!(int(&row[1]), *count, "{key}");
+   assert!((float(&row[2]) - *sum).abs() < 1e-2, "{key}");
+## having_count_filters_segment_groups
+   assert_eq!(got, want);
+## having_sum_filters_segment_groups
+   assert_eq!(got, want);
+## having_combines_key_and_aggregate_tests
+   assert_eq!(got, want);
+## having_sum_filters_currency_groups
+   assert_eq!(got, want);
+## order_by_ascending_matches_stable_sort
+   assert_eq!(got.len(), want.len());
+   assert_eq!(a.0, b.0);
+   assert!((a.1 - b.1).abs() < 1e-9);
+## order_by_descending_matches_stable_sort
+   assert_eq!(a.0, b.0);
+   assert!((a.1 - b.1).abs() < 1e-9);
+## order_by_multi_key_matches_independent_sort
+   assert_eq!(got.len(), want.len());
+   assert_eq!(a.0, b.0);
+   assert_eq!(a.1, b.1);
+   assert!((a.2 - b.2).abs() < 1e-9);
+## order_by_edge_rows_descending_balance_then_id
+   assert_eq!(got.len(), want.len());
+   assert_eq!(a.0, b.0);
+   assert!((a.1 - b.1).abs() < 1e-9);
+## limit_ten_returns_first_ten_customers
+   assert_eq!(
+## limit_with_offset_returns_the_expected_window
+   assert_eq!(
+## payment_descending_limit_with_offset_matches_sorted_slice
+   assert_eq!(got, want);
+## offset_near_the_end_and_zero_limit_are_exact
+   assert_eq!(
+   assert!(zero.rows.is_empty());
+=== t_ops_matrix_guards.rs
+## edge_rows
+## valid_edge_program
+## assert_service_usable
+   assert_eq!(output.len(), 1);
+   assert_eq!(output[0].rows.len(), rows.len());
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+   assert_eq!(text(&got[1]), src[1]);
+## framed
+## reply
+## guard_bad_json_returns_explicit_error_and_keeps_service_usable
+   assert!(!response.ok);
+   assert!(response.results.is_empty());
+   assert!(
+   assert_service_usable(&Application::new());
+## guard_wrong_language_returns_named_error_and_keeps_service_usable
+   assert!(!response.ok);
+   assert!(error.contains("language must be tql, not 'sql'"), "{error}");
+   assert_service_usable(&app);
+## guard_oversized_packet_returns_named_error_and_keeps_service_usable
+   assert!(!response.ok);
+   assert!(error.contains("request exceeds byte limit"), "{error}");
+   assert_service_usable(&app);
+## guard_oversized_query_returns_named_error_and_keeps_service_usable
+   assert!(error.contains("query exceeds request limit"), "{error}");
+   assert_service_usable(&app);
+## guard_unknown_type_returns_named_error_and_keeps_service_usable
+   assert!(!response.ok);
+   assert!(error.contains("Missing") || error.contains("unknown type"), "{error}");
+   assert_service_usable(&app);
+## guard_non_ascii_source_returns_named_error_and_keeps_service_usable
+   assert!(error.contains("ASCII"), "{error}");
+   assert_service_usable(&app);
+=== t_ops_matrix_limits.rs
+## bulk_query
+## standard_limit_accepts_exactly_512_cells
+   assert_eq!(output.rows.len(), 256);
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+## standard_limit_rejects_the_513th_cell_with_named_error
+   assert!(error.contains("cell limit of 512 exceeded"), "{error}");
+## bulk_limit_accepts_513_rows_and_returns_their_sum
+   assert_eq!(output.rows.len(), 1);
+   assert_eq!(int(&output.rows[0][0]), 513);
+   assert!((float(&output.rows[0][1]) - want).abs() < 1e-4);
+## bulk_path_imports_all_10000_dataset_d_rows_and_matches_frozen_sums
+   assert_eq!(output.rows.len(), 1);
+   assert_eq!(int(&output.rows[0][0]), want["count"].as_i64().unwrap());
+   assert!((float(&output.rows[0][1]) - want["bulk_price_sum"].as_f64().unwrap()).abs() < 1e-2);
+   assert!(
+   assert_eq!(int(&output.rows[0][3]), 10_000);
+   assert!((oracle_sum - want["bulk_price_sum"].as_f64().unwrap()).abs() < 1e-6);
+=== t_ops_matrix_match_where.rs
+## order_rows
+## lineitem_rows
+## customer_rows
+## payment_rows
+## edge_rows
+## ids_of
+## trade_count
+## line_count
+## customer_count
+## payment_count
+## two_face_program
+## match_one_boundary_customer_matches_csv
+   assert_eq!(output.stats.candidate_rows, 100);
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(int(&got[0]), source[0].parse::<i64>().unwrap());
+   assert_eq!(text(&got[1]), source[2]);
+   assert!((float(&got[2]) - source[3].parse::<f64>().unwrap()).abs() < 1e-6);
+## match_one_boundary_lineitem_matches_csv
+   assert_eq!(output.stats.candidate_rows, 800);
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(int(&got[0]), source[0].parse::<i64>().unwrap());
+   assert_eq!(int(&got[1]), source[1].parse::<i64>().unwrap());
+   assert_eq!(int(&got[2]), source[2].parse::<i64>().unwrap());
+   assert!((float(&got[3]) - source[3].parse::<f64>().unwrap()).abs() < 1e-6);
+   assert!((float(&got[4]) - source[4].parse::<f64>().unwrap()).abs() < 1e-6);
+   assert_eq!(text(&got[5]), source[5]);
+## match_two_boundaries_matches_real_payment_rows
+   assert_eq!(output.stats.candidate_rows, 200);
+   assert_eq!(output.rows.len(), 200);
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+   assert_eq!(int(&got[1]), src[1].parse::<i64>().unwrap());
+   assert_eq!(int(&got[2]), src[2].parse::<i64>().unwrap());
+## match_three_boundaries_payment_matches_csv
+   assert_eq!(output.stats.candidate_rows, 2000);
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+   assert_eq!(int(&got[1]), src[1].parse::<i64>().unwrap());
+   assert_eq!(int(&got[2]), src[2].parse::<i64>().unwrap());
+   assert_eq!(int(&got[3]), src[3].parse::<i64>().unwrap());
+   assert_eq!(text(&got[4]), src[6]);
+   assert_eq!(int(&got[5]), src[5].parse::<i64>().unwrap());
+## match_with_fewer_over_faces_returns_no_candidate
+   assert_eq!(output.stats.scanned_rows, 2000);
+   assert_eq!(output.stats.candidate_rows, 0);
+   assert!(output.rows.is_empty());
+## match_unknown_hypercell_type_returns_named_error
+   assert!(error.contains("unknown hypercell type 'Missing'"), "{error}");
+## where_status_equals_filter_matches_frozen_count
+   assert_eq!(trade_count("r.o_status == \"F\""), want);
+   assert_eq!(want, oracle);
+## where_total_greater_than_matches_frozen_count
+   assert_eq!(trade_count("r.o_total > 200000.0"), want);
+   assert_eq!(want, oracle);
+## where_amount_less_than_matches_csv
+   assert_eq!(payment_count("p.amount < -4980.0"), oracle);
+## where_amount_greater_equal_matches_csv
+   assert_eq!(payment_count("p.amount >= -4950.0"), oracle);
+## where_risk_not_equal_matches_csv
+   assert_eq!(payment_count("p.risk != 1"), oracle);
+## where_risk_less_equal_matches_csv
+   assert_eq!(payment_count("p.risk <= 0"), oracle);
+## where_and_combines_two_tests
+   assert_eq!(payment_count("p.risk == 1 AND p.amount > -4900.0"), oracle);
+## where_or_combines_two_tests
+   assert_eq!(payment_count("p.risk == 1 OR p.amount > -4900.0"), oracle);
+## where_not_negates_a_predicate
+   assert_eq!(line_count("NOT (r.l_return == \"R\")"), oracle);
+   assert_eq!(oracle as i64, want);
+## where_negative_balance_filter_on_edge_rows
+   assert_eq!(output.rows.len(), want);
+   assert_eq!(ids_of(&output), oracle);
+## where_arithmetic_multiply_matches_csv
+   assert_eq!(line_count("r.l_price * r.l_quantity > 10000.0"), oracle);
+## where_arithmetic_divide_matches_csv
+   assert_eq!(trade_count("r.o_total / 2.0 > 150000.0"), oracle);
+## where_arithmetic_add_matches_csv
+   assert_eq!(customer_count("r.c_balance + 100.0 > 5000.0"), oracle);
+## where_arithmetic_subtract_matches_csv
+   assert_eq!(line_count("r.l_price - r.l_quantity > 500.0"), oracle);
+## where_like_prefix_matches_csv
+   assert_eq!(payment_count("p.currency LIKE \"E%\""), oracle);
+## where_not_like_matches_csv
+   assert_eq!(payment_count("p.currency NOT LIKE \"E%\""), oracle);
+## where_ilike_matches_case_insensitively
+   assert_eq!(payment_count("p.currency ILIKE \"e%r\""), oracle);
+## where_is_null_and_is_not_null_match_empty_fixture_fields
+   assert_eq!(nulls.rows.len(), empty);
+   assert_eq!(ids_of(&nulls), oracle);
+   assert_eq!(present.rows.len(), 12 - empty);
+## restrict_to_one_face_drops_other_boundary_emit_columns
+   assert_eq!(columns(&output), vec!["p.tx_id", "a.account_id"]);
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+   assert_eq!(int(&got[1]), src[1].parse::<i64>().unwrap());
+## restrict_to_two_faces_keeps_both_and_drops_the_third
+   assert_eq!(columns(&output), vec!["p.tx_id", "m.merchant_id", "c.country_id"]);
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+   assert_eq!(int(&got[1]), src[2].parse::<i64>().unwrap());
+   assert_eq!(int(&got[2]), src[3].parse::<i64>().unwrap());
+## restrict_unknown_variable_returns_named_error
+   assert!(error.contains("RESTRICT of unbound var 'z'"), "{error}");
+## restrict_duplicate_variable_returns_named_error
+   assert!(error.contains("RESTRICT requires unique boundary variables"), "{error}");
+## empty_over_list_returns_named_error
+   assert!(error.contains("OVER requires 1..64 boundary variables"), "{error}");
+=== t_ops_matrix_operators.rs
+## dataset_b_operator_program
+## trade_operator_program
+## operator_int
+## rows_from
+## trade_bfs_model
+## independent_bfs
+## frontier_bfs_lineitem_depth_two_matches_independent_walk
+   assert!(!got.is_empty());
+   assert_eq!(got, want);
+## pullback_join_trade_customer_order_matches_independent_equalizer
+   assert_eq!(got, want);
+## glue_sections_trade_customer_order_matches_independent_check
+   assert_eq!(got, want);
+   assert!(got.iter().any(|(_, label)| label == "AGREE"));
+   assert!(got.iter().any(|(_, label)| label == "NON_AGREEMENT"));
+## sample_by_trade_tables_matches_independent_buckets
+   assert_eq!(got, want);
+## latest_on_trade_customer_matches_independent_maximum
+   assert_eq!(got, want);
+## asof_join_trade_order_customer_matches_independent_non_later_match
+   assert_eq!(got, want);
+   assert!(!got.is_empty());
+## pullback_join_payment_account_country_matches_independent_equalizer
+   assert_eq!(got.len(), want.len());
+   assert_eq!(got, want);
+## pullback_join_payment_account_merchant_id_matches_independent_equalizer
+   assert_eq!(got, want);
+## glue_sections_payment_account_country_matches_independent_check
+   assert_eq!(got, want);
+## sample_by_payment_tables_matches_independent_buckets
+   assert_eq!(got, want);
+## latest_on_payment_account_country_matches_independent_maximum
+   assert_eq!(got, want);
+## asof_join_payment_account_country_matches_independent_match
+   assert_eq!(got.len(), want.len());
+   assert_eq!(got_sorted, want_sorted);
+=== t_ops_matrix_schema_insert.rs
+## cell_defs
+## ddl_trade_schema_has_exact_types_fields_and_morphisms
+   assert_eq!(cells.len(), 6);
+   assert_eq!(morphs, 3);
+   assert_eq!(cells["CustomerRow"], (0, row.iter().map(|s| s.to_string()).collect(), 1));
+   assert_eq!(cells["OrderRow"], (0, order.iter().map(|s| s.to_string()).collect(), 1));
+   assert_eq!(cells["LineItemRow"], (0, line.iter().map(|s| s.to_string()).collect(), 1));
+   assert_eq!(cells[name], (1, Vec::new(), 1), "{name}");
+## ddl_payment_schema_has_exact_types_fields_and_morphisms
+   assert_eq!(cells.len(), 4);
+   assert_eq!(morphs, 3);
+   assert_eq!(cells["Account"], (0, account.iter().map(|s| s.to_string()).collect(), 4));
+   assert_eq!(cells["Merchant"], (0, merchant.iter().map(|s| s.to_string()).collect(), 4));
+   assert_eq!(cells["Country"], (0, country.iter().map(|s| s.to_string()).collect(), 4));
+   assert_eq!(cells["Payment"], (2, payment.iter().map(|s| s.to_string()).collect(), 4));
+## ddl_invalid_discrete_type_returns_named_error
+   assert!(error.contains("unsupported discrete type decimal"), "{error}");
+## ddl_duplicate_field_returns_named_error
+   assert!(error.contains("duplicate field Bad.x"), "{error}");
+## ddl_bad_dimension_returns_named_error
+   assert!(
+## ddl_bad_continuous_dimension_returns_named_error
+   assert!(error.contains("continuous dimension must be in 1..1024"), "{error}");
+## ddl_morphism_needs_a_dim_zero_source
+   assert!(
+## ddl_duplicate_type_name_returns_named_error
+   assert!(error.contains("duplicate type CustomerRow"), "{error}");
+## insert_cell_fields_equal_the_customer_csv
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(int(&row[0]), source[0].parse::<i64>().unwrap());
+   assert_eq!(text(&row[1]), source[1]);
+   assert_eq!(text(&row[2]), source[2]);
+   assert!((float(&row[3]) - source[3].parse::<f64>().unwrap()).abs() < 1e-6);
+## insert_hypercell_fields_and_boundaries_equal_the_payment_csv
+   assert_eq!(output.rows.len(), payments.len());
+   assert_eq!(int(&row[0]), source[0].parse::<i64>().unwrap());
+   assert!((float(&row[1]) - source[4].parse::<f64>().unwrap()).abs() < 1e-4);
+   assert_eq!(int(&row[2]), source[5].parse::<i64>().unwrap());
+   assert_eq!(text(&row[3]), source[6]);
+   assert!(is_null(&row[4]), "empty memo must store NULL");
+   assert_eq!(text(&row[4]), source[7]);
+   assert_eq!(int(&row[5]), source[1].parse::<i64>().unwrap());
+   assert_eq!(int(&row[6]), source[2].parse::<i64>().unwrap());
+   assert_eq!(int(&row[7]), source[3].parse::<i64>().unwrap());
+## insert_boundary_list_is_order_sensitive
+   assert_eq!(output.stats.scanned_rows, 2000);
+   assert_eq!(output.stats.candidate_rows, 0);
+   assert!(output.rows.is_empty());
+## insert_missing_boundary_cell_returns_named_error
+   assert!(error.contains("missing boundary reference Account(10999999)"), "{error}");
+## insert_duplicate_cell_id_returns_named_error
+   assert!(error.contains("duplicate cell identifier 1000001"), "{error}");
+## insert_invalid_discrete_literal_returns_named_error
+   assert!(error.contains("invalid discrete field CustomerRow.c_id"), "{error}");
+## insert_boundary_without_morphism_returns_named_error
+   assert!(error.contains("missing morphism OrderRow -> Customer"), "{error}");
+## insert_continuous_stalk_length_mismatch_returns_named_error
+   assert!(error.contains("invalid dimension or stalk for CustomerRow(1000001)"), "{error}");
+## insert_hypercell_with_wrong_declared_stalk_size_returns_named_error
+   assert!(error.contains("invalid dimension or stalk for Payment(1)"), "{error}");
+=== t_ops_matrix_solve_emit.rs
+## customer_rows
+## payment_rows
+## lineitem_rows
+## solve_customer
+## solve_zero_regularization_and_one_iteration_returns_zero_energy
+   assert_eq!(output.rows.len(), 100);
+   assert!((float(&row[1]) - 0.0).abs() < 1e-6, "energy {}", float(&row[1]));
+   assert_eq!(text(&row[2]), "UNBOUNDED");
+## solve_regularization_half_matches_closed_form_energy
+   assert_eq!(output.rows.len(), rows.len());
+   assert!(
+   assert_eq!(text(&row[2]), label);
+## solve_small_regularization_and_max_iterations_matches_closed_form
+   assert_eq!(output.rows.len(), rows.len());
+   assert!((energy - expected).abs() < 1e-5, "energy {energy} vs {expected}");
+   assert_eq!(text(&row[2]), label);
+## solve_negative_regularization_returns_named_error
+   assert!(error.contains("SOLVE params must be non-negative"), "{error}");
+## solve_negative_threshold_and_nonfinite_literal_return_errors
+   assert!(error.contains("SOLVE params must be non-negative"), "{error}");
+   assert!(error.contains("nonfinite literal") || error.contains("bad float"), "{error}");
+## solve_iteration_bounds_and_missing_parameter_return_errors
+   assert!(low.contains("MAX_ITERATIONS must be an integer in 1..512"), "{low}");
+   assert!(high.contains("MAX_ITERATIONS must be an integer in 1..512"), "{high}");
+   assert!(missing.contains("all three SOLVE params"), "{missing}");
+## emit_plain_fields_keep_declared_column_names_and_values
+   assert_eq!(columns(&output), vec!["r.c_id", "r.c_segment", "r.c_balance"]);
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+   assert_eq!(text(&got[1]), src[2]);
+   assert!((float(&got[2]) - src[3].parse::<f64>().unwrap()).abs() < 1e-6);
+## emit_arithmetic_expression_matches_independent_product
+   assert_eq!(columns(&output), vec!["r.l_id", "expr0"]);
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+   assert!((float(&got[1]) - expected).abs() < 1e-4, "{} vs {expected}", float(&got[1]));
+## emit_subtraction_and_division_expression_matches_independent_value
+   assert_eq!(columns(&output), vec!["r.o_id", "expr0"]);
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+   assert!((float(&got[1]) - expected).abs() < 1e-4);
+## emit_comparison_expression_returns_boolean_values
+   assert_eq!(columns(&output), vec!["r.c_id", "expr0"]);
+   assert_eq!(boolean(&got[1]), expected);
+## emit_section_energy_matches_single_face_closed_form
+   assert_eq!(columns(&output), vec!["r.c_id", "SECTION_ENERGY", "COHOMOLOGY_STATE"]);
+   assert!((energy - expected).abs() < 0.02, "energy {energy} vs {expected}");
+   assert_eq!(text(&got[2]), label);
+## emit_cohomology_state_label_follows_the_energy_threshold
+   assert_eq!(columns(&output), vec!["r.c_id", "COHOMOLOGY_STATE"]);
+   assert_eq!(output.rows.len(), 100);
+   assert_eq!(label, "UNBOUNDED");
+   assert_eq!(bounded, expected_bounded);
+## emit_memo_field_keeps_null_for_empty_memo_rows
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+   assert!(is_null(&got[1]));
+   assert_eq!(text(&got[1]), src[7]);
+   assert_eq!(
+## emit_mixed_fields_expression_and_solve_items
+   assert_eq!(
+   assert_eq!(output.rows.len(), rows.len());
+   assert_eq!(int(&got[0]), src[0].parse::<i64>().unwrap());
+   assert_eq!(int(&got[1]), risk * 2);
+   assert!(energy.is_finite() && energy >= 0.0);
+   assert_eq!(label, expected, "energy {energy}");
+=== t_order_by.rs
+## integer
+## text
+## reading_program
+## ascending_order_matches_the_sorted_input
+   assert_eq!(got, expected);
+   assert_eq!(output.rows.len(), rows.len());
+## descending_order_with_limit_and_offset_returns_the_exact_window
+   assert_eq!(got, expected);
+## grouped_order_by_group_key_sorts_the_folded_rows
+   assert_eq!(got, expected);
+=== t_radix_stride.rs
+## data
+## reference_quantile
+## median_matches_an_independent_sorted_reference
+   assert!(!values.is_empty());
+   assert!((got - expected).abs() < 1e-9, "got {got}, expected {expected}");
+## bucket_edges_are_increasing_and_cover_every_real_order
+   assert_eq!(edges.len(), 7);
+   assert!(pair[0] <= pair[1], "edges must not decrease");
+   assert!(placed <= edges.len(), "every real row lands in a bucket");
+## monotonic_stride_matches_independent_grouping
+   assert_eq!(got, expected);
+## invalid_inputs_report_explicit_errors
+   assert_eq!(
+   assert_eq!(
+   assert!(accumulator.push(20, 1.0).is_ok());
+   assert_eq!(
+   assert_eq!(empty.quantile(0.5).err(), Some(QuantileError::EmptyInput));
+   assert_eq!(
+=== t_scalar_expr.rs
+## integer
+## float
+## boolean
+## quote
+## line_program
+## sample_rows
+## field_to_field_comparison_filters_with_the_left_field_on_the_left
+   assert_eq!(got, expected);
+## arithmetic_emit_returns_the_product_of_the_same_input_fields
+   assert_eq!(output.columns, vec!["r.l_id".to_string(), "expr0".to_string()]);
+   assert_eq!(integer(&row[0]), *id);
+   assert!((float(&row[1]) - product).abs() < 1e-9);
+   assert_eq!(output.rows.len(), expected.len());
+## parenthesized_arithmetic_in_where_compares_the_computed_value
+   assert_eq!(got, expected);
+## an_omitted_field_reads_as_null_and_is_null_returns_true
+   assert_eq!(integer(&row[0]), *id);
+   assert_eq!(boolean(&row[1]), *is_null);
+## is_not_null_is_the_exact_negation_of_is_null
+   assert_eq!(integer(&row[0]), *id);
+   assert_eq!(boolean(&row[1]), *present);
+## like_matches_the_prefix_and_skips_null
+   assert_eq!(got, expected);
+## ilike_folds_case_and_not_like_negates_the_match
+   assert_eq!(got, expected);
+   assert_eq!(got_not, expected_not);
+## a_null_field_passes_neither_equality_nor_inequality
+   assert_eq!(got, equal);
+   assert_eq!(got_negated, unequal);
+=== t_sqlite_equivalence.rs
+## grouped_aggregate_matches_sqlite
+## having_matches_sqlite
+## order_by_and_limit_matches_sqlite
+## arithmetic_expression_matches_sqlite
+## like_matches_sqlite
+## count_distinct_matches_sqlite
+## aggregate_expression_matches_sqlite
+## global_aggregate_matches_sqlite
+## median_stddev_and_quantile_match_sqlite_rows
+=== t_tql_topological_ops.rs
+## data_dir
+## read_rows
+## quote
+## program
+## run
+## error_for
+## int
+## model
+## independent_bfs
+## frontier_bfs_matches_independent_walk
+   assert_eq!(got, want);
+   assert!(!got.is_empty(), "the walk must admit real vertices");
+## pullback_join_matches_independent_equalizer
+   assert_eq!(got, want);
+   assert!(!got.is_empty(), "the equalizer must keep real pairs");
+## glue_sections_reports_independent_agreement
+   assert_eq!(got, want);
+   assert!(got.iter().any(|(_, label)| label == "AGREE"));
+   assert!(got.iter().any(|(_, label)| label == "NON_AGREEMENT"));
+## sample_by_matches_first_id_in_each_independent_bucket
+   assert_eq!(got, want);
+## latest_on_matches_independent_maximum_per_key
+   assert_eq!(got, want);
+## asof_join_matches_independent_non_later_match
+   assert_eq!(got, want);
+## unsupported_syntax_returns_named_causes
+   assert!(depth.contains("DEPTH 0"), "{depth}");
+   assert!(depth.contains("at least 1"), "{depth}");
+   assert!(source.contains("customer, orders, or lineitem"), "{source}");
+   assert!(field.contains("unknown field 'missing'"), "{field}");
+   assert!(interval.contains("interval 0"), "{interval}");
+## existing_match_syntax_still_parses
+   assert!(parsed.is_ok(), "existing MATCH syntax regressed: {:?}", parsed.err());
+   assert!(matches!(
+=== t_work_packages_verification.rs
+## verification_data
+## clean_data
+## read_rows
+## segment_from_values
+## naive_sum
+## wp1_scan_kernels_match_naive_on_dataset_a
+   assert_eq!(values.len(), expected_cells);
+   assert_eq!(report.cells, expected_cells);
+   assert_eq!(report.scan_order.len(), expected_cells);
+   assert_eq!(order, (0..expected_cells).collect::<Vec<usize>>());
+   assert!(report.scan_workers >= 1);
+   assert!((report.fused_sum - expected_sum).abs() <= 1e-6 * (1.0 + expected_sum.abs()));
+   assert!((report.parallel_sum - expected_sum).abs() <= 1e-6 * (1.0 + expected_sum.abs()));
+## wp1_scan_kernels_match_naive_on_dataset_d
+   assert_eq!(values.len(), 10_000);
+   assert_eq!(report.cells, values.len());
+   assert_eq!(report.scan_order.len(), values.len());
+   assert_eq!(order, (0..values.len()).collect::<Vec<usize>>());
+   assert_eq!(report.scan_workers, 4);
+   assert!((report.fused_sum - expected_sum).abs() <= 1e-6 * (1.0 + expected_sum.abs()));
+   assert!((report.parallel_sum - expected_sum).abs() <= 1e-6 * (1.0 + expected_sum.abs()));
+## placed_program
+## wp2_placed_query_uses_routing_sidecar_and_segment_lookup
+   assert!(report.partitions >= 2, "partitions: {}", report.partitions);
+   assert_eq!(report.routed_partitions.len(), report.partitions);
+   assert!(route.exact, "partition {} fell back to pinning", route.partition);
+   assert!(route.core < 8, "route core {} outside host cores", route.core);
+   assert!(report.sidecar_bytes > 0);
+   assert_eq!(report.sidecar_generation, 7);
+   assert_eq!(report.sidecar_fingerprint, 99);
+   assert!(sidecar_path.exists(), "partition sidecar must be persisted");
+   assert_eq!(report.located_segment_index, 0);
+   assert_eq!(report.first_local_cell, 0);
+   assert_eq!(report.last_local_cell, 7);
+   assert_eq!(report.scan_blocks, 8);
+   assert!((report.fused_stalk_sum - 8.0).abs() < 1e-6);
+   assert!((report.parallel_stalk_sum - 8.0).abs() < 1e-6);
+   assert_eq!(placed.columns, reference.columns);
+   assert_eq!(placed.rows, engine_bridge::output_to_engine(reference).rows);
+## wp2_sidecar_mismatch_and_segment_lookup_errors_are_explicit
+   assert!(
+   assert_eq!(located.segment_index, 0);
+   assert_eq!(located.local_cell, 3);
+   assert!(error.contains("outside the segment set"), "unexpected error: {error}");
+=== direct_executor_placement.rs
+## dataset_program
+## real_segment
+## dc04_placed_query_matches_unpartitioned_output
+   assert_eq!(reader.len(), 8);
+   assert!(report.partitions >= 2, "expected multiple partitions, got {}", report.partitions);
+   assert_eq!(placed.columns, reference.columns);
+   assert_eq!(placed.rows, engine_bridge::output_to_engine(reference).rows);
+   assert_eq!(placed.tql, Some(dataset.full_source(query)));
+=== direct_gluing_agreement.rs
+## dc09_local_boundary_agreement_and_multi_host_gate
+   assert!(boundary_count > 0, "the cover must have boundary ghosts");
+   assert!(matches!(result.local, AgreementResult::Agreed { .. }));
+   assert_eq!(certificate.boundary_count, boundary_count);
+   assert!(result.conflicts.is_empty());
+   assert_eq!(
+=== direct_hardware_capability.rs
+## dc01_probe_host_reports_measured_l2_l3_and_named_absences
+   assert_eq!(facts.l2_cache_bytes, 2_097_152);
+   assert_eq!(facts.l3_cache_bytes, 4_194_304);
+   assert!(facts.nvme.is_available(), "NVMe must be available: {:?}", facts.nvme);
+   assert_eq!(
+   assert_eq!(
+   assert_eq!(
+   assert_eq!(
+=== direct_shard_fanout.rs
+## cover_and_program
+## real_segment
+## dc07_sharded_fanout_matches_unsharded_output
+   assert!(result.conflicts.is_empty());
+   assert_eq!(result.shards_executed, 4);
+   assert_eq!(result.output.columns, expected.columns);
+   assert_eq!(result.output.rows, expected.rows);
+   assert_eq!(result.output.rows.len(), 7);
+=== direct_shard_manifest.rs
+## fixture_1000
+## dc06_persist_and_reload_matches_cover_manifest
+   assert_eq!(cover.shards.len(), 4);
+   assert_eq!(reloaded, expected);
+   assert_eq!(reloaded.ghost_count(), cover.ghost_count());
+   assert!(reloaded.verify_checksum());
+   assert_eq!(reloaded.checksum, expected.checksum);
+=== direct_tier_calibration.rs
+## dc02_verify_nvme_block_round_trips_4096_bytes
+   assert_eq!(verified, block.len());
+   assert_eq!(verified, 4096);
+=== direct_tier_io.rs
+## dc05_verify_tier_io_reports_verified_bytes_and_no_hdd
+   assert_eq!(report.verified_bytes, block.len());
+   assert_eq!(
+=== direct_tile_budget.rs
+## dc03_plan_tiles_covers_real_segment_within_probed_capacity
+   assert_eq!(plan.covered_bytes, total_bytes);
+   assert!(plan.tile_bytes <= capacity);
+   assert!(total_bytes > 0);
+=== direct_wal_replication.rs
+## write_statements
+## dc08_wal_replication_recovery_matches_baseline_output
+   assert!(sender_wal.exists(), "sender WAL must exist after recovery");
+   assert!(receiver_wal.exists(), "receiver WAL must exist after recovery");
+   assert_eq!(recovered.columns, expected.columns);
+   assert_eq!(recovered.rows, expected.rows);
+   assert_eq!(recovered.rows.len(), 3);
+=== aot_contract_gate.rs
+## emitted
+## table_entries
+## the_generated_header_matches_the_lean_rule_table
+   assert!(!entries.is_empty(), "Lean rule table has no entries");
+   assert_eq!(entries.len(), table.rules.len(), "Lean rule count drift");
+   assert_eq!(*entry, format!("{} {} {}", rule.id, rule.name, rule.theorem));
+## the_generated_manifest_matches_the_lean_table
+   assert_eq!(manifest, entries);
+## the_generated_digest_matches_the_lean_table_sum
+   assert_eq!(sum, emitted().digest);
+   assert_eq!(sum, GeneratedRules::load().expect("load").digest());
+## the_production_oracle_proves_each_lean_theorem_name
+   assert!(oracle.is_verified(rule.id), "rule {} is not verified", rule.id);
+   assert!(
+## the_production_oracle_rejects_an_unproved_rule
+   assert!(!oracle.is_verified(next));
+   assert_eq!(oracle.source(), "lean-emitted-header");
+   assert_eq!(oracle.fallback_reason(), None);
+## the_handwritten_fallback_reports_its_source
+   assert_eq!(hand.source(), "handwritten-mirror");
+   assert!(hand.fallback_reason().is_some());
+   assert!(path.exists(), "Lean rule table must exist");
+=== production_contracts.rs
+## query_contract_accepts_tql_within_limit_only
+   assert!(request_valid("tql", 10, 65_536));
+   assert!(!request_valid("sql", 10, 65_536));
+   assert!(!request_valid("tql", 65_537, 65_536));
+## fiber_plan_contract_accepts_within_budget
+   assert!(plan_fits(4, 10));
+   assert!(!plan_fits(11, 10));
+## wal_contract_accepts_next_sequence_and_reversible_delta
+   assert!(wal_sequence_next(8, 7));
+   assert!(!wal_sequence_next(9, 7));
+   assert!(xor_delta_round_trip(0xAA, 0x55));
+## sharding_contract_requires_owner_and_agreement
+   assert!(cover_complete(3, &[1, 2, 1]));
+   assert!(!cover_complete(3, &[1, 0, 1]));
+   assert!(ghost_agrees(42, 42));
+   assert_eq!(gluing_residual(42, 42), 0);
+   assert_ne!(gluing_residual(42, 43), 0);
+## tier_contract_requires_fit_and_coverage
+   assert!(tile_fits(4096, 4096));
+   assert!(!tile_fits(4097, 4096));
+   assert!(tiles_cover(8192, &[4096, 4096]));
+   assert!(!tiles_cover(8193, &[4096, 4096]));
