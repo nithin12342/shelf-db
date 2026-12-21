@@ -193,3 +193,51 @@ NOTE: This file is a consolidated mental model and gap map. It does not replace 
 4. Full evidence is in `docs/reports/ARCHITECTURE_CONSOLIDATION_TEST_2026-12-21_12-37-11.md`.
 
 WARNING: Constant time metadata resolve does not prove universal superiority. Complexity verdicts remain mixed.
+
+## Distributed requirement detail 2026-12-21_12-48-13
+
+Table 8 answers this question: which distributed database requirements are present? Rows are requirements from the supplied model. Columns are the requirement and the status.
+
+| Requirement | Status |
+|---|---|
+| Partitioning | Present in part |
+| Sharding | Present |
+| Replication | Present |
+| Consensus protocols | Missing |
+| Leader election and leases | Missing |
+| Gossip and failure detection | Missing |
+| Quorums | Missing |
+| Consistency models | Present in part |
+| Distributed transactions and atomic commit | Missing |
+| Isolation levels | Missing |
+| Time and ordering | Present in part |
+| Conflict resolution | Present in part |
+| Consistent hashing and virtual nodes | Present in part |
+| Dynamic splitting and rebalancing | Missing |
+| Request routing and metadata plane | Present in part |
+| Query pushdown | Missing |
+| Data shuffling and distributed joins | Missing |
+| Two phase aggregation | Present in part |
+| Write ahead logging and checkpointing | Present in part |
+| Anti entropy and read repair | Missing |
+| Backpressure and rate limiting | Present in part |
+| Idempotency and deduplication | Present in part |
+
+Table 9 answers this question: what did the metadata complexity test return? Rows are items. Columns are the item, the result, and the status.
+
+| Item | Result | Status |
+|---|---|---|
+| Direct address slots for one hundred real keys | 101 | Measured |
+| Binary search time over 100000 loops | 1484389600 nanoseconds | Measured |
+| Direct address time over 100000 loops | 200779300 nanoseconds | Measured |
+| Direct to binary speed ratio | 7.393 times | Derived |
+| Sparse fallback key | 1000001 | Measured |
+| Sparse fallback reason | Exceeds the declared direct address bound | PASS |
+
+1. The direct address index resolves dense keys in constant time. Binary search over ordered metadata is logarithmic.
+2. Sparse keys use an explicit hash fallback. The fallback reports its named cause. No silent fallback exists.
+3. Five architecture tests passed on real data. The tests covered sharding, gluing, multi host gates, sequential layout, and direct metadata.
+4. The complexity result was appended to `docs/design/COMPLEXITY_ANALYSIS.md`.
+5. The full matrix is in `docs/reports/ARCHITECTURE_CONSOLIDATION_TEST_2026-12-21_12-37-11.md`.
+
+NOTE: The table numbers continue the numbering in the earlier section of this file.
