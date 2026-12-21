@@ -1,7 +1,7 @@
 # SKELETON.md — sheaf-db (Planning gate artifact)
 
 system: sheaf-db
-status: 27/29 methods e2e_passed (unchanged); +34 built/verified nodes (+T1 group-commit WAL p99 100ns, +T2 raw-pointer dense slice 2.50us) (+B6 SoA primary layout) (+B5 shadow paging) (+N3 epoch stamp, +N4 per-domain fiber, +N5 frozen epoch, +N6 lifecycle gate) (+B11 catalog meta map, +B12 per-section generations) (+B8 durable segment, +B9 TIFI sidecar, +B10 partition sidecar) (+B8 durable segment descriptor) (+B4 versioned tombstones, +B14 zero-copy WAL replay) (METHOD-030 shared fiber module, 031 bundle cache, 038 TPCH wiring pending, 039 IMDb sectioned bundle, 040 zero-copy load, 041 tombstones pending, 042 shadow paging pending, 043 SoA pending, 044 skeleton drift, 050/051 pending) + 15 planned (Part A N0-N8 + Part B parallel-session additions B1-B7) (fiber lifecycle: shared pre-fold, fingerprint bundle cache, epoch stamp + fallback, per-domain incremental update, frozen-epoch build, concurrent stress gate, gated release-profile change, compile-time model row) per docs/design/FIBER_LIFECYCLE_PLAN.md, 2 stubs (METHOD-016 head-to-head environment-blocked; METHOD-028 MPHF deferred — diminishing returns, documented); 2026-10-13 audit reconciled text to code (ARCHITECTURE as-built deltas A1-A6; parser.rs/phase4_bench.rs split for SPEC-022; Phase-7 methods reparented to real files; distrib/net/catalog/executor marked DEFERRED); clippy -D warnings clean; DIP audit clean (2 waived W-D1/W-D2 moot, no cross-crate arrows exist)
+status: 27/29 methods e2e_passed (unchanged); +34 built/verified nodes (+T1 group-commit WAL p99 100ns, +T2 raw-pointer dense slice 2.50us) (+B6 SoA primary layout) (+B5 shadow paging) (+N3 epoch stamp, +N4 per-domain fiber, +N5 frozen epoch, +N6 lifecycle gate) (+B11 catalog meta map, +B12 per-section generations) (+B8 durable segment, +B9 TIFI sidecar, +B10 partition sidecar) (+B8 durable segment descriptor) (+B4 versioned tombstones, +B14 zero-copy WAL replay) (METHOD-030 shared fiber module, 031 bundle cache, 038 TPCH wiring pending, 039 IMDb sectioned bundle, 040 zero-copy load, 041 tombstones pending, 042 shadow paging pending, 043 SoA pending, 044 skeleton drift, 050/051 pending) + 15 planned (Part A N0-N8 + Part B parallel-session additions B1-B7) (fiber lifecycle: shared pre-fold, fingerprint bundle cache, epoch stamp + fallback, per-domain incremental update, frozen-epoch build, concurrent stress gate, gated release-profile change, compile-time model row) per docs/design/FIBER_LIFECYCLE_PLAN.md, 2 stubs (METHOD-016 head-to-head environment-blocked; METHOD-028 MPHF deferred — diminishing returns, documented); 2026-10-13 audit reconciled text to code (ARCHITECTURE as-built deltas A1-A6; parser.rs/phase4_bench.rs split for SPEC-022; Phase-7 methods reparented to real files; distrib/net/catalog/executor marked DEFERRED); clippy -D warnings clean; DIP audit clean (2 waived W-D1/W-D2 moot, no cross-crate arrows exist); 2026-12-21 data import verification adds 233 ledger rows and seven evidence CSVs under sheaf-db/results/verification_2026-12-21_08-48-39/
 
 requirements:
   - {id: REQ-001, text: "Rust-only engine plus language", spec_id: SPEC-001}
@@ -739,3 +739,66 @@ missing_features_core_implementation:
     - "45 open transformation gaps and 4 partial transformation gaps remain."
     - "8 planned missing-feature nodes remain."
     - "Default MSVC workspace test is blocked because link.exe is absent."
+
+data_import_verification:
+  timestamp_local: "2026-12-21_10-34-31 +05:30"
+  remote: "origin https://github.com/nithin12342/shelf-db.git"
+  branch: combined-stack-feature-improvement
+  base_commit: dc858d9ee9ec55a18e3926028ba6fd8c94215012
+  top_commit: dc858d9ee9ec55a18e3926028ba6fd8c94215012
+  status: all_phases_executed
+  plan: "Action_for_Completion_2026-12-20_18-25-41/DATA_IMPORT_VERIFICATION_PLAN_2026-12-20_22-06-48/DATA_IMPORT_VERIFICATION_PLAN_2026-12-20_22-06-48.md"
+  report: "docs/reports/VERIFICATION_REPORT_2026-12-21_10-34-31.md"
+  results_dir: "sheaf-db/results/verification_2026-12-21_08-48-39"
+  case_ledger:
+    path: "cases.csv"
+    rows: 233
+    pass: 212
+    unsupported: 9
+    blocked: 12
+    fail: 0
+    oracle: "expected/cases.json plus independent walks over the frozen CSV rows"
+  phase_outcomes:
+    phase_0: "PASS, frozen manifests and five data sets"
+    phase_1: "PASS, trade 6/3/3 and payment 3/1/3"
+    phase_2: "PASS, P1 to P6 with explicit corrupt-byte errors"
+    phase_3: "PASS, 150 operation cases"
+    phase_4: "PASS, DC-01 to DC-05 plus capability gates"
+    phase_5: "PASS, DC-06 to DC-09 with loopback TCP labeled"
+    phase_6: "PASS, WP1 to WP5 production wiring"
+    phase_7: "PASS, 14 direct gap function tests with open TQL gap gate"
+    phase_8: "PASS, Lean 44 jobs and AOT gate 6 of 6"
+    phase_9: "PASS with three named environment blockers"
+  work_packages:
+    WP1: "M-F21, M-F22, M-F23 wired into the production scan path. Sums equal naive on 1300 and 10000 cells."
+    WP2: "M-F26, M-F27, M-F28 wired. Generation 7, fingerprint 99, and explicit mismatch errors."
+    WP3: "M-F04 eBPF files added. Loader reports a named Unsupported cause on Windows."
+    WP4: "M-F01 and M-F03 native probes added. Hardware use is UNSUPPORTED on this host."
+    WP5: "M-F31 Flight bridge and daemon added. A real ticket returns production TQL rows."
+    WP6: "28 production gap files added. 14 direct tests pass. 48 gaps stay FAIL because no TQL case is wired."
+    WP7: "Lean contracts and proofs added. lake build passes with 44 jobs and 0 warnings."
+  closure_counts:
+    gaps: {pass: 8, fail: 48, unsupported: 2}
+    mapped_features: {pass: 23, fail: 1, unsupported: 7}
+    inventory_features: {pass: 43, fail: 1, unsupported: 4}
+  platform_gates:
+    rdma: "Unsupported: no RDMA device"
+    hdd: "Unsupported: no HDD present"
+    cuda: "Unsupported: no CUDA device"
+    io_uring: "Unsupported: not Linux"
+    ebpf: "Unsupported: eBPF VFS interception requires Linux with CAP_BPF and a clang BPF target"
+    huge_pages: "Unsupported: Windows error 1314"
+    multi_host: "Unsupported: no multi-host cluster configured"
+    sqlite: "Blocked: sqlite3 executable is not available"
+    native_kernel: "Blocked: SHEAF_NATIVE_DISABLE=1 and the C++23 kernel is not linked"
+  environment_discrepancy: "environment_manifest.json records lean_toolchain absent, but lake build passed with 44 jobs and 0 warnings."
+  evidence_files:
+    - "cases.csv"
+    - "operation_results.csv"
+    - "capability_results.csv"
+    - "sharding_results.csv"
+    - "gap_status.csv"
+    - "mapped_features.csv"
+    - "inventory_features.csv"
+    - "per_test_durations.tsv"
+    - "logs/final/*.log"
