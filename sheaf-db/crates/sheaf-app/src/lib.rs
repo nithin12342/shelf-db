@@ -4,6 +4,7 @@
 // (TQL). The hypercell executor lives in `topological`. There is no SQL
 // frontend, no PostgreSQL wire server, and no relational row store.
 
+pub mod checklist;
 pub mod engine_bridge;
 pub mod exec;
 pub mod model;
