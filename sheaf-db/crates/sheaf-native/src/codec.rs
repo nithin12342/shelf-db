@@ -103,9 +103,15 @@ pub fn rle_decode_u64(bytes: &[u8], count: usize) -> Result<(Vec<u64>, &'static 
         let mut at = 9;
         let mut out = Vec::with_capacity(count);
         for _ in 0..runs {
+            if at + 12 > bytes.len() {
+                return Err(CodecError::Corrupt);
+            }
             let length = u32::from_le_bytes(bytes[at..at + 4].try_into().unwrap()) as usize;
             let value = u64::from_le_bytes(bytes[at + 4..at + 12].try_into().unwrap());
             at += 12;
+            if length > count.saturating_sub(out.len()) {
+                return Err(CodecError::Corrupt);
+            }
             out.extend(std::iter::repeat(value).take(length));
         }
         if out.len() != count {
