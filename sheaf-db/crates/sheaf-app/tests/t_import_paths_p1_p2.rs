@@ -17,7 +17,6 @@ use sheaf_app::topological;
 use sheaf_runtime::ingress::RequestHandler;
 use sheaf_storage::bcsf::builder::BcsfBuilder;
 use sheaf_storage::bcsf::segment::{open_segment, write_segment};
-use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 fn verification_dir() -> PathBuf {
@@ -69,13 +68,6 @@ fn float(value: &Value) -> f64 {
         Value::Float(v) => *v,
         Value::Int(v) => *v as f64,
         other => panic!("expected number, got {other:?}"),
-    }
-}
-
-fn text(value: &Value) -> String {
-    match value {
-        Value::Text(v) => v.clone(),
-        other => panic!("expected text, got {other:?}"),
     }
 }
 
