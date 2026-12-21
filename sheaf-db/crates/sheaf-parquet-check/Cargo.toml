@@ -1,0 +1,16 @@
+# sheaf-parquet-check - Apache Parquet sequential access demonstration.
+# Timestamp: 2026-12-21_11-07-34 +05:30 (Asia/Kolkata).
+#
+# This crate reads a real Parquet file through the parquet crate and
+# verifies that row-group offsets increase strictly. It uses parquet 53.4.1
+# to stay compatible with the Arrow Flight crate versions in this workspace.
+
+[package]
+name = "sheaf-parquet-check"
+version = "0.1.0"
+edition = "2021"
+description = "Verify sequential row-group access on a real Apache Parquet file"
+
+[dependencies]
+arrow = "53.4.1"
+parquet = "53.4.1"
