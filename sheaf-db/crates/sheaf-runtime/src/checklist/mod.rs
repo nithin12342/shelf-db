@@ -2,3 +2,4 @@
 // Hardware and distributed checklist modules for the shelf database.
 
 pub mod hardware_chain;
+pub mod sequential_layout;
