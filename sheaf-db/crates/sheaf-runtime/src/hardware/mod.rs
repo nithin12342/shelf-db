@@ -7,7 +7,9 @@ pub mod dram_cache;
 pub mod eviction;
 pub mod partition_route;
 pub mod placement;
+#[cfg(target_os = "linux")]
 pub mod probe_linux;
+#[cfg(not(any(windows, target_os = "linux")))]
 pub mod probe_unsupported;
 #[cfg(windows)]
 pub mod probe_windows;
