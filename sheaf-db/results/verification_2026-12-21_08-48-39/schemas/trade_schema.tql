@@ -1,0 +1,16 @@
+-- Timestamp: 2026-12-21_08-48-39 +05:30
+-- Remote: origin https://github.com/nithin12342/shelf-db.git
+-- Branch: combined-stack-feature-improvement
+-- Base commit: dc858d9ee9ec55a18e3926028ba6fd8c94215012
+--
+-- Dataset A trade schema in production TQL syntax.
+-- Source rows: results/trilateral_same_env_2026-11-29_18-07-30/data_clean/
+DEFINE CELL TYPE CustomerRow (dim: 0, discrete: { c_id: u64, c_name: string, c_segment: string, c_balance: f64 }, continuous: Float32[1]);
+DEFINE CELL TYPE OrderRow (dim: 0, discrete: { o_id: u64, o_customer: u64, o_status: string, o_total: f64 }, continuous: Float32[1]);
+DEFINE CELL TYPE LineItemRow (dim: 0, discrete: { l_id: u64, l_order: u64, l_part: u64, l_quantity: f64, l_price: f64, l_return: string }, continuous: Float32[1]);
+DEFINE HYPERCELL TYPE Customer (dim: 1, discrete: { }, continuous: Float32[1]);
+DEFINE HYPERCELL TYPE Order (dim: 1, discrete: { }, continuous: Float32[1]);
+DEFINE HYPERCELL TYPE LineItem (dim: 1, discrete: { }, continuous: Float32[1]);
+DEFINE MORPHISM CustomerRowToCustomer: CustomerRow -> Customer USING PROJECTION { } AND MATRIX [[1.0]];
+DEFINE MORPHISM OrderRowToOrder: OrderRow -> Order USING PROJECTION { } AND MATRIX [[1.0]];
+DEFINE MORPHISM LineItemRowToLineItem: LineItemRow -> LineItem USING PROJECTION { } AND MATRIX [[1.0]];
