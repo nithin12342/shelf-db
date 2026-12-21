@@ -878,3 +878,34 @@ checklist_closure_planning:
     - {node_id: METHOD-104, parent: FILE-104, status: building, acceptance_criteria: "Kafka report is BLOCKED with the named cause when no broker is configured", traceability: {req_id: REQ-104, spec_id: SPEC-104, sot_id: SOT-103, folder_id: FOLDER-104, file_id: FILE-104, method_id: METHOD-104}}
     - {node_id: METHOD-105, parent: FILE-105, status: building, acceptance_criteria: "two hundred generated TQL cases run and match the CSV oracle", traceability: {req_id: REQ-105, spec_id: SPEC-105, sot_id: SOT-104, folder_id: FOLDER-105, file_id: FILE-105, method_id: METHOD-105}}
     - {node_id: METHOD-106, parent: SKELETON.md, status: building, acceptance_criteria: "compiler reports no unused function, import, or dependency warning", traceability: {req_id: REQ-106, spec_id: SPEC-106, sot_id: SOT-101, folder_id: FOLDER-101, file_id: FILE-101, method_id: METHOD-106}}
+
+sequential_tier_layout_planning:
+  timestamp_local: "2026-12-21_11-36-52 +05:30"
+  base_commit: be68313f3ca0e4dd07bbe00fa2e2143f4665732f
+  requirements:
+    - {id: REQ-107, text: "Store real data bytes in one sequential arena with offset metadata", spec_id: SPEC-107}
+    - {id: REQ-108, text: "Resolve a key from sequential metadata and read bytes by direct offset", spec_id: SPEC-108}
+    - {id: REQ-109, text: "Compensate for speed by promoting hot keys into a faster tier copy", spec_id: SPEC-109}
+    - {id: REQ-110, text: "Report physical tier placement that this host cannot provide", spec_id: SPEC-110}
+    - {id: REQ-111, text: "Quantify sequential access against random access on real data", spec_id: SPEC-111}
+  bounded_contexts:
+    - name: SequentialTierLayout
+      reason_separate: "owns byte layout and tier metadata, never evaluates queries"
+      sot_id: SOT-105
+      aggregates:
+        - name: SequentialArena
+          invariant: "payload bytes stay contiguous and metadata is ordered by key"
+          entities: [Payload, Placement]
+          value_objects: [Tier, Offset, Length, Priority]
+          ports_in: ["frozen CSV field bytes <- verification data"]
+          ports_out: ["SequentialArenaReport -> Verification"]
+      files:
+        - {path: crates/sheaf-runtime/src/checklist/sequential_layout.rs, file_id: FILE-106, folder_id: FOLDER-101, responsibility: "store and resolve sequential tier bytes", depends_on: []}
+        - {path: crates/sheaf-app/tests/t_checklist_sequential_layout.rs, file_id: FILE-107, folder_id: FOLDER-105, responsibility: "verify sequential arena on frozen data", depends_on: [FILE-106]}
+  data_flow_order: [SequentialTierLayout]
+  nodes:
+    - {node_id: METHOD-107, parent: FILE-106, status: building, acceptance_criteria: "real CSV rows are stored contiguously and resolved by direct offset", traceability: {req_id: REQ-107, spec_id: SPEC-107, sot_id: SOT-105, folder_id: FOLDER-101, file_id: FILE-106, method_id: METHOD-107}}
+    - {node_id: METHOD-108, parent: FILE-106, status: building, acceptance_criteria: "metadata is sorted by key and resolve returns the exact stored bytes", traceability: {req_id: REQ-108, spec_id: SPEC-108, sot_id: SOT-105, folder_id: FOLDER-101, file_id: FILE-106, method_id: METHOD-108}}
+    - {node_id: METHOD-109, parent: FILE-106, status: building, acceptance_criteria: "hot keys gain a real contiguous copy in the faster tier", traceability: {req_id: REQ-109, spec_id: SPEC-109, sot_id: SOT-105, folder_id: FOLDER-101, file_id: FILE-106, method_id: METHOD-109}}
+    - {node_id: METHOD-110, parent: FILE-106, status: building, acceptance_criteria: "unavailable physical tiers return named BLOCKED causes", traceability: {req_id: REQ-110, spec_id: SPEC-110, sot_id: SOT-105, folder_id: FOLDER-101, file_id: FILE-106, method_id: METHOD-110}}
+    - {node_id: METHOD-111, parent: FILE-107, status: building, acceptance_criteria: "sequential and random scans return equal sums and measured timings are recorded", traceability: {req_id: REQ-111, spec_id: SPEC-111, sot_id: SOT-105, folder_id: FOLDER-105, file_id: FILE-107, method_id: METHOD-111}}
