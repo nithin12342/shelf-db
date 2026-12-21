@@ -1,0 +1,14 @@
+-- Timestamp: 2026-12-21_08-48-39 +05:30
+-- Remote: origin https://github.com/nithin12342/shelf-db.git
+-- Branch: combined-stack-feature-improvement
+-- Base commit: dc858d9ee9ec55a18e3926028ba6fd8c94215012
+--
+-- Dataset B payment risk schema in production TQL syntax.
+-- Based on docs/requirements/SHELFDB_SCHEMA_DESIGN_AND_QUERY_PATTERNS.md.
+DEFINE CELL TYPE Account (dim: 0, discrete: { account_id: u64, owner: string, country_code: string }, continuous: Float32[4]);
+DEFINE CELL TYPE Merchant (dim: 0, discrete: { merchant_id: u64, category: string, risk_tier: u64 }, continuous: Float32[4]);
+DEFINE CELL TYPE Country (dim: 0, discrete: { country_id: u64, code: string, region: string }, continuous: Float32[4]);
+DEFINE HYPERCELL TYPE Payment (dim: 2, discrete: { tx_id: u64, amount: f64, risk: u64, currency: string, memo: string }, continuous: Float32[4]);
+DEFINE MORPHISM AccountToPayment: Account -> Payment USING PROJECTION { account_id -> tx_id } AND MATRIX [[1.0,0.0,0.0,0.0],[0.0,1.0,0.0,0.0],[0.0,0.0,1.0,0.0],[0.0,0.0,0.0,1.0]];
+DEFINE MORPHISM MerchantToPayment: Merchant -> Payment USING PROJECTION { merchant_id -> tx_id } AND MATRIX [[1.0,0.0,0.0,0.0],[0.0,1.0,0.0,0.0],[0.0,0.0,1.0,0.0],[0.0,0.0,0.0,1.0]];
+DEFINE MORPHISM CountryToPayment: Country -> Payment USING PROJECTION { country_id -> tx_id } AND MATRIX [[1.0,0.0,0.0,0.0],[0.0,1.0,0.0,0.0],[0.0,0.0,1.0,0.0],[0.0,0.0,0.0,1.0]];
