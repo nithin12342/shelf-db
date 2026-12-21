@@ -10,7 +10,6 @@ mod common;
 
 use common::*;
 use serde_json::Value as Json;
-use sheaf_app::model::Value;
 use sheaf_app::topological;
 fn bulk_query(emit: &str) -> String {
     format!(
