@@ -33,10 +33,6 @@ fn clean(name: &str) -> Vec<Vec<String>> {
     rows(&root().join("results/trilateral_same_env_2026-11-29_18-07-30/data_clean").join(name))
 }
 
-fn fixture(name: &str) -> Vec<Vec<String>> {
-    rows(&root().join("results/verification_2026-12-21_08-48-39/data").join(name))
-}
-
 fn num(text: &str) -> f64 {
     text.parse().expect("numeric csv field")
 }
