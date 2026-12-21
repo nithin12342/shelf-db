@@ -1,7 +1,7 @@
 // Timestamp: 2026-12-20_20-31-53 +05:30
 // lsp/vfs_intercept.rs - storage boundary for the eBPF VFS policy (F04).
 
-use sheaf_native::ebpf::{Capability, Decision, Op, RuleSet, UnsupportedLoader, VfsEvent, VfsPolicy};
+use sheaf_native::ebpf::{evaluate, loader_capability, Capability, Decision, Op, RuleSet, VfsEvent};
 use std::path::Path;
 
 /// A VFS policy gate used before a segment file is opened.
@@ -23,19 +23,18 @@ impl VfsGate {
         Self { policy }
     }
 
-    /// Apply the policy to one path and operation.
+    /// Apply the policy to one path and operation through the VFS hook.
     pub fn authorize(&self, op: Op, path: &Path) -> Result<(), VfsDenied> {
         let event = VfsEvent { op, path: path.to_string_lossy().into_owned() };
-        match self.policy.decide(&event) {
+        let hook = evaluate(&self.policy, &event);
+        match hook.decision {
             Decision::Allow => Ok(()),
             decision => Err(VfsDenied {
                 path: event.path,
                 decision,
-                reason: match decision {
-                    Decision::DenyProtected => "path matches a protected VFS prefix".into(),
-                    Decision::DenyReadOnly => "VFS policy denies writes".into(),
-                    Decision::Allow => unreachable!("allow was handled"),
-                },
+                reason: hook
+                    .reason
+                    .unwrap_or_else(|| "VFS policy denied the operation".into()),
             }),
         }
     }
@@ -43,7 +42,7 @@ impl VfsGate {
     /// The real kernel loader capability. On Windows this is Unsupported and
     /// the policy still runs locally as an explicit diagnostic decision.
     pub fn loader_capability() -> Capability {
-        UnsupportedLoader::capability()
+        loader_capability()
     }
 }
 
