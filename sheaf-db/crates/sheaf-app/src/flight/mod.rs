@@ -9,6 +9,7 @@
 
 pub mod producer;
 pub mod server;
+pub mod tql_bridge;
 
 pub use producer::RowStore;
 pub use server::{serve, SheafFlightService};
