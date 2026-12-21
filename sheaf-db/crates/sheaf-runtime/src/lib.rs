@@ -21,6 +21,7 @@
 //! the spec.
 
 pub mod affinity;
+pub mod checklist;
 pub mod consensus;
 pub mod epoch;
 #[cfg(feature = "grpc")]
