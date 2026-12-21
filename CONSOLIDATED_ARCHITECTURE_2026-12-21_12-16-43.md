@@ -184,3 +184,12 @@ WARNING: Do not claim that the system beats every database category. The committ
 NOTE: The protected archive is excluded from every scan, read, search, and subagent task.
 
 NOTE: This file is a consolidated mental model and gap map. It does not replace the source of truth or the verification reports.
+
+## Test result 2026-12-21_12-37-11
+
+1. The consolidated architecture was tested against the full distributed database model. The core three data placement features are present. Coordination, failure correctness, distributed transactions, logical time, anti entropy, and query pushdown are missing.
+2. A direct address metadata index was added. Dense keys resolve in constant time. Sparse keys report a named fallback.
+3. On one hundred real customer keys, direct lookup took 200779300 nanoseconds over 100000 loops. Binary search took 1484389600 nanoseconds. The measured ratio was 7.393.
+4. Full evidence is in `docs/reports/ARCHITECTURE_CONSOLIDATION_TEST_2026-12-21_12-37-11.md`.
+
+WARNING: Constant time metadata resolve does not prove universal superiority. Complexity verdicts remain mixed.
