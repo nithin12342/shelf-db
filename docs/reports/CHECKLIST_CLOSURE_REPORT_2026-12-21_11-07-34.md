@@ -78,3 +78,27 @@ WARNING: Do not report an absent hard drive, absent solid state drive tier, abse
 NOTE: `.gitignore` excludes `*.log`. The raw logs stay in the local results folder. The result CSV, the check-in file, this report, and the source files are committed.
 
 NOTE: The protected archive is excluded from every scan, read, search, and subagent task in this task.
+
+## Sequential memory layout and measured consumption
+
+1. A custom sequential byte arena now holds real frozen customer rows. Apache Kafka is not used in this section.
+2. Metadata stays in ascending key order. One binary search resolves a key. One offset slice returns the bytes.
+3. Hot key promotion creates a real contiguous copy in the faster logical tier and raises priority.
+4. Physical placements in static random access memory, level one cache, level two cache, level three cache, a separate solid state drive, a hard drive, and magnetic tape return named BLOCKED causes.
+
+Table 3 answers this question: what did the sequential access measurement consume? Rows are measured values. Columns are the value, the result, the unit, and the status.
+
+| Measured value | Result | Unit | Status |
+|---|---:|---|---|
+| Payload bytes | 2360 | bytes | Measured |
+| Ordered metadata bytes | 3200 | bytes | Measured |
+| Sequential scan time over 2000 loops | 2021200 | nanoseconds | Measured |
+| Random key scan time over 2000 loops | 35836200 | nanoseconds | Measured |
+| Random to sequential ratio | 17.730 | times | Derived |
+| Extra random resolution cost over 2000 loops | 33815000 | nanoseconds | Measured |
+| Promoted payload bytes | 218 | bytes | Measured |
+| Payload bytes after promotion | 2578 | bytes | Measured |
+
+The test command is `cargo +stable-x86_64-pc-windows-gnu test -p sheaf-app --test t_checklist_sequential_layout -- --nocapture`. The raw log is `results/checklist_closure_2026-12-21_11-07-34/logs/t_checklist_sequential_layout.log`.
+
+WARNING: These timings are host measurements in a debug build with fallback mode. They are not theoretical cache limits and not production latency claims.
