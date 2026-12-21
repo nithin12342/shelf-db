@@ -12,9 +12,20 @@ import AfterCodeVerification.Proofs.Mask
 import AfterCodeVerification.Proofs.Gluing
 import AfterCodeVerification.Proofs.Cayley
 import AfterCodeVerification.Proofs.Generated
+import AfterCodeVerification.Contracts
+import AfterCodeVerification.Proofs.QueryPath
+import AfterCodeVerification.Proofs.FiberBridge
+import AfterCodeVerification.Proofs.StorageWal
+import AfterCodeVerification.Proofs.ShardingGluing
+import AfterCodeVerification.Proofs.TierPlacement
 
 #check AfterCodeVerification.Offsets.cell_offset_no_overflow
 #check AfterCodeVerification.Offsets.temporal_offset_no_overflow
 #check AfterCodeVerification.Mask.intersect_matches_spec
 #check AfterCodeVerification.Gluing.residual_zero_iff_equal
 #check AfterCodeVerification.Cayley.denominator_ne_zero_of_pos
+#check AfterCodeVerification.Proofs.QueryPath.tql_request_valid_iff
+#check AfterCodeVerification.Proofs.FiberBridge.plan_fits_monotone
+#check AfterCodeVerification.Proofs.StorageWal.wal_next_sequence_applies
+#check AfterCodeVerification.Proofs.ShardingGluing.equal_of_residual_zero
+#check AfterCodeVerification.Proofs.TierPlacement.two_equal_tiles_cover
