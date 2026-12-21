@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-21_09-05-00 +05:30",
+  "remote": "origin https://github.com/nithin12342/shelf-db.git",
+  "branch": "combined-stack-feature-improvement",
+  "base_commit": "dc858d9ee9ec55a18e3926028ba6fd8c94215012",
+  "oracle": "Independent PowerShell arithmetic walk over the frozen CSV rows plus hand arithmetic for Dataset E. No production executor code produced these values.",
+  "tolerance": 0.000001,
+  "expected": {
+    "dataset_a": {
+      "customer_count": 100,
+      "orders_count": 400,
+      "lineitem_count": 800,
+      "total_cells": 1300,
+      "customer_balance_sum": 470564.0,
+      "orders_total_sum": 81236946.0,
+      "orders_where_status_F": 137,
+      "orders_total_gt_200000": 213,
+      "lineitem_price_sum": 362914.0,
+      "lineitem_quantity_sum": 20625.0,
+      "lineitem_flag_R": 8,
+      "lineitem_price_sum_flag_R": 4239.0,
+      "customer_segment_BUILDING": 41
+    },
+    "dataset_b": {
+      "account_count": 200,
+      "merchant_count": 40,
+      "country_count": 8,
+      "payment_count": 2000,
+      "total_cells": 2248,
+      "payment_amount_sum": 9409700.0,
+      "payment_risk_1_count": 1000,
+      "payment_risk_1_sum": 4700000.0,
+      "payment_memo_empty": 285,
+      "payment_amount_positive": 1485,
+      "payment_distinct_accounts": 200
+    },
+    "dataset_d": {
+      "count": 10000,
+      "bulk_price_sum": 49950.0,
+      "bulk_quantity_sum": 49500.0,
+      "bulk_flag_R": 2000,
+      "bulk_price_gt_5": 4990
+    },
+    "dataset_e": {
+      "count": 12,
+      "edge_balance_sum": 1436.0,
+      "edge_balance_negative": 3,
+      "edge_segment_empty": 2,
+      "edge_balance_zero": 2,
+      "edge_building_sum": 241.5
+    }
+  }
+}
