@@ -108,3 +108,14 @@ Real gap found : snapshot has no checksum (A9) — recommend u64 magic+len+crc
 | Runtime fiber bundle build (IMDb, per run, pre-cache) | 178.96 s | now 51.1 s once + cached queries |
 
 | Runtime fiber bundle build (IMDb, per run, pre-cache) | 178.96 s | now 51.1 s once + cached queries. Measured 112,721 ms for the forced full rebuild, of which 96.5% to 98.5% is the character-level parse | Plan: `docs/design/PERFORMANCE_FIX_PLAN_2026-10-22.md` METHOD-061/062/063, 112,721 ms to 28,180 ms |
+
+## Append 2026-12-21_12-37-11: direct address metadata resolve
+
+Timestamp: 2026-12-21 12:37:11 +05:30.
+
+1. The new direct address metadata index resolves dense keys in constant time. The previous ordered metadata used binary search, which is logarithmic in the key count.
+2. Sparse keys above the declared direct address bound use a hash fallback. The fallback reports its named cause. It is never silent.
+3. The test used one hundred real customer keys and 100000 lookup loops. Binary search took 1484389600 nanoseconds. Direct address lookup took 200779300 nanoseconds. The measured ratio was 7.393.
+4. Evidence: `docs/reports/ARCHITECTURE_CONSOLIDATION_TEST_2026-12-21_12-37-11.md` and `sheaf-db/results/checklist_closure_2026-12-21_11-07-34/logs/arch_t_checklist_direct_metadata.log`.
+
+WARNING: This is a host measurement for one metadata operation. It does not change the mixed verdicts recorded above.
