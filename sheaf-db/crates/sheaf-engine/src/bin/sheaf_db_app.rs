@@ -331,6 +331,14 @@ fn main() {
                         "aggregate emit is not supported by this benchmark binary".to_string(),
                     ));
                 }
+                EmitItem::AggregateExpr(kind, _) => {
+                    // This direct-AST benchmark binary does not fold aggregates.
+                    // Report the gap explicitly instead of a value.
+                    payload.push((
+                        format!("UNSUPPORTED.{kind:?}.expr"),
+                        "aggregate expression emit is not supported by this benchmark binary".to_string(),
+                    ));
+                }
             }
         }
         for (idx, (var, _)) in query_ast.overs.iter().enumerate() {
