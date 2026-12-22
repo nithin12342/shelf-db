@@ -165,6 +165,7 @@ These rules apply to every feature on every branch. They also apply to every glo
 5. A platform-gated feature must report `unsupported` with a clear error. It must not return a fake result.
 6. Record the test command and the test output in the commit message or in the evidence file.
 7. A feature with no passing test is not complete. Do not count it as done.
+8. Run the full named data set and every named benchmark case. Do not substitute a sample for the full data set. Do not report a partial run as complete. Keep full row compatibility checks with the source data.
 
 ## 3d. Artifact naming and provenance (user instruction, 2026-11-22)
 
