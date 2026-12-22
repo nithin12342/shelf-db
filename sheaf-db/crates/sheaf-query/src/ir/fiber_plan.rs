@@ -118,6 +118,9 @@ impl FiberPlan {
                 ast::EmitItem::Aggregate(function, path) => {
                     format!("{:?}({})", function, path.join("."))
                 }
+                ast::EmitItem::AggregateExpr(function, _) => {
+                    format!("{:?}(expr)", function)
+                }
                 ast::EmitItem::Expr(_) => "expr".into(),
                 ast::EmitItem::SectionEnergy => "SECTION_ENERGY".into(),
                 ast::EmitItem::CohomologyState => "COHOMOLOGY_STATE".into(),
