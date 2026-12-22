@@ -100,6 +100,11 @@ impl SequentialArena {
     /// Read the payload bytes at the resolved offset.
     pub fn read(&self, key: u64) -> Option<&[u8]> {
         let placement = self.resolve(key)?;
+        self.read_resolved(&placement)
+    }
+
+    /// Read the payload bytes for a placement that is already resolved.
+    pub fn read_resolved(&self, placement: &Placement) -> Option<&[u8]> {
         self.bytes.get(placement.offset..placement.offset + placement.length)
     }
 
