@@ -17,10 +17,10 @@ arrow-flight = { version = "53", optional = true }
 tonic = { version = "0.12", optional = true }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time"], optional = true }
 futures = { version = "0.3", optional = true }
+rusqlite = { version = "0.32", features = ["bundled"] }
 
 [dev-dependencies]
 sheaf-verif-extract = { path = "../sheaf-verif-extract" }
-rusqlite = { version = "0.32", features = ["bundled"] }
 
 [features]
 force-fallback = ["sheaf-native/force-fallback"]
