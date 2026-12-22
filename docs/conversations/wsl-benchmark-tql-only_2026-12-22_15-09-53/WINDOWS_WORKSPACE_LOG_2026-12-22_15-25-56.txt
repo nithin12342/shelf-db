@@ -1,0 +1,2031 @@
+cargo.exe : warning: sheaf-app@0.1.0: sheaf-app: sheaf_native link flags not emitted: sheaf-sys is not a direct 
+dependency of this crate, and the Zig archive is self-contained
+At line:1 char:111
++ ... dc++'; $out=& cargo +stable-x86_64-pc-windows-gnu test --workspace 2> ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: sheaf-... self-contained:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Compiling sheaf-app v0.1.0 (C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\crates\sheaf-app)
+warning: unused dependency `sheaf-runtime`
+ --> crates\sheaf-ingress\Cargo.toml:8:1
+  |
+8 | sheaf-runtime = { path = "../sheaf-runtime" }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `sheaf-runtime`
+warning: `sheaf-ingress` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.37s
+     Running unittests src\lib.rs (target\debug\build\sheaf-app/6c44c725585cc169\out\sheaf_app-6c44c725585cc169.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\sheaf-app/a3def03d1b8cde0a\out\sheaf_app-a3def03d1b8cde0a.exe)
+
+running 2 tests
+test tests::tql_is_the_only_query_command ... ok
+test tests::argument_errors_are_explicit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\shelfdb_all.rs 
+(target\debug\build\sheaf-app/c43c604d99658802\out\shelfdb_all-c43c604d99658802.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\tick_bench.rs 
+(target\debug\build\sheaf-app/43360b89532d7406\out\tick_bench-43360b89532d7406.exe)
+
+running 1 test
+test tests::csv_rows_parse_and_the_program_holds_every_row ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\direct_executor_placement.rs 
+(target\debug\build\sheaf-app/c8d6b65510b76a17\out\direct_executor_placement-c8d6b65510b76a17.exe)
+
+running 1 test
+test dc04_placed_query_matches_unpartitioned_output ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\direct_gluing_agreement.rs 
+(target\debug\build\sheaf-app/8fcf8a96efde0d1c\out\direct_gluing_agreement-8fcf8a96efde0d1c.exe)
+
+running 1 test
+test dc09_local_boundary_agreement_and_multi_host_gate ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\direct_hardware_capability.rs 
+(target\debug\build\sheaf-app/c4d45e9ebc9fc6ff\out\direct_hardware_capability-c4d45e9ebc9fc6ff.exe)
+
+running 1 test
+test dc01_probe_host_reports_measured_l2_l3_and_named_absences ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\direct_shard_fanout.rs 
+(target\debug\build\sheaf-app/403c43dc25f308fb\out\direct_shard_fanout-403c43dc25f308fb.exe)
+
+running 1 test
+test dc07_sharded_fanout_matches_unsharded_output ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\direct_shard_manifest.rs 
+(target\debug\build\sheaf-app/e945975f8de5abd6\out\direct_shard_manifest-e945975f8de5abd6.exe)
+
+running 1 test
+test dc06_persist_and_reload_matches_cover_manifest ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\direct_tier_calibration.rs 
+(target\debug\build\sheaf-app/9b24a4fc9100a17e\out\direct_tier_calibration-9b24a4fc9100a17e.exe)
+
+running 1 test
+test dc02_verify_nvme_block_round_trips_4096_bytes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\direct_tier_io.rs 
+(target\debug\build\sheaf-app/792f82d3621b2ea2\out\direct_tier_io-792f82d3621b2ea2.exe)
+
+running 1 test
+test dc05_verify_tier_io_reports_verified_bytes_and_no_hdd ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\direct_tile_budget.rs 
+(target\debug\build\sheaf-app/7fa578f7df567e6c\out\direct_tile_budget-7fa578f7df567e6c.exe)
+
+running 1 test
+test dc03_plan_tiles_covers_real_segment_within_probed_capacity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\direct_wal_replication.rs 
+(target\debug\build\sheaf-app/6430464ea69cffd7\out\direct_wal_replication-6430464ea69cffd7.exe)
+
+running 1 test
+test dc08_wal_replication_recovery_matches_baseline_output ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\flight.rs (target\debug\build\sheaf-app/2dbe333389e4ef0f\out\flight-2dbe333389e4ef0f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\network.rs (target\debug\build\sheaf-app/f6843420c301f42f\out\network-f6843420c301f42f.exe)
+
+running 6 tests
+test only_a_loopback_address_is_accepted ... ok
+test an_oversized_request_header_is_refused_before_allocation ... ok
+test malformed_json_is_rejected_and_the_connection_stays_usable ... ok
+test framed_tql_roundtrip_holds_derived_rows_and_plan_statistics ... ok
+test a_wrong_language_is_rejected_and_the_connection_stays_usable ... ok
+test a_connection_serves_repeated_requests ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+
+     Running tests\service.rs (target\debug\build\sheaf-app/d0b8bccbea01e928\out\service-d0b8bccbea01e928.exe)
+
+running 5 tests
+test large_packets_fail_before_json_parsing ... ok
+test invalid_json_returns_an_error_without_poisoning_the_service ... ok
+test a_language_other_than_tql_is_rejected_with_an_explicit_error ... ok
+test an_invalid_program_leaves_the_application_available ... ok
+test tql_requests_reach_the_executor_and_return_derived_rows ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\t_cardinality.rs 
+(target\debug\build\sheaf-app/e6dbfae37077f4b2\out\t_cardinality-e6dbfae37077f4b2.exe)
+
+running 4 tests
+test a_key_that_needs_a_new_word_is_counted_exactly ... ok
+test removals_of_real_keys_return_the_count_to_zero ... ok
+test repeated_inserts_do_not_change_the_count ... ok
+test exact_count_matches_distinct_real_customer_keys ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\t_checklist_200_operations.rs 
+(target\debug\build\sheaf-app/ba91200d921c92db\out\t_checklist_200_operations-ba91200d921c92db.exe)
+
+running 1 test
+test two_hundred_operations_match_the_csv_oracle ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.32s
+
+     Running tests\t_checklist_direct_metadata.rs 
+(target\debug\build\sheaf-app/74967f5e9458edce\out\t_checklist_direct_metadata-74967f5e9458edce.exe)
+
+running 2 tests
+test sparse_keys_report_the_fallback ... ok
+test direct_address_index_resolves_real_keys_in_constant_time ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.48s
+
+     Running tests\t_checklist_distributed.rs 
+(target\debug\build\sheaf-app/3a0096c42f45cbbb\out\t_checklist_distributed-3a0096c42f45cbbb.exe)
+
+running 1 test
+test multi_host_is_blocked_and_loopback_is_separate ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\t_checklist_hardware_chain.rs 
+(target\debug\build\sheaf-app/ba240e187cd2838c\out\t_checklist_hardware_chain-ba240e187cd2838c.exe)
+
+running 1 test
+test hardware_chain_reports_measured_bytes_and_named_blocked_causes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\t_checklist_kafka_path.rs 
+(target\debug\build\sheaf-app/3fa76f9344e40aea\out\t_checklist_kafka_path-3fa76f9344e40aea.exe)
+
+running 2 tests
+test no_bootstrap_reports_blocked_with_named_cause ... ok
+test dummy_bootstrap_reports_unreachable_cause ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.01s
+
+     Running tests\t_checklist_sequential_layout.rs 
+(target\debug\build\sheaf-app/1acec76db5cdada6\out\t_checklist_sequential_layout-1acec76db5cdada6.exe)
+
+running 1 test
+test sequential_layout_resolves_and_promotes_real_rows ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\t_complexity_module.rs 
+(target\debug\build\sheaf-app/5db23a4440b49530\out\t_complexity_module-5db23a4440b49530.exe)
+
+running 1 test
+test complexity_corpus_passes_every_oracle ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.20s
+
+     Running tests\t_count_distinct_accelerated.rs 
+(target\debug\build\sheaf-app/1c3ea3d27a67a763\out\t_count_distinct_accelerated-1c3ea3d27a67a763.exe)
+
+running 7 tests
+test a_dense_key_past_the_declared_bound_reports_unsupported ... ok
+test mixed_integer_and_integral_float_keys_compare_equal ... ok
+test negative_integers_and_fractional_floats_use_the_reported_fallback ... ok
+test integral_float_keys_match_distinct_real_order_totals ... ok
+test dense_integer_keys_match_distinct_real_customer_keys ... ok
+test text_keys_use_the_hash_bucket_fallback ... ok
+test the_fallback_report_distinguishes_dense_and_text_runs ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\t_distributed_correctness.rs 
+(target\debug\build\sheaf-app/cce2484f65b2c8e8\out\t_distributed_correctness-cce2484f65b2c8e8.exe)
+
+running 14 tests
+test bounded_ring_applies_backpressure_without_drop ... ok
+test csv_aggregation_reports_named_errors ... ok
+test hlc_stays_monotonic_under_synthetic_skew ... ok
+test leader_lease_expiry_and_renew ... ok
+test gossip_detects_dead_peer_with_named_cause ... ok
+test lww_register_tie_breaks_on_node_id ... ok
+test quorum_config_requires_intersection ... ok
+test merkle_detects_one_flipped_record ... ok
+test request_idempotency_replays_original_result ... ok
+test csv_pushdown_filter_matches_central_filter ... ok
+test snapshot_read_excludes_later_writes ... ok
+test two_phase_commit_leaves_no_partial_write ... ok
+test consistent_hash_moves_only_the_new_node_range ... ok
+test csv_two_phase_aggregation_matches_central_execution ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\t_extract_differential.rs 
+(target\debug\build\sheaf-app/2b1762ca8ebcbbd1\out\t_extract_differential-2b1762ca8ebcbbd1.exe)
+
+running 2 tests
+test extracted_frontier_step_handles_empty_and_full_masks ... ok
+test production_and_not_matches_extracted_frontier_step ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\t_flight_tql_bridge.rs 
+(target\debug\build\sheaf-app/2579e5fdd9fc55e5\out\t_flight_tql_bridge-2579e5fdd9fc55e5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\t_frontier_bfs.rs 
+(target\debug\build\sheaf-app/eea1b65c36f5f0d3\out\t_frontier_bfs-eea1b65c36f5f0d3.exe)
+
+running 6 tests
+test operation_counters_stay_within_derived_bounds ... ok
+test anti_semi_join_matches_independent_layer ... ok
+test depth_limit_error_names_data_derived_limit ... ok
+test native_zig_kernel_is_active_on_real_rows ... ok
+test frontier_bfs_matches_independent_walk ... ok
+test universe_limit_error_names_data_universe ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\t_gap_closure_exec1.rs 
+(target\debug\build\sheaf-app/bc9550ed6badae03\out\t_gap_closure_exec1-bc9550ed6badae03.exe)
+
+running 6 tests
+test g05_g25_g26_g27_g38_windows_on_real_customer_data ... ok
+test g01_g02_g03_g58_order_and_limit_from_customer_rows ... ok
+test g28_g29_g33_g35_g36_g37_reshape_facet_and_temporal ... ok
+test g08_g11_g34_g42_g44_on_real_rows ... ok
+test g13_g14_g55_compose_sets_and_store_from_real_rows ... ok
+test g15_to_g24_g32_graph_operations_on_lineitem_edges ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+     Running tests\t_gap_closure_exec2.rs 
+(target\debug\build\sheaf-app/6e5b885d6f9e0fa6\out\t_gap_closure_exec2-6e5b885d6f9e0fa6.exe)
+
+running 8 tests
+test g30_g31_documents_arrays_and_json_extract ... ok
+test g45_g46_g47_g49_mutations_on_customer_rows ... ok
+test g41_text_search_rank_and_index_persistence ... ok
+test g48_g54_collections_sorted_sets_and_persistence ... ok
+test g07_g39_g40_sketch_operations_and_persisted_state ... ok
+test g53_continuous_rollup_and_g56_g57_host_gates ... ok
+test g43_sequence_matcher_on_lineitem_return_flags ... ok
+test g50_g51_g52_partition_ttl_and_versions ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\t_having_agg.rs 
+(target\debug\build\sheaf-app/9107f4d7a04490e8\out\t_having_agg-9107f4d7a04490e8.exe)
+
+running 8 tests
+test having_combines_a_group_key_test_and_an_aggregate_test ... ok
+test median_matches_the_interpolated_middle_value ... ok
+test quantile_matches_linear_interpolation ... ok
+test count_distinct_counts_unique_amounts_in_each_group ... ok
+test having_on_count_filters_by_group_size ... ok
+test having_on_sum_keeps_only_the_groups_above_the_threshold ... ok
+test an_aggregate_expression_in_emit_computes_the_group_average ... ok
+test stddev_matches_the_sample_standard_deviation ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\t_horizontal_pipeline.rs 
+(target\debug\build\sheaf-app/a10f913d831511c9\out\t_horizontal_pipeline-a10f913d831511c9.exe)
+
+running 6 tests
+test ring_is_bounded_and_keeps_items ... ok
+test work_item_is_one_cache_line ... ok
+test hot_path_has_zero_heap_allocations ... ok
+test singleflight_collapses_concurrent_cold_reads ... ok
+test fingerprint_short_circuits_fresh_and_reloads_stale ... ok
+test pipeline_output_equals_single_threaded_execution ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\t_import_paths_p1_p2.rs 
+(target\debug\build\sheaf-app/6dcdd6823c4d2bb1\out\t_import_paths_p1_p2-6dcdd6823c4d2bb1.exe)
+
+running 4 tests
+test p2_payment_segment_round_trips_cells_boundaries_and_stalks ... ok
+test p1_application_execute_runs_import_program_and_reports_candidates ... ok
+test p1_payment_bulk_import_and_three_face_query_match_expected ... ok
+test p1_trade_bulk_import_matches_every_csv_field_and_count ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running tests\t_import_paths_p3_p6.rs 
+(target\debug\build\sheaf-app/626dd89705fbde6e\out\t_import_paths_p3_p6-626dd89705fbde6e.exe)
+
+running 2 tests
+test p6_wal_round_trip_and_corrupt_byte_returns_explicit_signal ... ok
+test p3_manifest_ghost_sidecar_and_partition_sidecar_round_trip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests\t_import_paths_p4_p5.rs 
+(target\debug\build\sheaf-app/2f52f38a1b7e95a2\out\t_import_paths_p4_p5-2f52f38a1b7e95a2.exe)
+
+running 2 tests
+test p5_wal_replication_on_dataset_e_matches_baseline_and_expected_sum ... ok
+test p4_sharded_dataset_c_matches_unsharded_output ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests\t_import_schema_gate.rs 
+(target\debug\build\sheaf-app/74f835ffb34141e3\out\t_import_schema_gate-74f835ffb34141e3.exe)
+
+running 2 tests
+test phase1_production_parser_accepts_both_schemas ... ok
+test phase1_three_face_payment_query_matches_fixture_rows ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests\t_installed_binary.rs 
+(target\debug\build\sheaf-app/c47afb615f2d763f\out\t_installed_binary-c47afb615f2d763f.exe)
+
+running 10 tests
+test installed_binary_has_no_fallback ... ok
+test installed_binary_runs_pipeline ... ok
+test installed_binary_moves_real_bytes ... ok
+test installed_binary_resolves_metadata ... ok
+test installed_binary_reports_linux_kernel_bypass_gate ... ok
+test installed_binary_runs_distributed_primitives ... ok
+test installed_binary_runs_three_node_cluster ... ok
+test installed_binary_runs_sqlite_equivalence ... ok
+test installed_binary_reports_hardware_floors ... ok
+test installed_binary_verifies_complexity_corpus ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.07s
+
+     Running tests\t_local_three_node_cluster.rs 
+(target\debug\build\sheaf-app/1e3c99c30620b43c\out\t_local_three_node_cluster-1e3c99c30620b43c.exe)
+
+running 1 test
+test three_nodes_exchange_real_csv_claims_over_tcp ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\t_ops_matrix_aggregates.rs 
+(target\debug\build\sheaf-app/6657dd1a16a2c4b2\out\t_ops_matrix_aggregates-6657dd1a16a2c4b2.exe)
+
+running 12 tests
+test aggregate_edge_count_sum_min_and_max_match_the_fixture ... ok
+test aggregate_quantile_matches_linear_interpolation ... ok
+test aggregate_avg_matches_the_frozen_customer_mean ... ok
+test aggregate_max_matches_independent_customer_balance_maximum ... ok
+test aggregate_min_matches_independent_order_total_minimum ... ok
+test aggregate_last_returns_the_final_scan_order_row ... ok
+test aggregate_median_matches_interpolated_quantile ... ok
+test aggregate_stddev_matches_sample_standard_deviation ... ok
+test grouped_trade_multi_aggregate_matches_independent_segment_fold ... ok
+test aggregate_sum_matches_the_frozen_lineitem_price_total ... ok
+test aggregate_count_distinct_matches_the_frozen_account_total ... ok
+test grouped_payment_risk_aggregates_match_independent_fold ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running tests\t_ops_matrix_fold.rs 
+(target\debug\build\sheaf-app/96f6cb8f55150643\out\t_ops_matrix_fold-96f6cb8f55150643.exe)
+
+running 16 tests
+test having_count_filters_segment_groups ... ok
+test group_by_one_key_equals_independent_segment_fold ... ok
+test having_combines_key_and_aggregate_tests ... ok
+test having_sum_filters_segment_groups ... ok
+test group_by_two_keys_equals_independent_segment_name_fold ... ok
+test limit_with_offset_returns_the_expected_window ... ok
+test limit_ten_returns_first_ten_customers ... ok
+test order_by_edge_rows_descending_balance_then_id ... ok
+test order_by_ascending_matches_stable_sort ... ok
+test order_by_descending_matches_stable_sort ... ok
+test having_sum_filters_currency_groups ... ok
+test group_by_currency_fold_equals_independent_oracle ... ok
+test group_by_boundary_category_fold_equals_independent_oracle ... ok
+test offset_near_the_end_and_zero_limit_are_exact ... ok
+test payment_descending_limit_with_offset_matches_sorted_slice ... ok
+test order_by_multi_key_matches_independent_sort ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+
+     Running tests\t_ops_matrix_guards.rs 
+(target\debug\build\sheaf-app/815aaef444424b4a\out\t_ops_matrix_guards-815aaef444424b4a.exe)
+
+running 6 tests
+test guard_oversized_query_returns_named_error_and_keeps_service_usable ... ok
+test guard_bad_json_returns_explicit_error_and_keeps_service_usable ... ok
+test guard_unknown_type_returns_named_error_and_keeps_service_usable ... ok
+test guard_oversized_packet_returns_named_error_and_keeps_service_usable ... ok
+test guard_non_ascii_source_returns_named_error_and_keeps_service_usable ... ok
+test guard_wrong_language_returns_named_error_and_keeps_service_usable ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\t_ops_matrix_limits.rs 
+(target\debug\build\sheaf-app/d6634302689ced75\out\t_ops_matrix_limits-d6634302689ced75.exe)
+
+running 4 tests
+test standard_limit_rejects_the_513th_cell_with_named_error ... ok
+test standard_limit_accepts_exactly_512_cells ... ok
+test bulk_limit_accepts_513_rows_and_returns_their_sum ... ok
+test bulk_path_imports_all_10000_dataset_d_rows_and_matches_frozen_sums ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+     Running tests\t_ops_matrix_match_where.rs 
+(target\debug\build\sheaf-app/bae3549c8bbdede1\out\t_ops_matrix_match_where-bae3549c8bbdede1.exe)
+
+running 29 tests
+test match_two_boundaries_matches_real_payment_rows ... ok
+test match_unknown_hypercell_type_returns_named_error ... ok
+test match_one_boundary_customer_matches_csv ... ok
+test match_one_boundary_lineitem_matches_csv ... ok
+test empty_over_list_returns_named_error ... ok
+test match_with_fewer_over_faces_returns_no_candidate ... ok
+test restrict_duplicate_variable_returns_named_error ... ok
+test restrict_unknown_variable_returns_named_error ... ok
+test where_arithmetic_add_matches_csv ... ok
+test restrict_to_one_face_drops_other_boundary_emit_columns ... ok
+test where_amount_less_than_matches_csv ... ok
+test where_arithmetic_divide_matches_csv ... ok
+test where_is_null_and_is_not_null_match_empty_fixture_fields ... ok
+test match_three_boundaries_payment_matches_csv ... ok
+test where_arithmetic_multiply_matches_csv ... ok
+test where_negative_balance_filter_on_edge_rows ... ok
+test restrict_to_two_faces_keeps_both_and_drops_the_third ... ok
+test where_and_combines_two_tests ... ok
+test where_amount_greater_equal_matches_csv ... ok
+test where_arithmetic_subtract_matches_csv ... ok
+test where_not_negates_a_predicate ... ok
+test where_status_equals_filter_matches_frozen_count ... ok
+test where_ilike_matches_case_insensitively ... ok
+test where_like_prefix_matches_csv ... ok
+test where_total_greater_than_matches_frozen_count ... ok
+test where_risk_less_equal_matches_csv ... ok
+test where_not_like_matches_csv ... ok
+test where_risk_not_equal_matches_csv ... ok
+test where_or_combines_two_tests ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s
+
+     Running tests\t_ops_matrix_operators.rs 
+(target\debug\build\sheaf-app/fde94257aab5219a\out\t_ops_matrix_operators-fde94257aab5219a.exe)
+
+running 12 tests
+test asof_join_payment_account_country_matches_independent_match ... ok
+test latest_on_payment_account_country_matches_independent_maximum ... ok
+test glue_sections_payment_account_country_matches_independent_check ... ok
+test pullback_join_payment_account_country_matches_independent_equalizer ... ok
+test pullback_join_payment_account_merchant_id_matches_independent_equalizer ... ok
+test sample_by_payment_tables_matches_independent_buckets ... ok
+test latest_on_trade_customer_matches_independent_maximum ... ok
+test glue_sections_trade_customer_order_matches_independent_check ... ok
+test asof_join_trade_order_customer_matches_independent_non_later_match ... ok
+test frontier_bfs_lineitem_depth_two_matches_independent_walk ... ok
+test pullback_join_trade_customer_order_matches_independent_equalizer ... ok
+test sample_by_trade_tables_matches_independent_buckets ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\t_ops_matrix_schema_insert.rs 
+(target\debug\build\sheaf-app/3af2402fa893e408\out\t_ops_matrix_schema_insert-3af2402fa893e408.exe)
+
+running 17 tests
+test ddl_bad_dimension_returns_named_error ... ok
+test ddl_invalid_discrete_type_returns_named_error ... ok
+test ddl_bad_continuous_dimension_returns_named_error ... ok
+test ddl_duplicate_field_returns_named_error ... ok
+test ddl_payment_schema_has_exact_types_fields_and_morphisms ... ok
+test ddl_trade_schema_has_exact_types_fields_and_morphisms ... ok
+test ddl_morphism_needs_a_dim_zero_source ... ok
+test ddl_duplicate_type_name_returns_named_error ... ok
+test insert_continuous_stalk_length_mismatch_returns_named_error ... ok
+test insert_boundary_without_morphism_returns_named_error ... ok
+test insert_invalid_discrete_literal_returns_named_error ... ok
+test insert_duplicate_cell_id_returns_named_error ... ok
+test insert_hypercell_with_wrong_declared_stalk_size_returns_named_error ... ok
+test insert_missing_boundary_cell_returns_named_error ... ok
+test insert_cell_fields_equal_the_customer_csv ... ok
+test insert_boundary_list_is_order_sensitive ... ok
+test insert_hypercell_fields_and_boundaries_equal_the_payment_csv ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests\t_ops_matrix_solve_emit.rs 
+(target\debug\build\sheaf-app/6b5c56abb1dce103\out\t_ops_matrix_solve_emit-6b5c56abb1dce103.exe)
+
+running 14 tests
+test emit_comparison_expression_returns_boolean_values ... ok
+test emit_plain_fields_keep_declared_column_names_and_values ... ok
+test emit_section_energy_matches_single_face_closed_form ... ok
+test emit_cohomology_state_label_follows_the_energy_threshold ... ok
+test emit_subtraction_and_division_expression_matches_independent_value ... ok
+test emit_arithmetic_expression_matches_independent_product ... ok
+test solve_negative_regularization_returns_named_error ... ok
+test solve_regularization_half_matches_closed_form_energy ... ok
+test solve_small_regularization_and_max_iterations_matches_closed_form ... ok
+test solve_negative_threshold_and_nonfinite_literal_return_errors ... ok
+test solve_zero_regularization_and_one_iteration_returns_zero_energy ... ok
+test emit_memo_field_keeps_null_for_empty_memo_rows ... ok
+test solve_iteration_bounds_and_missing_parameter_return_errors ... ok
+test emit_mixed_fields_expression_and_solve_items ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests\t_order_by.rs (target\debug\build\sheaf-app/a8180d9c613f900a\out\t_order_by-a8180d9c613f900a.exe)
+
+running 3 tests
+test descending_order_with_limit_and_offset_returns_the_exact_window ... ok
+test ascending_order_matches_the_sorted_input ... ok
+test grouped_order_by_group_key_sorts_the_folded_rows ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\t_radix_stride.rs 
+(target\debug\build\sheaf-app/9e0ace31ec353a13\out\t_radix_stride-9e0ace31ec353a13.exe)
+
+running 4 tests
+test invalid_inputs_report_explicit_errors ... ok
+test median_matches_an_independent_sorted_reference ... ok
+test bucket_edges_are_increasing_and_cover_every_real_order ... ok
+test monotonic_stride_matches_independent_grouping ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\t_scalar_expr.rs 
+(target\debug\build\sheaf-app/4ad89b39a1da1394\out\t_scalar_expr-4ad89b39a1da1394.exe)
+
+running 8 tests
+test field_to_field_comparison_filters_with_the_left_field_on_the_left ... ok
+test like_matches_the_prefix_and_skips_null ... ok
+test is_not_null_is_the_exact_negation_of_is_null ... ok
+test parenthesized_arithmetic_in_where_compares_the_computed_value ... ok
+test an_omitted_field_reads_as_null_and_is_null_returns_true ... ok
+test arithmetic_emit_returns_the_product_of_the_same_input_fields ... ok
+test ilike_folds_case_and_not_like_negates_the_match ... ok
+test a_null_field_passes_neither_equality_nor_inequality ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\t_speed_module.rs 
+(target\debug\build\sheaf-app/fb7190a15f61af23\out\t_speed_module-fb7190a15f61af23.exe)
+
+running 1 test
+test speed_module_reports_a_passing_measured_floor ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
+
+     Running tests\t_sqlite_equivalence.rs 
+(target\debug\build\sheaf-app/60979f437aef927c\out\t_sqlite_equivalence-60979f437aef927c.exe)
+
+running 9 tests
+test aggregate_expression_matches_sqlite ... ok
+test like_matches_sqlite ... ok
+test global_aggregate_matches_sqlite ... ok
+test grouped_aggregate_matches_sqlite ... ok
+test median_stddev_and_quantile_match_sqlite_rows ... ok
+test having_matches_sqlite ... ok
+test count_distinct_matches_sqlite ... ok
+test arithmetic_expression_matches_sqlite ... ok
+test order_by_and_limit_matches_sqlite ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\t_tql_file_module.rs 
+(target\debug\build\sheaf-app/c3fbc4f7bd6eee4f\out\t_tql_file_module-c3fbc4f7bd6eee4f.exe)
+
+running 1 test
+test inline_tql_program_runs_frozen_customer_rows ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\t_tql_topological_ops.rs 
+(target\debug\build\sheaf-app/5c0b0db0afeafdf3\out\t_tql_topological_ops-5c0b0db0afeafdf3.exe)
+
+running 8 tests
+test existing_match_syntax_still_parses ... ok
+test asof_join_matches_independent_non_later_match ... ok
+test latest_on_matches_independent_maximum_per_key ... ok
+test sample_by_matches_first_id_in_each_independent_bucket ... ok
+test frontier_bfs_matches_independent_walk ... ok
+test pullback_join_matches_independent_equalizer ... ok
+test glue_sections_reports_independent_agreement ... ok
+test unsupported_syntax_returns_named_causes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests\t_work_packages_verification.rs 
+(target\debug\build\sheaf-app/fa2ec4ad469612b3\out\t_work_packages_verification-fa2ec4ad469612b3.exe)
+
+running 4 tests
+test wp2_placed_query_uses_routing_sidecar_and_segment_lookup ... ok
+test wp2_sidecar_mismatch_and_segment_lookup_errors_are_explicit ... ok
+test wp1_scan_kernels_match_naive_on_dataset_a ... ok
+test wp1_scan_kernels_match_naive_on_dataset_d ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\tick_aggregate.rs 
+(target\debug\build\sheaf-app/8ddc0da2b8c3fa58\out\tick_aggregate-8ddc0da2b8c3fa58.exe)
+
+running 6 tests
+test aggregate_emit_without_group_key_is_rejected_by_the_validator ... ok
+test declared_limits_are_reported_and_standard_stays_small ... ok
+test last_and_max_use_scan_order ... ok
+test filtered_global_aggregate_matches_slice_arithmetic ... ok
+test grouped_aggregate_matches_window_arithmetic ... ok
+test standard_limit_rejects_513_cells_and_bulk_limit_accepts_more ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\topological.rs (target\debug\build\sheaf-app/167a2da94500d817\out\topological-167a2da94500d817.exe)
+
+running 5 tests
+test convergence_and_state_are_reported_without_a_proof_claim ... ok
+test where_filter_and_restrict_do_not_change_the_solve ... ok
+test malformed_references_dimensions_fields_and_morphisms_return_errors ... ok
+test variable_stalk_dimensions_two_and_four_boundaries_use_declared_morphisms ... ok
+test bounded_input_and_complete_program_are_required ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\tql_gap_corpus.rs 
+(target\debug\build\sheaf-app/59650281763f2036\out\tql_gap_corpus-59650281763f2036.exe)
+
+running 2 tests
+test the_corpus_holds_no_removed_row_form_or_forbidden_clause ... ok
+test every_case_is_accepted_by_the_active_executor ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\tql_gap_execution.rs 
+(target\debug\build\sheaf-app/c18a3ba9a1356bd6\out\tql_gap_execution-c18a3ba9a1356bd6.exe)
+
+running 9 tests
+test th01_point_filter_returns_the_matching_customer ... ok
+test th03_filtered_count_matches_the_input_rows ... ok
+test kdb02_bounded_slice_returns_one_aggregate_row ... ok
+test th06_grouped_sum_matches_the_per_group_arithmetic ... ok
+test th10_two_face_join_returns_the_referenced_customer ... ok
+test ldbc03_text_join_returns_the_message_creator ... ok
+test cb03_multi_aggregate_matches_the_input_arithmetic ... ok
+test th08_grouping_one_key_returns_each_distinct_value_once ... ok
+test tsbs01_last_per_host_uses_insertion_order ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\tql_transformation_rewrites.rs 
+(target\debug\build\sheaf-app/c12244ec1277f1a9\out\tql_transformation_rewrites-c12244ec1277f1a9.exe)
+
+running 4 tests
+test except_as_and_of_a_negation_returns_the_expected_ids ... ok
+test score_band_as_half_open_range_returns_the_expected_ids ... ok
+test intersect_as_and_returns_the_expected_ids ... ok
+test lexicographic_band_as_string_range_returns_the_expected_ids ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\tql_viewpoint_rewrites.rs 
+(target\debug\build\sheaf-app/1bf2199f166e9daf\out\tql_viewpoint_rewrites-1bf2199f166e9daf.exe)
+
+running 5 tests
+test not_in_as_and_of_ne_returns_the_expected_ids ... ok
+test prefix_like_as_byte_range_returns_the_expected_ids ... ok
+test having_on_a_group_key_folds_into_where ... ok
+test union_all_of_two_predicates_as_one_or_returns_the_expected_ids ... ok
+test in_list_as_or_chain_returns_the_expected_ids ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-codec/9448ebddc23ab80d\out\sheaf_codec-9448ebddc23ab80d.exe)
+
+running 60 tests
+test alp::tests::a_non_finite_value_is_declined ... ok
+test alp::tests::a_bad_scale_is_rejected ... ok
+test alp::tests::an_empty_block_round_trips ... ok
+test alp::tests::codec_rejects_an_integer_block ... ok
+test alp::tests::negative_zero_is_declined_because_the_bit_pattern_differs ... ok
+test alp::tests::decimal_values_round_trip_exactly ... ok
+test alp::tests::zero_and_integers_round_trip ... ok
+test bitpack::tests::a_truncated_block_is_rejected ... ok
+test bitpack::tests::a_zero_width_block_occupies_no_byte ... ok
+test bitpack::tests::bit_width_counts_the_largest_value ... ok
+test bitpack::tests::codec_rejects_another_type ... ok
+test bitpack::tests::codec_round_trips_a_full_range_block ... ok
+test error::tests::every_error_has_a_readable_detail ... ok
+test error::tests::take_reports_a_truncated_buffer ... ok
+test for_::tests::a_bad_tag_is_rejected ... ok
+test for_::tests::a_narrow_u64_block_packs_small ... ok
+test for_::tests::a_signed_block_round_trips_its_extremes ... ok
+test for_::tests::a_truncated_header_is_rejected ... ok
+test for_::tests::an_empty_block_round_trips ... ok
+test for_::tests::an_unsigned_block_round_trips_its_extremes ... ok
+test for_::tests::codec_rejects_a_float_block ... ok
+test fsst::tests::a_code_outside_the_table_is_rejected ... ok
+test fsst::tests::a_symbol_of_one_byte_is_rejected ... ok
+test fsst::tests::distinct_short_values_round_trip_with_an_empty_table ... ok
+test fsst::tests::codec_rejects_a_numeric_block ... ok
+test fsst::tests::too_many_symbols_are_rejected ... ok
+test bitpack::tests::every_width_round_trips ... ok
+test fused::tests::tests::alp_scan_yields_real_csv_prices_without_a_buffer ... ok
+test fused::tests::tests::for_and_bitpack_scan_real_order_keys ... ok
+test fused::tests::tests::errors_are_named_and_scratch_is_checked ... ok
+test alp::tests::a_money_column_packs_to_a_few_bits_per_value ... ok
+test fused::tests::tests::fsst_and_rle_scan_real_csv_rows_into_caller_scratch ... ok
+test raw::tests::a_truncated_string_is_rejected ... ok
+test raw::tests::floats_round_trip_at_bit_level ... ok
+test raw::tests::a_bad_tag_is_rejected ... ok
+test raw::tests::numbers_round_trip_with_no_encoding ... ok
+test rle::tests::a_run_past_the_count_is_rejected ... ok
+test raw::tests::strings_round_trip ... ok
+test rle::tests::a_constant_u64_block_round_trips_and_shrinks ... ok
+test rle::tests::a_short_total_is_rejected ... ok
+test rle::tests::a_signed_block_round_trips ... ok
+test rle::tests::a_truncated_value_is_rejected ... ok
+test rle::tests::an_empty_block_round_trips ... ok
+test rle::tests::floats_round_trip_at_bit_level ... ok
+test rle::tests::strings_round_trip ... ok
+test select::tests::a_non_finite_float_block_records_the_alp_reason ... ok
+test select::tests::a_narrow_u64_block_goes_to_the_smallest_codec ... ok
+test select::tests::a_spread_u64_block_stays_raw ... ok
+test select::tests::a_decimal_block_goes_to_alp ... ok
+test select::tests::accepted_types_are_reported_per_codec ... ok
+test select::tests::an_unknown_id_is_rejected ... ok
+test select::tests::the_registry_is_in_ascending_id_order ... ok
+test traits::tests::decoded_accessors_check_the_type ... ok
+test traits::tests::sizes_follow_the_type ... ok
+test fsst::tests::a_block_round_trips_exactly ... ok
+test select::tests::a_similar_string_block_goes_to_fsst ... ok
+test select::tests::a_constant_string_block_goes_to_rle ... ok
+test fsst::tests::a_table_round_trips_through_bytes ... ok
+test fsst::tests::training_finds_symbols_and_stays_under_the_cap ... ok
+test fsst::tests::a_repeated_corpus_encodes_smaller_than_raw ... ok
+
+test result: ok. 60 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\roundtrip.rs (target\debug\build\sheaf-codec/566dc61ea2f37fc7\out\roundtrip-566dc61ea2f37fc7.exe)
+
+running 11 tests
+test every_unknown_codec_id_is_reported ... ok
+test every_codec_rejects_a_truncated_buffer ... ok
+test a_constant_numeric_block_stays_smaller_under_frame_of_reference ... ok
+test edge_values_round_trip_for_every_type ... ok
+test one_hundred_thousand_f32_round_trip_at_bit_level ... ok
+test one_hundred_thousand_i64_round_trip ... ok
+test one_hundred_thousand_u64_round_trip ... ok
+test a_constant_block_selects_the_run_length_codec ... ok
+test a_repeated_corpus_keeps_the_table_under_the_cap_and_the_block_under_raw ... ok
+test one_hundred_thousand_decimal_f32_round_trip_through_alp ... ok
+test one_hundred_thousand_strings_round_trip ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.99s
+
+     Running unittests src\lib.rs (target\debug\build\sheaf-core/669eaeeca954ce02\out\sheaf_core-669eaeeca954ce02.exe)
+
+running 6 tests
+test poset::block_sparse::tests::bad_inputs_return_named_errors ... ok
+test poset::block_sparse::tests::csr_slices_follow_the_descriptor_offsets ... ok
+test poset::block_sparse::tests::descriptor_records_keep_the_64_byte_abi ... ok
+test poset::cell_descriptor::tests::descriptors_keep_their_alignment_in_an_array ... ok
+test poset::cell_descriptor::tests::descriptor_matches_the_systems_abi ... ok
+test poset::block_sparse::tests::incidence_words_are_u64_masks_and_query_by_bits ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-engine/063b2fb6182ef986\out\sheaf_engine-063b2fb6182ef986.exe)
+
+running 8 tests
+test query::fma_scan::tests::fused_sum_matches_input_arithmetic ... ok
+test query::h1_quotient::tests::a_cycle_cochain_has_a_nonzero_obstruction_norm ... ok
+test query::morton_scan::tests::morton_blocks_round_trip_and_are_sorted ... ok
+test query::rule_optimizer::tests::a_real_query_plan_uses_the_proof_gated_planner ... ok
+test query::parallel_scan::tests::parallel_merge_matches_sequential_sum ... ok
+test sharding::agreement::tests::local_boundary_agree_and_multi_host_are_explicit ... ok
+test tiering::cache::tests::a_spilled_cell_reloads_from_nvme ... ok
+test sharding::replication::tests::deltas_round_trip_over_loopback_tcp_with_identical_state ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\bin\adversarial.rs 
+(target\debug\build\sheaf-engine/d4aacc961a3962f7\out\adversarial-d4aacc961a3962f7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\arrow_scan_bench.rs 
+(target\debug\build\sheaf-engine/649618a8e4748ede\out\arrow_scan_bench-649618a8e4748ede.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\bottleneck_probe.rs 
+(target\debug\build\sheaf-engine/1ea17c20838537ef\out\bottleneck_probe-1ea17c20838537ef.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\bundle_diff.rs 
+(target\debug\build\sheaf-engine/1ec00f1e8d19c84d\out\bundle_diff-1ec00f1e8d19c84d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\bundle_load_bench.rs 
+(target\debug\build\sheaf-engine/8b86a5d2417d2a9c\out\bundle_load_bench-8b86a5d2417d2a9c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\colimit_bench.rs 
+(target\debug\build\sheaf-engine/9351de004f7c29e1\out\colimit_bench-9351de004f7c29e1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\contract_join_bench.rs 
+(target\debug\build\sheaf-engine/4046f960f7e46e28\out\contract_join_bench-4046f960f7e46e28.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\coord_scan_bench.rs 
+(target\debug\build\sheaf-engine/16af04a0f9624919\out\coord_scan_bench-16af04a0f9624919.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\epoch_wal_bench.rs 
+(target\debug\build\sheaf-engine/39d2d9a5b2f1c96f\out\epoch_wal_bench-39d2d9a5b2f1c96f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\fiber_join_bench.rs 
+(target\debug\build\sheaf-engine/dcbabc211eaaa911\out\fiber_join_bench-dcbabc211eaaa911.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\fiber_lifecycle_bench.rs 
+(target\debug\build\sheaf-engine/3eb4ed043f9ea382\out\fiber_lifecycle_bench-3eb4ed043f9ea382.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\fiber_snap_bench.rs 
+(target\debug\build\sheaf-engine/f2749ad37464af6e\out\fiber_snap_bench-f2749ad37464af6e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\fused_scan_bench.rs 
+(target\debug\build\sheaf-engine/9ee5001ba626986e\out\fused_scan_bench-9ee5001ba626986e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\graded_wal_bench.rs 
+(target\debug\build\sheaf-engine/1b783adbfbea086a\out\graded_wal_bench-1b783adbfbea086a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\graph_bench.rs 
+(target\debug\build\sheaf-engine/441f4f6780b49e74\out\graph_bench-441f4f6780b49e74.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\hodge_bench.rs 
+(target\debug\build\sheaf-engine/7293dd33d0a252ad\out\hodge_bench-7293dd33d0a252ad.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\imdb_fiber_bench.rs 
+(target\debug\build\sheaf-engine/fb83bb27f1d5d17a\out\imdb_fiber_bench-fb83bb27f1d5d17a.exe)
+
+running 5 tests
+test imdb_build::imdb_answers::tests::the_q1_answer_round_trips ... ok
+test imdb_build::imdb_answers::tests::the_shape_changes_the_generation ... ok
+test imdb_build::imdb_answers::tests::the_q3_answer_round_trips ... ok
+test imdb_build::imdb_answers::tests::the_q2_answer_round_trips ... ok
+test imdb_build::imdb_parse::tests::scan_agrees ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src\bin\imdb_fiber_sections_bench.rs 
+(target\debug\build\sheaf-engine/d3b7856feadaa42a\out\imdb_fiber_sections_bench-d3b7856feadaa42a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\imdb_scylla_prep.rs 
+(target\debug\build\sheaf-engine/118fc9fc6f473398\out\imdb_scylla_prep-118fc9fc6f473398.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\join_bench.rs 
+(target\debug\build\sheaf-engine/faf0043fc0852467\out\join_bench-faf0043fc0852467.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\mt_bench.rs 
+(target\debug\build\sheaf-engine/c411ff2a88577fbe\out\mt_bench-c411ff2a88577fbe.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\mt_scan_bench.rs 
+(target\debug\build\sheaf-engine/eda624c3c493a2af\out\mt_scan_bench-eda624c3c493a2af.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\p0_gates_bench.rs 
+(target\debug\build\sheaf-engine/701bc424f2eea911\out\p0_gates_bench-701bc424f2eea911.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase2_bench.rs 
+(target\debug\build\sheaf-engine/2d05c70fc88ef1cf\out\phase2_bench-2d05c70fc88ef1cf.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase3_adv.rs 
+(target\debug\build\sheaf-engine/95dcc2fda0b0ea19\out\phase3_adv-95dcc2fda0b0ea19.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase3_bench.rs 
+(target\debug\build\sheaf-engine/5f441adce6c2114f\out\phase3_bench-5f441adce6c2114f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase4_bench.rs 
+(target\debug\build\sheaf-engine/661cc61b531839ac\out\phase4_bench-661cc61b531839ac.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase5_adv.rs 
+(target\debug\build\sheaf-engine/2022aead6c8313bc\out\phase5_adv-2022aead6c8313bc.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase5_bench.rs 
+(target\debug\build\sheaf-engine/dace633b657e3092\out\phase5_bench-dace633b657e3092.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase6_adv.rs 
+(target\debug\build\sheaf-engine/3a1f8cf39a32fb16\out\phase6_adv-3a1f8cf39a32fb16.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase6_bench.rs 
+(target\debug\build\sheaf-engine/f9a8b278110ee80b\out\phase6_bench-f9a8b278110ee80b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase7_adv.rs 
+(target\debug\build\sheaf-engine/7093f0583154c138\out\phase7_adv-7093f0583154c138.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase7_bench.rs 
+(target\debug\build\sheaf-engine/e945a54ef1d09919\out\phase7_bench-e945a54ef1d09919.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\physical_limits_probe.rs 
+(target\debug\build\sheaf-engine/07988b4d918c0a33\out\physical_limits_probe-07988b4d918c0a33.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\preagg_bench.rs 
+(target\debug\build\sheaf-engine/636d3895e7f1550d\out\preagg_bench-636d3895e7f1550d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\q1_kernel_bench.rs 
+(target\debug\build\sheaf-engine/ddb654843f310a19\out\q1_kernel_bench-ddb654843f310a19.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\range_slice_bench.rs 
+(target\debug\build\sheaf-engine/df11ec4fad47c961\out\range_slice_bench-df11ec4fad47c961.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\real_load_bench.rs 
+(target\debug\build\sheaf-engine/dd9ad63ad9e7928c\out\real_load_bench-dd9ad63ad9e7928c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\ring_wal_bench.rs 
+(target\debug\build\sheaf-engine/ba3baff0a4fc4bc3\out\ring_wal_bench-ba3baff0a4fc4bc3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\shadow_paging_bench.rs 
+(target\debug\build\sheaf-engine/03dfdafecf39082a\out\shadow_paging_bench-03dfdafecf39082a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\sheaf_db_app.rs 
+(target\debug\build\sheaf-engine/205cb84d54fb33b9\out\sheaf_db_app-205cb84d54fb33b9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\streaming_rw_bench.rs 
+(target\debug\build\sheaf-engine/bfcce32f08765674\out\streaming_rw_bench-bfcce32f08765674.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\synthesis_adv.rs 
+(target\debug\build\sheaf-engine/413bc4682a7e2da3\out\synthesis_adv-413bc4682a7e2da3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\timeseries_dense_bench.rs 
+(target\debug\build\sheaf-engine/628700cfb1feddcb\out\timeseries_dense_bench-628700cfb1feddcb.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\timeseries_shelf_bench.rs 
+(target\debug\build\sheaf-engine/aa81baa93032dbb0\out\timeseries_shelf_bench-aa81baa93032dbb0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\tpch_scan_bench.rs 
+(target\debug\build\sheaf-engine/f92eaf069f4fe372\out\tpch_scan_bench-f92eaf069f4fe372.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\tql_seven_db_bench.rs 
+(target\debug\build\sheaf-engine/df034731dfe0a849\out\tql_seven_db_bench-df034731dfe0a849.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-ingress/842aa9466d97ab78\out\sheaf_ingress-842aa9466d97ab78.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ingress_parity.rs 
+(target\debug\build\sheaf-ingress/5434b2d0505eda30\out\ingress_parity-5434b2d0505eda30.exe)
+
+running 1 test
+test the_crate_names_both_adapters ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\sheaf-kdb/590b35448e74c0e7\out\sheaf_kdb-590b35448e74c0e7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-kernel/c0e2b6eb0a1dc99d\out\sheaf_kernel-c0e2b6eb0a1dc99d.exe)
+
+running 3 tests
+test simd::intersection_avx::tests::test_intersect_avx2 ... ok
+test solvers::bounds::tests::center_and_radius_reconstruct_the_endpoints ... ok
+test solvers::bounds::tests::invalid_inputs_are_rejected ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chebyshev_bounds.rs 
+(target\debug\build\sheaf-kernel/27533abc5c7ea25a\out\chebyshev_bounds-27533abc5c7ea25a.exe)
+
+running 3 tests
+test one_hundred_intervals_satisfy_the_proven_invariants ... ok
+test the_chebyshev_values_are_positive_and_increasing ... ok
+test the_residual_bound_decreases_with_degree ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-native/5e187ebcabf16d05\out\sheaf_native-5e187ebcabf16d05.exe)
+
+running 6 tests
+test ebpf::linux_loader::tests::loader_reports_a_named_cause_on_this_host ... ok
+test ebpf::linux_loader::tests::policy_still_decides_protected_paths_locally ... ok
+test ebpf::vfs_hook::tests::plain_segment_path_is_allowed ... ok
+test ebpf::vfs_hook::tests::protected_prefix_denies_with_reason ... ok
+test wal::crc32c::tests::known_check_value ... ok
+test wal::crc32c::tests::empty_input ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\abi_fuzz.rs (target\debug\build\sheaf-native/6a4044cf0b2807b5\out\abi_fuzz-6a4044cf0b2807b5.exe)
+
+running 3 tests
+test malformed_complex_specs_return_named_errors ... ok
+test malformed_storage_inputs_return_named_errors ... ok
+test zero_length_buffers_do_not_panic ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\abi_version.rs 
+(target\debug\build\sheaf-native/e8774d4c3c5f1ce1\out\abi_version-e8774d4c3c5f1ce1.exe)
+
+running 3 tests
+test abi_gate_accepts_matching_versions ... ok
+test abi_gate_reports_this_build ... ok
+test abi_gate_rejects_mismatch ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\backend_source.rs 
+(target\debug\build\sheaf-native/0aee0fc6ec522cce\out\backend_source-0aee0fc6ec522cce.exe)
+
+running 2 tests
+test source_labels_are_canonical ... ok
+test fallback_adapters_report_a_source ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ebpf_policy.rs 
+(target\debug\build\sheaf-native/45b49155dd7c7b21\out\ebpf_policy-45b49155dd7c7b21.exe)
+
+running 3 tests
+test a_read_write_policy_allows_all_writes_outside_protected_prefixes ... ok
+test the_loader_reports_unsupported_with_a_named_cause ... ok
+test ten_thousand_events_get_an_explicit_decision ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\hypercell_parity.rs 
+(target\debug\build\sheaf-native/5985e45216baa292\out\hypercell_parity-5985e45216baa292.exe)
+
+running 6 tests
+test invalid_sparse_descriptors_and_numbers_return_errors ... ok
+test empty_rows_and_duplicate_columns_are_valid ... ok
+test iteration_exhaustion_is_explicit ... ok
+test shifted_solution_is_not_an_unshifted_solver ... ok
+test zero_regularization_preserves_null_component ... ok
+test arbitrary_rectangular_shapes_match_dense_oracle_and_fallback ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\kernel_parity.rs 
+(target\debug\build\sheaf-native/01435ad745f72c4f\out\kernel_parity-01435ad745f72c4f.exe)
+
+running 9 tests
+test morton_keys_roundtrip ... ok
+test invalid_arguments_are_rejected ... ok
+test adjoint_matches_dense_oracle_and_inner_product_identity ... ok
+test coboundary_matches_dense_oracle ... ok
+test validity_compaction_matches_bit_filter ... ok
+test laplacian_and_energy_match_dense_oracle ... ok
+test chebyshev_reduces_residual_on_consistent_system ... ok
+test xor_delta_roundtrip_and_commutativity ... ok
+test tiled_matvec_matches_naive ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\math_parity.rs 
+(target\debug\build\sheaf-native/978ddf33b117be40\out\math_parity-978ddf33b117be40.exe)
+
+running 4 tests
+test an_exact_cochain_has_zero_harmonic_class ... ok
+test a_cycle_carries_a_nonzero_harmonic_class ... ok
+test chebyshev_values_match_the_reference ... ok
+test one_hundred_spectral_intervals_match_the_reference ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\registered_buffers.rs 
+(target\debug\build\sheaf-native/dd1420991e02e199\out\registered_buffers-dd1420991e02e199.exe)
+
+running 6 tests
+test the_platform_capability_carries_a_reason_when_it_is_absent ... ok
+test a_fixed_write_reports_unsupported_on_this_platform ... ok
+test a_pool_size_that_breaks_the_alignment_is_rejected ... ok
+test a_write_outside_the_pool_and_a_bad_length_are_rejected ... ok
+test every_buffer_is_aligned_and_the_count_matches_the_pool ... ok
+test a_second_register_reports_already_registered ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\rle_parity.rs (target\debug\build\sheaf-native/c3b68cda02b94ccc\out\rle_parity-c3b68cda02b94ccc.exe)
+
+running 1 test
+test one_thousand_values_match_the_reference_and_round_trip ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\storage_parity.rs 
+(target\debug\build\sheaf-native/a92ceecbd0b542aa\out\storage_parity-a92ceecbd0b542aa.exe)
+
+running 8 tests
+test arena_honors_alignment_capacity_and_reset ... ok
+test bcsf_pushdown_accepts_and_rejects ... ok
+test bcsf_wire_format_is_identical_across_backends ... ok
+test packed_spine_is_exactly_512_bytes ... ok
+test spine_wire_format_is_identical_across_backends ... ok
+test spine_capacity_and_empty_block ... ok
+test bcsf_rejects_inverted_and_out_of_range_dims ... ok
+test spine_roundtrips_every_slot ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\uring_linux.rs 
+(target\debug\build\sheaf-native/acee96c4d53215f2\out\uring_linux-acee96c4d53215f2.exe)
+
+running 1 test
+test on_this_host_the_fixed_write_path_reports_unsupported ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\wal_recovery.rs 
+(target\debug\build\sheaf-native/db219d61d4b415a0\out\wal_recovery-db219d61d4b415a0.exe)
+
+running 8 tests
+test oversized_payload_is_rejected ... ok
+test epoch_must_increase ... ok
+test append_commit_recover_roundtrip ... ok
+test committed_payload_bit_rot_is_detected ... ok
+test cross_backend_recovery ... ok
+test torn_uncommitted_tail_is_truncated ... ok
+test torn_higher_slot_falls_back_to_previous_epoch ... ok
+test both_slots_invalid_on_nonempty_log_fails ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-parquet-check/68fb44f254792c81\out\sheaf_parquet_check-68fb44f254792c81.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\sequential_access.rs 
+(target\debug\build\sheaf-parquet-check/a5bbd5bae9b26feb\out\sequential_access-a5bbd5bae9b26feb.exe)
+
+running 3 tests
+test absent_file_returns_named_error ... ok
+test offsets_increase_across_multiple_row_groups ... ok
+test sequential_report_matches_independent_metadata ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-proofs/ed19d69df852e9a9\out\sheaf_proofs-ed19d69df852e9a9.exe)
+
+running 9 tests
+test planner::tests::identity_restriction_is_eliminated ... ok
+test planner::tests::pushdown_is_idempotent ... ok
+test planner::tests::pushdown_moves_restrict_before_colimit ... ok
+test planner::tests::pushdown_preserves_semantics ... ok
+test planner::tests::unverified_rule_leaves_plan_unchanged ... ok
+test planner::tests::verified_but_unimplemented_rule_is_a_noop ... ok
+test rules::tests::known_rules_are_verified ... ok
+test rules::tests::table_is_well_formed ... ok
+test rules::tests::unknown_rule_is_not_verified ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\aot_contract_gate.rs 
+(target\debug\build\sheaf-proofs/61b772013f45739d\out\aot_contract_gate-61b772013f45739d.exe)
+
+running 6 tests
+test the_production_oracle_proves_each_lean_theorem_name ... ok
+test the_generated_manifest_matches_the_lean_table ... ok
+test the_generated_digest_matches_the_lean_table_sum ... ok
+test the_generated_header_matches_the_lean_rule_table ... ok
+test the_handwritten_fallback_reports_its_source ... ok
+test the_production_oracle_rejects_an_unproved_rule ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\lean_drift.rs (target\debug\build\sheaf-proofs/5aa0c17bac6e2d13\out\lean_drift-5aa0c17bac6e2d13.exe)
+
+running 6 tests
+test the_fallback_reports_why_it_is_in_use ... ok
+test the_checksum_matches_the_rule_rows ... ok
+test the_emitted_header_matches_the_rust_mirror ... ok
+test the_manifest_matches_the_header ... ok
+test the_oracle_answers_only_for_emitted_rules ... ok
+test the_emitted_header_compiles_with_gcc ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-query/177a7a5ff1e528e7\out\sheaf_query-177a7a5ff1e528e7.exe)
+
+running 11 tests
+test ir::optimizer::tests::test_cost_calculation_monotonicity ... ok
+test ir::optimizer::tests::test_poset_pruning_invariant ... ok
+test ir::optimizer::tests::test_explain_costed_output ... ok
+test ir::fiber_plan::tests::a_real_query_source_lowers_to_a_scan_and_solve_plan ... ok
+test ir::optimizer::tests::test_selectivity_estimation ... ok
+test ir::rewrite::tests::a_nonmatching_shape_is_rejected ... ok
+test ir::rule_oracle::tests::the_fallback_reports_its_reason ... ok
+test ir::rewrite::tests::a_rewrite_of_a_matching_shape_preserves_the_value ... ok
+test ir::rule_oracle::tests::the_production_oracle_is_proof_backed ... ok
+test ir::rule_planner::tests::an_unverified_rule_is_rejected ... ok
+test ir::rule_planner::tests::production_planner_applies_only_verified_rules ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\rewrite_equivalence.rs 
+(target\debug\build\sheaf-query/05c1e79592c181de\out\rewrite_equivalence-05c1e79592c181de.exe)
+
+running 2 tests
+test an_unverified_rule_is_rejected_before_a_shape_test ... ok
+test two_hundred_generated_plans_keep_their_value_under_every_rule ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\tick_schema_validation.rs 
+(target\debug\build\sheaf-query/570e756869abe83c\out\tick_schema_validation-570e756869abe83c.exe)
+
+running 1 test
+test validates_tick_ddl_and_match_hypercell_program ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-runtime/53bcae098610a2d1\out\sheaf_runtime-53bcae098610a2d1.exe)
+
+running 73 tests
+test affinity::tests::domains_group_cores ... ok
+test affinity::tests::partial_last_domain_counts ... ok
+test affinity::tests::modulo_mapping_is_stable_and_in_range ... ok
+test epoch::tests::advancing_does_not_reclaim_a_pinned_epoch ... ok
+test consensus::host_transport::tests::unconfigured_multi_host_returns_named_unsupported ... ok
+test epoch::tests::epoch_starts_at_zero_and_advances ... ok
+test affinity::tests::zero_cores_clamps_to_one ... ok
+test epoch::tests::guard_blocks_reclamation_until_dropped ... ok
+test epoch::tests::slots_are_reused_after_drop ... ok
+test epoch::tests::table_full_returns_none ... ok
+test hardware::dram_cache::tests::a_pinned_entry_cannot_be_released ... ok
+test hardware::dram_cache::tests::reserve_enforces_the_headroom_and_release_frees_bytes ... ok
+test hardware::eviction::tests::least_recent_unpinned_entries_are_chosen_first ... ok
+test hardware::partition_route::tests::a_partition_routes_to_its_range_core ... ok
+test hardware::placement::tests::a_small_partition_stays_in_l3 ... ok
+test hardware::capability::tests::absent_devices_return_named_reasons ... ok
+test hardware::capability::tests::probe_reports_at_least_one_logical_cpu ... ok
+test hardware::tile_budget::tests::tiles_cover_the_segment_and_fit_the_probed_l3 ... ok
+test hardware::topology::tests::host_topology_uses_the_probed_cache_size ... ok
+test hardware::topology::tests::unsupported_hdd_has_zero_capacity ... ok
+test nerve::tests::drain_takes_all_and_empties ... ok
+test nerve::tests::messages_land_on_the_owning_core ... ok
+test nerve::tests::out_of_range_core_is_empty ... ok
+test ingress::tests::oversized_write_is_rejected ... ok
+test ingress::tests::empty_frame_round_trips ... ok
+test ingress::tests::handler_transforms_request ... ok
+test consensus::process_transport::tests::claims_round_trip_over_a_real_socket ... ok
+test nerve::tests::payload_round_trips ... ok
+test ingress::tests::echo_round_trip_over_loopback ... ok
+test nerve::tests::queue_preserves_arrival_order ... ok
+test nerve_lockfree::tests::drain_takes_every_message_once ... ok
+test nerve_lockfree::tests::full_ring_reports_queue_full_and_recovers ... ok
+test nerve_lockfree::tests::messages_land_on_the_owning_core ... ok
+test nerve_lockfree::tests::out_of_range_core_is_reported ... ok
+test nerve_lockfree::tests::queue_preserves_arrival_order ... ok
+test nerve_lockfree::tests::ring_capacity_is_rounded_and_reported ... ok
+test nerve_partition_map::tests::duplicate_start_is_rejected ... ok
+test nerve_partition_map::tests::floor_finds_the_owning_range_across_leaves ... ok
+test nerve_partition_map::tests::ranges_reject_a_bad_list ... ok
+test nerve_partition_map::tests::keys_stay_sorted_after_many_inserts ... ok
+test nerve_partition_map::tests::order_below_four_is_rejected ... ok
+test nerve_partition_map::tests::ranges_route_each_partition_to_its_owner ... ok
+test nerve_partition_map::tests::router_uses_the_b_tree_routing ... ok
+test nerve_port::tests::errors_carry_a_readable_detail ... ok
+test nerve_port::tests::message_keeps_partition_cell_and_payload ... ok
+test nerve_queue::tests::capacity_rounds_up_to_a_power_of_two ... ok
+test nerve_queue::tests::full_ring_reports_queue_full_and_then_drains ... ok
+test nerve_queue::tests::pop_batch_stops_at_empty ... ok
+test nerve_queue::tests::single_producer_single_consumer_keeps_order ... ok
+test pin::tests::empty_view_is_valid ... ok
+test pin::tests::view_pins_and_reads_data ... ok
+test pinning::tests::allowed_set_is_not_empty ... ok
+test pin::tests::live_view_blocks_reclamation ... ok
+test pin::tests::full_table_yields_no_view ... ok
+test pinning::tests::empty_restore_is_rejected ... ok
+test pinning::tests::unavailable_core_is_rejected ... ok
+test replication::frame::tests::a_corrupt_patch_is_rejected ... ok
+test replication::frame::tests::a_delta_round_trips ... ok
+test replication::frame::tests::a_truncated_frame_is_rejected ... ok
+test replication::rdma_native::tests::default_adapter_reports_the_named_reason ... ok
+test replication::rdma_native::tests::open_reports_unsupported_on_a_build_without_the_c_tier ... ok
+test replication::rdma_native::tests::post_write_returns_unsupported_without_a_fake_ack ... ok
+test temporal::tests::a_backward_timestamp_reports_its_two_values ... ok
+test temporal::tests::latest_on_returns_the_newest_real_version_of_a_repeated_key ... ok
+test temporal::tests::asof_join_pairs_real_lineitem_and_orders_rows ... ok
+test replication::roce_adapter::tests::absent_device_is_reported_and_never_acknowledged ... ok
+test temporal::tests::latest_on_returns_the_real_price_at_or_before_the_time ... ok
+test temporal::tests::malformed_rows_report_the_missing_field ... ok
+test temporal::tests::real_csv_rows_append_monotonically_into_slabs ... ok
+test temporal::tests::sample_by_last_downsamples_over_one_cell_slabs ... ok
+test pinning::tests::pin_readback_and_restore_are_exact ... ok
+test nerve_lockfree::tests::eight_producers_and_eight_consumers_through_the_router ... ok
+test nerve_queue::tests::eight_producers_and_eight_consumers_lose_nothing ... ok
+
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+     Running tests\gluing_consensus.rs 
+(target\debug\build\sheaf-runtime/033834a9211dc319\out\gluing_consensus-033834a9211dc319.exe)
+
+running 3 tests
+test bad_inputs_are_rejected ... ok
+test a_three_node_chain_reaches_zero_coboundary ... ok
+test two_nodes_reach_one_boundary_section ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\grpc_parity.rs 
+(target\debug\build\sheaf-runtime/7df24180251c2c20\out\grpc_parity-7df24180251c2c20.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\named_gluing.rs 
+(target\debug\build\sheaf-runtime/a926a6690318895a\out\named_gluing-a926a6690318895a.exe)
+
+running 4 tests
+test local_agreement_on_a_connected_nerve ... ok
+test divergence_returns_explicit_no_agreement ... ok
+test multi_shard_and_multi_host_cases_are_unsupported ... ok
+test quorum_reports_intersection_divergence_and_insufficiency ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\replication.rs 
+(target\debug\build\sheaf-runtime/a0e829d4a8388636\out\replication-a0e829d4a8388636.exe)
+
+running 6 tests
+test a_truncated_frame_is_an_explicit_error ... ok
+test rdma_reports_unsupported_with_a_named_cause ... ok
+test a_repeated_delivery_is_ignored ... ok
+test a_wrong_direction_is_not_a_silent_success ... ok
+test a_reordered_delivery_reaches_the_same_final_state ... ok
+test ten_thousand_deltas_over_loopback_reach_the_same_state ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.44s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-storage/714fc34a82c63915\out\sheaf_storage-714fc34a82c63915.exe)
+
+running 65 tests
+test bcsf::encoding::tests::delta_u64_round_trip ... ok
+test bcsf::encoding::tests::delta_u32_round_trip ... ok
+test bcsf::encoding::tests::delta_empty ... ok
+test bcsf::encoding::tests::varint_round_trip ... ok
+test bcsf::segment::sharding::tests::empty_set_has_no_location ... ok
+test bcsf::segment::sharding::tests::locate_maps_cells_to_segment_and_local_index ... ok
+test codec_fusion::tests::tests::bad_slabs_report_named_errors ... ok
+test codec_fusion::tests::tests::stored_bitpack_and_for_blocks_scan_real_order_keys ... ok
+test codec_fusion::tests::tests::stored_alp_block_scans_real_csv_prices ... ok
+test dict::arena::tests::a_float_offset_is_rejected ... ok
+test codec_fusion::tests::tests::stored_fsst_and_rle_blocks_scan_real_csv_rows ... ok
+test dict::arena::tests::a_length_that_runs_past_the_arena_is_rejected ... ok
+test dict::arena::tests::an_empty_value_round_trips ... ok
+test dict::arena::tests::an_offset_past_the_arena_is_rejected ... ok
+test dict::arena::tests::every_entry_starts_on_a_boundary ... ok
+test dict::arena::tests::the_first_entry_starts_at_offset_zero ... ok
+test dict::column::tests::a_bad_offset_in_the_column_is_reported ... ok
+test dict::column::tests::a_position_past_the_column_is_reported ... ok
+test dict::column::tests::a_repeated_value_keeps_one_offset_per_row ... ok
+test dict::column::tests::two_columns_share_one_offset_for_one_value ... ok
+test dict::column::tests::value_equality_ignores_the_build_order ... ok
+test dict::interner::tests::a_corrupt_offset_is_reported ... ok
+test dict::interner::tests::a_second_intern_returns_the_same_offset ... ok
+test dict::interner::tests::distinct_values_get_distinct_offsets ... ok
+test dict::interner::tests::values_walk_every_entry_once ... ok
+test lsp::bump_arena::tests::alloc_and_reset ... ok
+test lsp::bump_arena::tests::overflow ... ok
+test lsp::cache_key::tests::each_field_changes_the_key ... ok
+test lsp::cache_key::tests::the_key_is_the_truncated_blake3_of_the_fixed_width_fields ... ok
+test lsp::cache_key::tests::the_hex_form_is_stable ... ok
+test lsp::cache_key::tests::the_same_inputs_give_the_same_key ... ok
+test lsp::dense_ts::tests::exactness ... ok
+test lsp::huge_pages::tests::empty_or_small_requests_are_explicit ... ok
+test lsp::hdd_tier::tests::absent_hdd_returns_the_named_capability ... ok
+test lsp::io_uring_ring::tests::ring_open_reports_the_real_platform_cause ... ok
+test lsp::registered_wal_buffers::tests::fixed_buffer_write_reports_platform_capability ... ok
+test bcsf::ghost_sidecar::tests::ghosts_round_trip_with_generation_and_checksum ... ok
+test lsp::wal_shard_header::tests::header_round_trips_and_rejects_corruption ... ok
+test topology::map::tests::a_closure_is_a_cell_owner ... ok
+test topology::map::tests::a_partition_maps_by_owned_cells_and_ghosts ... ok
+test topology::map::tests::a_tie_goes_to_the_lowest_domain_id ... ok
+test topology::map::tests::an_empty_cell_set_is_rejected ... ok
+test lsp::delta_wal::tests::torn_tail ... ok
+test topology::map::tests::a_core_in_no_domain_is_reported ... ok
+test topology::map::tests::an_empty_domain_list_is_rejected ... ok
+test topology::map::tests::an_unknown_cell_is_reported ... ok
+test topology::map::tests::the_largest_overlap_wins ... ok
+test topology::sysfs_parse::tests::a_bad_size_is_rejected ... ok
+test topology::sysfs_parse::tests::a_bad_cpu_list_is_rejected ... ok
+test topology::sysfs_parse::tests::cpu_list_parses_ranges_and_singles ... ok
+test topology::tests::a_cpu_in_two_domains_is_rejected ... ok
+test topology::tests::a_cpu_outside_the_allowed_set_is_rejected ... ok
+test topology::tests::build_keeps_one_domain_per_cpu_set_in_first_cpu_order ... ok
+test topology::sysfs_parse::tests::cache_size_parses_every_suffix ... ok
+test topology::tests::discovery_returns_at_least_one_domain ... ok
+test topology::tests::domains_are_disjoint_and_cover_the_allowed_set ... ok
+test topology::windows::tests::cache_record_reads_level_type_size_and_cpus ... ok
+test topology::windows::tests::a_second_group_mask_is_ignored ... ok
+test topology::windows::tests::a_truncated_record_is_rejected ... ok
+test topology::windows::tests::walk_visits_every_record ... ok
+test lsp::nvme_tier::tests::a_block_round_trips_through_the_file_system ... ok
+test lsp::wal_replication::tests::xor_deltas_replay_into_the_same_state ... ok
+test lsp::delta_wal::tests::round_trip ... ok
+test lsp::wal_backend::tests::backend_reports_fallback_on_this_host ... ok
+test lsp::ring_wal::tests::ring_wal_round_trip ... ok
+
+test result: ok. 65 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src\bin\catalog_bench.rs 
+(target\debug\build\sheaf-storage/572d6ce776b0dec1\out\catalog_bench-572d6ce776b0dec1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\fiber_epoch_bench.rs 
+(target\debug\build\sheaf-storage/b8930c219114a232\out\fiber_epoch_bench-b8930c219114a232.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\index_sidecar_bench.rs 
+(target\debug\build\sheaf-storage/548923a098680a2c\out\index_sidecar_bench-548923a098680a2c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\partition_sidecar_bench.rs 
+(target\debug\build\sheaf-storage/edeb721960e85c2e\out\partition_sidecar_bench-edeb721960e85c2e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\phase1_bench.rs 
+(target\debug\build\sheaf-storage/6f89fd7afdbe2b98\out\phase1_bench-6f89fd7afdbe2b98.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\segment_bench.rs 
+(target\debug\build\sheaf-storage/ee46f119f4c4cbb7\out\segment_bench-ee46f119f4c4cbb7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\wal_insert_bench.rs 
+(target\debug\build\sheaf-storage/23e1ff4398fc4b22\out\wal_insert_bench-23e1ff4398fc4b22.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\cache_key.rs (target\debug\build\sheaf-storage/10034dd93a348dc6\out\cache_key-10034dd93a348dc6.exe)
+
+running 3 tests
+test four_field_changes_give_four_distinct_keys ... ok
+test the_key_is_idempotent_across_calls ... ok
+test the_production_key_matches_an_independent_blake3_computation ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\dictionary.rs 
+(target\debug\build\sheaf-storage/8e9d9bd334d5885f\out\dictionary-8e9d9bd334d5885f.exe)
+
+running 5 tests
+test two_columns_with_the_same_value_share_one_offset ... ok
+test a_corrupt_offset_returns_invalid_offset_and_never_a_truncated_value ... ok
+test an_empty_value_and_a_four_kib_value_round_trip ... ok
+test decode_returns_the_original_bytes_for_every_unique_value ... ok
+test one_million_inserts_over_ten_thousand_values_keep_ten_thousand_entries ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.95s
+
+     Running tests\segment_golden.rs 
+(target\debug\build\sheaf-storage/678272bf9dcd1429\out\segment_golden-678272bf9dcd1429.exe)
+
+running 1 test
+test golden_segment_hash_is_stable ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\sheaf-sys/809778dca3306fc4\out\sheaf_sys-809778dca3306fc4.exe)
+
+running 1 test
+test tests::descriptor_layout_and_cayley_ffi ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\full_duckdb_driver.rs 
+(target\debug\build\sheaf-trilateral/a51d62ae328f3ba3\out\full_duckdb_driver-a51d62ae328f3ba3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\full_kdb_driver.rs 
+(target\debug\build\sheaf-trilateral/f53051d415f2da65\out\full_kdb_driver-f53051d415f2da65.exe)
+
+running 2 tests
+test tests::query_shapes_match_the_reference_report ... ok
+test tests::generated_series_is_full_and_deterministic ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running unittests src\bin\full_neo4j_driver.rs 
+(target\debug\build\sheaf-trilateral/c6b880a115965af5\out\full_neo4j_driver-c6b880a115965af5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\full_postgres_driver.rs 
+(target\debug\build\sheaf-trilateral/7054ee39d77f21d4\out\full_postgres_driver-7054ee39d77f21d4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\full_redis_driver.rs 
+(target\debug\build\sheaf-trilateral/5de47f714b724078\out\full_redis_driver-5de47f714b724078.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\full_scylla_driver.rs 
+(target\debug\build\sheaf-trilateral/b35c5a57e2b9b730\out\full_scylla_driver-b35c5a57e2b9b730.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\full_tpch_driver.rs 
+(target\debug\build\sheaf-trilateral/b9df49e0cbfdab16\out\full_tpch_driver-b9df49e0cbfdab16.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\matrix_driver.rs 
+(target\debug\build\sheaf-trilateral/83393408cb78ae4f\out\matrix_driver-83393408cb78ae4f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\matrix_runner.rs 
+(target\debug\build\sheaf-trilateral/52503ed90c0e7a63\out\matrix_runner-52503ed90c0e7a63.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\postgres_driver.rs 
+(target\debug\build\sheaf-trilateral/20f99e99fb175aa6\out\postgres_driver-20f99e99fb175aa6.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\redis_driver.rs 
+(target\debug\build\sheaf-trilateral/687ee7ea7a1fe46e\out\redis_driver-687ee7ea7a1fe46e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs 
+(target\debug\build\sheaf-trilateral/cef6801384675915\out\sheaf_trilateral-cef6801384675915.exe)
+
+running 4 tests
+test queries::tests::the_canonical_set_holds_six_unique_names ... ok
+test tests::parse_reads_the_required_flags_and_every_binary ... ok
+test tests::parse_rejects_missing_and_malformed_flags ... ok
+test tests::record_keeps_the_measured_fields_and_reports_a_failure ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\sheaf-vcs/47f28270eec06c86\out\sheaf_vcs-47f28270eec06c86.exe)
+
+running 58 tests
+test chart::tests::non_monotonic_timestamp_is_rejected ... ok
+test chart::tests::base_is_preserved ... ok
+test chart::tests::dimension_mismatch_is_rejected ... ok
+test chart::tests::snapshot_folds_only_earlier_deltas ... ok
+test chart::tests::registry_folds_a_section ... ok
+test complex::tests::coboundary_of_line ... ok
+test complex::tests::global_section_has_zero_energy ... ok
+test complex::tests::disjoint_vertices_have_disjoint_stars ... ok
+test complex::tests::restriction_apply_and_scale ... ok
+test complex::tests::star_of_vertex_includes_neighbors ... ok
+test complex::tests::topology_bytes_are_deterministic ... ok
+test diff::tests::changed_cells_isolates_modified_vertices ... ok
+test diff::tests::coboundary_diff_matches_delta_of_difference ... ok
+test diff::tests::compatible_branches_merge_to_a_global_section ... ok
+test diff::tests::incompatible_branches_report_a_cohomological_conflict ... ok
+test diff::tests::two_global_commits_always_compose ... ok
+test h1::tests::an_exact_cochain_has_no_obstruction ... ok
+test h1::tests::a_cycle_carries_a_nonzero_obstruction ... ok
+test lca::tests::adjacent_stars_route_chronological ... ok
+test lca::tests::disjoint_stars_route_parallel ... ok
+test lca::tests::orthogonal_batch_fits_one_wave ... ok
+test lca::tests::same_cell_conflicts_with_itself ... ok
+test lca::tests::triangle_vertices_need_three_waves ... ok
+test merkle::tests::ancestry_follows_parent_links ... ok
+test merkle::tests::branch_and_tag_are_o1_metadata ... ok
+test merkle::tests::different_parent_changes_the_hash ... ok
+test merkle::tests::different_stalk_changes_the_hash ... ok
+test merkle::tests::hashing_is_deterministic ... ok
+test repo::tests::branch_and_tag_resolve ... ok
+test repo::tests::chart_deltas_fold_into_a_commit ... ok
+test repo::tests::commit_and_checkout_round_trip ... ok
+test repo::tests::commit_rejects_non_global_section ... ok
+test repo::tests::diff_commits_isolates_the_change ... ok
+test repo::tests::plan_writes_separates_orthogonal_cells ... ok
+test repo::tests::merge_commits_succeeds_for_compatible_branches ... ok
+test section::tests::constant_section_on_identity_line_is_global ... ok
+test section::tests::dimension_mismatch_is_rejected ... ok
+test section::tests::linear_algebra_is_lane_wise ... ok
+test section::tests::non_global_section_has_positive_energy ... ok
+test section::tests::zero_section_is_global ... ok
+test sharding::assign::tests::assignment_is_stable ... ok
+test sharding::ghost::tests::a_ghost_matches_its_owner ... ok
+test sharding::cover::tests::a_single_shard_holds_every_cell ... ok
+test sharding::objective::tests::cut_weight_counts_only_cross_shard_edges ... ok
+test wave_executor::tests::a_repeated_cell_is_rejected_before_any_write ... ok
+test wave_executor::tests::empty_input_returns_an_empty_report ... ok
+test wave_executor::tests::a_write_error_stops_the_run_before_the_next_wave ... ok
+test wave_executor::tests::sixty_four_disjoint_cells_run_on_eight_workers ... ok
+test wave_report::tests::a_pin_note_marks_the_run_unpinned ... ok
+test wave_report::tests::report_accumulates_waves_and_cells ... ok
+test wave_executor::tests::workers_pin_when_the_platform_supports_affinity ... ok
+test wave_executor::tests::triangle_cells_run_in_three_ordered_waves ... ok
+test write_target::tests::recorder_accepts_and_reports_every_cell ... ok
+test write_target::tests::recorder_rejects_the_named_cell_only ... ok
+test write_target::tests::write_error_names_the_cell ... ok
+test sharding::objective::tests::placement_is_deterministic ... ok
+test sharding::manifest::tests::manifest_matches_cover_ghost_count_and_checksum ... ok
+test sharding::objective::tests::objective_beats_modulo_on_1000_vertex_path ... ok
+
+test result: ok. 58 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\h1.rs (target\debug\build\sheaf-vcs/3241919a8987fe3b\out\h1-3241919a8987fe3b.exe)
+
+running 5 tests
+test bad_inputs_are_rejected ... ok
+test a_line_represents_an_exact_cochain_with_zero_obstruction ... ok
+test a_triangle_with_zero_cycle_sum_is_exact ... ok
+test a_nonzero_cycle_sum_reports_a_harmonic_obstruction ... ok
+test two_glued_triangles_represent_an_exact_cochain ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\sharding.rs (target\debug\build\sheaf-vcs/5dddca22f21262f9\out\sharding-5dddca22f21262f9.exe)
+
+running 6 tests
+test zero_shards_and_missing_endpoints_are_rejected ... ok
+test boundary_edges_have_ghost_copies ... ok
+test every_cell_belongs_to_at_least_one_shard ... ok
+test a_forced_glue_conflict_is_reported ... ok
+test placement_is_stable_across_builds ... ok
+test cut_weight_objective_beats_modulo_baseline ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running unittests src\lib.rs 
+(target\debug\build\sheaf-verif-extract/d392b644a8ec62bf\out\sheaf_verif_extract-d392b644a8ec62bf.exe)
+
+running 9 tests
+test production_contracts::tests::fiber_plan_contract_accepts_within_budget ... ok
+test production_contracts::tests::query_contract_accepts_tql_within_limit_only ... ok
+test production_contracts::tests::sharding_contract_requires_owner_and_agreement ... ok
+test production_contracts::tests::wal_contract_accepts_next_sequence_and_reversible_delta ... ok
+test tests::cayley_is_none_at_zero_and_some_otherwise ... ok
+test tests::frontier_step_is_disjoint_and_monotonic ... ok
+test production_contracts::tests::tier_contract_requires_fit_and_coverage ... ok
+test tests::masks_and_cocycle_follow_their_definitions ... ok
+test tests::offsets_reject_overflow ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs 
+(target\debug\build\sheaf-verify/abdb30f8f0c139bd\out\sheaf_verify-abdb30f8f0c139bd.exe)
+
+running 2 tests
+test tests::comparison_rejects_a_wrong_value ... ok
+test tests::fold_matches_hand_arithmetic ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_codec
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_ingress
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_kernel
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_native
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_parquet_check
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_proofs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_query
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_sys
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_vcs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sheaf_verif_extract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
