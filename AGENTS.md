@@ -102,6 +102,18 @@ The global rules at `~/.config/opencode/AGENTS.md` also apply. This file holds t
 8. Keep the reference system last in a comparison table and label it clearly.
 9. Do not answer a multi-part request with one paragraph. Answer each part under its own numbered heading.
 
+### 2.5 Conversation records
+
+1. For this project, use `C:/Users/thela/OneDrive/Desktop/folder/shelf-db/docs/conversations/` for conversation records.
+2. Create this folder when it does not exist.
+3. For each user request and assistant response, create one child folder under `docs/conversations/`.
+4. Name the child folder with a four to five word summary and a timestamp in `YYYY-MM-DD_HH-MM-SS` format. Example: `update-conversation-record-instructions_2026-12-20_19-28-33/`.
+5. Put one Markdown file in the child folder. Use the same four to five word summary and timestamp for the file name.
+6. The Markdown file must state the timestamp, objective, commit before start, commit after end, each modified file path, and the objective of each modified file.
+7. Read `git rev-parse HEAD` before the work. Read `git rev-parse HEAD` after the work. State when no commit occurred.
+8. Include the full remote name, branch, and top commit in the Markdown file.
+9. Do not replace or delete an earlier conversation record.
+
 ---
 
 ## 3. Project rules
