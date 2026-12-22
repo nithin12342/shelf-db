@@ -3,8 +3,12 @@
 
 #[path = "shelfdb_all/cluster.rs"]
 mod cluster;
+#[path = "shelfdb_all/complexity_cmd.rs"]
+mod complexity_cmd;
 #[path = "shelfdb_all/linux.rs"]
 mod linux;
+#[path = "shelfdb_all/speed_cmd.rs"]
+mod speed_cmd;
 #[path = "shelfdb_all/dist.rs"]
 mod dist;
 #[path = "shelfdb_all/meta.rs"]
@@ -26,7 +30,7 @@ fn help() -> Value {
     json!({
         "binary": "shelfdb_all",
         "commands": [
-            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring"
+            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed"
         ],
         "rule": "one query language: Topological Query Language"
     })
@@ -42,6 +46,8 @@ fn run(command: &str) -> Result<Value, String> {
         "cluster" => cluster::run(),
         "sqlite" => sqlite_cmd::run(),
         "io_uring" => linux::run(),
+        "complexity" => complexity_cmd::run(),
+        "speed" => speed_cmd::run(),
         "--help" | "-h" | "help" => Ok(help()),
         other => Err(format!("unknown command: {other}")),
     }
