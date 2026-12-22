@@ -14,6 +14,11 @@ use super::ast::{AggFn, EmitItem, Expr, RichExpr};
 use super::lexer::Tok;
 use super::parser::{is_kw, ParseError, Parser};
 
+enum AggregateArg {
+    Path(AggFn, Vec<String>),
+    Expr(AggFn, RichExpr),
+}
+
 impl Parser {
     /// Read the body of `EMIT SECTION { ... }`, including the braces.
     pub(super) fn parse_emit_list(&mut self) -> Result<Vec<EmitItem>, ParseError> {
@@ -69,11 +74,17 @@ impl Parser {
         }
     }
 
-    /// Read `NAME( [DISTINCT] path [, quantile] )`. A bare call is an
-    /// aggregate emit item. A call that an operator follows starts a scalar
-    /// expression, for example `SUM(r.x) / COUNT(r.y)` (G04, G06, G34).
+    /// Read `NAME( [DISTINCT] path [, quantile] )` or `NAME( scalar_expr )`.
+    /// A bare path call is an aggregate emit item. A call that an operator
+    /// follows starts a scalar expression, for example `SUM(r.x) / COUNT(r.y)`
+    /// (G04, G06, G34). An expression argument folds once per candidate row.
     fn parse_aggregate_or_expression(&mut self) -> Result<EmitItem, ParseError> {
-        let (function, path) = self.parse_aggregate_parts()?;
+        let (function, path) = match self.parse_aggregate_parts()? {
+            AggregateArg::Path(function, path) => (function, path),
+            AggregateArg::Expr(function, expr) => {
+                return Ok(EmitItem::AggregateExpr(function, Box::new(expr)));
+            }
+        };
         let arithmetic = matches!(
             self.peek().map(|s| &s.tok),
             Some(Tok::Plus | Tok::Minus | Tok::Star | Tok::Slash)
@@ -95,7 +106,7 @@ impl Parser {
         Ok(EmitItem::Expr(Expr::Rich(Box::new(tail))))
     }
 
-    fn parse_aggregate_parts(&mut self) -> Result<(AggFn, Vec<String>), ParseError> {
+    fn parse_aggregate_parts(&mut self) -> Result<AggregateArg, ParseError> {
         let name = match self.peek().map(|s| &s.tok) {
             Some(Tok::Ident(name)) => name.clone(),
             _ => return self.err("an aggregate function"),
@@ -108,15 +119,48 @@ impl Parser {
         })?;
         self.bump();
         self.eat(&Tok::LParen, "'('")?;
+        let mut distinct = false;
         if matches!(self.peek().map(|s| &s.tok), Some(s) if is_kw(s, "DISTINCT")) {
             self.bump();
+            distinct = true;
             if matches!(function, AggFn::Count) {
                 function = AggFn::CountDistinct;
             } else {
                 return self.err("DISTINCT only inside COUNT");
             }
         }
-        let path = self.parse_path()?;
+        let path = if matches!(self.peek().map(|s| &s.tok), Some(Tok::Ident(_))) {
+            Some(self.parse_path()?)
+        } else {
+            None
+        };
+        if !matches!(self.peek().map(|s| &s.tok), Some(Tok::RParen | Tok::Comma)) {
+            // The argument is a scalar expression, not a legacy field path.
+            if distinct {
+                return self.err("DISTINCT requires a field path");
+            }
+            if matches!(function, AggFn::Quantile(_)) {
+                return self.err("QUANTILE requires a field path and a quantile");
+            }
+            let value = match path {
+                Some(path) => {
+                    let left = self.parse_add_from(RichExpr::Path(path))?;
+                    self.parse_predicate_tail(left)?
+                }
+                None => self.parse_predicate()?,
+            };
+            if matches!(self.peek().map(|s| &s.tok), Some(Tok::Comma)) {
+                return self.err("a quantile only after QUANTILE");
+            }
+            self.eat(&Tok::RParen, "')'")?;
+            return Ok(AggregateArg::Expr(function, value));
+        }
+        let path = path.ok_or_else(|| ParseError {
+            line: self.span_here().line,
+            col: self.span_here().col,
+            expected: "a field path".to_string(),
+            found: self.peek().map(|s| format!("{:?}", s.tok)).unwrap_or_default(),
+        })?;
         if matches!(self.peek().map(|s| &s.tok), Some(Tok::Comma)) {
             self.bump();
             let q = self.eat_number()?;
@@ -130,6 +174,6 @@ impl Parser {
             }
         }
         self.eat(&Tok::RParen, "')'")?;
-        Ok((function, path))
+        Ok(AggregateArg::Path(function, path))
     }
 }
