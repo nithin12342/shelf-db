@@ -1,0 +1,23 @@
+START
+warning: sheaf-native@0.1.0: sheaf-native: eBPF loader compile failed: In file included from /mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/native/ebpf/loader.c:15:
+warning: unused import: `REASON`
+  --> crates/sheaf-native/src/ebpf/linux_loader.rs:12:58
+   |
+12 | ...r, REASON};
+   |       ^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sheaf-native` (lib) generated 1 warning (run `cargo fix --lib -p sheaf-native` to apply 1 suggestion)
+   Compiling sheaf-query v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-query)
+warning: sheaf-app@0.1.0: sheaf-app: sheaf_native link flags not emitted: sheaf-sys is not a direct dependency of this crate, and the Zig archive is self-contained
+   Compiling sheaf-engine v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-engine)
+   Compiling sheaf-app v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-app)
+    Finished `release` profile [optimized] target(s) in 56.49s
+BUILD_EXIT=0
+NATIVE
+{"fallback_activated":false,"kernel_linked":true,"spectral_source":"cpp23","storage_linked":true,"wal_linked":true}
+FULL_TPCH
+{"abs_tolerance":218102.22388498922,"difference":3.124908447265625,"duckdb_case_elapsed_ns":9847647,"duckdb_case_query_sum":218102223881.86432,"expected_rows":6001215,"full_row_compatible":true,"kernel_cells":6001215,"kernel_fused_sum":229577610971.5753,"kernel_parallel_sum":229577610971.7015,"load_ns":11118139880,"native_equivalent":"SELECT SUM(l_extendedprice * (1 - l_discount)) FROM lineitem; -- BCSF 0-cell stalk slab: sum(stalk[0] * (1.0 - stalk[1]))","oracle_sum":218102223884.98923,"plan_phases":13,"postgres_case_elapsed_ns":10754727,"postgres_case_query_sum":218102223881.86432,"query_sum":218102223881.86432,"rows":6001215,"sqlite_case_elapsed_ns":10018721,"sqlite_case_query_sum":218102223881.86432,"status":"PASS","tql":"MATCH HYPERCELL l: LineItem OVER (r: LineItemRow) SOLVE HARMONIC (REGULARIZATION: 0.0, MAX_ITERATIONS: 1, ENERGY_THRESHOLD: 0.0) EMIT SECTION { SUM(r.l_extendedprice * (1.0 - r.l_discount)) };","tql_syntax_error":null,"tql_syntax_valid":true}
+RUN_EXIT=0
+DONE
