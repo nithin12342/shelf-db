@@ -317,7 +317,11 @@ pub fn validate_program(p: &Program) -> Vec<ValidationError> {
                     check_field_path(path, &bound, &mut errs, "group");
                 }
                 let aggregating = !q.group_by.is_empty()
-                    || q.emit.iter().any(|item| matches!(item, super::super::syntax::ast::EmitItem::Aggregate(..)));
+                    || q.emit.iter().any(|item| matches!(
+                        item,
+                        super::super::syntax::ast::EmitItem::Aggregate(..)
+                            | super::super::syntax::ast::EmitItem::AggregateExpr(..)
+                    ));
                 if let Some(vars) = &q.restrict {
                     for v in vars {
                         if !bound.contains_key(v) {
@@ -355,6 +359,11 @@ pub fn validate_program(p: &Program) -> Vec<ValidationError> {
                         }
                         EmitItem::Aggregate(_, path) => {
                             check_field_path(path, &bound, &mut errs, "aggregate");
+                        }
+                        EmitItem::AggregateExpr(_, expr) => {
+                            // Paths inside the folded expression read the
+                            // candidate row, not the finished group row.
+                            rich_fields(expr, &bound, &mut errs, false, &[]);
                         }
                         EmitItem::Expr(expr) => {
                             // A plain scalar expression is checked by the
