@@ -11,10 +11,10 @@
 // query on each engine, and compares the two result sets field by field.
 // The expected value comes from SQLite, so no constant produces the result.
 
+use rusqlite::types::Value as SqlValue;
+use rusqlite::Connection;
 use std::collections::BTreeMap;
-use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
 
 use sheaf_app::model::{QueryOutput, Value};
 use sheaf_app::topological::execute_bulk;
@@ -23,10 +23,6 @@ use sheaf_app::topological::execute_bulk;
 /// lineitem rows. The same rows were loaded into SQLite, PostgreSQL, and
 /// MongoDB in the trilateral run of 2026-11-29.
 const DATASET: &str = "results/trilateral_same_env_2026-11-29_18-07-30/data_clean";
-
-/// The SQLite command line shell. The environment variable overrides it.
-const SQLITE_FALLBACK: &str =
-    "C:/Program Files (x86)/Android/android-sdk/platform-tools/sqlite3.exe";
 
 pub const SOLVE: &str =
     "SOLVE HARMONIC (REGULARIZATION: 0.01, MAX_ITERATIONS: 8, ENERGY_THRESHOLD: 0.005)";
@@ -97,12 +93,6 @@ fn dataset_path(file: &str) -> PathBuf {
         .join("..")
         .join(DATASET)
         .join(file)
-}
-
-fn sqlite_path() -> PathBuf {
-    std::env::var_os("SHELFB_SQLITE3")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from(SQLITE_FALLBACK))
 }
 
 /// Read one header-less CSV file. The check on the field count rejects a
@@ -242,48 +232,50 @@ pub fn sql_script(table: &Table, rows: &[Vec<String>], select: &str) -> String {
     script
 }
 
-/// Run one script through the SQLite shell and return the rows in list mode.
-/// A failure reports the shell error, so a broken reference never passes.
+/// Run one script in an in process SQLite database and return the rows.
+/// The reference engine is a real SQLite library. No external shell is used.
 pub fn sqlite(script: &str) -> Vec<Vec<String>> {
-    let exe = sqlite_path();
-    if !exe.is_file() {
-        panic!(
-            "unsupported: the SQLite reference shell is not present at {}",
-            exe.display()
-        );
-    }
-    let mut child = Command::new(&exe)
-        .arg("-separator")
-        .arg("\t")
-        .arg(":memory:")
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .unwrap_or_else(|error| panic!("cannot start {}: {error}", exe.display()));
-    child
-        .stdin
-        .as_mut()
-        .expect("a piped standard input")
-        .write_all(script.as_bytes())
-        .expect("the SQLite script is written");
-    let output = child.wait_with_output().expect("SQLite exits");
-    let stderr = String::from_utf8_lossy(&output.stderr);
-    assert!(
-        output.status.success(),
-        "SQLite failed with {}: {stderr}",
-        output.status
-    );
-    let text = String::from_utf8_lossy(&output.stdout);
-    let mut rows = Vec::new();
-    for line in text.lines() {
-        let line = line.trim_end_matches('\r');
-        if line.is_empty() {
-            continue;
+    let mut setup = String::new();
+    let mut query = String::new();
+    let mut in_query = false;
+    for line in script.lines() {
+        if !in_query && line.trim().to_ascii_uppercase().starts_with("SELECT") {
+            in_query = true;
         }
-        rows.push(line.split('\t').map(|f| f.to_string()).collect());
+        if in_query {
+            query.push_str(line);
+            query.push('\n');
+        } else {
+            setup.push_str(line);
+            setup.push('\n');
+        }
     }
-    rows
+    assert!(!query.is_empty(), "the SQLite script has no SELECT statement");
+    let connection = Connection::open_in_memory().expect("open an in memory SQLite database");
+    connection
+        .execute_batch(&setup)
+        .expect("load the real CSV rows into SQLite");
+    let mut statement = connection.prepare(&query).expect("prepare the SQLite query");
+    let columns = statement.column_count();
+    let mapped = statement
+        .query_map([], |row| {
+            (0..columns)
+                .map(|index| {
+                    let value: SqlValue = row.get(index)?;
+                    Ok(match value {
+                        SqlValue::Null => String::new(),
+                        SqlValue::Integer(v) => v.to_string(),
+                        SqlValue::Real(v) => v.to_string(),
+                        SqlValue::Text(v) => v,
+                        SqlValue::Blob(v) => format!("{v:?}"),
+                    })
+                })
+                .collect::<Result<Vec<String>, rusqlite::Error>>()
+        })
+        .expect("run the SQLite query");
+    mapped
+        .map(|row| row.expect("read one SQLite result row"))
+        .collect()
 }
 
 fn tql_number(value: &Value) -> Option<f64> {
