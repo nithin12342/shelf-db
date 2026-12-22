@@ -6,6 +6,7 @@
 // sheaf-engine root - API, transaction, query bridge, sharding, and tiering.
 pub mod api;
 pub mod checklist;
+pub mod pipeline;
 pub mod query;
 pub mod sharding;
 pub mod tiering;
