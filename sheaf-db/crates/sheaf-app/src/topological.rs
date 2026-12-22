@@ -377,6 +377,7 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
     let having = query.having.as_ref().map(expression).transpose()?;
     let mut emitted = Vec::new();
     let mut expr_index = 0usize;
+    let mut expr_agg_index = 0usize;
     for item in &query.emit {
         let name = match item {
             ast::EmitItem::Field(path) => {
@@ -388,6 +389,13 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
                 column(path)?;
                 if !keep(query, &path[0]) { continue; }
                 function.column_name(path)
+            }
+            ast::EmitItem::AggregateExpr(function, expr) => {
+                // Validate the expression against the declared row layout.
+                let _ = expr_map::rich(expr)?;
+                let name = ast::EmitItem::aggregate_expr_column(*function, expr_agg_index);
+                expr_agg_index += 1;
+                name
             }
             ast::EmitItem::Expr(expr) => {
                 // Validate the expression against the declared row layout.
@@ -403,7 +411,10 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
         emitted.push(item);
     }
     let aggregating = !query.group_by.is_empty()
-        || emitted.iter().any(|item| matches!(item, ast::EmitItem::Aggregate(..)));
+        || emitted.iter().any(|item| matches!(
+            item,
+            ast::EmitItem::Aggregate(..) | ast::EmitItem::AggregateExpr(..)
+        ));
     if !aggregating && query.having.is_some() {
         return Err("HAVING requires GROUP BY or an aggregate".into());
     }
@@ -454,7 +465,9 @@ pub fn execute_with(source: &str, limits: Limits) -> Result<QueryOutput> {
                 }
                 ast::EmitItem::SectionEnergy => Value::Float(result.energy as f64),
                 ast::EmitItem::CohomologyState => Value::Text(state.into()),
-                ast::EmitItem::Aggregate(..) => unreachable!("aggregate emit selects the fold path"),
+                ast::EmitItem::Aggregate(..) | ast::EmitItem::AggregateExpr(..) => {
+                    unreachable!("aggregate emit selects the fold path")
+                }
             });
         }
         let mut projections = Vec::new();
