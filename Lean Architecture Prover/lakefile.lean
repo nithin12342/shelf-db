@@ -22,5 +22,9 @@ lean_lib Prover where
     `ArchitectureSequential,
     `ArchitectureSharding,
     `ArchitectureReplication,
-    `ArchitectureInvestigation
+    `ArchitectureInvestigation,
+    `ArchitectureCostModels,
+    `ArchitectureSpaceAccounting,
+    `ArchitecturePointLookup,
+    `ArchitectureProofPacket
   ]
