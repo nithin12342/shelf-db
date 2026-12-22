@@ -2,3 +2,4 @@
 // Distributed checklist modules for the shelf database.
 
 pub mod distributed;
+pub mod distributed_correctness;
