@@ -20,6 +20,7 @@ futures = { version = "0.3", optional = true }
 
 [dev-dependencies]
 sheaf-verif-extract = { path = "../sheaf-verif-extract" }
+rusqlite = { version = "0.32", features = ["bundled"] }
 
 [features]
 force-fallback = ["sheaf-native/force-fallback"]
