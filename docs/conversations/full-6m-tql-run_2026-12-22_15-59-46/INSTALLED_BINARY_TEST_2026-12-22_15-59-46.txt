@@ -1,0 +1,33 @@
+cargo.exe :    Compiling sheaf-runtime v0.1.0 
+(C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\crates\sheaf-runtime)
+At line:1 char:422
++ ...  -Force; $t=& cargo +stable-x86_64-pc-windows-gnu test -p sheaf-app - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling sh...\sheaf-runtime):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: sheaf-app@0.1.0: sheaf-app: sheaf_native link flags not emitted: sheaf-sys is not a direct dependency of this 
+crate, and the Zig archive is self-contained
+   Compiling sheaf-vcs v0.1.0 (C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\crates\sheaf-vcs)
+   Compiling sheaf-storage v0.1.0 (C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\crates\sheaf-storage)
+   Compiling sheaf-engine v0.1.0 (C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\crates\sheaf-engine)
+   Compiling sheaf-app v0.1.0 (C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\crates\sheaf-app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 25.84s
+     Running tests\t_installed_binary.rs 
+(target\debug\build\sheaf-app/ebf0cdbc76c566e1\out\t_installed_binary-ebf0cdbc76c566e1.exe)
+
+running 10 tests
+test installed_binary_has_no_fallback ... ok
+test installed_binary_moves_real_bytes ... ok
+test installed_binary_resolves_metadata ... ok
+test installed_binary_runs_distributed_primitives ... ok
+test installed_binary_reports_linux_kernel_bypass_gate ... ok
+test installed_binary_runs_pipeline ... ok
+test installed_binary_runs_three_node_cluster ... ok
+test installed_binary_runs_sqlite_equivalence ... ok
+test installed_binary_reports_hardware_floors ... ok
+test installed_binary_verifies_complexity_corpus ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.69s
+
+
