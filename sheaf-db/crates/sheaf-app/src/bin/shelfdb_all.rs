@@ -21,6 +21,8 @@ mod pipeline_cmd;
 mod seq;
 #[path = "shelfdb_all/sqlite_cmd.rs"]
 mod sqlite_cmd;
+#[path = "shelfdb_all/tql_file_cmd.rs"]
+mod tql_file_cmd;
 
 use serde_json::{json, Value};
 use std::ffi::OsString;
@@ -30,7 +32,7 @@ fn help() -> Value {
     json!({
         "binary": "shelfdb_all",
         "commands": [
-            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed"
+            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed", "tql-file <PATH> [--rows-only]", "tql <PROGRAM>"
         ],
         "rule": "one query language: Topological Query Language"
     })
@@ -62,6 +64,18 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
+    if command == "tql" || command == "tql-file" {
+        return match tql_file_cmd::run_from(&args) {
+            Ok(value) => {
+                println!("{value}");
+                ExitCode::SUCCESS
+            }
+            Err(error) => {
+                eprintln!("shelfdb_all: {error}");
+                ExitCode::FAILURE
+            }
+        };
+    }
     if args.len() > 1 {
         eprintln!("shelfdb_all: unexpected argument. Use shelfdb_all <command>");
         return ExitCode::FAILURE;
