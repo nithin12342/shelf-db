@@ -1,0 +1,17 @@
+import Lake
+open Lake DSL
+
+package leanArchitectureProver
+
+lean_lib Prover where
+  roots := #[
+    `ArchitectureOptimality,
+    `ArchitectureUnbeatable,
+    `ArchitectureROM,
+    `ArchitectureOperations,
+    `ArchitectureSearch,
+    `ArchitectureJoins,
+    `ArchitectureGraph,
+    `ArchitectureConsensus,
+    `ArchitectureCoverage
+  ]
