@@ -1,0 +1,22 @@
+CASE redis_kv_set_0
+PATH /mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/results/full_redis_final_2026-12-20_16-57-12/kv_set_0.tql
+{"bytes":14855,"columns":1,"elapsed_ns":15731062,"first_row":["user:0"],"path":"/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/results/full_redis_final_2026-12-20_16-57-12/kv_set_0.tql","rows":100,"source":"file","status":"PASS"}
+EXIT 0
+CASE redis_kv_get_0
+PATH /mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/results/full_redis_final_2026-12-20_16-57-12/kv_get_0.tql
+{"bytes":14888,"columns":2,"elapsed_ns":10887378,"first_row":["user:0","payload:0"],"path":"/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/results/full_redis_final_2026-12-20_16-57-12/kv_get_0.tql","rows":1,"source":"file","status":"PASS"}
+EXIT 0
+CASE scylla_wide_point
+PATH /mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/results/scylla_widecolumn_full_2026-12-20_17-32-56/wide_point_173335833663300.tql
+{"bytes":34295,"columns":3,"elapsed_ns":11691224,"first_row":["2987038","amt=25|fraud=0","0.00009802960266824812"],"path":"/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/results/scylla_widecolumn_full_2026-12-20_17-32-56/wide_point_173335833663300.tql","rows":200,"source":"file","status":"PASS"}
+EXIT 0
+CASE scylla_wide_range
+PATH /mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/results/scylla_widecolumn_full_2026-12-20_17-32-56/wide_range_173335987533200.tql
+{"bytes":34352,"columns":3,"elapsed_ns":13928528,"first_row":["3012027","amt=25|fraud=0","0.00009802960266824812"],"path":"/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/results/scylla_widecolumn_full_2026-12-20_17-32-56/wide_range_173335987533200.tql","rows":100,"source":"file","status":"PASS"}
+EXIT 0
+CASE kdb_tick_window
+GENERATED_TQL_MISSING
+CASE kdb_tick_window_awk
+PATH shef-db/results/wsl_benchmark_tql_2026-12-22_15-09-53/tick_window_awk.tql
+{"bytes":14514879,"columns":3,"elapsed_ns":1857726069,"first_row":["0","110.92857143333335","2370"],"path":"/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/results/wsl_benchmark_tql_2026-12-22_15-09-53/tick_window_awk.tql","rows":1667,"source":"file","status":"PASS"}
+EXIT 0
