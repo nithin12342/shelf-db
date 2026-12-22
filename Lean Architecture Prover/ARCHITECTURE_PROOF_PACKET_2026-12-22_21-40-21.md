@@ -57,7 +57,8 @@ The build command was `lake build Prover` in `Lean Architecture Prover`.
 The harness used `SequentialArena` and `DenseMetadataIndex` on real payload
 bytes. The block size was 4096 bytes. The word size was 8 bytes. The measured
 `Placement` size was 32 bytes and the measured `Option<Placement>` slot size
-was 32 bytes. The JSON result file is
+was 32 bytes. The Lean space model uses `spacePlacementBytes = 32` to match the
+measured Rust type. The JSON result file is
 `sheaf-db/results/ARCHITECTURE_SCALING_PROOF_2026-12-22_21-40-21.json`.
 
 Table 4 answers this question: how does lookup cost change with key count `N`?
