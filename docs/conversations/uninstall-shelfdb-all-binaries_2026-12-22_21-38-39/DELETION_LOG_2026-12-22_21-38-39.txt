@@ -1,0 +1,27 @@
+Timestamp: 2026-12-22 21:38:39 +05:30
+Deleted copies: 22
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\shelfdb_all.exe
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\3e9301255a54a076\out\shelfdb_all.d
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\3e9301255a54a076\out\shelfdb_all.exe
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\6d57bba044142581\out\shelfdb_all-6d57bba044142581.d
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\804fa9d39a36b976\out\shelfdb_all.d
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\804fa9d39a36b976\out\shelfdb_all.exe
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\829f637cb6e46440\out\shelfdb_all.d
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\829f637cb6e46440\out\shelfdb_all.exe
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\c43c604d99658802\out\shelfdb_all-c43c604d99658802.d
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\c43c604d99658802\out\shelfdb_all-c43c604d99658802.exe
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\edd74afbcbc73a66\out\shelfdb_all-edd74afbcbc73a66.d
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\debug\build\sheaf-app\edd74afbcbc73a66\out\shelfdb_all-edd74afbcbc73a66.exe
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\install\shelfdb_all.exe
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\release\shelfdb_all
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\release\shelfdb_all.d
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\release\shelfdb_all.exe
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\release\build\sheaf-app\09f535718c61e841\out\shelfdb_all
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\release\build\sheaf-app\09f535718c61e841\out\shelfdb_all.d
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\release\build\sheaf-app\209fa45fb4480fb3\out\shelfdb_all.d
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\release\build\sheaf-app\209fa45fb4480fb3\out\shelfdb_all.exe
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\release\build\sheaf-app\27aecd520367e5aa\out\shelfdb_all.d
+DELETE C:\Users\thela\OneDrive\Desktop\folder\shelf-db\sheaf-db\target\release\build\sheaf-app\27aecd520367e5aa\out\shelfdb_all.shelfdb_all.67174ec3e56257b0-cgu.0.rcgu.o
+Remaining copies: 0
+WSL deletion pass completed. Remaining copies: 0
+Install directory sheaf-db/target/install removed.
