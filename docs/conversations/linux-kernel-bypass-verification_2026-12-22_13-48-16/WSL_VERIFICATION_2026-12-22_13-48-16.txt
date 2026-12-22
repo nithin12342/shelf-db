@@ -1,0 +1,26 @@
+START
+     Removed 1205 files, 385.1MiB total
+warning: sheaf-native@0.1.0: sheaf-native: no Zig toolchain found (zig). The Zig storage tier is not compiled. Install Zig and rebuild to activate the BCSF spine and arena.
+warning: sheaf-native@0.1.0: sheaf-native: eBPF loader compile failed: In file included from /mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/native/ebpf/loader.c:15:
+   Compiling sheaf-runtime v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-runtime)
+warning: unused import: `REASON`
+  --> crates/sheaf-native/src/ebpf/linux_loader.rs:12:58
+   |
+12 | ...r, REASON};
+   |       ^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sheaf-native` (lib) generated 1 warning (run `cargo fix --lib -p sheaf-native` to apply 1 suggestion)
+   Compiling serde v1.0.229
+   Compiling sheaf-app v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-app)
+warning: sheaf-app@0.1.0: sheaf-app: sheaf_native link flags not emitted: sheaf-sys is not a direct dependency of this crate, and the Zig archive is self-contained
+   Compiling sheaf-storage v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-storage)
+   Compiling sheaf-vcs v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-vcs)
+   Compiling sheaf-engine v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-engine)
+    Finished `release` profile [optimized] target(s) in 3m 29s
+BUILD_EXIT=0
+IO_URING
+{"available":true,"open_error":"io_uring ring submission is not linked in this build","platform":"linux","reason":"Linux kernel io_uring interface"}
+NATIVE
+{"fallback_activated":false,"kernel_linked":true,"spectral_source":"cpp23","storage_linked":false,"wal_linked":true}
