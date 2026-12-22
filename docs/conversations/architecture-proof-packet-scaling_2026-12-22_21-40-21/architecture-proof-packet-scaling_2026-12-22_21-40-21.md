@@ -4,12 +4,12 @@ Timestamp: 2026-12-22_21-40-21 +05:30.
 Objective: Prove parameterized ShelfDB cost bounds in three cost models and verify the dense point-lookup path with real safe Rust log-log scaling sweeps.
 
 Commit before start: 67bb9c3301c1a1a5c946b9a48af120d914177b20.
-Commit after end: 1745393293ef0007fb339c03cb39edc762f2f880.
+Commit after end: 8a9a17047ffe16098a58364378dc6f6afc5ac73d.
 The commit after end does not include this conversation record commit.
 
 Remote: origin https://github.com/nithin12342/shelf-db.git.
 Branch: combined-stack-feature-improvement.
-Top commit at record writing: 1745393293ef0007fb339c03cb39edc762f2f880.
+Top commit at record writing: 8a9a17047ffe16098a58364378dc6f6afc5ac73d.
 
 ## Modified files
 
@@ -18,7 +18,7 @@ Table 1 answers this question: which file changed and why? Rows are files. Colum
 | File | Action | Objective |
 |---|---|---|
 | `Lean Architecture Prover/ArchitectureCostModels.lean` | Created | Define exact `TimeM`, `IOM`, and `SpaceM` counters and bind laws. |
-| `Lean Architecture Prover/ArchitectureSpaceAccounting.lean` | Created | Define four-bucket space accounting and the two-copy counterexample. |
+| `Lean Architecture Prover/ArchitectureSpaceAccounting.lean` | Created | Define four-bucket space accounting and the two-copy counterexample, aligned to the measured 32-byte Rust `Placement`. |
 | `Lean Architecture Prover/ArchitecturePointLookup.lean` | Created | Prove parameterized dense point-lookup time, I/O, update, and space bounds. |
 | `Lean Architecture Prover/ArchitectureProofPacket.lean` | Created | Join the three cost models, 27-family coverage, and space results. |
 | `Lean Architecture Prover/lakefile.lean` | Modified | Register the four new Lean modules in the build roots. |
