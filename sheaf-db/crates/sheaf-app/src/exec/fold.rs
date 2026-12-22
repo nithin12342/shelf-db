@@ -25,6 +25,27 @@ use crate::exec::expr_map;
 use crate::model::{ExecutionStats, Expr, QueryOutput, Result, Row, Value};
 use crate::topological::{column, layout, values, Local};
 
+/// The value folded by one aggregate state: a field path or a scalar
+/// expression evaluated on each candidate row.
+enum AggSource {
+    Path(Vec<String>),
+    Expr { lowered: Expr, column: String },
+}
+
+struct AggSpec {
+    function: ast::AggFn,
+    source: AggSource,
+}
+
+impl AggSpec {
+    fn column_name(&self) -> String {
+        match &self.source {
+            AggSource::Path(path) => self.function.column_name(path),
+            AggSource::Expr { column, .. } => column.clone(),
+        }
+    }
+}
+
 /// Fold matched sections into groups. The harmonic solve is not executed
 /// because no emitted column reads its energy or solved stalk.
 pub(crate) fn aggregate(
@@ -36,7 +57,7 @@ pub(crate) fn aggregate(
     mut out: QueryOutput,
     start: Instant,
 ) -> Result<QueryOutput> {
-    let specs = aggregate_specs(query);
+    let specs = aggregate_specs(query)?;
     let mut groups: Vec<(Vec<Value>, Vec<Acc>)> = Vec::new();
     let mut lookup: HashMap<u64, Vec<usize>> = HashMap::new();
     let mut output_bytes = 0usize;
@@ -77,13 +98,16 @@ pub(crate) fn aggregate(
             Some(index) => index,
             None => {
                 let index = groups.len();
-                groups.push((key, specs.iter().map(|(function, _)| Acc::new(*function)).collect()));
+                groups.push((key, specs.iter().map(|s| Acc::new(s.function)).collect()));
                 lookup.entry(hash).or_default().push(index);
                 index
             }
         };
-        for (next, (_, path)) in specs.iter().enumerate() {
-            let value = crate::tql_eval::eval(&column(path)?, &columns, &row)?;
+        for (next, spec) in specs.iter().enumerate() {
+            let value = match &spec.source {
+                AggSource::Path(path) => crate::tql_eval::eval(&column(path)?, &columns, &row)?,
+                AggSource::Expr { lowered, .. } => crate::tql_eval::eval(lowered, &columns, &row)?,
+            };
             groups[index].1[next].add(value)?;
         }
     }
@@ -100,7 +124,7 @@ pub(crate) fn aggregate(
     ));
     // Report the reported fallback counter of the COUNT DISTINCT adapter.
     // The flag is computed before groups are consumed by the emit loop.
-    if specs.iter().any(|(function, _)| *function == ast::AggFn::CountDistinct) {
+    if specs.iter().any(|s| s.function == ast::AggFn::CountDistinct) {
         let fallback = groups
             .iter()
             .any(|(_, states)| states.iter().any(|state| state.used_fallback()));
@@ -108,6 +132,7 @@ pub(crate) fn aggregate(
             "COUNT DISTINCT: dense bit-plane index, fallback observed={fallback}"
         ));
     }
+    let mut expr_agg_index = 0usize;
     for (key, states) in groups {
         let (group_columns, group_row, finished) = group_row(query, &specs, &key, states)?;
         if let Some(h) = having {
@@ -133,7 +158,19 @@ pub(crate) fn aggregate(
                     // (G06, G34).
                     let position = specs
                         .iter()
-                        .position(|(f, p)| f == function && p == path)
+                        .position(|s| matches!(&s.source, AggSource::Path(p) if p == path) && s.function == *function)
+                        .ok_or("missing aggregate state")?;
+                    finished
+                        .get(position)
+                        .ok_or("missing aggregate state")?
+                        .clone()
+                }
+                ast::EmitItem::AggregateExpr(function, _) => {
+                    let name = ast::EmitItem::aggregate_expr_column(*function, expr_agg_index);
+                    expr_agg_index += 1;
+                    let position = specs
+                        .iter()
+                        .position(|s| s.column_name() == name)
                         .ok_or("missing aggregate state")?;
                     finished
                         .get(position)
@@ -167,11 +204,19 @@ pub(crate) fn aggregate(
 /// per aggregate call inside a scalar emit expression, and one per aggregate
 /// call in HAVING. The walk reads the syntax tree, because the lowered tree
 /// replaces each aggregate with its output column label (G04, G06).
-fn aggregate_specs(query: &ast::Query) -> Vec<(ast::AggFn, Vec<String>)> {
-    let mut specs: Vec<(ast::AggFn, Vec<String>)> = Vec::new();
+fn aggregate_specs(query: &ast::Query) -> Result<Vec<AggSpec>> {
+    let mut specs: Vec<AggSpec> = Vec::new();
+    let mut expr_agg_index = 0usize;
     for item in &query.emit {
         match item {
             ast::EmitItem::Aggregate(function, path) => push_spec(&mut specs, *function, path),
+            ast::EmitItem::AggregateExpr(function, expr) => {
+                collect_rich_specs(expr, &mut specs);
+                let column = ast::EmitItem::aggregate_expr_column(*function, expr_agg_index);
+                expr_agg_index += 1;
+                let lowered = expr_map::rich(expr)?;
+                push_expr_spec(&mut specs, *function, lowered, column);
+            }
             ast::EmitItem::Expr(expr) => collect_specs(expr, &mut specs),
             _ => {}
         }
@@ -179,16 +224,31 @@ fn aggregate_specs(query: &ast::Query) -> Vec<(ast::AggFn, Vec<String>)> {
     if let Some(expr) = &query.having {
         collect_specs(expr, &mut specs);
     }
-    specs
+    Ok(specs)
 }
 
-fn push_spec(specs: &mut Vec<(ast::AggFn, Vec<String>)>, function: ast::AggFn, path: &[String]) {
-    if !specs.iter().any(|(f, p)| f == &function && p == path) {
-        specs.push((function, path.to_vec()));
+fn push_spec(specs: &mut Vec<AggSpec>, function: ast::AggFn, path: &[String]) {
+    if !specs
+        .iter()
+        .any(|s| s.function == function && matches!(&s.source, AggSource::Path(p) if p == path))
+    {
+        specs.push(AggSpec {
+            function,
+            source: AggSource::Path(path.to_vec()),
+        });
     }
 }
 
-fn collect_specs(expr: &ast::Expr, specs: &mut Vec<(ast::AggFn, Vec<String>)>) {
+fn push_expr_spec(specs: &mut Vec<AggSpec>, function: ast::AggFn, lowered: Expr, column: String) {
+    if !specs.iter().any(|s| s.column_name() == column) {
+        specs.push(AggSpec {
+            function,
+            source: AggSource::Expr { lowered, column },
+        });
+    }
+}
+
+fn collect_specs(expr: &ast::Expr, specs: &mut Vec<AggSpec>) {
     match expr {
         ast::Expr::And(a, b) | ast::Expr::Or(a, b) => {
             collect_specs(a, specs);
@@ -200,7 +260,7 @@ fn collect_specs(expr: &ast::Expr, specs: &mut Vec<(ast::AggFn, Vec<String>)>) {
     }
 }
 
-fn collect_rich_specs(e: &ast::RichExpr, specs: &mut Vec<(ast::AggFn, Vec<String>)>) {
+fn collect_rich_specs(e: &ast::RichExpr, specs: &mut Vec<AggSpec>) {
     match e {
         ast::RichExpr::Agg(function, path) => push_spec(specs, *function, path),
         ast::RichExpr::Cmp { left, right, .. } | ast::RichExpr::Arith { left, right, .. } => {
@@ -219,7 +279,7 @@ fn collect_rich_specs(e: &ast::RichExpr, specs: &mut Vec<(ast::AggFn, Vec<String
 /// EMIT items both read this row.
 fn group_row(
     query: &ast::Query,
-    specs: &[(ast::AggFn, Vec<String>)],
+    specs: &[AggSpec],
     key: &[Value],
     states: Vec<Acc>,
 ) -> Result<(Vec<String>, Row, Vec<Value>)> {
@@ -230,12 +290,12 @@ fn group_row(
         row.push(value.clone());
     }
     let mut finished = Vec::with_capacity(specs.len());
-    for ((function, path), state) in specs.iter().zip(states) {
-        if state.function() != *function {
+    for (spec, state) in specs.iter().zip(states) {
+        if state.function() != spec.function {
             return Err("aggregate state order mismatch".into());
         }
         let value = state.finish()?;
-        columns.push(function.column_name(path));
+        columns.push(spec.column_name());
         row.push(value.clone());
         finished.push(value);
     }
