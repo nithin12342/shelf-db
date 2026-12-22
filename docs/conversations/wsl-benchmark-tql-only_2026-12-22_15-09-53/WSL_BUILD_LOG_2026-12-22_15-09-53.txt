@@ -1,0 +1,23 @@
+START
+   Compiling sheaf-native v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-native)
+   Compiling sheaf-runtime v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-runtime)
+   Compiling sheaf-app v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-app)
+warning: sheaf-native@0.1.0: sheaf-native: eBPF loader compile failed: In file included from /mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/native/ebpf/loader.c:15:
+warning: unused import: `REASON`
+  --> crates/sheaf-native/src/ebpf/linux_loader.rs:12:58
+   |
+12 | ...r, REASON};
+   |       ^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling sheaf-kernel v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-kernel)
+warning: `sheaf-native` (lib) generated 1 warning (run `cargo fix --lib -p sheaf-native` to apply 1 suggestion)
+warning: sheaf-app@0.1.0: sheaf-app: sheaf_native link flags not emitted: sheaf-sys is not a direct dependency of this crate, and the Zig archive is self-contained
+   Compiling sheaf-storage v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-storage)
+   Compiling sheaf-vcs v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-vcs)
+   Compiling sheaf-engine v0.1.0 (/mnt/c/Users/thela/OneDrive/Desktop/folder/shelf-db/sheaf-db/crates/sheaf-engine)
+    Finished `release` profile [optimized] target(s) in 5m 45s
+BUILD_EXIT=0
+{"fallback_activated":false,"kernel_linked":true,"spectral_source":"cpp23","storage_linked":true,"wal_linked":true}
+{"binary":"shelfdb_all","commands":["native","meta","seq","dist","pipeline","cluster","sqlite","io_uring","complexity","speed","tql-file <PATH> [--rows-only]","tql <PROGRAM>"],"rule":"one query language: Topological Query Language"}
