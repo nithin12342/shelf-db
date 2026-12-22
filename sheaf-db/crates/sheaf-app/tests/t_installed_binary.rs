@@ -112,3 +112,24 @@ fn installed_binary_reports_linux_kernel_bypass_gate() {
     assert_eq!(value["reason"], "not Linux");
     assert_eq!(value["open_error"], "io_uring unavailable: not Linux");
 }
+
+#[test]
+fn installed_binary_verifies_complexity_corpus() {
+    let value = run("complexity");
+    assert_eq!(value["status"], "PASS");
+    assert!(value["operations"].as_u64().expect("operations") >= 220);
+    assert_eq!(value["operations"], value["verified"]);
+    assert!(value["ns_per_operation"].as_f64().expect("ns per operation") > 0.0);
+}
+
+#[test]
+fn installed_binary_reports_hardware_floors() {
+    let value = run("speed");
+    assert_eq!(value["status"], "PASS");
+    assert_eq!(value["query_matches_csv"], true);
+    assert!(value["copy_bandwidth_GBs"].as_f64().expect("copy bandwidth") > 0.0);
+    assert!(value["file_read_bandwidth_GBs"].as_f64().expect("read bandwidth") > 0.0);
+    assert!(value["fsync_p50_ns"].as_u64().expect("fsync p50") > 0);
+    assert!(value["floor_ns"].as_f64().expect("floor ns") > 0.0);
+    assert!(value["measured_ns"].as_u64().expect("measured ns") > 0);
+}
