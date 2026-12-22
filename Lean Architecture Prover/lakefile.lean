@@ -16,5 +16,11 @@ lean_lib Prover where
     `ArchitectureCoverage,
     `ArchitectureReference,
     `ArchitectureDeployment,
-    `ArchitectureReferenceBenchmark
+    `ArchitectureReferenceBenchmark,
+    `ArchitectureSpine,
+    `ArchitectureMetadata,
+    `ArchitectureSequential,
+    `ArchitectureSharding,
+    `ArchitectureReplication,
+    `ArchitectureInvestigation
   ]
