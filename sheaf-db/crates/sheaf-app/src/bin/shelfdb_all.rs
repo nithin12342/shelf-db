@@ -21,6 +21,8 @@ mod pipeline_cmd;
 mod seq;
 #[path = "shelfdb_all/sqlite_cmd.rs"]
 mod sqlite_cmd;
+#[path = "shelfdb_all/tpch_full_cmd.rs"]
+mod tpch_full_cmd;
 #[path = "shelfdb_all/tql_file_cmd.rs"]
 mod tql_file_cmd;
 
@@ -32,7 +34,7 @@ fn help() -> Value {
     json!({
         "binary": "shelfdb_all",
         "commands": [
-            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed", "tql-file <PATH> [--rows-only]", "tql <PROGRAM>"
+            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed", "tpch-full [--lineitem <PATH>]", "tql-file <PATH> [--rows-only]", "tql <PROGRAM>"
         ],
         "rule": "one query language: Topological Query Language"
     })
@@ -64,6 +66,18 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
+    if command == "tpch-full" {
+        return match tpch_full_cmd::run_from(&args) {
+            Ok(value) => {
+                println!("{value}");
+                ExitCode::SUCCESS
+            }
+            Err(error) => {
+                eprintln!("shelfdb_all: {error}");
+                ExitCode::FAILURE
+            }
+        };
+    }
     if command == "tql" || command == "tql-file" {
         return match tql_file_cmd::run_from(&args) {
             Ok(value) => {
