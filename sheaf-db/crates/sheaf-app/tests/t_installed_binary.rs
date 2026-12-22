@@ -1,0 +1,105 @@
+// Timestamp: 2026-12-22_12-17-34 +05:30
+// Remote: origin https://github.com/nithin12342/shelf-db.git
+// Branch: combined-stack-feature-improvement
+// Base commit: a0ab9928185ed31ce9034ae814c58ab5d87f323e
+//
+// Process level gates for the single installed ShelfDB binary.
+// Each command runs in a separate operating system process.
+
+use serde_json::Value;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+fn binary() -> PathBuf {
+    std::env::var_os("SHELFDB_ALL_BIN")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/install/shelfdb_all.exe")
+        })
+}
+
+fn run(command: &str) -> Value {
+    let output = Command::new(binary())
+        .arg(command)
+        .output()
+        .unwrap_or_else(|error| panic!("spawn {command}: {error}"));
+    assert!(
+        output.status.success(),
+        "{command} failed: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let text = String::from_utf8(output.stdout).expect("utf8 json");
+    serde_json::from_str(text.trim()).expect("valid json from installed binary")
+}
+
+#[test]
+fn installed_binary_has_no_fallback() {
+    let value = run("native");
+    assert_eq!(value["kernel_linked"], true);
+    assert_eq!(value["storage_linked"], true);
+    assert_eq!(value["wal_linked"], true);
+    assert_eq!(value["spectral_source"], "cpp23");
+    assert_eq!(value["fallback_activated"], false);
+}
+
+#[test]
+fn installed_binary_resolves_metadata() {
+    let value = run("meta");
+    assert_eq!(value["rows"], 100);
+    assert_eq!(value["slots"], 101);
+    assert_eq!(value["resolved"], 100);
+    assert_eq!(value["fallback_used"], false);
+}
+
+#[test]
+fn installed_binary_moves_real_bytes() {
+    let value = run("seq");
+    assert_eq!(value["storage_to_ram_bytes"], 68874);
+    assert_eq!(value["tiers"].as_array().expect("tier array").len(), 5);
+}
+
+#[test]
+fn installed_binary_runs_distributed_primitives() {
+    let value = run("dist");
+    assert_eq!(value["quorum_intersects"], true);
+    assert_eq!(value["hlc_monotonic"], true);
+    assert_eq!(value["lww_tie_accepted"], true);
+    assert_eq!(value["lww_winner"], "c");
+    assert_eq!(value["two_phase_abort_has_no_partial_write"], true);
+    assert_eq!(value["consistent_hash_moved_keys"], 270);
+    assert_eq!(value["idempotent_replay"], true);
+    assert_eq!(value["backpressure_without_drop"], true);
+    assert_eq!(value["aggregate_matches"], true);
+    assert_eq!(value["aggregate_rows"], 100);
+    assert_eq!(value["aggregate_sum"], 470564.0);
+    assert_eq!(value["gossip_dead_peer"], true);
+}
+
+#[test]
+fn installed_binary_runs_pipeline() {
+    let value = run("pipeline");
+    assert_eq!(value["work_item_bytes"], 64);
+    assert_eq!(value["work_item_alignment"], 64);
+    assert_eq!(value["manifest_bytes"], 32);
+    assert_eq!(value["arena_heap_growths"], 0);
+    assert_eq!(value["equal_to_oracle"], true);
+    assert_eq!(value["storage_reads"], 1);
+    assert!(value["wal_commits"].as_u64().expect("wal commits") >= 1);
+}
+
+#[test]
+fn installed_binary_runs_three_node_cluster() {
+    let value = run("cluster");
+    assert_eq!(value["nodes"], 3);
+    assert_eq!(value["transport"], "tcp-loopback");
+    assert_eq!(value["claims"], 2);
+    assert_eq!(value["agreed_value"], 100);
+}
+
+#[test]
+fn installed_binary_runs_sqlite_equivalence() {
+    let value = run("sqlite");
+    assert_eq!(value["cases"], 9);
+    assert_eq!(value["engine"], "sqlite-in-process");
+    assert_eq!(value["status"], "PASS");
+}
