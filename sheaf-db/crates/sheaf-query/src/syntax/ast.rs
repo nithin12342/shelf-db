@@ -174,11 +174,22 @@ impl AggFn {
 pub enum EmitItem {
     Field(Vec<String>),
     Aggregate(AggFn, Vec<String>),
+    /// An aggregate over a scalar expression, for example
+    /// `SUM(r.l_extendedprice * (1.0 - r.l_discount))`. The executor folds the
+    /// expression for each candidate row and labels the column `SUM(exprN)`.
+    AggregateExpr(AggFn, Box<RichExpr>),
     /// An emitted scalar expression, for example `r.price * r.quantity`
     /// (G10). The executor labels it `exprN` in emit order.
     Expr(Expr),
     SectionEnergy,
     CohomologyState,
+}
+
+impl EmitItem {
+    /// Stable output column label for an expression aggregate in emit order.
+    pub fn aggregate_expr_column(function: AggFn, ordinal: usize) -> String {
+        format!("{}(expr{ordinal})", function.name())
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
