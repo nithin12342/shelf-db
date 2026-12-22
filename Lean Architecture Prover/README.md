@@ -1,12 +1,12 @@
 # Lean Architecture Prover
 
-Timestamp: 2026-12-22 21:14:07 +05:30.
+Timestamp: 2026-12-22 21:40:21 +05:30.
 Remote: origin https://github.com/nithin12342/shelf-db.git.
 Branch: combined-stack-feature-improvement.
-Top commit at writing: 032018e6d1cf5457d4a11d12929b8e32b111d9ef.
+Top commit at writing: 67bb9c3301c1a1a5c946b9a48af120d914177b20.
 Toolchain: `leanprover/lean4:v4.37.0-rc1`.
 Build command: `lake build Prover`.
-Build result: 39 jobs, exit code 0, zero errors, zero warnings.
+Build result: 47 jobs, exit code 0, zero errors, zero warnings.
 
 ## Purpose
 
@@ -111,8 +111,12 @@ and the status.
 | `ArchitectureSharding.lean` | 208 | Gluing, uniqueness, and four-shard fanout | Pass |
 | `ArchitectureReplication.lean` | 144 | WAL replay and replica durability | Pass |
 | `ArchitectureInvestigation.lean` | 130 | Master structure and cost theorem | Pass |
+| `ArchitectureCostModels.lean` | 213 | Exact `TimeM`, `IOM`, and `SpaceM` counters | Pass |
+| `ArchitectureSpaceAccounting.lean` | 234 | Four-bucket space model and two-copy counterexample | Pass |
+| `ArchitecturePointLookup.lean` | 291 | Parameterized point-lookup time, I/O, and space bounds | Pass |
+| `ArchitectureProofPacket.lean` | 106 | Master proof-packet conjunction | Pass |
 
-No source file exceeds 500 lines. Total Lean lines: 2442.
+No source file exceeds 500 lines. Total Lean lines: 3731.
 
 ## Architecture investigation formalization
 
@@ -210,6 +214,10 @@ proven factor, and the condition.
 16. A sequential byte append leaves every existing slice unchanged, and appending at the layout end keeps the layout contiguous.
 17. Pairwise overlap agreement gives a unique global section, leaves no conflict, and makes four shards equal the unsharded filter result.
 18. WAL replay distributes over log concatenation, an invalid tail leaves the last valid state, and more replicas than faults leaves one live copy.
+19. The three cost monads count Word-RAM steps, external-memory blocks, and peak RAM plus serialized bits exactly.
+20. The parameterized dense point lookup separates from the named B-tree lower bound in time and I/O, and the update separates in I/O.
+21. The four-bucket space model separates for one metadata copy and fails to separate for two metadata copies on the small payload.
+22. The Rust scaling harness measured near-zero `N` slopes and near-one `d` and `v_max` slopes on the real safe Rust types.
 
 ## What this does not prove
 
@@ -226,8 +234,76 @@ proven factor, and the condition.
    there.
 7. The structural proofs cover the model in `ArchitectureInvestigation.lean`.
    They do not prove that every missing distributed feature exists in code.
+8. The scaling harness measures the safe Rust fallback core. It does not
+   measure the native C++23, Zig, or C11 tiers.
+9. The framing and slack buckets in the measured JSON are zero because the
+   in-memory `SequentialArena` holds no schema, boundary copies, or page slack.
+10. The serialized disk byte value is a packed-size estimate, not an operating
+    system disk I/O measurement.
+
+## Parameterized cost-model proof packet
+
+Table 6 answers this question: which cost-model result does each new module
+prove? Rows are modules. Columns are the module, the result, and the status.
+
+| Module | Result | Status |
+|---|---|---|
+| `ArchitectureCostModels.lean` | `TimeM`, `IOM`, and `SpaceM` bind laws and exact counters | Pass |
+| `ArchitectureSpaceAccounting.lean` | Payload, framing, slack, and auxiliary RAM buckets | Pass |
+| `ArchitecturePointLookup.lean` | Dense point lookup beats the named B-tree lower bound | Pass |
+| `ArchitectureProofPacket.lean` | Three-model, 27-family, and space results hold together | Pass |
+
+Table 7 answers this question: which parameters does the dense point-lookup
+theorem expose? Rows are parameters. Columns are the parameter, the meaning,
+and the use in the theorem.
+
+| Parameter | Meaning | Use in the theorem |
+|---|---|---|
+| `n` | Key count | B-tree capacity bound `n ≤ capacity ^ height` |
+| `k` | Output size | Operation-class family list and coverage count |
+| `B` | Block size | External-memory payload block count |
+| `M` | RAM budget | Direct index fit condition |
+| `d` | Stalk dimension | Payload bytes per cell |
+| `v_max` | Maximum cell size | Hidden sheaf blowup term in the space model |
+| `D` | Nerve degree | Boundary-copy term in the framing bucket |
+| `wordBytes` | Word size | Word-RAM payload word count |
+| `capacity` | B-tree node capacity | Named B-tree baseline model |
+| `height` | B-tree height | Baseline lower bound |
+
+The dense point lookup proves three separate statements under the named model:
+`point_lookup_time_gap` for Word-RAM steps, `point_lookup_io_gap` for block
+reads, and `point_update_io_gap` for block writes. The space theorem
+`space_one_copy_wins` holds for one metadata copy. The adversarial theorem
+`space_two_copies_no_win` shows that two metadata copies remove the space win
+for the small 16-byte payload.
+
+## Scaling harness result
+
+The Rust scaling harness is
+`sheaf-db/crates/sheaf-app/tests/t_architecture_scaling_proof.rs`. It uses the
+real safe Rust `SequentialArena` and `DenseMetadataIndex` types. It writes the
+measured JSON report
+`sheaf-db/results/ARCHITECTURE_SCALING_PROOF_2026-12-22_21-40-21.json`.
+
+Table 8 answers this question: what log-log slope did each sweep measure?
+Rows are sweeps. Columns are the sweep, the measured slope, the proven
+exponent, and the status.
+
+| Sweep | Measured slope | Proven exponent | Status |
+|---|---:|---:|---|
+| `N` direct resolve wall time | -0.014 | 0 | Pass |
+| `N` direct read wall time | -0.003 | 0 | Pass |
+| `N` binary resolve wall time | 0.078 | logarithmic | Pass |
+| `d` direct read wall time | 0.848 | 1 | Pass |
+| `d` direct resolve wall time | -0.018 | 0 | Pass |
+| `v_max` direct read wall time | 0.919 | 1 | Pass |
+| `v_max` payload bits | 1.000 | 1 | Pass |
+
+The harness ran with `SHEAF_NATIVE_DISABLE=1` and the GNU Rust toolchain. The
+fallback was observed and the named cause is the missing MSVC linker and the
+GNU native link failure. The measured path is the safe Rust fallback core.
 
 ## Build
 
-Run `lake build Prover` in this folder. The build compiles eighteen modules and
-returns exit code 0.
+Run `lake build Prover` in this folder. The build compiles twenty-two modules
+and returns exit code 0.
