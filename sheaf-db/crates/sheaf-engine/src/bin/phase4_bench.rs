@@ -380,6 +380,10 @@ fn main() {
                 format!("UNSUPPORTED.{kind:?}.{}", path.join(".")),
                 "aggregate emit is not supported by this benchmark binary".to_string(),
             )),
+            EmitItem::AggregateExpr(kind, _) => payload.push((
+                format!("UNSUPPORTED.{kind:?}.expr"),
+                "aggregate expression emit is not supported by this benchmark binary".to_string(),
+            )),
         }
     }
     for (var, _) in &query.overs {
