@@ -13,5 +13,8 @@ lean_lib Prover where
     `ArchitectureJoins,
     `ArchitectureGraph,
     `ArchitectureConsensus,
-    `ArchitectureCoverage
+    `ArchitectureCoverage,
+    `ArchitectureReference,
+    `ArchitectureDeployment,
+    `ArchitectureReferenceBenchmark
   ]
