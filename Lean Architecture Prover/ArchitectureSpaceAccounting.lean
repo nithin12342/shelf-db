@@ -116,20 +116,20 @@ theorem space_separation_from_pages (shelfBits pageBytes pages floorPages : Nat)
   omega
 
 /-- The concrete reference size: one million rows, 69 percent fill, 4096 byte
-pages, and 40 byte placement records. -/
+pages, and the measured 32 byte placement record. -/
 def spaceRows : Nat := 1000000
 def spaceFillNum : Nat := 69
 def spaceFillDen : Nat := 100
 def spacePageBytes : Nat := 4096
-def spacePlacementBytes : Nat := 40
+def spacePlacementBytes : Nat := 32
 
-/-- Capacity for the sample layout: 4096 / (16 + 40) = 73 entries per page. -/
+/-- Capacity for the sample layout: 4096 / (16 + 32) = 85 entries per page. -/
 def spaceCapacity : Nat :=
   btreeCapacity spacePageBytes sampleDims.payloadBytes spacePlacementBytes
 
-/-- The exact page lower bound for the sample layout is 19854 pages. -/
+/-- The exact page lower bound for the sample layout is 17051 pages. -/
 theorem space_floor_pages_eq :
-    btreePagesLower spaceRows spaceCapacity spaceFillNum spaceFillDen = 19854 := by
+    btreePagesLower spaceRows spaceCapacity spaceFillNum spaceFillDen = 17051 := by
   unfold btreePagesLower wordsFor spaceRows spaceCapacity btreeCapacity
     spacePageBytes sampleDims SheafDims.payloadBytes spacePlacementBytes
     spaceFillNum spaceFillDen
@@ -168,9 +168,9 @@ def largeDims : SheafDims :=
 def largeCapacity : Nat :=
   btreeCapacity spacePageBytes largeDims.payloadBytes spacePlacementBytes
 
-/-- The exact page lower bound for the large payload is 111483 pages. -/
+/-- The exact page lower bound for the large payload is 103520 pages. -/
 theorem space_floor_pages_large_eq :
-    btreePagesLower spaceRows largeCapacity spaceFillNum spaceFillDen = 111483 := by
+    btreePagesLower spaceRows largeCapacity spaceFillNum spaceFillDen = 103520 := by
   unfold btreePagesLower wordsFor spaceRows largeCapacity btreeCapacity
     spacePageBytes largeDims sampleDims SheafDims.payloadBytes
     spacePlacementBytes spaceFillNum spaceFillDen
@@ -228,7 +228,7 @@ theorem aux_ram_grows (n placementBytes copies : Nat)
 
 /-- The hidden dimension is explicit in the payload term. -/
 theorem payload_depends_on_dims (dims : SheafDims) (n : Nat) :
-    (shelfBuckets dims n 0 0 40 1).payloadBits =
+    (shelfBuckets dims n 0 0 32 1).payloadBits =
       n * (dims.stalkDim * dims.cellMax * dims.elementBytes) * 8 := rfl
 
 end ArchitectureProver
