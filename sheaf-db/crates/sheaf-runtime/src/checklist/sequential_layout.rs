@@ -76,7 +76,12 @@ impl SequentialArena {
             length: payload.len(),
             priority,
         });
-        self.metadata.sort_by_key(|item| item.key);
+        if self.metadata.len() >= 2 {
+            let last = self.metadata.len() - 1;
+            if self.metadata[last - 1].key > self.metadata[last].key {
+                self.metadata.sort_by_key(|item| item.key);
+            }
+        }
     }
 
     /// Ordered metadata. Keys stay in ascending order after every insert.
