@@ -1,12 +1,12 @@
 # Lean Architecture Prover
 
-Timestamp: 2026-12-22 20:34:07 +05:30.
+Timestamp: 2026-12-22 21:14:07 +05:30.
 Remote: origin https://github.com/nithin12342/shelf-db.git.
 Branch: combined-stack-feature-improvement.
-Top commit at writing: a49b77b1fac155c583e3c19052bc7a5e2afa7f7e.
+Top commit at writing: 032018e6d1cf5457d4a11d12929b8e32b111d9ef.
 Toolchain: `leanprover/lean4:v4.37.0-rc1`.
 Build command: `lake build Prover`.
-Build result: 27 jobs, exit code 0, zero errors, zero warnings.
+Build result: 39 jobs, exit code 0, zero errors, zero warnings.
 
 ## Purpose
 
@@ -105,8 +105,41 @@ and the status.
 | `ArchitectureReference.lean` | 199 | Reference cost models and factor separations | Pass |
 | `ArchitectureDeployment.lean` | 135 | Sharded latency, boundary messages, deployment master | Pass |
 | `ArchitectureReferenceBenchmark.lean` | 160 | Concrete 6001215 row and SNAP separations | Pass |
+| `ArchitectureSpine.lean` | 197 | Segment, stalk, and incidence invariants | Pass |
+| `ArchitectureMetadata.lean` | 171 | Direct index and explicit sparse fallback | Pass |
+| `ArchitectureSequential.lean` | 160 | Contiguous arena and slice preservation | Pass |
+| `ArchitectureSharding.lean` | 208 | Gluing, uniqueness, and four-shard fanout | Pass |
+| `ArchitectureReplication.lean` | 144 | WAL replay and replica durability | Pass |
+| `ArchitectureInvestigation.lean` | 130 | Master structure and cost theorem | Pass |
 
-No source file exceeds 500 lines. Total Lean lines: 1877.
+No source file exceeds 500 lines. Total Lean lines: 2442.
+
+## Architecture investigation formalization
+
+Table 4 answers this question: which architecture investigation layer is proved
+by which Lean theorem? Rows are architecture layers. Columns are the layer,
+the invariant, the theorem, and the status.
+
+| Layer | Invariant | Theorem | Status |
+|---|---|---|---|
+| Segment offsets and index | Sorted offsets and index match the cells | `SegmentWellFormed`, `sampleSegment_wellFormed` | Pass |
+| Incidence | Every boundary id is at most the cell id | `IncidenceDownClosed`, `sampleSegment_downClosed` | Pass |
+| Direct metadata | A filled dense slot resolves to its entry | `resolve_direct_of_slot`, `sample_direct_resolve` | Pass |
+| Sparse metadata | A key above the bound reports a sparse fallback | `sparse_fallback_is_explicit`, `sparse_fallback_not_missing` | Pass |
+| Sequential arena | Existing slices survive a byte append | `arena_append_bytes_slice` | Pass |
+| Contiguous layout | Appending at the layout end keeps contiguity | `contiguousFrom_append` | Pass |
+| Ordered metadata | Appending a larger key keeps key order | `arena_append_entry_keysOrdered` | Pass |
+| Shard gluing | Pairwise overlap agreement gives a global section | `gluing_exists` | Pass |
+| Gluing uniqueness | Every global section agrees on covered cells | `gluing_unique` | Pass |
+| Conflict freedom | Pairwise agreement leaves no conflict | `no_conflicts_of_pairwise` | Pass |
+| Four-shard fanout | Four shards equal the unsharded filter result | `four_shard_fanout` | Pass |
+| WAL replay | Replay distributes over log concatenation | `replay_append` | Pass |
+| Torn tail | An invalid tail leaves the last valid state | `replayValid_ignores_invalid_tail` | Pass |
+| Replica durability | More replicas than faults leaves one live copy | `survivors_positive` | Pass |
+| Master structure | All layer invariants hold together | `architecture_structure_master` | Pass |
+| Master cost | All reference separations hold together | `architecture_cost_master` | Pass |
+| Investigation master | Structure and cost hold as one theorem | `architecture_investigation_master` | Pass |
+| Concrete witness | A sample architecture satisfies every layer | `sampleArchitecture_proved` | Pass |
 
 ## The recursive attempt and the backtrack
 
@@ -136,7 +169,7 @@ No source file exceeds 500 lines. Total Lean lines: 1877.
 
 ## Reference architecture separations
 
-Table 4 answers this question: which reference model separations are proven?
+Table 5 answers this question: which reference model separations are proven?
 Rows are separation results. Columns are the result, the reference model, the
 proven factor, and the condition.
 
@@ -170,8 +203,13 @@ proven factor, and the condition.
 9. A `k`-hop message chain needs at least `k` rounds.
 10. Durability under `f` faults needs `f + 1` copies.
 11. A majority read and a majority write share at least one node.
-12. Under the named reference cost models, the direct read, cached count, hash join, pre-aggregation, boundary protocol, CSR graph walk, comparison search, and equal-shard split reach the factors in Table 4.
+12. Under the named reference cost models, the direct read, cached count, hash join, pre-aggregation, boundary protocol, CSR graph walk, comparison search, and equal-shard split reach the factors in Table 5.
 13. Under the deployment model, total work is conserved across equal shards and local cells need zero cross-shard coordination steps.
+14. Segment offsets and index lists stay sorted and match the cell count.
+15. Direct metadata resolves dense keys from one slot, and keys above the bound report an explicit sparse fallback.
+16. A sequential byte append leaves every existing slice unchanged, and appending at the layout end keeps the layout contiguous.
+17. Pairwise overlap agreement gives a unique global section, leaves no conflict, and makes four shards equal the unsharded filter result.
+18. WAL replay distributes over log concatenation, an invalid tail leaves the last valid state, and more replicas than faults leaves one live copy.
 
 ## What this does not prove
 
@@ -186,8 +224,10 @@ proven factor, and the condition.
 6. Equal-complexity operations, such as a full scan against a row scan or a
    direct read against a direct peer, have factor one. No strict win exists
    there.
+7. The structural proofs cover the model in `ArchitectureInvestigation.lean`.
+   They do not prove that every missing distributed feature exists in code.
 
 ## Build
 
-Run `lake build Prover` in this folder. The build compiles twelve modules and
+Run `lake build Prover` in this folder. The build compiles eighteen modules and
 returns exit code 0.
