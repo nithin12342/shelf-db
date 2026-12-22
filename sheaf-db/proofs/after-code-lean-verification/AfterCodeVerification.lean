@@ -18,6 +18,7 @@ import AfterCodeVerification.Proofs.FiberBridge
 import AfterCodeVerification.Proofs.StorageWal
 import AfterCodeVerification.Proofs.ShardingGluing
 import AfterCodeVerification.Proofs.TierPlacement
+import AfterCodeVerification.Proofs.DirectIndex
 
 #check AfterCodeVerification.Offsets.cell_offset_no_overflow
 #check AfterCodeVerification.Offsets.temporal_offset_no_overflow
