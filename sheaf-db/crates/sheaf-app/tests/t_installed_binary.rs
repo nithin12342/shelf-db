@@ -103,3 +103,12 @@ fn installed_binary_runs_sqlite_equivalence() {
     assert_eq!(value["engine"], "sqlite-in-process");
     assert_eq!(value["status"], "PASS");
 }
+
+#[test]
+fn installed_binary_reports_linux_kernel_bypass_gate() {
+    let value = run("io_uring");
+    assert_eq!(value["platform"], "windows");
+    assert_eq!(value["available"], false);
+    assert_eq!(value["reason"], "not Linux");
+    assert_eq!(value["open_error"], "io_uring unavailable: not Linux");
+}
