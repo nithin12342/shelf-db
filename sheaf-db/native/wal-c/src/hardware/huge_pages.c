@@ -8,6 +8,9 @@
  * Returns NULL when huge pages cannot be allocated. No silent fallback to
  * regular pages is performed.
  */
+#ifndef _DEFAULT_SOURCE
+#define _DEFAULT_SOURCE
+#endif
 #include "sheaf_wal.h"
 
 #if defined(_WIN32)
