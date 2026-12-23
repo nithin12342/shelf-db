@@ -11,6 +11,8 @@ mod linux;
 mod speed_cmd;
 #[path = "shelfdb_all/dist.rs"]
 mod dist;
+#[path = "shelfdb_all/duckdb_parity_cmd.rs"]
+mod duckdb_parity_cmd;
 #[path = "shelfdb_all/full_6m_verify_cmd.rs"]
 mod full_6m_verify_cmd;
 #[path = "shelfdb_all/meta.rs"]
@@ -38,7 +40,7 @@ fn help() -> Value {
     json!({
         "binary": "shelfdb_all",
         "commands": [
-            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed", "full-6m-verify", "universal-verify", "tpch-full [--lineitem <PATH>]", "tql-file <PATH> [--rows-only]", "tql <PROGRAM>"
+            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed", "full-6m-verify", "universal-verify", "duckdb-parity-verify", "tpch-full [--lineitem <PATH>]", "tql-file <PATH> [--rows-only]", "tql <PROGRAM>"
         ],
         "rule": "one query language: Topological Query Language"
     })
@@ -52,6 +54,7 @@ fn run(command: &str) -> Result<Value, String> {
         "dist" => dist::run(),
         "full-6m-verify" => full_6m_verify_cmd::run(),
         "universal-verify" => universal_verify_cmd::run(),
+        "duckdb-parity-verify" => duckdb_parity_cmd::run(),
         "pipeline" => pipeline_cmd::run(),
         "cluster" => cluster::run(),
         "sqlite" => sqlite_cmd::run(),
