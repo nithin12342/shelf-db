@@ -25,8 +25,7 @@ fn direct_address_index_resolves_real_keys_in_constant_time() {
         arena.insert(key, Tier::Ram, 1, payload.as_bytes());
     }
 
-    let index = DenseMetadataIndex::from_arena(&arena);
-    assert!(!index.fallback_used());
+    let index = DenseMetadataIndex::from_arena(&arena).expect("dense direct index");
     assert!(index.slot_count() > rows.len());
     for item in arena.metadata() {
         let direct = index.resolve(item.key).expect("direct resolve");
@@ -59,16 +58,24 @@ fn direct_address_index_resolves_real_keys_in_constant_time() {
 }
 
 #[test]
-fn sparse_keys_report_the_fallback() {
+fn keys_above_direct_bound_are_rejected_without_fallback() {
     let mut arena = SequentialArena::new();
     arena.insert(1, Tier::Ram, 1, b"real-row-one");
     let sparse_key = MAX_DIRECT_SLOTS + 1;
     arena.insert(sparse_key, Tier::Ram, 1, b"real-row-two");
-    let index = DenseMetadataIndex::from_arena(&arena);
-    assert!(index.fallback_used());
-    assert!(index.fallback_reason().unwrap().contains("exceeds"));
-    assert_eq!(index.slot_count(), 0);
-    let found = index.resolve(sparse_key).expect("sparse fallback resolve");
-    assert_eq!(found.key, sparse_key);
-    assert_eq!(arena.read(sparse_key), Some(&b"real-row-two"[..]));
+    let err = DenseMetadataIndex::from_arena(&arena)
+        .err()
+        .expect("keys above MAX_DIRECT_SLOTS must be rejected after fallback removal");
+    assert!(err.contains("exceeds direct address bound"));
+    assert!(err.contains("HashMap fallback was removed"));
+}
+
+#[test]
+fn direct_index_updates_single_slot_in_place() {
+    let mut arena = SequentialArena::new();
+    arena.insert(1, Tier::Ram, 1, b"row-one");
+    let mut index = DenseMetadataIndex::from_arena(&arena).expect("dense direct index");
+    let updated = Placement { key: 1, tier: Tier::Ram, offset: 4, length: 7, priority: 2 };
+    index.update(updated.clone()).expect("in-place slot update");
+    assert_eq!(index.resolve(1), Some(&updated));
 }

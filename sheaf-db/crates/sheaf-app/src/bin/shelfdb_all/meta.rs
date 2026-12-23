@@ -27,7 +27,7 @@ pub fn run() -> Result<Value, String> {
         let payload = row.join(",");
         arena.insert((index + 1) as u64, Tier::Ram, 1, payload.as_bytes());
     }
-    let index = DenseMetadataIndex::from_arena(&arena);
+    let index = DenseMetadataIndex::from_arena(&arena)?;
     let mut resolved = 0usize;
     for item in arena.metadata() {
         let ordered = arena.resolve(item.key).expect("ordered metadata resolve");
@@ -40,6 +40,6 @@ pub fn run() -> Result<Value, String> {
         "rows": rows.len(),
         "slots": index.slot_count(),
         "resolved": resolved,
-        "fallback_used": index.fallback_used()
+        "direct_only": true
     }))
 }
