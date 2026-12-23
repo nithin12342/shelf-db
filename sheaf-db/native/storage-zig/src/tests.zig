@@ -9,4 +9,6 @@ comptime {
     _ = @import("bump_arena.zig");
     _ = @import("bcsf_block.zig");
     _ = @import("page_scan.zig");
+    _ = @import("direct_index.zig");
+    _ = @import("dict_arena.zig");
 }
