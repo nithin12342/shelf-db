@@ -8,6 +8,9 @@
 // adapter. No kernel reads a file or calls a native backend.
 
 pub mod analytics;
+pub mod duckdb_grouping;
+pub mod duckdb_reshape;
+pub mod duckdb_window;
 pub mod frontier_model;
 pub mod glue;
 pub mod join;
