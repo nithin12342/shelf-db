@@ -6,7 +6,7 @@
 // and length. A truncated or overlapping payload is an explicit error.
 
 const std = @import("std");
-const spine = @import("spine_soa.zig");
+const spine = @import("../metadata/spine_soa.zig");
 
 /// Fill offsets and lengths with one entry per live spine slot.
 /// Returns the number of rows written, or a negative error code.
