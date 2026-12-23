@@ -169,6 +169,14 @@ int sheaf_rle_decode_u64(const uint8_t* bytes, uint32_t len, uint64_t* out,
                          uint32_t capacity, uint32_t* out_len);
 int sheaf_rle_encoded_bytes_u64(uint32_t count, uint32_t runs);
 
+/* Rational Cayley SO(2) transform kernel (cayley.cpp). */
+int sheaf_cayley_so2_rational(int64_t num, int64_t den,
+                              int64_t* cos_num, int64_t* sin_num,
+                              int64_t* out_den);
+int sheaf_cayley_apply_vec2(int64_t num, int64_t den,
+                            const float* in_xy, float* out_xy,
+                            uint32_t pairs);
+
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
