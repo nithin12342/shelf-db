@@ -141,13 +141,22 @@ pub fn run(cmd: &mut Command, what: &str) {
     }
 }
 
-/// Sorted list of files with the given extension inside `dir`.
+/// Sorted list of files with the given extension inside `dir` (recursive).
 pub fn sources_with_ext(dir: &Path, ext: &str) -> Vec<PathBuf> {
-    let mut files: Vec<PathBuf> = std::fs::read_dir(dir)
-        .unwrap_or_else(|e| panic!("{} must exist: {e}", dir.display()))
-        .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.extension().map(|x| x == ext).unwrap_or(false))
-        .collect();
+    fn walk(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) {
+        let entries = std::fs::read_dir(dir)
+            .unwrap_or_else(|e| panic!("{} must exist: {e}", dir.display()));
+        for entry in entries.filter_map(|e| e.ok()) {
+            let path = entry.path();
+            if path.is_dir() {
+                walk(&path, ext, out);
+            } else if path.extension().map(|x| x == ext).unwrap_or(false) {
+                out.push(path);
+            }
+        }
+    }
+    let mut files = Vec::new();
+    walk(dir, ext, &mut files);
     files.sort();
     files
 }
