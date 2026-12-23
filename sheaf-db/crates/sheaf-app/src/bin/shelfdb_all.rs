@@ -27,6 +27,8 @@ mod sqlite_cmd;
 mod tpch_full_cmd;
 #[path = "shelfdb_all/tql_file_cmd.rs"]
 mod tql_file_cmd;
+#[path = "shelfdb_all/universal_verify_cmd.rs"]
+mod universal_verify_cmd;
 
 use serde_json::{json, Value};
 use std::ffi::OsString;
@@ -36,7 +38,7 @@ fn help() -> Value {
     json!({
         "binary": "shelfdb_all",
         "commands": [
-            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed", "full-6m-verify", "tpch-full [--lineitem <PATH>]", "tql-file <PATH> [--rows-only]", "tql <PROGRAM>"
+            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed", "full-6m-verify", "universal-verify", "tpch-full [--lineitem <PATH>]", "tql-file <PATH> [--rows-only]", "tql <PROGRAM>"
         ],
         "rule": "one query language: Topological Query Language"
     })
@@ -49,6 +51,7 @@ fn run(command: &str) -> Result<Value, String> {
         "seq" => seq::run(),
         "dist" => dist::run(),
         "full-6m-verify" => full_6m_verify_cmd::run(),
+        "universal-verify" => universal_verify_cmd::run(),
         "pipeline" => pipeline_cmd::run(),
         "cluster" => cluster::run(),
         "sqlite" => sqlite_cmd::run(),
