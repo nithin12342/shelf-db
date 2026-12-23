@@ -6,7 +6,6 @@
 // offset directly. No broker, external service, or hidden cache is involved.
 
 use crate::hardware::capability::{probe_host, Capability};
-use std::collections::HashMap;
 use std::mem::size_of;
 
 /// A tier where a payload copy may reside.
@@ -187,61 +186,59 @@ impl SequentialArena {
 /// Largest key that gets a direct address slot.
 pub const MAX_DIRECT_SLOTS: u64 = 1_000_000;
 
-/// Direct address metadata index. Dense keys resolve in constant time.
-/// Sparse keys use an explicit reported fallback. No fallback is silent.
+/// Direct address metadata index. Dense keys resolve in one slot read.
+/// Architectural fallback removal (2026-12-23): the HashMap fallback was
+/// deleted. Keys above `MAX_DIRECT_SLOTS` return an explicit error instead
+/// of degrading the core direct-address layout.
 pub struct DenseMetadataIndex {
     slots: Vec<Option<Placement>>,
-    fallback: HashMap<u64, Placement>,
-    fallback_reason: Option<String>,
 }
 
 impl DenseMetadataIndex {
     /// Build a direct address index from ordered arena metadata.
-    pub fn from_arena(arena: &SequentialArena) -> Self {
+    /// Returns an error if any key exceeds `MAX_DIRECT_SLOTS`.
+    pub fn from_arena(arena: &SequentialArena) -> Result<Self, String> {
         let max_key = arena.metadata().last().map(|item| item.key).unwrap_or(0);
-        if max_key <= MAX_DIRECT_SLOTS {
-            let mut slots = vec![None; max_key as usize + 1];
-            for item in arena.metadata() {
-                slots[item.key as usize] = Some(item.clone());
-            }
-            Self { slots, fallback: HashMap::new(), fallback_reason: None }
-        } else {
-            let fallback = arena
-                .metadata()
-                .iter()
-                .map(|item| (item.key, item.clone()))
-                .collect();
-            Self {
-                slots: Vec::new(),
-                fallback,
-                fallback_reason: Some(format!(
-                    "largest key {} exceeds the declared direct address bound {}",
-                    max_key, MAX_DIRECT_SLOTS
-                )),
-            }
+        if max_key > MAX_DIRECT_SLOTS {
+            return Err(format!(
+                "largest key {} exceeds direct address bound {}: HashMap fallback was removed",
+                max_key, MAX_DIRECT_SLOTS
+            ));
         }
+        let mut slots = vec![None; max_key as usize + 1];
+        for item in arena.metadata() {
+            slots[item.key as usize] = Some(item.clone());
+        }
+        Ok(Self { slots })
     }
 
-    /// Resolve one key. This is one index step when no fallback is used.
+    /// Resolve one key in one direct slot read.
     pub fn resolve(&self, key: u64) -> Option<&Placement> {
-        if self.fallback_reason.is_none() {
-            self.slots.get(key as usize).and_then(|slot| slot.as_ref())
-        } else {
-            self.fallback.get(&key)
+        self.slots.get(key as usize).and_then(|slot| slot.as_ref())
+    }
+
+    /// Update one dense key in place in one direct slot write.
+    pub fn update(&mut self, placement: Placement) -> Result<(), String> {
+        let key = placement.key;
+        if key > MAX_DIRECT_SLOTS {
+            return Err(format!(
+                "key {} exceeds direct address bound {}: HashMap fallback was removed",
+                key, MAX_DIRECT_SLOTS
+            ));
         }
+        let slot_index = key as usize;
+        if slot_index >= self.slots.len() {
+            return Err(format!(
+                "key {} is outside allocated direct slot count {}",
+                key,
+                self.slots.len()
+            ));
+        }
+        self.slots[slot_index] = Some(placement);
+        Ok(())
     }
 
-    /// True when the sparse fallback was used.
-    pub fn fallback_used(&self) -> bool {
-        self.fallback_reason.is_some()
-    }
-
-    /// Named cause of the sparse fallback, or none for the direct path.
-    pub fn fallback_reason(&self) -> Option<&str> {
-        self.fallback_reason.as_deref()
-    }
-
-    /// Number of direct address slots. Zero when the fallback is used.
+    /// Number of direct address slots.
     pub fn slot_count(&self) -> usize {
         self.slots.len()
     }
