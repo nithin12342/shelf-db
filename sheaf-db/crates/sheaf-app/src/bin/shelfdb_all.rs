@@ -11,6 +11,8 @@ mod linux;
 mod speed_cmd;
 #[path = "shelfdb_all/dist.rs"]
 mod dist;
+#[path = "shelfdb_all/full_6m_verify_cmd.rs"]
+mod full_6m_verify_cmd;
 #[path = "shelfdb_all/meta.rs"]
 mod meta;
 #[path = "shelfdb_all/native.rs"]
@@ -34,7 +36,7 @@ fn help() -> Value {
     json!({
         "binary": "shelfdb_all",
         "commands": [
-            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed", "tpch-full [--lineitem <PATH>]", "tql-file <PATH> [--rows-only]", "tql <PROGRAM>"
+            "native", "meta", "seq", "dist", "pipeline", "cluster", "sqlite", "io_uring", "complexity", "speed", "full-6m-verify", "tpch-full [--lineitem <PATH>]", "tql-file <PATH> [--rows-only]", "tql <PROGRAM>"
         ],
         "rule": "one query language: Topological Query Language"
     })
@@ -46,6 +48,7 @@ fn run(command: &str) -> Result<Value, String> {
         "meta" => meta::run(),
         "seq" => seq::run(),
         "dist" => dist::run(),
+        "full-6m-verify" => full_6m_verify_cmd::run(),
         "pipeline" => pipeline_cmd::run(),
         "cluster" => cluster::run(),
         "sqlite" => sqlite_cmd::run(),
