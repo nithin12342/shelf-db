@@ -7,6 +7,7 @@
 // only: each kernel lives in its own leaf module and depends on the flat-table
 // adapter. No kernel reads a file or calls a native backend.
 
+pub mod analytics;
 pub mod frontier_model;
 pub mod glue;
 pub mod join;
