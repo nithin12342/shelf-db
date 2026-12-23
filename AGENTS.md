@@ -186,6 +186,16 @@ These rules apply to every document, plan, report, and evidence file in this rep
 
 ---
 
+## 3e. Architectural fallback removal (user instruction, 2026-12-23)
+
+1. The all-or-nothing `HashMap` fallback inside `DenseMetadataIndex` (`sheaf-db/crates/sheaf-runtime/src/checklist/sequential_layout.rs`) was deleted on 2026-12-23.
+2. Agents must never reintroduce a `HashMap` fallback or any silent fallback from the core direct-address metadata architecture.
+3. Keys above `MAX_DIRECT_SLOTS` must return an explicit `Err(...)` unless the user approves a new hybrid proof and design.
+4. `DenseMetadataIndex::update` performs single-slot in-place updates matching `ArchitectureMetadataOptimality.lean`.
+5. Every git commit that deletes such fallback code must include `architectural fallback removal` in the commit message.
+
+---
+
 ## 4. The document set
 
 Start with `FEATURE_DOCUMENT_CHRONOLOGY/chronology.json` for the ordered database reading path and the excluded neural-network sections.
