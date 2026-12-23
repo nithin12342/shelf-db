@@ -26,6 +26,13 @@ pub struct Txn {
     writes: Vec<PendingOp>,
 }
 
+impl Txn {
+    /// Keys buffered in this transaction for post-commit metadata hook dispatch.
+    pub fn pending_keys(&self) -> Vec<u64> {
+        self.writes.iter().map(|w| w.tx_id).collect()
+    }
+}
+
 #[derive(Debug, PartialEq)]
 pub enum CommitOutcome {
     Committed { cells: usize },
@@ -45,6 +52,11 @@ pub struct TxnManager {
 impl TxnManager {
     pub fn new(mem: Arc<MemComplex>, lock_stripes: usize) -> Self {
         Self { mem, face_clock: Mutex::new(HashMap::new()), commit_seq: AtomicU64::new(1), locks: FaceLocks::new(lock_stripes) }
+    }
+
+    /// Current monotonic commit sequence number.
+    pub fn current_seq(&self) -> u64 {
+        self.commit_seq.load(Ordering::Acquire)
     }
 
     pub fn begin(&self) -> Txn {
