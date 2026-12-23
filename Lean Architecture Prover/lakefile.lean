@@ -28,5 +28,8 @@ lean_lib Prover where
     `ArchitecturePointLookup,
     `ArchitectureProofPacket,
     `ArchitectureMetadataOptimality,
-    `ArchitectureDistributedMetadata
+    `ArchitectureDistributedMetadata,
+    `ArchitectureComplexityComparison,
+    `ArchitectureLowerBoundClosure,
+    `ArchitectureFullComplexityBounds
   ]
