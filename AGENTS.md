@@ -176,11 +176,12 @@ These rules apply to every document, plan, report, and evidence file in this rep
 3. Put the same timestamp in a header line inside the file, with the local time and the UTC offset.
 4. Name the repository remote in full. The remote for this repository is `origin https://github.com/nithin12342/shelf-db.git`.
 5. Name the branch. The active branch is `combined-stack-feature-improvement`, unless the user selects another branch.
-6. Name the full 40-character commit hash that is the top of that branch when the file is written.
-7. Read the hash from `git rev-parse HEAD` before you write it. Do not name a commit that does not exist.
-8. Source code files keep their language-required names. Put the timestamp in the header comment of each new source file.
-9. The granular commit rule still applies. Make one commit for one file creation or one file modification.
-10. A result that does not name its remote, branch, and top commit is not reproducible. Do not count it as evidence.
+6. Name the full 40-character commit hash that is the top of that branch when the file is created (`Start commit`).
+7. After all work specified in the document is completed, update the header of that document with the full 40-character `End commit` hash from `git rev-parse HEAD` (or write `End commit: no commit occurred` if no commit was made).
+8. Read each hash from `git rev-parse HEAD` before you write it. Do not name a commit that does not exist.
+9. Source code files keep their language-required names. Put the timestamp in the header comment of each new source file.
+10. The granular commit rule still applies. Make one commit for one file creation or one file modification.
+11. A result that does not name its remote, branch, `Start commit`, and `End commit` is not reproducible. Do not count it as evidence.
 
 **Repository identity at this writing.** Remote `origin https://github.com/nithin12342/shelf-db.git`. Branch `combined-stack-feature-improvement`. Top commit `1aae55de9bbd3e75fdb2a63b26cff7de4b17669b` on 2026-11-22 at 09:02:56 +05:30.
 
