@@ -11,6 +11,8 @@ const spine = @import("spine_soa.zig");
 const arena = @import("bump_arena.zig");
 const block = @import("bcsf_block.zig");
 const page_scan = @import("page_scan.zig");
+const direct_index = @import("direct_index.zig");
+const dict_arena = @import("dict_arena.zig");
 
 // ---- abi version ----------------------------------------------------------
 
@@ -119,4 +121,67 @@ export fn sheaf_page_row_ranges(
     const out_offsets = offsets orelse return -1;
     const out_lengths = lengths orelse return -1;
     return page_scan.rowRanges(p, bytes, payload_len, out_offsets, out_lengths, capacity);
+}
+
+// ---- direct metadata index (no HashMap fallback) --------------------------
+
+export fn sheaf_direct_index_init(
+    idx: ?*direct_index.SheafDirectIndex,
+    buf: ?[*]direct_index.SheafDirectSlot,
+    capacity: u64,
+) void {
+    const i = idx orelse return;
+    const b = buf orelse return;
+    direct_index.init(i, b, capacity);
+}
+
+export fn sheaf_direct_index_set(
+    idx: ?*direct_index.SheafDirectIndex,
+    key: u64,
+    tier: u32,
+    offset: u64,
+    length: u64,
+    priority: u32,
+) c_int {
+    const i = idx orelse return -1;
+    return if (direct_index.set(i, key, tier, offset, length, priority)) 0 else -1;
+}
+
+export fn sheaf_direct_index_get(
+    idx: ?*const direct_index.SheafDirectIndex,
+    key: u64,
+    out: ?*direct_index.SheafDirectSlot,
+) c_int {
+    const i = idx orelse return -1;
+    const o = out orelse return -1;
+    return if (direct_index.get(i, key, o)) 0 else -1;
+}
+
+// ---- dictionary byte arena ------------------------------------------------
+
+export fn sheaf_dict_arena_init(
+    a: ?*dict_arena.SheafDictArena,
+    buffer: ?[*]u8,
+    capacity: usize,
+) void {
+    const p = a orelse return;
+    const b = buffer orelse return;
+    dict_arena.init(p, b, capacity);
+}
+
+export fn sheaf_dict_arena_append(
+    a: ?*dict_arena.SheafDictArena,
+    data: ?[*]const u8,
+    len: usize,
+    out_offset: ?*u64,
+) c_int {
+    const p = a orelse return -1;
+    const d = data orelse return -1;
+    const o = out_offset orelse return -1;
+    return if (dict_arena.append(p, d, len, o)) 0 else -1;
+}
+
+export fn sheaf_dict_arena_reset(a: ?*dict_arena.SheafDictArena) void {
+    const p = a orelse return;
+    dict_arena.reset(p);
 }
