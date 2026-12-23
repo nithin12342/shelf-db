@@ -26,5 +26,7 @@ lean_lib Prover where
     `ArchitectureCostModels,
     `ArchitectureSpaceAccounting,
     `ArchitecturePointLookup,
-    `ArchitectureProofPacket
+    `ArchitectureProofPacket,
+    `ArchitectureMetadataOptimality,
+    `ArchitectureDistributedMetadata
   ]
