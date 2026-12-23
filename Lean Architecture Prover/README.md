@@ -1,12 +1,12 @@
 # Lean Architecture Prover
 
-Timestamp: 2026-12-22 21:40:21 +05:30.
+Timestamp: 2026-12-23 14:15:00 +05:30.
 Remote: origin https://github.com/nithin12342/shelf-db.git.
 Branch: combined-stack-feature-improvement.
-Top commit at writing: 67bb9c3301c1a1a5c946b9a48af120d914177b20.
+Top commit at writing: 77a1a6063a654033deff2203ceb5c22ce6a65578.
 Toolchain: `leanprover/lean4:v4.37.0-rc1`.
 Build command: `lake build Prover`.
-Build result: 47 jobs, exit code 0, zero errors, zero warnings.
+Build result: 51 jobs, exit code 0, zero errors, zero warnings.
 
 ## Purpose
 
@@ -115,8 +115,10 @@ and the status.
 | `ArchitectureSpaceAccounting.lean` | 234 | Four-bucket space model and two-copy counterexample | Pass |
 | `ArchitecturePointLookup.lean` | 291 | Parameterized point-lookup time, I/O, and space bounds | Pass |
 | `ArchitectureProofPacket.lean` | 106 | Master proof-packet conjunction | Pass |
+| `ArchitectureMetadataOptimality.lean` | 253 | Pure metadata optimality (no hardware model) | Pass |
+| `ArchitectureDistributedMetadata.lean` | 244 | Distributed metadata redesign, routing, gluing, separations | Pass |
 
-No source file exceeds 500 lines. Total Lean lines: 3731.
+No source file exceeds 500 lines. Total Lean lines: 4228.
 
 ## Architecture investigation formalization
 
@@ -305,5 +307,5 @@ GNU native link failure. The measured path is the safe Rust fallback core.
 
 ## Build
 
-Run `lake build Prover` in this folder. The build compiles twenty-two modules
+Run `lake build Prover` in this folder. The build compiles twenty-four modules
 and returns exit code 0.
