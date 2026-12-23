@@ -14,3 +14,4 @@ pub mod join;
 pub mod result;
 pub mod table;
 pub mod temporal;
+pub mod tql_commands;
