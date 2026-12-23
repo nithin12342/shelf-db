@@ -1,9 +1,11 @@
 # AI agent handover: metadata layer optimality Lean proof
 
 Timestamp: 2026-12-23_13-59-50 +05:30.
+Revision timestamp: 2026-12-23_15-18-20 +05:30.
 Remote: origin https://github.com/nithin12342/shelf-db.git.
 Branch: combined-stack-feature-improvement.
 Top commit at writing: 09a306a8219dced5e89cd5545c23e963ab522e57.
+Top commit at revision: e007585c955f2d582360cd844106e1c90fa6cf2c.
 Toolchain: leanprover/lean4:v4.37.0-rc1.
 
 ## 1. Result
@@ -32,7 +34,7 @@ Rows are scope items. Columns are the item, the rule, and the status.
 | Resolve time | Count slot reads in an abstract trace model | In scope |
 | Update time | Count slot writes for a changed entry | In scope |
 | Space | Count slots and declared placement bits | In scope |
-| Sparse fallback | Explicit fallback for keys at or above the bound | In scope as correctness, not hash optimality |
+| Sparse fallback | Keys above `MAX_DIRECT_SLOTS` return explicit `Err(...)`. No `HashMap` fallback. | In scope as explicit error behavior |
 | Hardware understanding | No caches, SIMD, DMA, memory hierarchy, branch prediction, clock, or native tier | Excluded |
 | Wall-clock time | No measured latency and no hardware benchmark | Excluded |
 | Other layers | Spine, arena, sharding, replication, query operators, consensus | Separate, not part of target theorem |
@@ -46,6 +48,8 @@ comparison class as a hypothesis or as the declared model type.
 ## 3. Current verified state
 
 The following facts are present on this branch at the top commit above.
+Table 2 records the state at the original writing. Section 10 records the
+later revision state.
 
 Table 2 answers this question: what does the current prover already prove?
 Rows are artifacts. Columns are the path, the current result, and the status.
@@ -63,8 +67,10 @@ Rows are artifacts. Columns are the path, the current result, and the status.
 | `sheaf-db/proofs/universal-sheaf/` | 12 Lean modules, 57 rows closed, `closedRowCount_eq_57` | Pass as declared model |
 | `CONSOLIDATED_ARCHITECTURE_2026-12-21_12-16-43.md` | Architecture map, metadata layer description, and missing-feature list | Present |
 
-The forbidden token scan on `Architecture*.lean` returns zero hits for `sorry`,
-`admit`, and `axiom`.
+The forbidden token scan on `Architecture*.lean` at the original writing
+returns zero hits for `sorry`, `admit`, and `axiom`. At the revision, the only
+hits are comment lines in `ArchitectureComplexityComparison.lean` that state
+the zero-token rule. No Lean declaration uses a forbidden token.
 
 ## 4. Open gaps to close
 
@@ -195,8 +201,22 @@ in this task, and the status.
 | `ArchitectureReplication.lean` | WAL replay, torn tail, replica durability | Separate durability layer | Present |
 | `ArchitectureDeployment.lean` | Shard latency, boundary messages, quorum, durability, rounds, modified Harvard | Separate deployment model | Present |
 | `ArchitectureProofPacket.lean` | Time, I/O, space, and 27-family master conjunction | Separate proof packet. It does not prove metadata-only optimality | Present |
-| `complexity.txt` under `tools_work/` | Time complexity table only, no space complexity column | Not a Lean proof and not a source of truth | Reference only |
+| `tools_work/d_complete_2026-12-10_155403_extracted_2026-12-11_13-33-00/complexity.txt` | Original complexity text file with operation names and classical and ShelfDB complexities, 95 table rows, no space complexity column | Reference for operation names only. Not a Lean proof | Reference only |
 | `README.md` | Existing scorecard, module inventory, limits, and refuted universal dominance | Update after the new module passes | Present |
+
+### Original complexity text file
+
+The original complexity text file is
+`tools_work/d_complete_2026-12-10_155403_extracted_2026-12-11_13-33-00/complexity.txt`.
+It has 296 lines and 95 operation table rows.
+
+1. Part 1 has 47 foundational paradigm operation rows.
+2. Part 2 has 42 operation rows for the 13 target engines.
+3. The appended section has 6 direct metadata and Lean-driven shift rows.
+4. Each row gives an operation name and its classical and ShelfDB complexity.
+5. The file has no space complexity column.
+6. The file is a reference table for operation names and complexity claims.
+7. The file is not a Lean proof and not a source of truth.
 
 The next final report must name the universal sheaf upgrade and state that it
 is separate. It must also state that the metadata theorem does not extend to
@@ -249,3 +269,20 @@ metadata optimality claim inside its declared model.
 
 NOTE: The protected archive `ARCHIVED_NEURAL_NETWORK_DOCUMENTATION/` stays
 excluded from every scan, read, and subagent task.
+
+## 10. Revision note 2026-12-23_15-18-20 +05:30
+
+At this revision, `ArchitectureMetadataOptimality.lean` is present. It proves
+`metadata_resolve_reads_lower`, `metadata_resolve_reads_tight`,
+`metadata_update_writes_lower`, `metadata_update_writes_tight`,
+`metadata_slots_lower`, `metadata_slots_tight`, `metadata_fallback_explicit`,
+`metadata_space_bound`, `metadata_layer_optimal_master`, and
+`metadata_optimality_sample`.
+
+1. The module imports only `ArchitectureMetadata` and `ArchitectureCostModels`.
+2. `lake build Prover` returns 55 jobs and exit code 0.
+3. The prover folder now has 26 `Architecture*.lean` modules and 4488 lines.
+4. The repository rule forbids a new `HashMap` fallback in `DenseMetadataIndex`.
+5. Keys above `MAX_DIRECT_SLOTS` return an explicit `Err(...)`.
+6. `DenseMetadataIndex::update` performs single-slot in-place updates.
+7. The original complexity text file named above stays a reference table only.
