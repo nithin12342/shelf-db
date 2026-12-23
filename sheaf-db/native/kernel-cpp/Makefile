@@ -17,7 +17,7 @@ CXXFLAGS ?= -O3 -std=c++23 -fno-exceptions -fno-rtti -Wall -Wextra
 # Runtime dispatch owns the ISA choice. Do not set -march=native here: the
 # binary must stay runnable on CPUs without AVX-512 (cpu_features.cpp gates it).
 
-SRC := $(wildcard src/*.cpp)
+SRC := $(wildcard src/metadata/*.cpp src/math/*.cpp src/hardware/*.cpp)
 OBJ := $(patsubst src/%.cpp,build/%.o,$(SRC))
 LIB := build/libsheaf_kernel.a
 
@@ -25,10 +25,10 @@ LIB := build/libsheaf_kernel.a
 all: $(LIB)
 
 build:
-	mkdir -p build
+	mkdir -p build/metadata build/math build/hardware
 
 build/%.o: src/%.cpp | build
-	$(CXX) $(CXXFLAGS) -I../include -c $< -o $@
+	$(CXX) $(CXXFLAGS) -I../include -Isrc -c $< -o $@
 
 $(LIB): $(OBJ)
 	$(AR) rcs $@ $(OBJ)
