@@ -121,6 +121,41 @@ int sheaf_bcsf_block_matches(const SheafBcsfBlockHeader* header,
                              const float* query_min, const float* query_max,
                              uint32_t dims);
 
+/* Direct-address metadata slot table (direct_index.zig). No HashMap fallback. */
+typedef struct SheafDirectSlot {
+    uint32_t occupied;
+    uint32_t tier;
+    uint64_t offset;
+    uint64_t length;
+    uint32_t priority;
+    uint32_t reserved;
+} SheafDirectSlot;
+
+typedef struct SheafDirectIndex {
+    SheafDirectSlot* slots;
+    uint64_t capacity;
+} SheafDirectIndex;
+
+void sheaf_direct_index_init(SheafDirectIndex* idx, SheafDirectSlot* buf,
+                             uint64_t capacity);
+int sheaf_direct_index_set(SheafDirectIndex* idx, uint64_t key, uint32_t tier,
+                           uint64_t offset, uint64_t length, uint32_t priority);
+int sheaf_direct_index_get(const SheafDirectIndex* idx, uint64_t key,
+                           SheafDirectSlot* out);
+
+/* Contiguous dictionary byte arena (dict_arena.zig). */
+typedef struct SheafDictArena {
+    uint8_t* base;
+    size_t capacity;
+    size_t used;
+    uint64_t entry_count;
+} SheafDictArena;
+
+void sheaf_dict_arena_init(SheafDictArena* a, uint8_t* buffer, size_t capacity);
+int sheaf_dict_arena_append(SheafDictArena* a, const uint8_t* data, size_t len,
+                            uint64_t* out_offset);
+void sheaf_dict_arena_reset(SheafDictArena* a);
+
 /*
  * Physical page scan. Fills one offset and length per live spine slot.
  * Returns the row count on success and a negative code on a bad frame.
