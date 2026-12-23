@@ -5,10 +5,10 @@
 // import line here, without touching the build script.
 
 comptime {
-    _ = @import("spine_soa.zig");
-    _ = @import("bump_arena.zig");
-    _ = @import("bcsf_block.zig");
-    _ = @import("page_scan.zig");
-    _ = @import("direct_index.zig");
-    _ = @import("dict_arena.zig");
+    _ = @import("metadata/spine_soa.zig");
+    _ = @import("hardware/bump_arena.zig");
+    _ = @import("metadata/bcsf_block.zig");
+    _ = @import("hardware/page_scan.zig");
+    _ = @import("metadata/direct_index.zig");
+    _ = @import("hardware/dict_arena.zig");
 }

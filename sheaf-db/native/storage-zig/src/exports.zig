@@ -7,12 +7,12 @@
 // Build: `zig build` produces libsheaf_storage.a (see build.zig).
 // Test:  `zig build test` runs the module self-tests.
 
-const spine = @import("spine_soa.zig");
-const arena = @import("bump_arena.zig");
-const block = @import("bcsf_block.zig");
-const page_scan = @import("page_scan.zig");
-const direct_index = @import("direct_index.zig");
-const dict_arena = @import("dict_arena.zig");
+const spine = @import("metadata/spine_soa.zig");
+const arena = @import("hardware/bump_arena.zig");
+const block = @import("metadata/bcsf_block.zig");
+const page_scan = @import("hardware/page_scan.zig");
+const direct_index = @import("metadata/direct_index.zig");
+const dict_arena = @import("hardware/dict_arena.zig");
 
 // ---- abi version ----------------------------------------------------------
 
