@@ -116,6 +116,14 @@ int sheaf_frame_blake3_decode(const uint8_t in[SHEAF_BLAKE3_RECORD_HEADER_BYTES]
                               uint64_t* seq, uint64_t* epoch,
                               const uint8_t* payload, uint32_t len);
 
+/* ---- Huge-page allocation helper (huge_pages.c) ------------------------- */
+
+/* Allocate OS huge pages (2 MB alignment where supported). Returns null on
+ * failure; no silent standard-page fallback is performed. */
+void* sheaf_huge_pages_alloc(size_t bytes);
+/* Free memory returned by sheaf_huge_pages_alloc. Returns 0 on success. */
+int sheaf_huge_pages_free(void* ptr, size_t bytes);
+
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
