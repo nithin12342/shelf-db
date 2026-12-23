@@ -48,7 +48,7 @@ fn installed_binary_resolves_metadata() {
     assert_eq!(value["rows"], 100);
     assert_eq!(value["slots"], 101);
     assert_eq!(value["resolved"], 100);
-    assert_eq!(value["fallback_used"], false);
+    assert_eq!(value["direct_only"], true);
 }
 
 #[test]

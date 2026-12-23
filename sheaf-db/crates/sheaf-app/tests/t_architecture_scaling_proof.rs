@@ -148,8 +148,8 @@ fn measure_point(
     target_lookups: usize,
 ) -> Value {
     let arena = build_arena(n, payload_len);
-    let index = DenseMetadataIndex::from_arena(&arena);
-    assert!(!index.fallback_used(), "dense key bound exceeded for n={n}");
+    let index = DenseMetadataIndex::from_arena(&arena)
+        .expect("dense direct index bound exceeded");
     let keys: Vec<u64> = (1..=n as u64).collect();
     let samples = [1u64, (n / 2).max(1) as u64, n as u64];
     for &key in &samples {
@@ -238,7 +238,7 @@ fn sequential_insert_keeps_order_for_out_of_order_keys() {
     }
     let keys: Vec<u64> = arena.metadata().iter().map(|item| item.key).collect();
     assert_eq!(keys, vec![1, 2, 3, 4, 5]);
-    let index = DenseMetadataIndex::from_arena(&arena);
+    let index = DenseMetadataIndex::from_arena(&arena).expect("dense direct index");
     for key in 1..=5u64 {
         let placement = index.resolve(key).expect("direct resolve");
         assert_eq!(placement.key, key);
